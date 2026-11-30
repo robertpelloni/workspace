@@ -6,7 +6,7 @@ Generated: 2026-11-14 (Protocol #340, full regen)
 |---|---|---|
 | auto_dj_script | https://github.com/robertpelloni/auto_dj_script | d6c1ffff08d6 |
 | fwber | https://github.com/robertpelloni/fwber.git | 228829220e87 |
-| hymnmania | https://github.com/robertpelloni/hymnmania | 3f0a2d8be4b4 |
+| hymnmania | https://github.com/robertpelloni/hymnmania | 90ade0ee4a19 |
 | hypercode | https://github.com/robertpelloni/hypercode | not initialized |
 | jules-autopilot | https://github.com/robertpelloni/jules-autopilot | 56d0101830e3 |
 | realestatecrm | https://github.com/robertpelloni/realestatecrm.git | 2142f051eb9c |
@@ -118,9 +118,9 @@ Generated: 2026-11-14 (Protocol #340, full regen)
 | HyperNexus2old | https://gitlab.com/robertpelloni/HyperNexus.git | d8c4b2f39fb4 |
 | hyperporn | https://github.com/robertpelloni/hyperporn | 85304a5d2a9d |
 | foone_datetime_short | https://github.com/robertpelloni/foone_datetime_short | 0979cbc34100 |
-| bob_and_lum_sitcom | https://github.com/robertpelloni/bob_and_lum_sitcom | bbe964c18bba |
+| bob_and_lum_sitcom | https://github.com/robertpelloni/bob_and_lum_sitcom | e745e746fa75 |
 | gods-eye-view | https://github.com/robertpelloni/gods-eye-view | a6a6c4469f80 |
-| ww3_game | https://github.com/robertpelloni/ww3_game.git | 740708eb7831 |
+| ww3_game | https://github.com/robertpelloni/ww3_game.git | dfc5ed0ab29f |
 | succubus.red | https://github.com/robertpelloni/succubus.red.git | b69feba53d8c |
 | bobble | https://github.com/robertpelloni/bobble.git | 652904a9e732 |
 | newz | https://github.com/robertpelloni/newz.git | 8ca290515bc9 |
