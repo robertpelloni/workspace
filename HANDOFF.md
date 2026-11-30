@@ -6,7 +6,7 @@
 - Scan/triage: 53 actionable. Merge: 0 fast-forwards, 0 forward merges (quiet cycle); phase2 12 actions. Remaining verified unmerged = 14 retained (mk64 revert-* deliberate, bobfilez_fix recovery/detached-work, bg + bg_fix jules, multimousergy x11, 2 dependabot filtered) - untouched, no deletions.
 - Pointers: 1 staged (unitedcore), pincheck 0 unpublished; STRUCTURAL_MAP regenerated 139/140.
 - Bobbi rename note DELIVERED (UnitedBeats sidechat, composer cleared). IronBeat v0.11.0 Web Push DONE (39/39, decrypt round-trip + live smoke).
-- Build/deploy: build.bat verification follows this commit; do not clean binaries. Deploy = root push + build per Robert's always-deploy instruction.
+- Build/deploy: build.bat verified 4 OK / 0 failed / 1 skipped (v5.374.0, root 0/0). Do not clean binaries. Deploy = root push + build per Robert's always-deploy instruction.
 
 ### Coordination
 - Master coordinator: muse-wonder-leader (bus) + Bobbi (muse.ai, CDP 9222). 30-min loop cron 14610be7. Decisions in force: dual spearhead, tenant zero United Core internal, money gate today. Open Robert items: pricing-tier conflict, 4 app decisions, ironbeat CI billing, :7779, App grant.
