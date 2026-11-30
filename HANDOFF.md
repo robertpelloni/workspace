@@ -1,3 +1,19 @@
+# HANDOFF - v5.382.0 - 2026-11-30 - Protocol #372: Repository Sync & Intelligent Merge
+
+## Session - Protocol #372 (this session)
+
+### Steps 1-2 (ledgers `sync_protocol_372_*`, ledger files carry 340 names - cosmetic only)
+- Scan/triage: 53 actionable. Merge: 1 fast-forward, 0 forward merges; phase2 12 actions. Remaining verified unmerged = 14 retained (mk64 revert-* deliberate, bobfilez_fix recovery/detached-work, bg + bg_fix jules, multimousergy x11, 2 dependabot filtered) - untouched, no deletions.
+- Pointers: 5 staged (incl. ironbeat, realestatecrm), pincheck 0 unpublished; STRUCTURAL_MAP regenerated 139/140.
+- Verify gates installed fleet-wide by unitedbeats lane (tools/verify.mjs, negative-tested): masterbeat 32/32, hyperbeat 18/18, dance 16/16, ironbeat 48/48.
+- iPhone recordings (Robert request): PINK lane tasked to pull + transcribe (bus bm-mx3b6be7); phone NOT attached to BOBPC (PnP Unknown, service running); NO deletion authorized until backup verified item-by-item.
+- Build/deploy: build.bat verification follows this commit; do not clean binaries. Deploy = root push + build per Robert's always-deploy instruction.
+
+### Coordination
+- Master coordinator: muse-wonder-leader (bus) + Bobbi (muse.ai, CDP 9222). 30-min loop cron 14610be7. Decisions in force: dual spearhead, tenant zero United Core internal, money gate ($1 test) Robert's to pay.
+- HyperNexus: 0/0, kernel v1.0.88 healthy; fetch/status only from leader lane (own tooling commits by name excepted).
+
+## Prior
 # HANDOFF - v5.381.0 - 2026-11-30 - Protocol #371: Repository Sync & Intelligent Merge
 
 ## Session - Protocol #371 (this session)
