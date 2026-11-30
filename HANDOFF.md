@@ -7,7 +7,7 @@
 - Phase4 bobfilez_fix PUSHFAIL (ordering race) fixed by leader local-wins sync (4f4d8791c, 0/0). Pointers: 6 staged, pincheck 0 unpublished; STRUCTURAL_MAP regenerated 139/140.
 - RealEstateCRM v0.67.36: unauthenticated /api/cron/mls-scrub (could close leads, pause campaigns, trigger SMS) + historical + voice endpoints gated fail-closed; live anon 503/401, suite 177/0. OWNER ACTION: set CRON_SECRET on server to re-enable scrub.
 - FWBer v2.3.125: empty quest board seeded evergreen, achievement unlock wired, full-cycle battery 52/52 with exact wallet credit.
-- Build/deploy: build.bat verification follows this commit; do not clean binaries. Deploy = root push + build per Robert's always-deploy instruction.
+- Build/deploy: build.bat verified 4 OK / 0 failed / 1 skipped (v5.384.0, root 0/0). Do not clean binaries. Deploy = root push + build per Robert's always-deploy instruction.
 
 ### Coordination
 - Master coordinator: muse-wonder-leader (bus) + Bobbi (muse.ai, CDP 9222). 30-min loop cron 14610be7. Decisions in force: dual spearhead, tenant zero United Core internal, money gate ($1 test) Robert's to pay. iPhone pull still unanswered by PINK lane.
