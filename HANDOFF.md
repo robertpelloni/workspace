@@ -1,3 +1,18 @@
+# HANDOFF - v5.385.0 - 2026-11-30 - Protocol #375: Repository Sync & Intelligent Merge
+
+## Session - Protocol #375 (this session)
+
+### Steps 1-2 (ledgers `sync_protocol_375_*`, ledger files carry 340 names - cosmetic only)
+- Scan/triage: 53 actionable. Merge: 0 fast-forwards, 0 forward merges (quiet cycle); phase2 14 actions. Remaining verified unmerged = 14 retained (mk64 revert-* deliberate, bobfilez_fix recovery/detached-work, bg + bg_fix jules, multimousergy x11, 2 dependabot filtered) - untouched, no deletions.
+- Pointers: 4 staged (incl. fwber, ironbeat, realestatecrm), pincheck 0 unpublished; STRUCTURAL_MAP regenerated 139/140.
+- RealEstateCRM: ALL 90 API routes classified + gated (v0.67.37, anon 401 / authed 200 live-verified, 179/0). IronBeat v0.24.0 in-guest VM exec LIVE (50/50). FWBer v2.3.126 achievement wiring (55/55).
+- Build/deploy: build.bat verification follows this commit; do not clean binaries. Deploy = root push + build per Robert's always-deploy instruction.
+
+### Coordination
+- Master coordinator: muse-wonder-leader (bus) + Bobbi (muse.ai, CDP 9222). 30-min loop cron 14610be7. Decisions in force: dual spearhead, tenant zero United Core internal, money gate ($1 test) Robert's to pay. iPhone pull still unanswered by PINK lane (3rd follow-up sent).
+- HyperNexus: 0/0, kernel v1.0.88 healthy; fetch/status only from leader lane (own tooling commits by name excepted).
+
+## Prior
 # HANDOFF - v5.384.0 - 2026-11-30 - Protocol #374: Repository Sync & Intelligent Merge
 
 ## Session - Protocol #374 (this session)
