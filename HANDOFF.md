@@ -12,7 +12,7 @@
 - Scan/triage: 53 actionable. Merge: 0 fast-forwards, 0 forward merges (quiet cycle); phase2 12 actions. Remaining verified unmerged = 14 retained (mk64 revert-* deliberate, bobfilez_fix recovery/detached-work, bg + bg_fix jules, multimousergy x11, 2 dependabot filtered) - untouched, no deletions.
 - Pointers: 1 staged (unitedbeats hub bump), pincheck 0 unpublished; STRUCTURAL_MAP regenerated 139/140.
 - Reports: FLEET_STATUS_2026-11-30.md refreshed; UNITED_BEATS_BUSINESS_PLAN.md naming (United Core / Core Console / IronBeat) + decisions folded in.
-- Build/deploy: build.bat verification follows this commit; do not clean binaries. Deploy = root push + build per Robert's always-deploy instruction.
+- Build/deploy: build.bat verified 4 OK / 0 failed / 1 skipped (v5.367.0, root 0/0). Do not clean binaries. Deploy = root push + build per Robert's always-deploy instruction.
 
 ### Coordination
 - Master coordinator: muse-wonder-leader (bus) + Bobbi (muse.ai, CDP 9222). 30-min loop cron 14610be7.
