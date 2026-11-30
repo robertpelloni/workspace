@@ -1,3 +1,21 @@
+# HANDOFF - v5.356.0 - 2026-11-26 - Protocol #346: Repository Sync & Intelligent Merge
+
+## Session - Protocol #346 (this session)
+
+### Environment incident (fixed)
+- GitHub Desktop auto-updated 3.7.0 -> 3.7.1 mid-cycle, breaking the agent git shim (all git calls failed; first phase run read triage 0 - discarded). Shim now points at stable system Git 2.56.1 (`C:\Program Files\Git`) instead of the Desktop app path, ending this recurring break class. Full cycle rerun clean afterward.
+
+### Steps 1-2 (ledgers `sync_protocol_346_*`, ledger files carry 340 names - cosmetic only)
+- Scan/triage: 53 actionable. Merge: 0 fast-forwards, 0 forward merges; phase2 12 actions. Remaining verified unmerged = 14 retained (mk64 revert-* deliberate, bobfilez_fix recovery/detached-work, bg + bg_fix jules, multimousergy x11, 2 dependabot filtered) - untouched, no deletions.
+- Phase4: 6 actions; unitedbeats + shiftbeat pushed +1 each. Pointers: 3 staged (unitedbeats, shiftbeat, +1), pincheck 0 unpublished; STRUCTURAL_MAP regenerated 139/140.
+- Lane: per-repo CI live-green on masterbeat/hyperbeat/dance; ironbeat CI startup_failure = personal-account runner allocation (billing - Robert item); IronBeat v0.9.0 by its lane.
+- Build/deploy: build.bat verification follows this commit; do not clean binaries. Deploy = root push + build per Robert's always-deploy instruction.
+
+### Coordination
+- Master coordinator: muse-wonder-leader (bus) + Bobbi (muse.ai, CDP 9222). 30-min loop cron 14610be7.
+- HyperNexus: 0/0, code = running kernel v1.0.84 healthy; leader lane fetch/status only there (own tooling commits by name excepted).
+
+## Prior
 # HANDOFF - v5.355.0 - 2026-11-26 - Protocol #345: Repository Sync & Intelligent Merge
 
 ## Session - Protocol #345 (this session)
