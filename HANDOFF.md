@@ -7,7 +7,7 @@
 - Pointers: 5 staged (incl. ironbeat, realestatecrm), pincheck 0 unpublished; STRUCTURAL_MAP regenerated 139/140.
 - Verify gates installed fleet-wide by unitedbeats lane (tools/verify.mjs, negative-tested): masterbeat 32/32, hyperbeat 18/18, dance 16/16, ironbeat 48/48.
 - iPhone recordings (Robert request): PINK lane tasked to pull + transcribe (bus bm-mx3b6be7); phone NOT attached to BOBPC (PnP Unknown, service running); NO deletion authorized until backup verified item-by-item.
-- Build/deploy: build.bat verification follows this commit; do not clean binaries. Deploy = root push + build per Robert's always-deploy instruction.
+- Build/deploy: build.bat verified 4 OK / 0 failed / 1 skipped (v5.382.0, root 0/0). Do not clean binaries. Deploy = root push + build per Robert's always-deploy instruction.
 
 ### Coordination
 - Master coordinator: muse-wonder-leader (bus) + Bobbi (muse.ai, CDP 9222). 30-min loop cron 14610be7. Decisions in force: dual spearhead, tenant zero United Core internal, money gate ($1 test) Robert's to pay.
