@@ -6,7 +6,7 @@ Generated: 2026-11-14 (Protocol #340, full regen)
 |---|---|---|
 | auto_dj_script | https://github.com/robertpelloni/auto_dj_script | d6c1ffff08d6 |
 | fwber | https://github.com/robertpelloni/fwber.git | 228829220e87 |
-| hymnmania | https://github.com/robertpelloni/hymnmania | c13fd46a9eb4 |
+| hymnmania | https://github.com/robertpelloni/hymnmania | a731f0a3f454 |
 | hypercode | https://github.com/robertpelloni/hypercode | not initialized |
 | jules-autopilot | https://github.com/robertpelloni/jules-autopilot | 56d0101830e3 |
 | realestatecrm | https://github.com/robertpelloni/realestatecrm.git | 2142f051eb9c |
@@ -74,7 +74,7 @@ Generated: 2026-11-14 (Protocol #340, full regen)
 | tabby | https://github.com/robertpelloni/tabby | 567b7a2db566 |
 | timidity | https://github.com/robertpelloni/timidity.git | eff3cbe5e74a |
 | topaz-ffmpeg | https://github.com/TopazLabs/ffmpeg | eaa1762ca45b |
-| HyperNexus | https://gitlab.com/robertpelloni/HyperNexus.git | 265c61a3d62b |
+| HyperNexus | https://gitlab.com/robertpelloni/HyperNexus.git | 4fcd4f249a4c |
 | veilid_reddit_facebook | https://github.com/robertpelloni/veilid_reddit_facebook | 6419def772c3 |
 | warp | https://github.com/robertpelloni/warp.git | 0b796c464109 |
 | vst_monster | https://github.com/robertpelloni/vst_monster | 49207773ca73 |
@@ -138,9 +138,9 @@ Generated: 2026-11-14 (Protocol #340, full regen)
 | DataStreamBrowser | https://github.com/robertpelloni/DataStreamBrowser.git | 8aeb4461e30b |
 | ADSFileSystem | https://github.com/robertpelloni/ADSFileSystem.git | 920b7b63d25d |
 | unitedbeats_hypernexus_gtm | https://github.com/robertpelloni/unitedbeats_hypernexus_gtm.git | e7109f6453a5 |
-| ironbeat | https://github.com/robertpelloni/ironbeat.git | bda0b8fbaa08 |
-| unitedbeats | https://github.com/UnitedBeatsLLC/unitedbeats.git | 0f4dbde9f68a |
-| unitedcore | https://github.com/UnitedBeatsLLC/unitedcore.git | 423568b1663e |
+| ironbeat | https://github.com/robertpelloni/ironbeat.git | c3655a28ccd5 |
+| unitedbeats | https://github.com/UnitedBeatsLLC/unitedbeats.git | 3e437ec40be6 |
+| unitedcore | https://github.com/UnitedBeatsLLC/unitedcore.git | 22eb81c2238e |
 | masterbeat | https://github.com/UnitedBeatsLLC/masterbeat.git | 11ff4e5e377c |
 | hyperbeat | https://github.com/UnitedBeatsLLC/hyperbeat.git | f306f1f60195 |
 | dance | https://github.com/UnitedBeatsLLC/dance.git | de4fbbe8a64f |
