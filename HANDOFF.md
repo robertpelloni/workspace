@@ -1,3 +1,18 @@
+# HANDOFF - v5.358.0 - 2026-11-29 - Protocol #348: Repository Sync & Intelligent Merge
+
+## Session - Protocol #348 (this session)
+
+### Steps 1-2 (ledgers `sync_protocol_348_*`, ledger files carry 340 names - cosmetic only)
+- Scan/triage: 53 actionable. Merge: 0 fast-forwards, 0 forward merges (quiet cycle); phase2 12 actions. Remaining verified unmerged = 14 retained (mk64 revert-* deliberate, bobfilez_fix recovery/detached-work, bg + bg_fix jules, multimousergy x11, 2 dependabot filtered) - untouched, no deletions.
+- Pointers: 0 staged, pincheck 0 unpublished; STRUCTURAL_MAP regenerated 139/140.
+- Kernel v1.0.88 healthy; git shim stable on system Git 2.56.1.
+- Build/deploy: build.bat verification follows this commit; do not clean binaries. Deploy = root push + build per Robert's always-deploy instruction.
+
+### Coordination
+- Master coordinator: muse-wonder-leader (bus) + Bobbi (muse.ai, CDP 9222). 30-min loop cron 14610be7. Open Robert items: ironbeat CI runner billing, :7779 rebuild, Hank (hands-off), Mercury/Stripe sign-ins, GitHub App grant.
+- HyperNexus: fetch/status only from leader lane (own tooling commits by name excepted).
+
+## Prior
 # HANDOFF - v5.357.0 - 2026-11-29 - Protocol #347: Repository Sync & Intelligent Merge
 
 ## Session - Protocol #347 (this session)
