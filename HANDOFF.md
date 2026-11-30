@@ -1,3 +1,21 @@
+# HANDOFF - v5.361.0 - 2026-11-29 - Protocol #351: Repository Sync & Intelligent Merge
+
+## Session - Protocol #351 (this session)
+
+### Version note
+- Stacked cron fires produced a duplicate #347 close that regressed VERSION to v5.357.0 after #350 (v5.360.0). This cycle restores monotonic versioning at v5.361.0. No code was lost; only the version string had stepped back.
+
+### Steps 1-2 (ledgers `sync_protocol_351_*`, ledger files carry 340 names - cosmetic only)
+- Scan/triage: 53 actionable. Merge: 0 fast-forwards, 0 forward merges (quiet cycle); phase2 12 actions. Remaining verified unmerged = 14 retained (mk64 revert-* deliberate, bobfilez_fix recovery/detached-work, bg + bg_fix jules, multimousergy x11, 2 dependabot filtered) - untouched, no deletions.
+- Pointers: 0 staged, pincheck 0 unpublished; STRUCTURAL_MAP regenerated 139/140.
+- Kernel v1.0.88 healthy; git shim stable on system Git 2.56.1. Fleet report: FLEET_STATUS_2026-11-24.md.
+- Build/deploy: build.bat verification follows this commit; do not clean binaries. Deploy = root push + build per Robert's always-deploy instruction.
+
+### Coordination
+- Master coordinator: muse-wonder-leader (bus) + Bobbi (muse.ai, CDP 9222). 30-min loop cron 14610be7. Open Robert items: ironbeat CI runner billing, :7779 rebuild, Hank (hands-off), Mercury/Stripe sign-ins, GitHub App grant.
+- HyperNexus: fetch/status only from leader lane (own tooling commits by name excepted).
+
+## Prior
 # HANDOFF - v5.357.0 - 2026-11-29 - Protocol #347: Repository Sync & Intelligent Merge
 
 ## Session - Protocol #347 (this session)
