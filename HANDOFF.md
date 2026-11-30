@@ -6,7 +6,7 @@
 - Scan/triage: 53 actionable. Merge: 2 fast-forwards, 0 forward merges; phase2 12 actions. Remaining verified unmerged = 14 retained (mk64 revert-* deliberate, bobfilez_fix recovery/detached-work, bg + bg_fix jules, multimousergy x11, 2 dependabot filtered) - untouched, no deletions.
 - Pointers: 2 staged (bob_and_lum_sitcom, ww3_game - its origin +6 absorbed), pincheck 0 unpublished; STRUCTURAL_MAP regenerated 139/140.
 - Kernel now v1.0.88 (sibling-lane upgrade), healthy. Git shim stable on system Git 2.56.1 (Desktop 3.7.1 update absorbed).
-- Build/deploy: build.bat verification follows this commit; do not clean binaries. Deploy = root push + build per Robert's always-deploy instruction.
+- Build/deploy: build.bat verified 4 OK / 0 failed / 1 skipped (v5.357.0, root 0/0). Do not clean binaries. Deploy = root push + build per Robert's always-deploy instruction.
 
 ### Coordination
 - Master coordinator: muse-wonder-leader (bus) + Bobbi (muse.ai, CDP 9222). 30-min loop cron 14610be7. Open Robert items: ironbeat CI runner billing, :7779 rebuild, Hank, Mercury/Stripe sign-ins, GitHub App grant.
