@@ -5,11 +5,11 @@ Generated: 2026-11-14 (Protocol #340, full regen)
 | Submodule | Remote URL | Commit |
 |---|---|---|
 | auto_dj_script | https://github.com/robertpelloni/auto_dj_script | d6c1ffff08d6 |
-| fwber | https://github.com/robertpelloni/fwber.git | 228829220e87 |
-| hymnmania | https://github.com/robertpelloni/hymnmania | 34279c48887b |
+| fwber | https://github.com/robertpelloni/fwber.git | f7e6b3c6638a |
+| hymnmania | https://github.com/robertpelloni/hymnmania | 695a131606b3 |
 | hypercode | https://github.com/robertpelloni/hypercode | not initialized |
 | jules-autopilot | https://github.com/robertpelloni/jules-autopilot | 56d0101830e3 |
-| realestatecrm | https://github.com/robertpelloni/realestatecrm.git | 2142f051eb9c |
+| realestatecrm | https://github.com/robertpelloni/realestatecrm.git | 6075afc5560c |
 | skillzhub | https://github.com/robertpelloni/skillzhub | c2b8aa26aa41 |
 | hermes-agent | https://github.com/robertpelloni/hermes-agent | ccb236f9f2a0 |
 | multimousergy | https://github.com/robertpelloni/multimousergy.git | 3e6007c81c68 |
@@ -29,7 +29,7 @@ Generated: 2026-11-14 (Protocol #340, full regen)
 | bobbybookmarks | https://github.com/robertpelloni/bobbybookmarks | 9fc00275dfd7 |
 | bobcoin | https://github.com/robertpelloni/bobcoin | 724a671771c2 |
 | bobeditpro | https://github.com/robertpelloni/bobeditpro | 7811409f1029 |
-| bobfilez | https://github.com/robertpelloni/bobfilez | 0418a23bbfcf |
+| bobfilez | https://github.com/robertpelloni/bobfilez | 7d9276ddf432 |
 | bgtk | https://github.com/robertpelloni/bgtk | 657e1a1e8585 |
 | bobium | https://github.com/robertpelloni/bobium | 49cd37190b86 |
 | bobsaver | https://github.com/robertpelloni/bobsaver | 91fa68ac7d17 |
@@ -74,7 +74,7 @@ Generated: 2026-11-14 (Protocol #340, full regen)
 | tabby | https://github.com/robertpelloni/tabby | 567b7a2db566 |
 | timidity | https://github.com/robertpelloni/timidity.git | eff3cbe5e74a |
 | topaz-ffmpeg | https://github.com/TopazLabs/ffmpeg | eaa1762ca45b |
-| HyperNexus | https://gitlab.com/robertpelloni/HyperNexus.git | ac7ba609a1c9 |
+| HyperNexus | https://gitlab.com/robertpelloni/HyperNexus.git | b3ed6aea4ac7 |
 | veilid_reddit_facebook | https://github.com/robertpelloni/veilid_reddit_facebook | 6419def772c3 |
 | warp | https://github.com/robertpelloni/warp.git | 0b796c464109 |
 | vst_monster | https://github.com/robertpelloni/vst_monster | 49207773ca73 |
@@ -82,7 +82,7 @@ Generated: 2026-11-14 (Protocol #340, full regen)
 | bobmani | https://github.com/robertpelloni/bobmani | 6d62fdf26f55 |
 | MilkDrop3_fix | https://github.com/robertpelloni/MilkDrop3.git | 254704aef2e0 |
 | bg_fix | https://github.com/robertpelloni/bg.git | c4af53b5170c |
-| bobfilez_fix | https://github.com/robertpelloni/bobfilez.git | 0418a23bbfcf |
+| bobfilez_fix | https://github.com/robertpelloni/bobfilez.git | 7a4327167ed9 |
 | bobsaver_fix | https://github.com/robertpelloni/bobsaver.git | 91fa68ac7d17 |
 | bobsgameonlinejava_fix | https://github.com/robertpelloni/bobsgameonlinejava.git | e3fde1adb719 |
 | browser-use | https://github.com/robertpelloni/browser-use | cacead571470 |
@@ -138,11 +138,11 @@ Generated: 2026-11-14 (Protocol #340, full regen)
 | DataStreamBrowser | https://github.com/robertpelloni/DataStreamBrowser.git | 8aeb4461e30b |
 | ADSFileSystem | https://github.com/robertpelloni/ADSFileSystem.git | 920b7b63d25d |
 | unitedbeats_hypernexus_gtm | https://github.com/robertpelloni/unitedbeats_hypernexus_gtm.git | e7109f6453a5 |
-| ironbeat | https://github.com/robertpelloni/ironbeat.git | 3043b7fa9f1c |
-| unitedbeats | https://github.com/UnitedBeatsLLC/unitedbeats.git | 6b37d26b3d6b |
-| unitedcore | https://github.com/UnitedBeatsLLC/unitedcore.git | 9cf422daf0fd |
+| ironbeat | https://github.com/robertpelloni/ironbeat.git | 21398af202cf |
+| unitedbeats | https://github.com/UnitedBeatsLLC/unitedbeats.git | 5e80957232d2 |
+| unitedcore | https://github.com/UnitedBeatsLLC/unitedcore.git | 716d859b6cc4 |
 | masterbeat | https://github.com/UnitedBeatsLLC/masterbeat.git | 6325671bf808 |
 | hyperbeat | https://github.com/UnitedBeatsLLC/hyperbeat.git | 06bc7b8f3264 |
-| dance | https://github.com/UnitedBeatsLLC/dance.git | de4fbbe8a64f |
+| dance | https://github.com/UnitedBeatsLLC/dance.git | 9e4c24ec7bf6 |
 
 Initialized: 139/140
