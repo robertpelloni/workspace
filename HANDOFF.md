@@ -6,7 +6,7 @@
 - Scan/triage: 53 actionable. Merge: 1 fast-forward, 0 forward merges; phase2 12 actions. Remaining verified unmerged = 14 retained (mk64 revert-* deliberate, bobfilez_fix recovery/detached-work, bg + bg_fix jules, multimousergy x11, 2 dependabot filtered) - untouched, no deletions.
 - Pointers: 6 staged (incl. realestatecrm, unitedcore), pincheck 0 unpublished; STRUCTURAL_MAP regenerated 139/140.
 - RealEstateCRM sub-app auth sweep complete (aicrm/foreclosure/leadcaller CP-API all anon-401 live-verified; smoke-auth +14 standing assertions).
-- Build/deploy: build.bat verification follows this commit; do not clean binaries. Deploy = root push + build per Robert's always-deploy instruction.
+- Build/deploy: build.bat verified 4 OK / 0 failed / 1 skipped (v5.386.0, root 0/0). Do not clean binaries. Deploy = root push + build per Robert's always-deploy instruction.
 
 ### Coordination
 - Master coordinator: muse-wonder-leader (bus) + Bobbi (muse.ai, CDP 9222). 30-min loop cron 14610be7. Decisions in force: dual spearhead, tenant zero United Core internal, money gate ($1 test) Robert's to pay. iPhone pull still unanswered by PINK lane.
