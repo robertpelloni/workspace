@@ -1,3 +1,19 @@
+# HANDOFF - v5.376.0 - 2026-11-30 - Protocol #366: Repository Sync & Intelligent Merge
+
+## Session - Protocol #366 (this session)
+
+### Steps 1-2 (ledgers `sync_protocol_366_*`, ledger files carry 340 names - cosmetic only)
+- Scan/triage: 53 actionable. Merge: 1 fast-forward, 0 forward merges; phase2 12 actions. Remaining verified unmerged = 14 retained (mk64 revert-* deliberate, bobfilez_fix recovery/detached-work, bg + bg_fix jules, multimousergy x11, 2 dependabot filtered) - untouched, no deletions.
+- Pointers: 3 staged (incl. ironbeat, unitedcore), pincheck 0 unpublished; STRUCTURAL_MAP regenerated 139/140.
+- DeepSeek catch-up (pi session 2026-11-27, deepseek-v4-pro): fixed Codex Desktop META_API_KEY hijack in HyperNexus addons/codex-cli + addons/codex installers (OpenAI defaults preserved, meta block stripped). Verified present in working files but UNCOMMITTED - HyperNexus lane notified to commit (bus bm-mx34btjk).
+- MasterBeat v0.5.0 local leaderboards (21/21) + UnitedCore dashboard card fix by unitedbeats lane.
+- Build/deploy: build.bat verification follows this commit; do not clean binaries. Deploy = root push + build per Robert's always-deploy instruction.
+
+### Coordination
+- Master coordinator: muse-wonder-leader (bus) + Bobbi (muse.ai, CDP 9222). 30-min loop cron 14610be7. Decisions in force: dual spearhead, tenant zero United Core internal, money gate ($1 test) Robert's to pay.
+- HyperNexus: 0/0, kernel v1.0.88 healthy; fetch/status only from leader lane (own tooling commits by name excepted).
+
+## Prior
 # HANDOFF - v5.375.0 - 2026-11-30 - Protocol #365: Repository Sync & Intelligent Merge
 
 ## Session - Protocol #365 (this session)
