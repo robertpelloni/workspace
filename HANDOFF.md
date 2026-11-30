@@ -8,7 +8,7 @@
 - RealEstateCRM v0.67.35: anonymous deal/stakeholder CRUD (PII) gated + live-verified (anon 401, authed OK, suite 174/0) - lane-found security fix.
 - UnitedCore dashboard per-business switcher live (leader criterion now literally true).
 - iPhone task: PINK lane follow-up sent (bm-mx3c6nr9), no reply yet; phone still not attached to BOBPC. No phone deletion authorized.
-- Build/deploy: build.bat verification follows this commit; do not clean binaries. Deploy = root push + build per Robert's always-deploy instruction.
+- Build/deploy: build.bat verified 4 OK / 0 failed / 1 skipped (v5.383.0, root 0/0). Do not clean binaries. Deploy = root push + build per Robert's always-deploy instruction.
 
 ### Coordination
 - Master coordinator: muse-wonder-leader (bus) + Bobbi (muse.ai, CDP 9222). 30-min loop cron 14610be7. Decisions in force: dual spearhead, tenant zero United Core internal, money gate ($1 test) Robert's to pay.
