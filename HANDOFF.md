@@ -7,7 +7,7 @@
 - Pointers: 3 staged (incl. ironbeat, unitedcore), pincheck 0 unpublished; STRUCTURAL_MAP regenerated 139/140.
 - DeepSeek catch-up (pi session 2026-11-27, deepseek-v4-pro): fixed Codex Desktop META_API_KEY hijack in HyperNexus addons/codex-cli + addons/codex installers (OpenAI defaults preserved, meta block stripped). Verified present in working files but UNCOMMITTED - HyperNexus lane notified to commit (bus bm-mx34btjk).
 - MasterBeat v0.5.0 local leaderboards (21/21) + UnitedCore dashboard card fix by unitedbeats lane.
-- Build/deploy: build.bat verification follows this commit; do not clean binaries. Deploy = root push + build per Robert's always-deploy instruction.
+- Build/deploy: build.bat verified 4 OK / 0 failed / 1 skipped (v5.376.0, root 0/0). Do not clean binaries. Deploy = root push + build per Robert's always-deploy instruction.
 
 ### Coordination
 - Master coordinator: muse-wonder-leader (bus) + Bobbi (muse.ai, CDP 9222). 30-min loop cron 14610be7. Decisions in force: dual spearhead, tenant zero United Core internal, money gate ($1 test) Robert's to pay.
