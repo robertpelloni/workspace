@@ -6,7 +6,7 @@ Generated: 2026-11-14 (Protocol #340, full regen)
 |---|---|---|
 | auto_dj_script | https://github.com/robertpelloni/auto_dj_script | d6c1ffff08d6 |
 | fwber | https://github.com/robertpelloni/fwber.git | 228829220e87 |
-| hymnmania | https://github.com/robertpelloni/hymnmania | 005d68c807a4 |
+| hymnmania | https://github.com/robertpelloni/hymnmania | 408401b34d43 |
 | hypercode | https://github.com/robertpelloni/hypercode | not initialized |
 | jules-autopilot | https://github.com/robertpelloni/jules-autopilot | 56d0101830e3 |
 | realestatecrm | https://github.com/robertpelloni/realestatecrm.git | 2142f051eb9c |
@@ -139,8 +139,8 @@ Generated: 2026-11-14 (Protocol #340, full regen)
 | ADSFileSystem | https://github.com/robertpelloni/ADSFileSystem.git | 920b7b63d25d |
 | unitedbeats_hypernexus_gtm | https://github.com/robertpelloni/unitedbeats_hypernexus_gtm.git | e7109f6453a5 |
 | ironbeat | https://github.com/robertpelloni/ironbeat.git | 617851025617 |
-| unitedbeats | https://github.com/UnitedBeatsLLC/unitedbeats.git | 94fd5bd82964 |
-| shiftbeat | https://github.com/UnitedBeatsLLC/shiftbeat.git | c3d30694f88f |
+| unitedbeats | https://github.com/UnitedBeatsLLC/unitedbeats.git | 0f4dbde9f68a |
+| unitedcore | https://github.com/UnitedBeatsLLC/unitedcore.git | c3d30694f88f |
 | masterbeat | https://github.com/UnitedBeatsLLC/masterbeat.git | 11ff4e5e377c |
 | hyperbeat | https://github.com/UnitedBeatsLLC/hyperbeat.git | f306f1f60195 |
 | dance | https://github.com/UnitedBeatsLLC/dance.git | de4fbbe8a64f |

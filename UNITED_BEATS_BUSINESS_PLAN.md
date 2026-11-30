@@ -5,6 +5,17 @@
 **Status:** WORKING DRAFT. Facts are labeled by source. Prices/offers marked **Robert-confirm** are not externally usable until Robert approves them.
 **Entity:** United Beats LLC, Michigan Entity #900307241 (LARA Approval Notice). Managing Members: Robert Matthew Pelloni & Lumbros Kourlos.
 
+## Naming (Robert-adopted 2026-11-29, via Bobbi/Lum)
+- **United Core** — the service/offer (formerly ShiftBeat).
+- **Core Console** — the one dashboard interface (formerly AICRM console; also the IronBeat client face).
+- **IronBeat** — the engine/platform underneath (clients barely name it).
+- Historical docs keep original titles; first mentions read "(formerly ShiftBeat/AICRM)". Stripe link display names + rendered commercials still say ShiftBeat (small follow-up fixes).
+
+## Decisions (Robert, 2026-11-30)
+1. **Spearhead: RealEstateCRM + United Core dual**; HyperNexus/IronBeat as engine.
+2. **First tenant: United Core internal** (tenant zero) for Core Console proof.
+3. **Money gate today:** $1 Stripe test charge paid with a funded card; Bobbi verifies payout lands in Mercury (test link live in the UnitedBeats thread; first attempt declined on an unfunded Link card).
+
 ## 1. Company model in one paragraph
 
 United Beats LLC sells governed AI operations and music/media software built from one shared workspace of ~134 repositories. The flagship B2B offer is HyperNexus (the sovereign control plane the LLC owns: cross-device router, shared L2 memory, role-scoped MCP gateway on the open-core MDMAtk/TormentNexus engine). Around it sit vertical products (ShiftBeat, IronBeat, RealEstateCRM, FWBer), a self-serve developer tier, and a top-of-funnel content/media engine (AI Money Machine, marketing_agent, educational video pipeline). Revenue today: $0 collected (Bobbi's Nov 23 check-in) — the plan's job is first paid pilots, not scale.
