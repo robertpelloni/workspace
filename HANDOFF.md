@@ -1,3 +1,19 @@
+# HANDOFF - v5.384.0 - 2026-11-30 - Protocol #374: Repository Sync & Intelligent Merge
+
+## Session - Protocol #374 (this session)
+
+### Steps 1-2 (ledgers `sync_protocol_374_*`, ledger files carry 340 names - cosmetic only)
+- Scan/triage: 53 actionable. Merge: 1 fast-forward, 0 forward merges; phase2 12 actions. Remaining verified unmerged = 14 retained (mk64 revert-* deliberate, bobfilez_fix recovery/detached-work, bg + bg_fix jules, multimousergy x11, 2 dependabot filtered) - untouched, no deletions.
+- Phase4 bobfilez_fix PUSHFAIL (ordering race) fixed by leader local-wins sync (4f4d8791c, 0/0). Pointers: 6 staged, pincheck 0 unpublished; STRUCTURAL_MAP regenerated 139/140.
+- RealEstateCRM v0.67.36: unauthenticated /api/cron/mls-scrub (could close leads, pause campaigns, trigger SMS) + historical + voice endpoints gated fail-closed; live anon 503/401, suite 177/0. OWNER ACTION: set CRON_SECRET on server to re-enable scrub.
+- FWBer v2.3.125: empty quest board seeded evergreen, achievement unlock wired, full-cycle battery 52/52 with exact wallet credit.
+- Build/deploy: build.bat verification follows this commit; do not clean binaries. Deploy = root push + build per Robert's always-deploy instruction.
+
+### Coordination
+- Master coordinator: muse-wonder-leader (bus) + Bobbi (muse.ai, CDP 9222). 30-min loop cron 14610be7. Decisions in force: dual spearhead, tenant zero United Core internal, money gate ($1 test) Robert's to pay. iPhone pull still unanswered by PINK lane.
+- HyperNexus: 0/0, kernel v1.0.88 healthy; fetch/status only from leader lane (own tooling commits by name excepted).
+
+## Prior
 # HANDOFF - v5.383.0 - 2026-11-30 - Protocol #373: Repository Sync & Intelligent Merge
 
 ## Session - Protocol #373 (this session)
