@@ -1,3 +1,18 @@
+# HANDOFF - v5.368.0 - 2026-11-30 - Protocol #358: Repository Sync & Intelligent Merge
+
+## Session - Protocol #358 (this session)
+
+### Steps 1-2 (ledgers `sync_protocol_358_*`, ledger files carry 340 names - cosmetic only)
+- Scan/triage: 53 actionable. Merge: 0 fast-forwards, 0 forward merges (quiet cycle); phase2 12 actions. Remaining verified unmerged = 14 retained (mk64 revert-* deliberate, bobfilez_fix recovery/detached-work, bg + bg_fix jules, multimousergy x11, 2 dependabot filtered) - untouched, no deletions.
+- Pointers: 0 staged, pincheck 0 unpublished; STRUCTURAL_MAP regenerated 139/140.
+- unitedcore rename stands (root 408401b34, hub 0f4dbde); old shiftbeat/ folder still locked by lane server - lane restarts from unitedcore/ and deletes shell. Bobbi rename note queued (she is mid-generation).
+- Build/deploy: build.bat verification follows this commit; do not clean binaries. Deploy = root push + build per Robert's always-deploy instruction.
+
+### Coordination
+- Master coordinator: muse-wonder-leader (bus) + Bobbi (muse.ai, CDP 9222). 30-min loop cron 14610be7. Decisions in force: dual spearhead, tenant zero United Core internal, money gate today. Open Robert items: pricing-tier conflict, 4 app decisions, ironbeat CI billing, :7779, App grant.
+- HyperNexus: 0/0, kernel v1.0.88 healthy; fetch/status only from leader lane (own tooling commits by name excepted).
+
+## Prior
 # HANDOFF - v5.367.0 - 2026-11-30 - Protocol #357: Repository Sync & Intelligent Merge
 
 ## Session - Protocol #357 (this session)
