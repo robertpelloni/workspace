@@ -1,3 +1,18 @@
+# HANDOFF - v5.379.0 - 2026-11-30 - Protocol #369: Repository Sync & Intelligent Merge
+
+## Session - Protocol #369 (this session)
+
+### Steps 1-2 (ledgers `sync_protocol_369_*`, ledger files carry 340 names - cosmetic only)
+- Scan/triage: 53 actionable. Merge: 0 fast-forwards, 0 forward merges (quiet cycle); phase2 12 actions. Remaining verified unmerged = 14 retained (mk64 revert-* deliberate, bobfilez_fix recovery/detached-work, bg + bg_fix jules, multimousergy x11, 2 dependabot filtered) - untouched, no deletions.
+- Pointers: 2 staged (fwber, realestatecrm), pincheck 0 unpublished; STRUCTURAL_MAP regenerated 139/140.
+- RealEstateCRM P1 hardening: nginx mount-integrity gate extended (ContentPlanner check live-green, 6075afc).
+- Build/deploy: build.bat verification follows this commit; do not clean binaries. Deploy = root push + build per Robert's always-deploy instruction.
+
+### Coordination
+- Master coordinator: muse-wonder-leader (bus) + Bobbi (muse.ai, CDP 9222). 30-min loop cron 14610be7. Decisions in force: dual spearhead, tenant zero United Core internal, money gate ($1 test) Robert's to pay.
+- HyperNexus: 0/0, kernel v1.0.88 healthy; fetch/status only from leader lane (own tooling commits by name excepted).
+
+## Prior
 # HANDOFF - v5.378.0 - 2026-11-30 - Protocol #368: Repository Sync & Intelligent Merge
 
 ## Session - Protocol #368 (this session)
