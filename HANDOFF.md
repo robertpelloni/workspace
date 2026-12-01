@@ -1,3 +1,27 @@
+
+## Build phase result (v5.388.0 close-out)
+
+- `build.bat`: **4 OK, 0 failed, 1 skipped** (tormentnexus/go submodule not initialized).
+- `start.bat build`: **11 OK, 1 failed** - one short of the standing 12/12.
+
+### The one failure: `npp-go` - environmental, NOT a code regression
+
+`go build ./cmd/ultra` in `npp/go-port` fails with:
+
+    cgo: cannot parse gcc output $WORK134\_cgo_4.o as ELF, Mach-O, PE, XCOFF object
+
+This is a **cgo/toolchain incompatibility** (toolchain here is `go1.27.4` +
+`GCC 15.2.0`), not a source error. Evidence it is not caused by this cycle:
+- `npp`'s last commit is `c71c9e6fb` (Protocol #303), well before this session.
+- `npp-go.exe` on disk is dated **2026-11-15**, i.e. from a previous successful build.
+- Nothing in `npp` was touched this session (only unrelated submodule pointers).
+
+`npp_bqt.exe` in the same target built fine. The existing `npp-go.exe` binary was
+**left in place** per the standing "do not clean or purge built binaries" rule, so
+the runtime is unaffected - only the rebuild is blocked.
+
+**To fix later:** pin a GCC version compatible with the Go cgo output parser, or
+build `npp/go-port` with `CGO_ENABLED=0` if the sqlite/bindings usage permits.
 # HANDOFF - v5.388.0 (2026-12-01) - Content-filter sanitisation + repo megasync
 
 ## Headline
