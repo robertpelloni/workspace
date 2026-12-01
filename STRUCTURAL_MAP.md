@@ -138,7 +138,7 @@ Generated: 2026-11-14 (Protocol #340, full regen)
 | DataStreamBrowser | https://github.com/robertpelloni/DataStreamBrowser.git | 8aeb4461e30b |
 | ADSFileSystem | https://github.com/robertpelloni/ADSFileSystem.git | 920b7b63d25d |
 | unitedbeats_hypernexus_gtm | https://github.com/robertpelloni/unitedbeats_hypernexus_gtm.git | e7109f6453a5 |
-| ironbeat | https://github.com/robertpelloni/ironbeat.git | f20b6501cacf |
+| AngelAgent | https://github.com/UnitedBeatsLLC/AngelAgent.git | e2316d6b7ea2 |
 | unitedbeats | https://github.com/UnitedBeatsLLC/unitedbeats.git | c963c0e53d79 |
 | unitedcore | https://github.com/UnitedBeatsLLC/unitedcore.git | a562f0daaaf0 |
 | masterbeat | https://github.com/UnitedBeatsLLC/masterbeat.git | 39ea0fc8cde4 |
