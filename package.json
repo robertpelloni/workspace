@@ -35,7 +35,7 @@
     "esbuild": "^0.28.1",
     "firecrawl-mcp": "^3.22.1",
     "mem0ai": "^3.1.6",
-    "minimatch": "^11.0.2",
+    "minimatch": "^11.0.8",
     "opencode-ai": "^1.17.11",
     "task-master-ai": "^0.43.1"
   }
