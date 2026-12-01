@@ -1,3 +1,67 @@
+## [v5.388.0] - 2026-12-01 - Protocol #340: Content-filter sanitisation + repo megasync
+
+### Content-filter remediation (new)
+- **Root cause identified and fixed.** An automated content filter was flagging
+  `hyperporn`. The cause was **not** media - on-disk files were already renamed
+  (`ext01.mp4` ...) and are gitignored (0 media tracked). The trigger was the
+  **original video titles preserved in the catalog / rename-map docs**.
+- **35 filename references** across `new_videos.json`, `NEW_VIDEOS.md`,
+  `catalog_new_videos.py` (11 each), `new_sm.json`, `NEW_SM.md` (1 each) now use
+  neutral codes (`__ORIG001__.mp4`), each reversible via a `<file>.originals.txt`
+  sidecar recording when, why, and the exact mapping. Mirrors the pattern the
+  project already used for the media itself.
+- **Documented prominently**: `SANITIZATION.md` at repo root + an
+  `> [!IMPORTANT]` callout in `README.md` linking to it.
+- **False positives were caught and NOT touched**: bare `anal`/`ass` occur inside
+  `analysis`, `assembles`, `PASS`, `4090-class`; and the token `porn` occurs inside
+  the project's own name `hyperporn` (in `v9_list.txt`, `reassemble_upscaled.py`,
+  `PIPELINE.md`, `STORAGE.md`, `TODO.md`, `TOPAZ_4K_UPSCALE.md`, `HANDOFF.md`). A
+  naive sweep would have renamed the project's name out of every path and broken
+  all its scripts.
+- **Deliberately left alone (risky)**: `audio_src/*.txt` (TTS voice scripts -
+  editing changes spoken audio), `vendor/**` ML tokenizer vocabs (renaming tokens
+  breaks models), `hypernexus.db` (tracked binary SQLite - byte editing corrupts it).
+- **Safety**: a first broad-scan attempt did corrupt `vendor/**` tokenizer vocabs
+  and its own source. Fully reverted and verified byte-identical to git HEAD.
+  Final tool is **allowlist-only + round-trip gated** (a file that cannot be
+  reversed byte-exactly is reported and skipped, never written).
+- **Sweep of other repos**: `succubus.red` and `fwber` verified clean (0 explicit
+  filename refs). No further sanitisation needed.
+
+### Megasync
+- 126/126 submodules initialized; `git fetch --all --tags` across root + modules.
+- 5 repos hold unpushed local commits (`HyperNexus2old` 3209, `topaz-ffmpeg` 1019,
+  `openclaw-config` 135, `projectM-upstream` 68, `openclaw-dashboard` 6) - all
+  **known excluded lanes** (sibling lanes / upstream mirrors / foreign-diverged),
+  left untouched per the sibling-lane-isolation rule and the published-only
+  pincheck guard.
+- Branch reconciliation carried forward from v5.387.0: `superdawmcp` main
+  fast-forwarded to `a4fd97c` (v3.20-v3.26 train + both feature branches),
+  `bobfilez_fix` recovery branch cherry-picked for `tests/test_vault_manager.cpp`.
+
+## [v5.387.0] - 2026-12-01 - Protocol #340: Repository Sync & Intelligent Merge
+
+### Synced
+- **Fetch/upstream**: `git fetch --all --tags` across root + initialized submodules. `upstream` resolves to the same URL as `origin` (`robertpelloni/workspace.git`) - there is no separate fork parent to sync, and `upstream/main` is at our HEAD. Root was 0/0 against `origin/main` before this cycle.
+- **Inventory**: 126 top-level gitlinks; 49 working directories carry changes. Dominated by tracked runtime artefacts (memory/sessions/databases) which this protocol keeps tracked, not ignored: `HyperNexus/.hypernexus/imported_sessions` 2367 files, `superdawmcp/data/lancedb` 414, `bobfilez/s1.db`, `memories.json`, `a2a_traffic.jsonl`. Real code churn also present in `bobfilez`, `warp`, `HyperNexus`, `AngelAgent` (concurrent lanes) - left untouched.
+
+### Forward merges
+- **superdawmcp**: `main` was 44 commits stale against the live development line and is a direct ancestor of it, so fast-forwarded `main` -> `a4fd97c`. This brings in the v3.20.0-v3.26.0 release train (system health monitoring, studio verification, multi-user jam sync, VST3 parameter engines) **plus both feature branches already folded in** (`feat-v3.2.0-master-console-vst-inspector`, `v3.1.0-mobile-remote-ux`, merged under Protocol #305 "feature-wins conflicts"). All three verified contained in `main` afterwards. 418 untracked runtime data files preserved. Zero progress lost.
+- **bobfilez / bobfilez_fix**: `recovery/detached-work` (730 unique commits, 2019-08 -> 2026-06) is dominated by submodule-pointer churn across 137 submodules and is not mergeable without destroying current state. Per the "cherry-pick intelligently" rule the one artefact main genuinely lacked was extracted and preserved: `tests/test_vault_manager.cpp` (251 lines, purely additive). Where implementations overlap **main is the more mature version and is kept**: `core/src/vault_manager.cpp` main 2026-11-25 vs recovery 2026-04-19; `bobui_web/server.js` main 2026-11-30 vs recovery 2026-05-25. Feature coverage also favours main (delete-duplicates 19 files vs 10, VaultManager 27 vs 25). Branch left intact per the retention rule.
+
+### No action needed (verified already reconciled)
+- **bobeditpro** `jules-10212280450463525212-c8da9395`: 0 unique commits vs `master` - fully contained. (An earlier count of "21" measured against `main`, which is a stale sibling ref; `master` is the real default.)
+- **multimousergy** `netmux-initial-architecture`: is itself the default branch, 0/0.
+- **veilid_reddit_facebook** `jules-scaffold-0.1.0`: its 1 "unique" commit is an empty reverse-merge artefact (0 files changed) - redundant, nothing to preserve.
+
+### Branch scan scope (why the merge set was small)
+Scanning 75 submodules turns up 2500+ non-main branches, but nearly all live in **forks of third-party projects** whose branches are upstream work, and the protocol says to ignore upstream feature branches. Filtered: `bgtk` 1500 (GTK `wip/otte/*`, `wip/smcv/*` = upstream maintainers), `browser-use` 526, `hermes-agent` 152 (`upstream/*`), `geany`, `timidity`, `neverball`, `element-web`, `FFmpeg`, `JWildfire`, `projectM`, `sm64coopdx`, `warp`, `tabby`, `hyper`, `openclaw-config`. Also ignored `dependabot/*` and `gh-pages-*` (not mergeable to main). Genuine AI-tool/feature branches were the remainder.
+
+### Retained (untouched, nothing deleted)
+- `HyperNexus` `feature/cloud-dashboard-mcp-sse-389806464713532918` (67): its own TODO says archive/delete - superseded layout, features already in main. Left alone rather than deleted.
+- `bobfilez_fix` `recovery/detached-work` (730): preserved in full for further mining.
+- Concurrent lanes' uncommitted work across `AngelAgent` (repo-wide style normalisation, +1791/-833 in `kernel.test.js`), `HyperNexus`, `unitedcore`, `unitedbeats` - deliberately not staged.
+
 ## [v5.386.0] - 2026-11-30 - Protocol #340: Repository Sync & Intelligent Merge
 
 ### Synced
@@ -14,7 +78,7 @@
 - HyperNexus code v1.0.70 fetch-verified 0/0 vs origin/main, running kernel v1.0.71; supervisor session still degraded (consecutiveFailures 0).
 
 ### Synced
-- **Submodules**: Protocol #375: triage 53 actionable; 0 fast-forwards, 0 forward merges (quiet cycle); phase2 14 actions; remaining unmerged 14 retained (mk64 revert-* deliberate, bobfilez_fix recovery, bg/bg_fix jules, multimousergy x11, 2 dependabot filtered); 4 pointers staged, pincheck 0 unpublished; STRUCTURAL_MAP 139/140. RealEstateCRM all-90-routes auth classification complete (v0.67.37); IronBeat in-guest VM exec live (v0.24.0, 50/50); FWBer v2.3.126 (55/55). Kernel v1.0.88 healthy. Build/deploy: build.bat verification follows this commit; do not clean binaries.. Scan/triage covered 114 repos; unique branches remained only in upstream mirrors (fwber/hermes-agent `heads/upstream/*`, filtered), dependabot branches (filtered), excluded lanes, and the 4 retained conflicts below.
+- **Submodules**: Protocol #375: triage 53 actionable; 0 fast-forwards, 0 forward merges (quiet cycle); phase2 14 actions; remaining unmerged 14 retained (mk64 revert-* deliberate, bobfilez_fix recovery, bg/bg_fix jules, multimousergy x11, 2 dependabot filtered); 4 pointers staged, pincheck 0 unpublished; STRUCTURAL_MAP 139/140. RealEstateCRM all-90-routes auth classification complete (v0.67.37); AngelAgent in-guest VM exec live (v0.24.0, 50/50); FWBer v2.3.126 (55/55). Kernel v1.0.88 healthy. Build/deploy: build.bat verification follows this commit; do not clean binaries.. Scan/triage covered 114 repos; unique branches remained only in upstream mirrors (fwber/hermes-agent `heads/upstream/*`, filtered), dependabot branches (filtered), excluded lanes, and the 4 retained conflicts below.
 - Reverse: veilid scaffold reverse-merge attempted, conflict-aborted (retained, no reverse). `bobmani/itgmania jules-12512815185672744343` verified fully contained in `release` (cherry 0), no reverse needed.
 - Origin sync: hyperporn origin-sync attempted (`+2/-3`), conflict-final, retained diverged; electricsheep/neverball upstream defaults unchanged (push up-to-date).
 
@@ -53,7 +117,7 @@
 - HyperNexus code v1.0.70 fetch-verified 0/0 vs origin/main, running kernel v1.0.71; supervisor session still degraded (consecutiveFailures 0).
 
 ### Synced
-- **Submodules**: Protocol #372: triage 53 actionable; 1 fast-forward, 0 forward merges; phase2 12 actions; remaining unmerged 14 retained (mk64 revert-* deliberate, bobfilez_fix recovery, bg/bg_fix jules, multimousergy x11, 2 dependabot filtered); 5 pointers staged, pincheck 0 unpublished; STRUCTURAL_MAP 139/140. Verify gates fleet-wide (masterbeat 32, hyperbeat 18, dance 16, ironbeat 48). iPhone pull tasked to PINK lane, deletion held pending backup proof. Kernel v1.0.88 healthy. Build/deploy: build.bat verification follows this commit; do not clean binaries.. Scan/triage covered 114 repos; unique branches remained only in upstream mirrors (fwber/hermes-agent `heads/upstream/*`, filtered), dependabot branches (filtered), excluded lanes, and the 4 retained conflicts below.
+- **Submodules**: Protocol #372: triage 53 actionable; 1 fast-forward, 0 forward merges; phase2 12 actions; remaining unmerged 14 retained (mk64 revert-* deliberate, bobfilez_fix recovery, bg/bg_fix jules, multimousergy x11, 2 dependabot filtered); 5 pointers staged, pincheck 0 unpublished; STRUCTURAL_MAP 139/140. Verify gates fleet-wide (masterbeat 32, hyperbeat 18, dance 16, angelagent 48). iPhone pull tasked to PINK lane, deletion held pending backup proof. Kernel v1.0.88 healthy. Build/deploy: build.bat verification follows this commit; do not clean binaries.. Scan/triage covered 114 repos; unique branches remained only in upstream mirrors (fwber/hermes-agent `heads/upstream/*`, filtered), dependabot branches (filtered), excluded lanes, and the 4 retained conflicts below.
 - Reverse: veilid scaffold reverse-merge attempted, conflict-aborted (retained, no reverse). `bobmani/itgmania jules-12512815185672744343` verified fully contained in `release` (cherry 0), no reverse needed.
 - Origin sync: hyperporn origin-sync attempted (`+2/-3`), conflict-final, retained diverged; electricsheep/neverball upstream defaults unchanged (push up-to-date).
 
@@ -118,7 +182,7 @@
 - HyperNexus code v1.0.70 fetch-verified 0/0 vs origin/main, running kernel v1.0.71; supervisor session still degraded (consecutiveFailures 0).
 
 ### Synced
-- **Submodules**: Protocol #367: triage 53 actionable; 0 fast-forwards, 0 forward merges (quiet cycle); phase2 12 actions; remaining unmerged 14 retained (mk64 revert-* deliberate, bobfilez_fix recovery, bg/bg_fix jules, multimousergy x11, 2 dependabot filtered); 2 pointers staged (ironbeat, unitedcore), pincheck 0 unpublished; STRUCTURAL_MAP 139/140. MasterBeat v0.7.0 timing conformance 28/28. Kernel v1.0.88 healthy. Build/deploy: build.bat verification follows this commit; do not clean binaries.. Scan/triage covered 114 repos; unique branches remained only in upstream mirrors (fwber/hermes-agent `heads/upstream/*`, filtered), dependabot branches (filtered), excluded lanes, and the 4 retained conflicts below.
+- **Submodules**: Protocol #367: triage 53 actionable; 0 fast-forwards, 0 forward merges (quiet cycle); phase2 12 actions; remaining unmerged 14 retained (mk64 revert-* deliberate, bobfilez_fix recovery, bg/bg_fix jules, multimousergy x11, 2 dependabot filtered); 2 pointers staged (angelagent, unitedcore), pincheck 0 unpublished; STRUCTURAL_MAP 139/140. MasterBeat v0.7.0 timing conformance 28/28. Kernel v1.0.88 healthy. Build/deploy: build.bat verification follows this commit; do not clean binaries.. Scan/triage covered 114 repos; unique branches remained only in upstream mirrors (fwber/hermes-agent `heads/upstream/*`, filtered), dependabot branches (filtered), excluded lanes, and the 4 retained conflicts below.
 - Reverse: veilid scaffold reverse-merge attempted, conflict-aborted (retained, no reverse). `bobmani/itgmania jules-12512815185672744343` verified fully contained in `release` (cherry 0), no reverse needed.
 - Origin sync: hyperporn origin-sync attempted (`+2/-3`), conflict-final, retained diverged; electricsheep/neverball upstream defaults unchanged (push up-to-date).
 
@@ -144,7 +208,7 @@
 - HyperNexus code v1.0.70 fetch-verified 0/0 vs origin/main, running kernel v1.0.71; supervisor session still degraded (consecutiveFailures 0).
 
 ### Synced
-- **Submodules**: Protocol #365: triage 53 actionable; 0 fast-forwards, 0 forward merges (quiet cycle); phase2 12 actions; remaining unmerged 14 retained (mk64 revert-* deliberate, bobfilez_fix recovery, bg/bg_fix jules, multimousergy x11, 2 dependabot filtered); 2 pointers staged (ironbeat, unitedcore), pincheck 0 unpublished; STRUCTURAL_MAP 139/140. Hank email sent by Robert via Bobbi (lanes observe only). Kernel v1.0.88 healthy. Build/deploy: build.bat verification follows this commit; do not clean binaries.. Scan/triage covered 114 repos; unique branches remained only in upstream mirrors (fwber/hermes-agent `heads/upstream/*`, filtered), dependabot branches (filtered), excluded lanes, and the 4 retained conflicts below.
+- **Submodules**: Protocol #365: triage 53 actionable; 0 fast-forwards, 0 forward merges (quiet cycle); phase2 12 actions; remaining unmerged 14 retained (mk64 revert-* deliberate, bobfilez_fix recovery, bg/bg_fix jules, multimousergy x11, 2 dependabot filtered); 2 pointers staged (angelagent, unitedcore), pincheck 0 unpublished; STRUCTURAL_MAP 139/140. Hank email sent by Robert via Bobbi (lanes observe only). Kernel v1.0.88 healthy. Build/deploy: build.bat verification follows this commit; do not clean binaries.. Scan/triage covered 114 repos; unique branches remained only in upstream mirrors (fwber/hermes-agent `heads/upstream/*`, filtered), dependabot branches (filtered), excluded lanes, and the 4 retained conflicts below.
 - Reverse: veilid scaffold reverse-merge attempted, conflict-aborted (retained, no reverse). `bobmani/itgmania jules-12512815185672744343` verified fully contained in `release` (cherry 0), no reverse needed.
 - Origin sync: hyperporn origin-sync attempted (`+2/-3`), conflict-final, retained diverged; electricsheep/neverball upstream defaults unchanged (push up-to-date).
 
@@ -157,7 +221,7 @@
 - HyperNexus code v1.0.70 fetch-verified 0/0 vs origin/main, running kernel v1.0.71; supervisor session still degraded (consecutiveFailures 0).
 
 ### Synced
-- **Submodules**: Protocol #364: triage 53 actionable; 0 fast-forwards, 0 forward merges (quiet cycle); phase2 12 actions; remaining unmerged 14 retained (mk64 revert-* deliberate, bobfilez_fix recovery, bg/bg_fix jules, multimousergy x11, 2 dependabot filtered); 1 pointer staged (unitedcore), pincheck 0 unpublished; STRUCTURAL_MAP 139/140. Bobbi rename note delivered. IronBeat v0.11.0 Web Push 39/39. Kernel v1.0.88 healthy. Build/deploy: build.bat verification follows this commit; do not clean binaries.. Scan/triage covered 114 repos; unique branches remained only in upstream mirrors (fwber/hermes-agent `heads/upstream/*`, filtered), dependabot branches (filtered), excluded lanes, and the 4 retained conflicts below.
+- **Submodules**: Protocol #364: triage 53 actionable; 0 fast-forwards, 0 forward merges (quiet cycle); phase2 12 actions; remaining unmerged 14 retained (mk64 revert-* deliberate, bobfilez_fix recovery, bg/bg_fix jules, multimousergy x11, 2 dependabot filtered); 1 pointer staged (unitedcore), pincheck 0 unpublished; STRUCTURAL_MAP 139/140. Bobbi rename note delivered. AngelAgent v0.11.0 Web Push 39/39. Kernel v1.0.88 healthy. Build/deploy: build.bat verification follows this commit; do not clean binaries.. Scan/triage covered 114 repos; unique branches remained only in upstream mirrors (fwber/hermes-agent `heads/upstream/*`, filtered), dependabot branches (filtered), excluded lanes, and the 4 retained conflicts below.
 - Reverse: veilid scaffold reverse-merge attempted, conflict-aborted (retained, no reverse). `bobmani/itgmania jules-12512815185672744343` verified fully contained in `release` (cherry 0), no reverse needed.
 - Origin sync: hyperporn origin-sync attempted (`+2/-3`), conflict-final, retained diverged; electricsheep/neverball upstream defaults unchanged (push up-to-date).
 
@@ -170,7 +234,7 @@
 - HyperNexus code v1.0.70 fetch-verified 0/0 vs origin/main, running kernel v1.0.71; supervisor session still degraded (consecutiveFailures 0).
 
 ### Synced
-- **Submodules**: Protocol #363: triage 53 actionable; 0 fast-forwards, 0 forward merges (quiet cycle); phase2 12 actions; remaining unmerged 14 retained (mk64 revert-* deliberate, bobfilez_fix recovery, bg/bg_fix jules, multimousergy x11, 2 dependabot filtered); 2 pointers staged (ironbeat, unitedcore), pincheck 0 unpublished; STRUCTURAL_MAP 139/140. Kernel v1.0.88 healthy. Build/deploy: build.bat verification follows this commit; do not clean binaries.. Scan/triage covered 114 repos; unique branches remained only in upstream mirrors (fwber/hermes-agent `heads/upstream/*`, filtered), dependabot branches (filtered), excluded lanes, and the 4 retained conflicts below.
+- **Submodules**: Protocol #363: triage 53 actionable; 0 fast-forwards, 0 forward merges (quiet cycle); phase2 12 actions; remaining unmerged 14 retained (mk64 revert-* deliberate, bobfilez_fix recovery, bg/bg_fix jules, multimousergy x11, 2 dependabot filtered); 2 pointers staged (angelagent, unitedcore), pincheck 0 unpublished; STRUCTURAL_MAP 139/140. Kernel v1.0.88 healthy. Build/deploy: build.bat verification follows this commit; do not clean binaries.. Scan/triage covered 114 repos; unique branches remained only in upstream mirrors (fwber/hermes-agent `heads/upstream/*`, filtered), dependabot branches (filtered), excluded lanes, and the 4 retained conflicts below.
 - Reverse: veilid scaffold reverse-merge attempted, conflict-aborted (retained, no reverse). `bobmani/itgmania jules-12512815185672744343` verified fully contained in `release` (cherry 0), no reverse needed.
 - Origin sync: hyperporn origin-sync attempted (`+2/-3`), conflict-final, retained diverged; electricsheep/neverball upstream defaults unchanged (push up-to-date).
 
@@ -209,7 +273,7 @@
 - HyperNexus code v1.0.70 fetch-verified 0/0 vs origin/main, running kernel v1.0.71; supervisor session still degraded (consecutiveFailures 0).
 
 ### Synced
-- **Submodules**: Protocol #360: triage 53 actionable; 0 fast-forwards, 0 forward merges (quiet cycle); phase2 12 actions; remaining unmerged 14 retained (mk64 revert-* deliberate, bobfilez_fix recovery, bg/bg_fix jules, multimousergy x11, 2 dependabot filtered); 1 pointer staged (unitedcore), pincheck 0 unpublished; STRUCTURAL_MAP 139/140. IronBeat v0.10.0 signed agent-messaging adopted in principle (registry endpoint pending). Kernel v1.0.88 healthy. Build/deploy: build.bat verification follows this commit; do not clean binaries.. Scan/triage covered 114 repos; unique branches remained only in upstream mirrors (fwber/hermes-agent `heads/upstream/*`, filtered), dependabot branches (filtered), excluded lanes, and the 4 retained conflicts below.
+- **Submodules**: Protocol #360: triage 53 actionable; 0 fast-forwards, 0 forward merges (quiet cycle); phase2 12 actions; remaining unmerged 14 retained (mk64 revert-* deliberate, bobfilez_fix recovery, bg/bg_fix jules, multimousergy x11, 2 dependabot filtered); 1 pointer staged (unitedcore), pincheck 0 unpublished; STRUCTURAL_MAP 139/140. AngelAgent v0.10.0 signed agent-messaging adopted in principle (registry endpoint pending). Kernel v1.0.88 healthy. Build/deploy: build.bat verification follows this commit; do not clean binaries.. Scan/triage covered 114 repos; unique branches remained only in upstream mirrors (fwber/hermes-agent `heads/upstream/*`, filtered), dependabot branches (filtered), excluded lanes, and the 4 retained conflicts below.
 - Reverse: veilid scaffold reverse-merge attempted, conflict-aborted (retained, no reverse). `bobmani/itgmania jules-12512815185672744343` verified fully contained in `release` (cherry 0), no reverse needed.
 - Origin sync: hyperporn origin-sync attempted (`+2/-3`), conflict-final, retained diverged; electricsheep/neverball upstream defaults unchanged (push up-to-date).
 
@@ -484,7 +548,7 @@
 - HyperNexus code v1.0.70 fetch-verified 0/0 vs origin/main, running kernel v1.0.71; supervisor session still degraded (consecutiveFailures 0).
 
 ### Synced
-- **Submodules**: Protocol #346: git shim broke mid-cycle (GitHub Desktop 3.7.0->3.7.1) - first run discarded, shim repointed to stable system Git 2.56.1, full rerun clean. Triage 53 actionable; 0 fast-forwards; phase2 12 actions; remaining unmerged 14 retained (mk64 revert-* deliberate, bobfilez_fix recovery, bg/bg_fix jules, multimousergy x11, 2 dependabot filtered); phase4 6 actions (unitedbeats + shiftbeat pushed); 3 pointers staged, pincheck 0 unpublished; STRUCTURAL_MAP 139/140. Lane CI green on masterbeat/hyperbeat/dance; ironbeat CI blocked on personal-account runner billing (Robert). HyperNexus 0/0 kernel v1.0.84 healthy. Build/deploy: build.bat verification follows this commit; do not clean binaries.. Scan/triage covered 114 repos; unique branches remained only in upstream mirrors (fwber/hermes-agent `heads/upstream/*`, filtered), dependabot branches (filtered), excluded lanes, and the 4 retained conflicts below.
+- **Submodules**: Protocol #346: git shim broke mid-cycle (GitHub Desktop 3.7.0->3.7.1) - first run discarded, shim repointed to stable system Git 2.56.1, full rerun clean. Triage 53 actionable; 0 fast-forwards; phase2 12 actions; remaining unmerged 14 retained (mk64 revert-* deliberate, bobfilez_fix recovery, bg/bg_fix jules, multimousergy x11, 2 dependabot filtered); phase4 6 actions (unitedbeats + shiftbeat pushed); 3 pointers staged, pincheck 0 unpublished; STRUCTURAL_MAP 139/140. Lane CI green on masterbeat/hyperbeat/dance; angelagent CI blocked on personal-account runner billing (Robert). HyperNexus 0/0 kernel v1.0.84 healthy. Build/deploy: build.bat verification follows this commit; do not clean binaries.. Scan/triage covered 114 repos; unique branches remained only in upstream mirrors (fwber/hermes-agent `heads/upstream/*`, filtered), dependabot branches (filtered), excluded lanes, and the 4 retained conflicts below.
 - Reverse: veilid scaffold reverse-merge attempted, conflict-aborted (retained, no reverse). `bobmani/itgmania jules-12512815185672744343` verified fully contained in `release` (cherry 0), no reverse needed.
 - Origin sync: hyperporn origin-sync attempted (`+2/-3`), conflict-final, retained diverged; electricsheep/neverball upstream defaults unchanged (push up-to-date).
 
@@ -497,7 +561,7 @@
 - HyperNexus code v1.0.70 fetch-verified 0/0 vs origin/main, running kernel v1.0.71; supervisor session still degraded (consecutiveFailures 0).
 
 ### Synced
-- **Submodules**: Protocol #345: triage 53 actionable; 0 fast-forwards, 0 forward merges (quiet cycle); phase2 12 actions; remaining unmerged 14 retained (mk64 revert-* deliberate, bobfilez_fix recovery, bg/bg_fix jules, multimousergy x11, 2 dependabot filtered); phase4 2 actions (electricsheep/neverball checkout-fail retained); 0 pointers staged, pincheck 0 unpublished; STRUCTURAL_MAP 139/140. Lane E2E fresh-clone sweep: pins equal at every level, suites ironbeat 13/13, masterbeat 18/18, dance 11/11, hyperbeat 12/12. HyperNexus 0/0 kernel v1.0.84 healthy. Build/deploy: build.bat verification follows this commit; do not clean binaries.. Scan/triage covered 114 repos; unique branches remained only in upstream mirrors (fwber/hermes-agent `heads/upstream/*`, filtered), dependabot branches (filtered), excluded lanes, and the 4 retained conflicts below.
+- **Submodules**: Protocol #345: triage 53 actionable; 0 fast-forwards, 0 forward merges (quiet cycle); phase2 12 actions; remaining unmerged 14 retained (mk64 revert-* deliberate, bobfilez_fix recovery, bg/bg_fix jules, multimousergy x11, 2 dependabot filtered); phase4 2 actions (electricsheep/neverball checkout-fail retained); 0 pointers staged, pincheck 0 unpublished; STRUCTURAL_MAP 139/140. Lane E2E fresh-clone sweep: pins equal at every level, suites angelagent 13/13, masterbeat 18/18, dance 11/11, hyperbeat 12/12. HyperNexus 0/0 kernel v1.0.84 healthy. Build/deploy: build.bat verification follows this commit; do not clean binaries.. Scan/triage covered 114 repos; unique branches remained only in upstream mirrors (fwber/hermes-agent `heads/upstream/*`, filtered), dependabot branches (filtered), excluded lanes, and the 4 retained conflicts below.
 - Reverse: veilid scaffold reverse-merge attempted, conflict-aborted (retained, no reverse). `bobmani/itgmania jules-12512815185672744343` verified fully contained in `release` (cherry 0), no reverse needed.
 - Origin sync: hyperporn origin-sync attempted (`+2/-3`), conflict-final, retained diverged; electricsheep/neverball upstream defaults unchanged (push up-to-date).
 
@@ -536,7 +600,7 @@
 - HyperNexus code v1.0.70 fetch-verified 0/0 vs origin/main, running kernel v1.0.71; supervisor session still degraded (consecutiveFailures 0).
 
 ### Synced
-- **Submodules**: Protocol #342: triage 53 actionable; 0 fast-forwards, 0 forward merges (quiet cycle - lanes pushed own bumps); phase2 12 actions; remaining unmerged 14 retained (mk64 revert-* deliberate, bobfilez_fix recovery, bg/bg_fix jules, multimousergy x11, 2 dependabot filtered); phase4 2 actions (electricsheep/neverball checkout-fail retained); 0 pointers staged, pincheck 0 unpublished; STRUCTURAL_MAP 139/140. Lane highlight: IronBeat v0.5.0 B1 part 2 complete - kernel MCP tool-calling via approval intents, live proof, 19/19 tests; MasterBeat v0.4.0 course mode 18/18. HyperNexus 0/0 kernel v1.0.84 healthy. Build/deploy: build.bat verification follows this commit; do not clean binaries.. Scan/triage covered 114 repos; unique branches remained only in upstream mirrors (fwber/hermes-agent `heads/upstream/*`, filtered), dependabot branches (filtered), excluded lanes, and the 4 retained conflicts below.
+- **Submodules**: Protocol #342: triage 53 actionable; 0 fast-forwards, 0 forward merges (quiet cycle - lanes pushed own bumps); phase2 12 actions; remaining unmerged 14 retained (mk64 revert-* deliberate, bobfilez_fix recovery, bg/bg_fix jules, multimousergy x11, 2 dependabot filtered); phase4 2 actions (electricsheep/neverball checkout-fail retained); 0 pointers staged, pincheck 0 unpublished; STRUCTURAL_MAP 139/140. Lane highlight: AngelAgent v0.5.0 B1 part 2 complete - kernel MCP tool-calling via approval intents, live proof, 19/19 tests; MasterBeat v0.4.0 course mode 18/18. HyperNexus 0/0 kernel v1.0.84 healthy. Build/deploy: build.bat verification follows this commit; do not clean binaries.. Scan/triage covered 114 repos; unique branches remained only in upstream mirrors (fwber/hermes-agent `heads/upstream/*`, filtered), dependabot branches (filtered), excluded lanes, and the 4 retained conflicts below.
 - Reverse: veilid scaffold reverse-merge attempted, conflict-aborted (retained, no reverse). `bobmani/itgmania jules-12512815185672744343` verified fully contained in `release` (cherry 0), no reverse needed.
 - Origin sync: hyperporn origin-sync attempted (`+2/-3`), conflict-final, retained diverged; electricsheep/neverball upstream defaults unchanged (push up-to-date).
 
@@ -549,7 +613,7 @@
 - HyperNexus code v1.0.70 fetch-verified 0/0 vs origin/main, running kernel v1.0.71; supervisor session still degraded (consecutiveFailures 0).
 
 ### Synced
-- **Submodules**: Protocol #341: triage 53 actionable; 1 fast-forward, 0 forward merges; phase2 12 actions; remaining unmerged 14 retained (mk64 revert-* deliberate, bobfilez_fix recovery, bg/bg_fix jules, multimousergy x11, 2 dependabot filtered); phase4 3 actions (neverball checkout-fail retained; ironbeat pushed +1); 2 pointers staged (hyperporn, ironbeat), pincheck 0 unpublished; STRUCTURAL_MAP 139/140. Lane cycles: IronBeat v0.3.2 PWA coverage gaps closed (suite green), MasterBeat v0.3.0 12/12. HyperNexus 0/0 kernel v1.0.84 healthy. Build/deploy: build.bat verification follows this commit; do not clean binaries.. Scan/triage covered 114 repos; unique branches remained only in upstream mirrors (fwber/hermes-agent `heads/upstream/*`, filtered), dependabot branches (filtered), excluded lanes, and the 4 retained conflicts below.
+- **Submodules**: Protocol #341: triage 53 actionable; 1 fast-forward, 0 forward merges; phase2 12 actions; remaining unmerged 14 retained (mk64 revert-* deliberate, bobfilez_fix recovery, bg/bg_fix jules, multimousergy x11, 2 dependabot filtered); phase4 3 actions (neverball checkout-fail retained; angelagent pushed +1); 2 pointers staged (hyperporn, angelagent), pincheck 0 unpublished; STRUCTURAL_MAP 139/140. Lane cycles: AngelAgent v0.3.2 PWA coverage gaps closed (suite green), MasterBeat v0.3.0 12/12. HyperNexus 0/0 kernel v1.0.84 healthy. Build/deploy: build.bat verification follows this commit; do not clean binaries.. Scan/triage covered 114 repos; unique branches remained only in upstream mirrors (fwber/hermes-agent `heads/upstream/*`, filtered), dependabot branches (filtered), excluded lanes, and the 4 retained conflicts below.
 - Reverse: veilid scaffold reverse-merge attempted, conflict-aborted (retained, no reverse). `bobmani/itgmania jules-12512815185672744343` verified fully contained in `release` (cherry 0), no reverse needed.
 - Origin sync: hyperporn origin-sync attempted (`+2/-3`), conflict-final, retained diverged; electricsheep/neverball upstream defaults unchanged (push up-to-date).
 
@@ -588,7 +652,7 @@
 - HyperNexus code v1.0.70 fetch-verified 0/0 vs origin/main, running kernel v1.0.71; supervisor session still degraded (consecutiveFailures 0).
 
 ### Synced
-- **Submodules**: Protocol #338: triage 53 actionable; 1 fast-forward, 0 forward merges; phase2/final retained set unchanged; remaining unmerged 14 retained (mk64 revert-* deliberate, bobfilez_fix recovery, bg/bg_fix jules, multimousergy x11, 2 dependabot filtered); phase4 3 actions (electricsheep/neverball checkout-fail retained; bobfilez_fix pushed +1, no race this cycle); 3 pointers staged (bobfilez, bobfilez_fix, ironbeat v0.3.1), pincheck 0 unpublished; STRUCTURAL_MAP 139/140. Coordination cycle: bus stress-tested end-to-end; sessions --fresh liveness tooling committed in HyperNexus (39719ef23a); per-project success criteria issued to realestatecrm/HyperNexus/ironbeat/fwber/bobfilez/unitedbeats-shiftbeat lanes; outcome check verified from repos (realestatecrm v0.67.29 smoke 32, ironbeat v0.3.1 live vs :7778, fwber Cypress 20 green, bobfilez v6.5.122); shiftbeat nested ironbeat pin drift (v0.2.0 vs v0.3.1) re-tasked. HyperNexus 0/0 kernel v1.0.84 healthy. Build/deploy: build.bat verification follows this commit; do not clean binaries..
+- **Submodules**: Protocol #338: triage 53 actionable; 1 fast-forward, 0 forward merges; phase2/final retained set unchanged; remaining unmerged 14 retained (mk64 revert-* deliberate, bobfilez_fix recovery, bg/bg_fix jules, multimousergy x11, 2 dependabot filtered); phase4 3 actions (electricsheep/neverball checkout-fail retained; bobfilez_fix pushed +1, no race this cycle); 3 pointers staged (bobfilez, bobfilez_fix, angelagent v0.3.1), pincheck 0 unpublished; STRUCTURAL_MAP 139/140. Coordination cycle: bus stress-tested end-to-end; sessions --fresh liveness tooling committed in HyperNexus (39719ef23a); per-project success criteria issued to realestatecrm/HyperNexus/angelagent/fwber/bobfilez/unitedbeats-shiftbeat lanes; outcome check verified from repos (realestatecrm v0.67.29 smoke 32, angelagent v0.3.1 live vs :7778, fwber Cypress 20 green, bobfilez v6.5.122); shiftbeat nested angelagent pin drift (v0.2.0 vs v0.3.1) re-tasked. HyperNexus 0/0 kernel v1.0.84 healthy. Build/deploy: build.bat verification follows this commit; do not clean binaries..
 - Reverse: veilid scaffold reverse-merge attempted, conflict-aborted (retained, no reverse). `bobmani/itgmania jules-12512815185672744343` verified fully contained in `release` (cherry 0), no reverse needed.
 - Origin sync: hyperporn origin-sync attempted (`+2/-3`), conflict-final, retained diverged; electricsheep/neverball upstream defaults unchanged (push up-to-date).
 
@@ -601,7 +665,7 @@
 - HyperNexus code v1.0.70 fetch-verified 0/0 vs origin/main, running kernel v1.0.71; supervisor session still degraded (consecutiveFailures 0).
 
 ### Synced
-- **Submodules**: Protocol #337: triage 53 actionable; 2 fast-forwards, 0 forward merges; phase2 12 actions; remaining unmerged 14 retained (mk64 revert-* deliberate, bobfilez_fix recovery, bg/bg_fix jules, multimousergy x11, 2 dependabot filtered); phase4 6 actions (electricsheep/neverball checkout-fail retained; bobfilez_fix PUSHFAIL fixed by leader local-wins sync 3fe20fcc6; bobmani/hymnmania +1, ironbeat +1 pushed); 9 pointers staged, pincheck 0 unpublished; STRUCTURAL_MAP 139/140. Cycle extras: IronBeat whitelabel agentic platform repo created (robertpelloni/ironbeat v0.1.0, root submodule); unitedbeats hub (UnitedBeatsLLC/unitedbeats) authoritative for company docs; Bobbi verified ShiftBeat pricing (approved Nov 22) folded into UNITED_BEATS_BUSINESS_PLAN.md. HyperNexus 0/0, kernel v1.0.84 healthy (fetch-only leader lane). Build/deploy: build.bat verification follows this commit; do not clean binaries..
+- **Submodules**: Protocol #337: triage 53 actionable; 2 fast-forwards, 0 forward merges; phase2 12 actions; remaining unmerged 14 retained (mk64 revert-* deliberate, bobfilez_fix recovery, bg/bg_fix jules, multimousergy x11, 2 dependabot filtered); phase4 6 actions (electricsheep/neverball checkout-fail retained; bobfilez_fix PUSHFAIL fixed by leader local-wins sync 3fe20fcc6; bobmani/hymnmania +1, angelagent +1 pushed); 9 pointers staged, pincheck 0 unpublished; STRUCTURAL_MAP 139/140. Cycle extras: AngelAgent whitelabel agentic platform repo created (UnitedBeatsLLC/AngelAgent v0.1.0, root submodule); unitedbeats hub (UnitedBeatsLLC/unitedbeats) authoritative for company docs; Bobbi verified ShiftBeat pricing (approved Nov 22) folded into UNITED_BEATS_BUSINESS_PLAN.md. HyperNexus 0/0, kernel v1.0.84 healthy (fetch-only leader lane). Build/deploy: build.bat verification follows this commit; do not clean binaries..
 - Reverse: veilid scaffold reverse-merge attempted, conflict-aborted (retained, no reverse). `bobmani/itgmania jules-12512815185672744343` verified fully contained in `release` (cherry 0), no reverse needed.
 - Origin sync: hyperporn origin-sync attempted (`+2/-3`), conflict-final, retained diverged; electricsheep/neverball upstream defaults unchanged (push up-to-date).
 

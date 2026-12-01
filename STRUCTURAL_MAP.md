@@ -29,7 +29,7 @@ Generated: 2026-11-14 (Protocol #340, full regen)
 | bobbybookmarks | https://github.com/robertpelloni/bobbybookmarks | 9fc00275dfd7 |
 | bobcoin | https://github.com/robertpelloni/bobcoin | 724a671771c2 |
 | bobeditpro | https://github.com/robertpelloni/bobeditpro | 7811409f1029 |
-| bobfilez | https://github.com/robertpelloni/bobfilez | e09ce3b2ef2a |
+| bobfilez | https://github.com/robertpelloni/bobfilez | cb085d81f703 |
 | bgtk | https://github.com/robertpelloni/bgtk | 657e1a1e8585 |
 | bobium | https://github.com/robertpelloni/bobium | 49cd37190b86 |
 | bobsaver | https://github.com/robertpelloni/bobsaver | 91fa68ac7d17 |
@@ -82,7 +82,7 @@ Generated: 2026-11-14 (Protocol #340, full regen)
 | bobmani | https://github.com/robertpelloni/bobmani | 6d62fdf26f55 |
 | MilkDrop3_fix | https://github.com/robertpelloni/MilkDrop3.git | 254704aef2e0 |
 | bg_fix | https://github.com/robertpelloni/bg.git | c4af53b5170c |
-| bobfilez_fix | https://github.com/robertpelloni/bobfilez.git | 9aacd0e1eae1 |
+| bobfilez_fix | https://github.com/robertpelloni/bobfilez.git | 241eeecd62ef |
 | bobsaver_fix | https://github.com/robertpelloni/bobsaver.git | 91fa68ac7d17 |
 | bobsgameonlinejava_fix | https://github.com/robertpelloni/bobsgameonlinejava.git | e3fde1adb719 |
 | browser-use | https://github.com/robertpelloni/browser-use | cacead571470 |
@@ -116,7 +116,7 @@ Generated: 2026-11-14 (Protocol #340, full regen)
 | TurntUpToddler | https://github.com/Dimensionalplane/TurntUpToddler | d269bb8d1537 |
 | ksm-v2 | https://github.com/robertpelloni/ksm-v2.git | 8f8c6d22203b |
 | HyperNexus2old | https://gitlab.com/robertpelloni/HyperNexus.git | d8c4b2f39fb4 |
-| hyperporn | https://github.com/robertpelloni/hyperporn | 0ce261913a35 |
+| hyperporn | https://github.com/robertpelloni/hyperporn | 961ca5da5073 |
 | foone_datetime_short | https://github.com/robertpelloni/foone_datetime_short | 0979cbc34100 |
 | bob_and_lum_sitcom | https://github.com/robertpelloni/bob_and_lum_sitcom | e745e746fa75 |
 | gods-eye-view | https://github.com/robertpelloni/gods-eye-view | a6a6c4469f80 |

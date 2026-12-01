@@ -1,4 +1,4 @@
 # VERSION
 
-**Current:** v5.386.0
-**Updated:** 2026-11-30
+**Current:** v5.388.0
+**Updated:** 2026-12-01
