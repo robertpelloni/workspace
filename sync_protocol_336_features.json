@@ -1,0 +1,1608 @@
+[
+  {
+    "repo": "auto_dj_script",
+    "branch": "origin",
+    "current": "main",
+    "ahead": 7,
+    "behind": 0,
+    "cherry_plus": 5,
+    "subjects": [
+      "d6c1fff chore: track dirty state (Protocol #281)",
+      "054d6aa Merge remote-tracking branch 'origin/main'",
+      "bb63873 Protocol #284: merge dependabot/pip/pip-26f8b248e5 (bump python-multipart)",
+      "ef11267 chore: archive legacy mix logs and Rekordbox outputs into archive/",
+      "d6bb39f docs: revise README (honest, current description)"
+    ]
+  },
+  {
+    "repo": "fwber",
+    "branch": "origin",
+    "current": "main",
+    "ahead": 247,
+    "behind": 0,
+    "cherry_plus": 246,
+    "subjects": [
+      "22b1721ba seo: fix Bing meta tag \u00e2\u20ac\u201d move msvalidate.01 to metadata.other (renders in head)",
+      "4e58ff79c chore: set all admin/support emails to FWBerLLC@gmail.com",
+      "469779a38 seo: add BingSiteAuth.xml for Bing Webmaster Tools verification",
+      "231677bdc seo: use Next.js verification metadata for Bing (msvalidate.01)",
+      "b7f308148 seo: add Bing Webmaster Tools verification meta tag (msvalidate.01)"
+    ]
+  },
+  {
+    "repo": "fwber",
+    "branch": "upstream",
+    "current": "main",
+    "ahead": 247,
+    "behind": 0,
+    "cherry_plus": 246,
+    "subjects": [
+      "22b1721ba seo: fix Bing meta tag \u00e2\u20ac\u201d move msvalidate.01 to metadata.other (renders in head)",
+      "4e58ff79c chore: set all admin/support emails to FWBerLLC@gmail.com",
+      "469779a38 seo: add BingSiteAuth.xml for Bing Webmaster Tools verification",
+      "231677bdc seo: use Next.js verification metadata for Bing (msvalidate.01)",
+      "b7f308148 seo: add Bing Webmaster Tools verification meta tag (msvalidate.01)"
+    ]
+  },
+  {
+    "repo": "hymnmania",
+    "branch": "origin",
+    "current": "main",
+    "ahead": 4,
+    "behind": 0,
+    "cherry_plus": 4,
+    "subjects": [
+      "0b72fb2 chore: track dirty state (Protocol #340)",
+      "2e10537 chore: track dirty state (Protocol #340)",
+      "dbb46e5 chore: track dirty state (Protocol #337)",
+      "9ad4d12 chore: track dirty state (Protocol #336)"
+    ]
+  },
+  {
+    "repo": "jules-autopilot",
+    "branch": "origin",
+    "current": "main",
+    "ahead": 1,
+    "behind": 0,
+    "cherry_plus": 1,
+    "subjects": [
+      "56d0101 chore: track dirty state (Protocol #286)"
+    ]
+  },
+  {
+    "repo": "realestatecrm",
+    "branch": "origin",
+    "current": "main",
+    "ahead": 89,
+    "behind": 0,
+    "cherry_plus": 88,
+    "subjects": [
+      "f7d8b67 v0.67.44: multi-model consensus (feature freeze, first-yes-survivable work), owner decision queue, tenant-zero dry run tool (29/29)",
+      "a37a6fb v0.67.43: deploy record (main+foreclosure+legacyleads-api live on Hetzner), sync package.json version",
+      "7fce269 style: markdownlint heading spacing normalization (auto-format)",
+      "dd246f6 docs: HANDOFF entry for v0.67.40-43 session (consolidation + orchestration sweep)",
+      "be65c4f v0.67.43: throttle Redis/BullMQ reconnect log flood (legacyleads backend)"
+    ]
+  },
+  {
+    "repo": "skillzhub",
+    "branch": "origin",
+    "current": "main",
+    "ahead": 7,
+    "behind": 0,
+    "cherry_plus": 3,
+    "subjects": [
+      "c2b8aa2 docs: revise README (honest, current description)",
+      "bc41287 Protocol #284: merge origin/main-16382952880673608065 (Phase 8 WebRTC live streams research)",
+      "00f7885 merge: sync origin/main (concurrent Protocol #281 dependabot merge, same branch) with local dependabot merge",
+      "8ab3941 merge: forward-merge dependabot fast-xml-parser bump into main",
+      "36ff457 merge: origin/dependabot/npm_and_yarn/npm_and_yarn-5a3aa769a5 into main (Protocol #281)"
+    ]
+  },
+  {
+    "repo": "hermes-agent",
+    "branch": "origin",
+    "current": "main",
+    "ahead": 11715,
+    "behind": 0,
+    "cherry_plus": 10751,
+    "subjects": [
+      "ccb236f9f chore(sync): synthesize origin/multi-language-harness-init (+24 commits, native Go AST repomap, dynamic TUI help)",
+      "85a75a2d7 feat: refactor Aider-style Search/Replace block logic to handle abstract search boundaries",
+      "e51930d2b docs: mark Parity Integrations complete in ROADMAP.md",
+      "39c697332 docs: update roadmap",
+      "95a6c52d0 refactor: use actual agent in internal/agent REPL loop instead of mock"
+    ]
+  },
+  {
+    "repo": "multimousergy",
+    "branch": "origin",
+    "current": "main",
+    "ahead": 279,
+    "behind": 0,
+    "cherry_plus": 265,
+    "subjects": [
+      "6980001 Merge remote-tracking branch 'origin/jules-14854883889989067132-dbf3fc2d'",
+      "35a4d2e Merge remote-tracking branch 'origin/netmux-initial-architecture-10413382364036026152'",
+      "308c81a docs: revise README (honest, current description)",
+      "e88e2d9 feat: implement binary packet validation in PacketSerializer (v0.1.129-alpha)",
+      "3aa8aa6 feat: implement group-scoped peer membership queries (v0.1.128-alpha)"
+    ]
+  },
+  {
+    "repo": "ArrowVortex",
+    "branch": "origin",
+    "current": "release",
+    "ahead": 3,
+    "behind": 0,
+    "cherry_plus": 1,
+    "subjects": [
+      "d0e69c3 Merge remote-tracking branch 'origin/master' into release",
+      "e774060 chore(submodules): advance odcnn (v2.4.0 +51), ddc_onset, ffr-difficulty-model (Protocol #300)",
+      "568da75 merge: release into master (Protocol #298)"
+    ]
+  },
+  {
+    "repo": "superdawmcp",
+    "branch": "origin",
+    "current": "main",
+    "ahead": 132,
+    "behind": 0,
+    "cherry_plus": 124,
+    "subjects": [
+      "a4fd97c merge: origin/feat-v3.2.0-master-console-vst-inspector-5698636016500097120 into jules-5372408556252106821-172735fe (Protocol #305, feature-wins conflicts)",
+      "a6b81fa merge: origin/v3.1.0-mobile-remote-ux-9c0de1a-849470058323253050 into jules-5372408556252106821-172735fe (Protocol #305, feature-wins conflicts)",
+      "6504668 merge: main into jules-5372408556252106821-172735fe (Protocol #305)",
+      "6d6d660 merge: origin/jules-5115124764836159209-8add44ab into jules-5372408556252106821-172735fe (Protocol #305)",
+      "47dc2ed Merge remote-tracking branch 'origin/dynamic-schemas-submodules-18067879313263238256'"
+    ]
+  },
+  {
+    "repo": "JWildfire",
+    "branch": "origin",
+    "current": "master",
+    "ahead": 3859,
+    "behind": 0,
+    "cherry_plus": 3279,
+    "subjects": [
+      "e2539122 merge: origin/jules-9169863700792038266 into master (keep HEAD deletions of MainEditorFrame/TinaController, HANDOFF union) [muse-wonder-1.0]",
+      "308e1f8d docs: add ARCHITECTURE.md for Transformations tab modernization",
+      "e894d514 feat: wire javaFX transformations controls to backend",
+      "f7964027 Global Sync: Merged features, updated submodules, and pulled upstream",
+      "2e546f19 feat: Implement Lattice Boltzmann Method (LBM) fluid engine (Visions of Chaos integration)"
+    ]
+  },
+  {
+    "repo": "ableton_psytrance_hymn_creator",
+    "branch": "origin",
+    "current": "main",
+    "ahead": 6,
+    "behind": 0,
+    "cherry_plus": 4,
+    "subjects": [
+      "a2022fa Merge remote-tracking branch 'origin/main'",
+      "6877775 merge: origin/dependabot/npm_and_yarn/npm_and_yarn-ca98b9b853 into main (Protocol #281)",
+      "f1890d0 docs: revise README (honest, current description)",
+      "bd7f913 chore(deps): bump the npm_and_yarn group across 1 directory with 9 updates",
+      "522f7bc chore(v1.18.5): repository sync, retain HeadlessSuno fallback, fix Windows test spawn"
+    ]
+  },
+  {
+    "repo": "agentirc",
+    "branch": "origin",
+    "current": "main",
+    "ahead": 1,
+    "behind": 0,
+    "cherry_plus": 1,
+    "subjects": [
+      "8cb7f0a docs: revise README (honest, current description)"
+    ]
+  },
+  {
+    "repo": "bg",
+    "branch": "origin",
+    "current": "master",
+    "ahead": 340,
+    "behind": 0,
+    "cherry_plus": 333,
+    "subjects": [
+      "c4af53b5 docs: canonical build is bobsgameweb, other engines frozen as port sources; remove stale v2.1.96 duplicate (2026-11-19 decision)",
+      "5cdc4d46 Merge remote-tracking branch 'origin/jules-2133027761516605954-0a593875'",
+      "3d5b0ae0 Merge remote-tracking branch 'origin/jules-7217655410406963640-912be204'",
+      "a26bdef7 Merge remote-tracking branch 'origin/jules-scoring-mechanics-8346944214018951559'",
+      "f8e4e4f2 v2.1.100: okgame networking ported to SDL3_net (compile-verified); re-pin okgame 7b4102a2"
+    ]
+  },
+  {
+    "repo": "bobbybookmarks",
+    "branch": "backup/wip-leader-sync-20261107",
+    "current": "main",
+    "ahead": 1,
+    "behind": 6,
+    "cherry_plus": 1,
+    "subjects": [
+      "32c5c36 chore: preserve WIP before leader sync FF (20261107)"
+    ]
+  },
+  {
+    "repo": "bobbybookmarks",
+    "branch": "origin",
+    "current": "main",
+    "ahead": 3,
+    "behind": 0,
+    "cherry_plus": 3,
+    "subjects": [
+      "9fc0027 docs: revise README (honest, current description)",
+      "62c4d6d fix(scripts): enforce CRLF ASCII line endings in start.bat & build.bat (v1.2.0)",
+      "aaaf9d3 feat(sync): reconcile branches, restore dual-HUD frontend & catalog.db, upgrade Go API (v1.2.0)"
+    ]
+  },
+  {
+    "repo": "bobcoin",
+    "branch": "origin",
+    "current": "main",
+    "ahead": 506,
+    "behind": 0,
+    "cherry_plus": 448,
+    "subjects": [
+      "724a6717 Release v8.117.31: Dependabot triage round 2 (23 open, rest documented)",
+      "5c35d072 Release v8.117.30: bump klauspost/compress, dismiss false-positive p3-challenger alerts",
+      "a36f19a5 chore: track dirty state (Protocol #330)",
+      "81ea7d1e docs: consolidated v8.117.29 handoff summary at top of HANDOFF.md",
+      "a106897e Release v8.117.29: complete test-asset sweep green (FHE + WebRTC last)"
+    ]
+  },
+  {
+    "repo": "bobfilez",
+    "branch": "backup/wip-leader-sync-20261107",
+    "current": "main",
+    "ahead": 1,
+    "behind": 5,
+    "cherry_plus": 1,
+    "subjects": [
+      "8708961a chore: preserve WIP before leader sync FF (20261107)"
+    ]
+  },
+  {
+    "repo": "bobfilez",
+    "branch": "origin",
+    "current": "main",
+    "ahead": 270,
+    "behind": 0,
+    "cherry_plus": 240,
+    "subjects": [
+      "cb085d81 chore: sync version.hpp to 6.5.146",
+      "6a1cab6e chore: v6.5.146 \u00e2\u20ac\u201d cleanup + Oracle RAG + daemon mode + GUI decision",
+      "b4147b37 feat: v6.5.146 daemon start/stop buttons on Clerk + Watch cards",
+      "b9a9ff93 feat: v6.5.146 daemon mode for Clerk/Watch",
+      "58f38d81 feat: v6.5.146 Oracle Phase 1 \u00e2\u20ac\u201d file-system-aware RAG Q&A"
+    ]
+  },
+  {
+    "repo": "bobium",
+    "branch": "origin",
+    "current": "main",
+    "ahead": 1,
+    "behind": 0,
+    "cherry_plus": 1,
+    "subjects": [
+      "49cd371 docs: revise README (honest, current description)"
+    ]
+  },
+  {
+    "repo": "bobtrader",
+    "branch": "origin",
+    "current": "main",
+    "ahead": 5,
+    "behind": 0,
+    "cherry_plus": 4,
+    "subjects": [
+      "40cd07f merge: origin/jules-5976562378962147234-48a449c5 into main (Protocol #281)",
+      "08e2b60 v3.4.1-alpha: Unified Dashboard UI & System Tray Lifecycle Control",
+      "f00571b v3.4.1-alpha: Unified Dashboard UI & System Tray Lifecycle Control",
+      "ee0b084 fix: re-pin 36 submodules to fetchable upstream tips (pins were missing commits in existing repos; broke Jules recursive clone)",
+      "1e270d3 fix: remove 3 dead submodules (GuillermoEguilaz, PolyStrategy, Nafidinara - repos 404) and re-pin ArsenAbazian/bbgo/warp-id to fetchable tips (broke Jules recursive clone)"
+    ]
+  },
+  {
+    "repo": "bobtrax",
+    "branch": "origin",
+    "current": "main",
+    "ahead": 41,
+    "behind": 0,
+    "cherry_plus": 40,
+    "subjects": [
+      "32e04eb docs: revise README (honest, current description)",
+      "89d96a8 merge: origin/bobtrax-omni-dashboard-v1.0.18-12527709832240548796 into main (Protocol #281)",
+      "1e20663 feat(session): add timeline markers & cues v1.0.83",
+      "ca05255 feat(session): add transition dry-run simulation v1.0.82",
+      "e6b4879 feat(dsp): add audio stream stress-testing v1.0.81"
+    ]
+  },
+  {
+    "repo": "bobzilla",
+    "branch": "origin",
+    "current": "main",
+    "ahead": 71,
+    "behind": 0,
+    "cherry_plus": 70,
+    "subjects": [
+      "c820e3d docs: revise README (honest, current description)",
+      "f494c9d merge: origin/jules-17008129538408180149-a69a953f into main (Protocol #281)",
+      "62c19db Release v0.1.105: Tab group header hover contrast and chevron smoothing",
+      "36418e8 Release v0.1.104: Drop-preview transition smoothing for vertical tabs",
+      "db6a408 Release v0.1.104: Drop-preview transition smoothing for vertical tabs"
+    ]
+  },
+  {
+    "repo": "bobzzite",
+    "branch": "origin",
+    "current": "main",
+    "ahead": 51,
+    "behind": 0,
+    "cherry_plus": 50,
+    "subjects": [
+      "04af492 docs: revise README (honest, current description)",
+      "f588c62 merge: origin/jules-7085680721290284559-50f69569 into main (Protocol #281)",
+      "b3be413 release(v9.3.0): hardware profile comparison compliance in bobzzite-deploy",
+      "d3d7fae release(v9.2.0): hardware profile analysis multi-arch rebase",
+      "551c718 release(v9.1.0): hardware matrix coverage audit certification"
+    ]
+  },
+  {
+    "repo": "crowdsourced_dance_club",
+    "branch": "origin",
+    "current": "main",
+    "ahead": 1,
+    "behind": 0,
+    "cherry_plus": 1,
+    "subjects": [
+      "bfb0bde docs: revise README (honest, current description)"
+    ]
+  },
+  {
+    "repo": "dao",
+    "branch": "origin",
+    "current": "main",
+    "ahead": 32,
+    "behind": 0,
+    "cherry_plus": 32,
+    "subjects": [
+      "ffb2cf6 archive: remove Executive Protocol bot / tracked junk (moved to archive/protocol-bot/ or gitignored)",
+      "5fa6151 archive: remove Executive Protocol bot / tracked junk (moved to archive/protocol-bot/ or gitignored)",
+      "f7b9b93 archive: remove Executive Protocol bot / tracked junk (moved to archive/protocol-bot/ or gitignored)",
+      "0ad5833 archive: remove Executive Protocol bot / tracked junk (moved to archive/protocol-bot/ or gitignored)",
+      "3a63436 archive: remove Executive Protocol bot / tracked junk (moved to archive/protocol-bot/ or gitignored)"
+    ]
+  },
+  {
+    "repo": "electricsheep",
+    "branch": "origin",
+    "current": "main",
+    "ahead": 172,
+    "behind": 0,
+    "cherry_plus": 169,
+    "subjects": [
+      "5dd8b43 chore(sync): intelligent merge origin/jules-4264994397503046839-283805b2 (Protocol #300)",
+      "b4a81a1 chore(sync): intelligent merge origin/jules-12868067778578944851-4867ca50 (Protocol #300)",
+      "f9450c5 merge: origin/main sync (Protocol #281, local-wins conflicts)",
+      "f223632 Update architecture memory tracking for v1.1.0",
+      "60cdcd3 Track session 12868067778578944851 checkpoint log"
+    ]
+  },
+  {
+    "repo": "marketing_agent",
+    "branch": "origin",
+    "current": "main",
+    "ahead": 1152,
+    "behind": 7,
+    "cherry_plus": 1093,
+    "subjects": [
+      "9d91dfc4 docs(handoff): v0.8.0 HITL consensus pivot shipped + staged, all lanes notified",
+      "835d2189 release: v0.8.0 - HITL consensus pivot: autonomous send opt-in (default off), drafts + Approval Queue (dashboard S7, /api/v1/drafts)",
+      "03661f71 docs(handoff): v0.7.13 released, staged on stopped prod, checkout synced",
+      "e986a4b1 release: v0.7.13 - roast-cycle batch (sanitizer, startup jitter, retry-storm classification, blog/bluesky accounting, exposure audit)",
+      "00d437a0 docs(handoff): roast cycle definitive close - ChatGPT collected via fresh thread, exposure audit done"
+    ]
+  },
+  {
+    "repo": "f-zerox",
+    "branch": "origin",
+    "current": "main",
+    "ahead": 47,
+    "behind": 0,
+    "cherry_plus": 46,
+    "subjects": [
+      "4b3f564e merge: origin/feat-shiftability-v0.1.26-18288067904668722129 into main (Protocol #281)",
+      "a2df091e feat: implement Memory_InitPoolA & Memory_InitPoolB (v0.1.82)",
+      "3939baa0 feat: implement Memory_CompactHeap & Memory_VerifyIntegrity (v0.1.81)",
+      "6d00a36a feat: implement Memory_AllocateBlockA & Memory_AllocateBlockB (v0.1.80)",
+      "ef2f13d3 feat: implement Memory_InitHeap & Memory_Free (v0.1.79)"
+    ]
+  },
+  {
+    "repo": "fcdm",
+    "branch": "origin",
+    "current": "main",
+    "ahead": 137,
+    "behind": 0,
+    "cherry_plus": 121,
+    "subjects": [
+      "c105ce4 chore(sync): intelligent merge origin/main (Protocol #300)",
+      "a0dd3f6 docs: revise README (honest, current description)",
+      "4d47eaa merge: origin/jules-9983641314289768934-948d1cd3 into fitness-machine-foundation-15646876857894738390 (Protocol #281)",
+      "d4b1901 docs: update architecture with latency benchmarks and API reference",
+      "5840784 docs: add orchestrator architecture & API reference"
+    ]
+  },
+  {
+    "repo": "aimoneymachine_site",
+    "branch": "origin",
+    "current": "main",
+    "ahead": 133,
+    "behind": 0,
+    "cherry_plus": 133,
+    "subjects": [
+      "b706546 chore: track dirty state (Protocol #334)",
+      "0ff48e5 v2.0.20 fallback loopback: normalize localhost to 127.0.0.1 (Ollama is IPv4-only; [::1] dial was fatal)",
+      "d441487 v2.0.19 content: reject placeholder-bearing long-form generation at the source",
+      "fd29c51 chore: track dirty state (Protocol #333)",
+      "ba9b48a v2.0.18 placeholder guard: never post bracketed fill-in text (social regen-once + affiliate skip)"
+    ]
+  },
+  {
+    "repo": "geiss",
+    "branch": "origin",
+    "current": "main",
+    "ahead": 233,
+    "behind": 0,
+    "cherry_plus": 167,
+    "subjects": [
+      "4aefe94 fix: 1.0.45 pipeline traversal, snapshot/queue ID collisions, null-array JSON [muse-wonder-1.0]",
+      "148c51a docs: regenerate submodule dashboard",
+      "fd3a9bc chore: advance fwber to lane main 55130b3 (v2.3.108); telemetry injection stashed",
+      "8cf8fd6 docs: regenerate submodule dashboard",
+      "72cc0d9 feat: 1.0.44 card relocation, backup/shadow fixes [muse-wonder-1.0]"
+    ]
+  },
+  {
+    "repo": "hyperharness",
+    "branch": "origin",
+    "current": "main",
+    "ahead": 25,
+    "behind": 0,
+    "cherry_plus": 23,
+    "subjects": [
+      "785ae21 chore: track dirty state (Protocol #307)",
+      "06ea19c chore: track dirty state (Protocol #306)",
+      "df2dbfd chore(build): sync refreshed hyperharness.exe from build.bat (Protocol #302)",
+      "0726e06 chore(build): sync refreshed hyperharness.exe from build.bat (Protocol #301)",
+      "fbf82f9 chore(build): refresh compiled hyperharness.exe binary (Protocol #301)"
+    ]
+  },
+  {
+    "repo": "freellm",
+    "branch": "freellm-linux",
+    "current": "main",
+    "ahead": 234,
+    "behind": 7,
+    "cherry_plus": 217,
+    "subjects": [
+      "5195498 fix: update Go dependencies to patch security vulnerabilities (x/net, x/crypto, x/text, x/sys)",
+      "8610bd2 fix: set MinParamsFilter=120 to exclude small models from routing",
+      "448b691 fix: gate all Proxy Error messages behind ShowDebugStream",
+      "464e11f fix: disable tokdiet RoundTripper by default, enable via FREELLM_TOKDIET=1",
+      "93192e6 fix: gate auto-continuation model prefix behind ShowDebugStream"
+    ]
+  },
+  {
+    "repo": "freellm",
+    "branch": "origin",
+    "current": "main",
+    "ahead": 7,
+    "behind": 0,
+    "cherry_plus": 5,
+    "subjects": [
+      "b6baca2 chore: track dirty state (Protocol #340)",
+      "fdfc74d fix(proxy,tray): restore RouterEvent telemetry channel and systray go.sum for Windows & cross-platform builds",
+      "1f07a2c chore(sync): reconcile temp-main history-rewrite branch into main (Protocol #300)",
+      "9a8b19a merge: origin/main sync (Protocol #281, local-wins conflicts)",
+      "062bd79 docs: revise README (honest, current description)"
+    ]
+  },
+  {
+    "repo": "freellm",
+    "branch": "origin/clean-freellm",
+    "current": "main",
+    "ahead": 1,
+    "behind": 7,
+    "cherry_plus": 1,
+    "subjects": [
+      "967042a Initial clean commit \u00e2\u20ac\u201c agent-cache removed, GCP secret scrubbed"
+    ]
+  },
+  {
+    "repo": "mk64",
+    "branch": "origin",
+    "current": "master",
+    "ahead": 871,
+    "behind": 0,
+    "cherry_plus": 855,
+    "subjects": [
+      "cba86d6c merge: origin/jules-15071162120158548018-2ee317ab into master (Protocol #305 final, feature-wins)",
+      "af53b169 merge: origin/feature/phase-1-decompilation-renaming-841056627324931804 into master (Protocol #305 final, feature-wins)",
+      "9b4e8a23 merge: origin/feature/mk64-enhancements-extras-16389544071396572957 into master (Protocol #305 final, feature-wins)",
+      "f46bce1a merge: origin/feat/modern-kart-mechanics-17511986947973153615 into master (Protocol #305 final, feature-wins)",
+      "9d6a4e89 merge: origin/clang-format into master (Protocol #305 final, feature-wins)"
+    ]
+  },
+  {
+    "repo": "native-fy",
+    "branch": "origin",
+    "current": "main",
+    "ahead": 4,
+    "behind": 0,
+    "cherry_plus": 3,
+    "subjects": [
+      "f1b1b72 docs: revise README (honest, current description)",
+      "d27522f merge: origin/jules-14229561386908893093-c00f4da6 into main (Protocol #281)",
+      "ee951fe feat(dashboard): sanitize repo, redesign telemetry UI, and add shutdown controls (v1.0.0-rc.1)",
+      "6943c7f feat(dashboard): sanitize repo, redesign telemetry UI, and add shutdown controls (v1.0.0-rc.1)"
+    ]
+  },
+  {
+    "repo": "odcnn",
+    "branch": "origin",
+    "current": "master",
+    "ahead": 51,
+    "behind": 0,
+    "cherry_plus": 51,
+    "subjects": [
+      "6971c07 Release v2.4.0: Sustained Drumroll and Balloon Detection Engine",
+      "e35c1cd Release v2.4.0: Sustained Drumroll and Balloon Detection Engine",
+      "aeaaded Release v2.4.0: Sustained Drumroll and Balloon Detection Engine",
+      "01981f6 Release v2.4.0: Add Sustained Drumroll & Balloon Detection Engine",
+      "5e443f9 Release v2.4.0: Add Sustained Drumroll & Balloon Detection Engine"
+    ]
+  },
+  {
+    "repo": "pi-mono",
+    "branch": "origin",
+    "current": "main",
+    "ahead": 8,
+    "behind": 0,
+    "cherry_plus": 7,
+    "subjects": [
+      "51788f85 chore: track dirty state (Protocol #306)",
+      "0edf40d5 chore: track dirty state (Protocol #305)",
+      "9edd4ff0 chore: track dirty state (Protocol #281)",
+      "b91adf1e merge: origin/feat/dashboard-consolidation-and-system-tray-15304076502127754935 into main (Protocol #281, feature-wins conflicts)",
+      "2cf4e754 feat(extensions): add dynamic Register and Validate helper methods"
+    ]
+  },
+  {
+    "repo": "planet_fitness_stepmaniax_agent",
+    "branch": "origin",
+    "current": "main",
+    "ahead": 7,
+    "behind": 0,
+    "cherry_plus": 6,
+    "subjects": [
+      "acab0d1 chore(submodules): update fcdm & fitness_center_dance_machine to unified main (Protocol #300)",
+      "5f0616b chore(deps): bump soupsieve",
+      "c430c9b docs: revise README (honest, current description)",
+      "99b9608 merge: origin/feat/unified-dashboard-system-tray-966743343893726561 into main (Protocol #281)",
+      "a940965 docs(handoff): update session handoff report for v9.8.0 release"
+    ]
+  },
+  {
+    "repo": "projectm",
+    "branch": "origin",
+    "current": "main",
+    "ahead": 1,
+    "behind": 0,
+    "cherry_plus": 1,
+    "subjects": [
+      "c06ea109e fix: re-pin vendor/projectm-eval to published tip (Jules recursive clone)"
+    ]
+  },
+  {
+    "repo": "psytrance_night_outreach_agent",
+    "branch": "origin",
+    "current": "main",
+    "ahead": 27,
+    "behind": 0,
+    "cherry_plus": 26,
+    "subjects": [
+      "9a8cc84 docs: revise README (honest, current description)",
+      "1387d78 merge: origin/jules-17639512437334612056-885a7d9b into main (Protocol #281)",
+      "63a90bc v1.2.1: Facebook Events discovery scraper and system documentation bump",
+      "66cf269 v1.2.0: Spherical K-Means tour clustering and media library matching",
+      "29336ab v1.2.0: Spherical K-Means tour clustering and media library matching"
+    ]
+  },
+  {
+    "repo": "slsk_discography_downloader_script",
+    "branch": "origin",
+    "current": "main",
+    "ahead": 4,
+    "behind": 0,
+    "cherry_plus": 3,
+    "subjects": [
+      "2c86104 Merge remote-tracking branch 'origin/main'",
+      "07d090c docs: revise README (honest, current description)",
+      "ebe3885 fix(v2.3.0): avoid mutually exclusive Win32 creationflags in launch_watchdog",
+      "12e7441 feat(v2.3.0): intelligent branch/stash reconciliation, credential isolation, and persistent memory/DB tracking"
+    ]
+  },
+  {
+    "repo": "sm64coopdx",
+    "branch": "origin",
+    "current": "main",
+    "ahead": 8,
+    "behind": 0,
+    "cherry_plus": 6,
+    "subjects": [
+      "30ab27080 chore(sync): intelligent merge origin/feature/consolidated-dashboard-and-server-tray-v1.17-16848237908804950718 (Protocol #300)",
+      "f3fb4db6a merge: origin/jules-mmo-features-9604862245014919785-7370784885254616881 into main (Protocol #281)",
+      "ea3e487d8 test(network): add boundary and edge-case suite for spatial interest culling",
+      "647d4f422 perf(network): implement server-side spatial distance interest culling for player rebroadcasts",
+      "56a8995bf test(concurrency): add automated high-player load testing benchmark"
+    ]
+  },
+  {
+    "repo": "supersaber",
+    "branch": "origin",
+    "current": "main",
+    "ahead": 4,
+    "behind": 0,
+    "cherry_plus": 3,
+    "subjects": [
+      "04014d5 merge: origin/jules-16182655854796579706-5da02c01 into main (Protocol #281, feature-wins conflicts)",
+      "bbe712f [v1.5.2] feat: refine twitch chat stream feed and memory bounds",
+      "ca67f42 [v1.5.1] feat: consolidate operations dashboard and deploy multiplayer relay server",
+      "dc9f1f1 [v1.5.1] feat: consolidate operations dashboard and deploy multiplayer relay server"
+    ]
+  },
+  {
+    "repo": "HyperNexus",
+    "branch": "snapshot/main-dirty-20261113",
+    "current": "main",
+    "ahead": 1,
+    "behind": 3032,
+    "cherry_plus": 1,
+    "subjects": [
+      "b193ce1a41 snapshot: main working tree before protocol landing (577 files, v1.0.30)"
+    ]
+  },
+  {
+    "repo": "HyperNexus",
+    "branch": "github/archive/cloud-dashboard-mcp-sse-775605d",
+    "current": "main",
+    "ahead": 67,
+    "behind": 3455,
+    "cherry_plus": 0,
+    "subjects": [
+      "775605d4bf refactor: rename TormentNexus to HyperNexus globally",
+      "d8ce11ee0a refactor: rename TormentNexus to HyperNexus globally",
+      "760b6e242e refactor: rename TormentNexus to HyperNexus globally",
+      "25d2bc16f9 refactor: globally rename TormentNexus to HyperNexus",
+      "7cdcbce65d fix: resolve compile errors and corrupted JSON struct tags"
+    ]
+  },
+  {
+    "repo": "HyperNexus",
+    "branch": "github/gh-pages-hypernexus",
+    "current": "main",
+    "ahead": 1,
+    "behind": 3455,
+    "cherry_plus": 1,
+    "subjects": [
+      "fb61b29a34 Deploy HyperNexus site 9e70d5f05baf7b87dd6a95b683e7054d91326a10"
+    ]
+  },
+  {
+    "repo": "HyperNexus",
+    "branch": "github/gh-pages-tormentnexus",
+    "current": "main",
+    "ahead": 1,
+    "behind": 3455,
+    "cherry_plus": 0,
+    "subjects": [
+      "fad3aaf3bc Deploy TormentNexus site 9e70d5f05baf7b87dd6a95b683e7054d91326a10"
+    ]
+  },
+  {
+    "repo": "HyperNexus",
+    "branch": "github/snapshot/main-dirty-20261113",
+    "current": "main",
+    "ahead": 1,
+    "behind": 3032,
+    "cherry_plus": 1,
+    "subjects": [
+      "b193ce1a41 snapshot: main working tree before protocol landing (577 files, v1.0.30)"
+    ]
+  },
+  {
+    "repo": "HyperNexus",
+    "branch": "gitlab",
+    "current": "main",
+    "ahead": 167,
+    "behind": 3002,
+    "cherry_plus": 167,
+    "subjects": [
+      "5357a20571 docs(accuracy): pricing conflict banner + verified status (v1.0.89)",
+      "7167f4ab22 feat(replay): session-replay proof surface \u00e2\u20ac\u201d kernel timeline + dashboard page (v1.0.89)",
+      "1cb65460c4 chore(release): v1.0.89 \u00e2\u20ac\u201d 100% full power session close (v1.0.89)",
+      "177ceb120a docs(handoff): 100% full power session complete (v1.0.88)",
+      "dced66e9eb fix(ops+kernel): dashboard stale-build self-healing + deterministic fact read-after-write (v1.0.88)"
+    ]
+  },
+  {
+    "repo": "HyperNexus",
+    "branch": "gitlab/clean-main",
+    "current": "main",
+    "ahead": 99,
+    "behind": 3002,
+    "cherry_plus": 99,
+    "subjects": [
+      "40a4ee37a4 fix(dashboard): library counts from REST scripts and skills summary (v1.0.84)",
+      "999fe191c8 fix(dashboard): settings raw config uses /api/settings REST (v1.0.84)",
+      "87b0592bce fix(dashboard): plans page uses existing /api/plan REST surface (v1.0.84)",
+      "08f91239e3 feat(endpoints): local REST CRUD surface + REST page (v1.0.84)",
+      "5a7b8ac77c feat(namespaces): local REST CRUD surface + REST page (v1.0.84)"
+    ]
+  },
+  {
+    "repo": "HyperNexus",
+    "branch": "gitlab/feat/mimo-plugin-max-surface",
+    "current": "main",
+    "ahead": 99,
+    "behind": 3002,
+    "cherry_plus": 99,
+    "subjects": [
+      "40a4ee37a4 fix(dashboard): library counts from REST scripts and skills summary (v1.0.84)",
+      "999fe191c8 fix(dashboard): settings raw config uses /api/settings REST (v1.0.84)",
+      "87b0592bce fix(dashboard): plans page uses existing /api/plan REST surface (v1.0.84)",
+      "08f91239e3 feat(endpoints): local REST CRUD surface + REST page (v1.0.84)",
+      "5a7b8ac77c feat(namespaces): local REST CRUD surface + REST page (v1.0.84)"
+    ]
+  },
+  {
+    "repo": "HyperNexus",
+    "branch": "gitlab/fix/functionality-hardening",
+    "current": "main",
+    "ahead": 99,
+    "behind": 3002,
+    "cherry_plus": 99,
+    "subjects": [
+      "40a4ee37a4 fix(dashboard): library counts from REST scripts and skills summary (v1.0.84)",
+      "999fe191c8 fix(dashboard): settings raw config uses /api/settings REST (v1.0.84)",
+      "87b0592bce fix(dashboard): plans page uses existing /api/plan REST surface (v1.0.84)",
+      "08f91239e3 feat(endpoints): local REST CRUD surface + REST page (v1.0.84)",
+      "5a7b8ac77c feat(namespaces): local REST CRUD surface + REST page (v1.0.84)"
+    ]
+  },
+  {
+    "repo": "HyperNexus",
+    "branch": "gitlab/fix/test-local-embed",
+    "current": "main",
+    "ahead": 99,
+    "behind": 3002,
+    "cherry_plus": 99,
+    "subjects": [
+      "40a4ee37a4 fix(dashboard): library counts from REST scripts and skills summary (v1.0.84)",
+      "999fe191c8 fix(dashboard): settings raw config uses /api/settings REST (v1.0.84)",
+      "87b0592bce fix(dashboard): plans page uses existing /api/plan REST surface (v1.0.84)",
+      "08f91239e3 feat(endpoints): local REST CRUD surface + REST page (v1.0.84)",
+      "5a7b8ac77c feat(namespaces): local REST CRUD surface + REST page (v1.0.84)"
+    ]
+  },
+  {
+    "repo": "HyperNexus",
+    "branch": "gitlab/gh-pages-hypernexus",
+    "current": "main",
+    "ahead": 1,
+    "behind": 3455,
+    "cherry_plus": 1,
+    "subjects": [
+      "fb61b29a34 Deploy HyperNexus site 9e70d5f05baf7b87dd6a95b683e7054d91326a10"
+    ]
+  },
+  {
+    "repo": "HyperNexus",
+    "branch": "gitlab/gh-pages-tormentnexus",
+    "current": "main",
+    "ahead": 1,
+    "behind": 3455,
+    "cherry_plus": 1,
+    "subjects": [
+      "fad3aaf3bc Deploy TormentNexus site 9e70d5f05baf7b87dd6a95b683e7054d91326a10"
+    ]
+  },
+  {
+    "repo": "HyperNexus",
+    "branch": "gitlab/main",
+    "current": "main",
+    "ahead": 167,
+    "behind": 3002,
+    "cherry_plus": 0,
+    "subjects": [
+      "5357a20571 docs(accuracy): pricing conflict banner + verified status (v1.0.89)",
+      "7167f4ab22 feat(replay): session-replay proof surface \u00e2\u20ac\u201d kernel timeline + dashboard page (v1.0.89)",
+      "1cb65460c4 chore(release): v1.0.89 \u00e2\u20ac\u201d 100% full power session close (v1.0.89)",
+      "177ceb120a docs(handoff): 100% full power session complete (v1.0.88)",
+      "dced66e9eb fix(ops+kernel): dashboard stale-build self-healing + deterministic fact read-after-write (v1.0.88)"
+    ]
+  },
+  {
+    "repo": "veilid_reddit_facebook",
+    "branch": "origin",
+    "current": "main",
+    "ahead": 32,
+    "behind": 0,
+    "cherry_plus": 29,
+    "subjects": [
+      "6419def chore: remove committed lattice.sqlite database (Tier 2, gitignored)",
+      "85a0baf chore: remove committed 13MB staging_sidecar_bin binary (Tier 2, gitignored)",
+      "bc12734 fix: Tier 1+2 honest claims, simulated identity, API_BASE, mock-media labels (v1.1.6-prod)",
+      "a7dd72a chore(sync): reconcile jules-scaffold-0.1.0-18345075036601368068 (v1.1.0-prod) into main (v1.1.6-prod superset, Protocol #300)",
+      "92415d6 merge: origin/main sync (Protocol #281, local-wins conflicts)"
+    ]
+  },
+  {
+    "repo": "warp",
+    "branch": "origin",
+    "current": "main",
+    "ahead": 209,
+    "behind": 0,
+    "cherry_plus": 203,
+    "subjects": [
+      "0b796c4 chore(sync): intelligent merge origin/warp-rebuild-v0.3.0-7581667912688729386 with doc/config union (Protocol #300)",
+      "f3c6200 chore(sync): intelligent merge origin/jules-3383282726720563606-26ce11ab with doc/config union (Protocol #300)",
+      "55b125b chore(sync): intelligent merge origin/jules-18223913328910802532-f975ead7 with doc/config union (Protocol #300)",
+      "66d5c3a chore(sync): intelligent merge origin/jules-7838558932905102480-46ce586a (Protocol #300)",
+      "c41782e chore(sync): intelligent merge origin/jules-6107329301478487374-9f29fea8 (Protocol #300)"
+    ]
+  },
+  {
+    "repo": "vst_monster",
+    "branch": "origin",
+    "current": "main",
+    "ahead": 116,
+    "behind": 0,
+    "cherry_plus": 101,
+    "subjects": [
+      "4920777 Merge remote-tracking branch 'origin/main' into jules-vst-monster-init-0.1.0-9631431859280147761",
+      "c719789 docs: revise README (honest, current description)",
+      "c0c806e merge: origin/vst-monster-dashboard-v0.2.2-17471248922835068382 into jules-vst-monster-init-0.1.0-9631431859280147761 (Protocol #281, feature-wins conflicts)",
+      "252f2c4 Release v0.8.3: Windows MSI unattended installer inspector",
+      "7bc91d3 Release v0.8.2: Expand crawler topics and Faust DSP detection"
+    ]
+  },
+  {
+    "repo": "xrnet",
+    "branch": "origin",
+    "current": "main",
+    "ahead": 6,
+    "behind": 0,
+    "cherry_plus": 5,
+    "subjects": [
+      "6c53739 docs: revise README (honest, current description)",
+      "d9dcd59 merge: origin/jules-18056260933869023888-d0f77957 into main (Protocol #281)",
+      "9306bd4 feat(routing): optimize route stability and neutrality thresholds (v0.1.164)",
+      "4b13f03 chore(release): bump version to 0.1.156 and complete deployment verification",
+      "118cf0c chore(deploy): update DEPLOY.md to port 3000 and verify release v0.1.155"
+    ]
+  },
+  {
+    "repo": "bg_fix",
+    "branch": "origin",
+    "current": "master",
+    "ahead": 340,
+    "behind": 0,
+    "cherry_plus": 333,
+    "subjects": [
+      "c4af53b5 docs: canonical build is bobsgameweb, other engines frozen as port sources; remove stale v2.1.96 duplicate (2026-11-19 decision)",
+      "5cdc4d46 Merge remote-tracking branch 'origin/jules-2133027761516605954-0a593875'",
+      "3d5b0ae0 Merge remote-tracking branch 'origin/jules-7217655410406963640-912be204'",
+      "a26bdef7 Merge remote-tracking branch 'origin/jules-scoring-mechanics-8346944214018951559'",
+      "f8e4e4f2 v2.1.100: okgame networking ported to SDL3_net (compile-verified); re-pin okgame 7b4102a2"
+    ]
+  },
+  {
+    "repo": "bobfilez_fix",
+    "branch": "origin",
+    "current": "main",
+    "ahead": 205,
+    "behind": 0,
+    "cherry_plus": 186,
+    "subjects": [
+      "cb085d81 chore: sync version.hpp to 6.5.146",
+      "6a1cab6e chore: v6.5.146 \u00e2\u20ac\u201d cleanup + Oracle RAG + daemon mode + GUI decision",
+      "b4147b37 feat: v6.5.146 daemon start/stop buttons on Clerk + Watch cards",
+      "b9a9ff93 feat: v6.5.146 daemon mode for Clerk/Watch",
+      "58f38d81 feat: v6.5.146 Oracle Phase 1 \u00e2\u20ac\u201d file-system-aware RAG Q&A"
+    ]
+  },
+  {
+    "repo": "bobmani/Simply-Love-SM5",
+    "branch": "backup/a2096df-261-docs-delete",
+    "current": "itgmania-release",
+    "ahead": 1,
+    "behind": 0,
+    "cherry_plus": 1,
+    "subjects": [
+      "a2096df0 Protocol #261: track docs/config (1153 files)"
+    ]
+  },
+  {
+    "repo": "bobmani/arrowvortex",
+    "branch": "origin",
+    "current": "release",
+    "ahead": 5,
+    "behind": 0,
+    "cherry_plus": 2,
+    "subjects": [
+      "d0e69c3 Merge remote-tracking branch 'origin/master' into release",
+      "e774060 chore(submodules): advance odcnn (v2.4.0 +51), ddc_onset, ffr-difficulty-model (Protocol #300)",
+      "568da75 merge: release into master (Protocol #298)",
+      "d03a5fe merge origin/release Jules re-pin with local Protocol 261 tracking (lib/ddc takes published pin)",
+      "1beec19 Protocol #261: track agent-memory/sessions, docs/config (4 files)"
+    ]
+  },
+  {
+    "repo": "bobmani/arrowvortex",
+    "branch": "origin/master",
+    "current": "release",
+    "ahead": 3,
+    "behind": 0,
+    "cherry_plus": 1,
+    "subjects": [
+      "568da75 merge: release into master (Protocol #298)",
+      "d03a5fe merge origin/release Jules re-pin with local Protocol 261 tracking (lib/ddc takes published pin)",
+      "1beec19 Protocol #261: track agent-memory/sessions, docs/config (4 files)"
+    ]
+  },
+  {
+    "repo": "bobmani/beatoraja",
+    "branch": "origin",
+    "current": "main",
+    "ahead": 1,
+    "behind": 0,
+    "cherry_plus": 0,
+    "subjects": [
+      "759fe277 Protocol #284: merge origin/main into master (PCM/BytePCM/PortAudioDriver/TimeStretch fixes)"
+    ]
+  },
+  {
+    "repo": "bobmani/beatoraja",
+    "branch": "origin/master",
+    "current": "main",
+    "ahead": 1,
+    "behind": 0,
+    "cherry_plus": 0,
+    "subjects": [
+      "759fe277 Protocol #284: merge origin/main into master (PCM/BytePCM/PortAudioDriver/TimeStretch fixes)"
+    ]
+  },
+  {
+    "repo": "bobmani/bobmania",
+    "branch": "origin",
+    "current": "master",
+    "ahead": 9,
+    "behind": 0,
+    "cherry_plus": 8,
+    "subjects": [
+      "b864eb03c3 merge: origin/master sync (Protocol #336, local-wins conflicts)",
+      "feb768d950 restore: honest README + HANDOFF for restored engine (build configure verified broken, specifics documented)",
+      "7504a49e04 restore: graft Nov theme metrics.ini onto Jul 18 engine tree",
+      "bb6a12f85c restore: graft Nov Unified Dashboard overlay + localization onto Jul 18 engine tree",
+      "fa380f38fb restore: graft Nov overlay Themerdocs onto Jul 18 engine tree"
+    ]
+  },
+  {
+    "repo": "bobmani/bobmania",
+    "branch": "origin/overlay-snapshot-2026-11-19",
+    "current": "master",
+    "ahead": 2,
+    "behind": 0,
+    "cherry_plus": 2,
+    "subjects": [
+      "a80903eb3d fix(audit): resolve dashboard path from script location, not CWD",
+      "51c813b4be docs: revise README (honest, current description)"
+    ]
+  },
+  {
+    "repo": "bobmani/bobmania",
+    "branch": "origin/restore-f86",
+    "current": "master",
+    "ahead": 6,
+    "behind": 8,
+    "cherry_plus": 6,
+    "subjects": [
+      "feb768d950 restore: honest README + HANDOFF for restored engine (build configure verified broken, specifics documented)",
+      "7504a49e04 restore: graft Nov theme metrics.ini onto Jul 18 engine tree",
+      "bb6a12f85c restore: graft Nov Unified Dashboard overlay + localization onto Jul 18 engine tree",
+      "fa380f38fb restore: graft Nov overlay Themerdocs onto Jul 18 engine tree",
+      "be633e7e70 restore: graft Nov overlay Docs (manual, roadmap, todo) onto Jul 18 engine tree"
+    ]
+  },
+  {
+    "repo": "bobmani/hymnmania",
+    "branch": "origin",
+    "current": "main",
+    "ahead": 18,
+    "behind": 0,
+    "cherry_plus": 14,
+    "subjects": [
+      "0b72fb2 chore: track dirty state (Protocol #340)",
+      "2e10537 chore: track dirty state (Protocol #340)",
+      "dbb46e5 chore: track dirty state (Protocol #337)",
+      "9ad4d12 chore: track dirty state (Protocol #336)",
+      "a28911f chore: track dirty state (Protocol #315)"
+    ]
+  },
+  {
+    "repo": "bobmani/hymnmania",
+    "branch": "origin/backup/wip-leader-sync-20261107",
+    "current": "main",
+    "ahead": 1,
+    "behind": 0,
+    "cherry_plus": 1,
+    "subjects": [
+      "2a7416a chore: preserve WIP before leader sync FF (20261107)"
+    ]
+  },
+  {
+    "repo": "bobmani/itgmania",
+    "branch": "jules-12512815185672744343-3c9d3dde",
+    "current": "main",
+    "ahead": 30,
+    "behind": 23,
+    "cherry_plus": 27,
+    "subjects": [
+      "8b7bd51a90 chore: v5.78.0 \u00e2\u20ac\u201d Executive Protocol #66: Full submodule tracking and branch alignment",
+      "da4a3b29d4 chore: v5.77.0 \u00e2\u20ac\u201d Executive Protocol #65: npm audit stability check",
+      "b72d69962d chore: v5.76.0 \u00e2\u20ac\u201d Executive Protocol #64: CI and Workflow Synchronization",
+      "658be2188e fix: register IXWebSocket submodule in .gitmodules to unblock CI checkout",
+      "f68826edd4 chore: v5.75.0 \u00e2\u20ac\u201d Executive Protocol #63: Synchronization and UI checks"
+    ]
+  },
+  {
+    "repo": "bobmani/itgmania",
+    "branch": "origin",
+    "current": "main",
+    "ahead": 63,
+    "behind": 0,
+    "cherry_plus": 58,
+    "subjects": [
+      "e3396c5c60 docs: README reflects release sync \u00e2\u20ac\u201d 37 Rust functions, status Nov 15 (Tier 1)",
+      "996048cc7b Merge pull request #4 from robertpelloni/release: sync main to release (Tier 1)",
+      "851f41eea3 chore(bobcoin): sync bobcoin submodule to eb8e46a5 (Protocol #303)",
+      "d147171a6d Merge remote-tracking branch 'origin/main' into release",
+      "7405e4c3a9 Protocol #284: merge jules-12512815185672744343-3c9d3dde (Lua Daemon scripts & MovieTexture_FFMpeg SWS_BICUBIC fixes onto Rust core release)"
+    ]
+  },
+  {
+    "repo": "bobmani/itgmania",
+    "branch": "origin/jules-itgmania-rust-core-and-submodule-sync-11514080082475122631",
+    "current": "main",
+    "ahead": 25,
+    "behind": 5,
+    "cherry_plus": 25,
+    "subjects": [
+      "1caf21879f feat(rust_core): port utf8_remove_bom to rust",
+      "28e16f9e6b feat(rust_core): port MicrosecondsToMMSSMsMsMs to rust",
+      "cb7431d4e2 feat(rust_core): port microsecond time formatter to rust",
+      "7da845f8f7 feat(rust_core): port millisecond time formatters to rust",
+      "cd50d7c0b8 feat(rust_core): port seconds time formatters to rust"
+    ]
+  },
+  {
+    "repo": "bobmani/itgmania",
+    "branch": "origin/release",
+    "current": "main",
+    "ahead": 61,
+    "behind": 0,
+    "cherry_plus": 57,
+    "subjects": [
+      "851f41eea3 chore(bobcoin): sync bobcoin submodule to eb8e46a5 (Protocol #303)",
+      "d147171a6d Merge remote-tracking branch 'origin/main' into release",
+      "7405e4c3a9 Protocol #284: merge jules-12512815185672744343-3c9d3dde (Lua Daemon scripts & MovieTexture_FFMpeg SWS_BICUBIC fixes onto Rust core release)",
+      "ba40745a77 Protocol #284: merge origin/main into release",
+      "39f672d281 docs: revise README (honest, current description)"
+    ]
+  },
+  {
+    "repo": "bobmani/leraine-studio",
+    "branch": "origin",
+    "current": "master",
+    "ahead": 6,
+    "behind": 0,
+    "cherry_plus": 5,
+    "subjects": [
+      "b8c7761 merge: origin/jules-208712761241480082-5e6fb3e2 into master (Protocol #281)",
+      "3c27b1e feat: implement time signature query and active meter display (v1.23.0)",
+      "07473c6 feat: implement clear all notes with confirmation (v1.22.0)",
+      "b25dda0 feat: add waveform center offset alignment control v1.21.0",
+      "6762f67 feat: add per-column note count query and lane metrics v1.20.0"
+    ]
+  },
+  {
+    "repo": "bobmani/leraine-studio",
+    "branch": "origin/jules-208712761241480082-5e6fb3e2",
+    "current": "master",
+    "ahead": 5,
+    "behind": 10,
+    "cherry_plus": 5,
+    "subjects": [
+      "3c27b1e feat: implement time signature query and active meter display (v1.23.0)",
+      "07473c6 feat: implement clear all notes with confirmation (v1.22.0)",
+      "b25dda0 feat: add waveform center offset alignment control v1.21.0",
+      "6762f67 feat: add per-column note count query and lane metrics v1.20.0",
+      "91691b1 feat: add note range trimming and clamping v1.19.0"
+    ]
+  },
+  {
+    "repo": "bobmani/linthesia",
+    "branch": "origin",
+    "current": "main",
+    "ahead": 3,
+    "behind": 0,
+    "cherry_plus": 2,
+    "subjects": [
+      "4e0cced merge: origin/jules-9758934134147247787-b9ef8669 into main (Protocol #281)",
+      "bb26c3b feat: merge origin/main into feature branch and validate v5.91.0 protocol",
+      "f1cc579 feat: bump version to 5.91.0 \u00e2\u20ac\u201d forward-merge upstream pianogame and update submodules"
+    ]
+  },
+  {
+    "repo": "bobmani/linthesia",
+    "branch": "origin/jules-9758934134147247787-b9ef8669",
+    "current": "main",
+    "ahead": 2,
+    "behind": 1,
+    "cherry_plus": 2,
+    "subjects": [
+      "bb26c3b feat: merge origin/main into feature branch and validate v5.91.0 protocol",
+      "f1cc579 feat: bump version to 5.91.0 \u00e2\u20ac\u201d forward-merge upstream pianogame and update submodules"
+    ]
+  },
+  {
+    "repo": "bobmani/pianogame",
+    "branch": "origin",
+    "current": "master",
+    "ahead": 26,
+    "behind": 0,
+    "cherry_plus": 25,
+    "subjects": [
+      "6aae9ca fix(csharp): null-guard UsingDirectiveSyntax.Name (CS8602)",
+      "2ea2968 chore(ts): sync package-lock after full install (tsc clean, 9/9 tests)",
+      "9bbe779 test(tray): httptest contract for Rust /health and /shutdown",
+      "5a5f14c feat(ts): typed Rust hub protocol for all 8 WS actions (rust_protocol.ts)",
+      "4f42120 feat(tray): native Windows systray icon with dashboard/health/quit-servers"
+    ]
+  },
+  {
+    "repo": "bobmani/pianogame",
+    "branch": "origin/jules-7923437021684046164-a5f90854",
+    "current": "master",
+    "ahead": 20,
+    "behind": 6,
+    "cherry_plus": 20,
+    "subjects": [
+      "e4431c1 docs: record verified v5.98.0 multi-language execution in handoff",
+      "050839c chore: advance global version to v5.98.0 and reconcile submodule pins",
+      "61f0db1 chore: advance global version to v5.98.0 and reconcile submodule pins",
+      "8a0408c docs: update roadmap, todo, and handoff for automated protocol validation (v5.97.0)",
+      "edab6ad docs: update roadmap, todo, and handoff for automated protocol validation (v5.97.0)"
+    ]
+  },
+  {
+    "repo": "bobsgameonline",
+    "branch": "origin",
+    "current": "main",
+    "ahead": 9,
+    "behind": 0,
+    "cherry_plus": 8,
+    "subjects": [
+      "d97b30a Merge remote-tracking branch 'origin/governance-v0.1.0-14563268284787571986'",
+      "e2d97f8 docs: revise README to reflect current state",
+      "1a6bd7a chore: v0.1.0 establish governance and architecture suite",
+      "6540346 chore: v0.1.0 establish governance and architecture suite",
+      "af7cb4e chore: v0.1.0 establish governance and architecture suite"
+    ]
+  },
+  {
+    "repo": "libjruntime",
+    "branch": "origin",
+    "current": "main",
+    "ahead": 91,
+    "behind": 0,
+    "cherry_plus": 89,
+    "subjects": [
+      "08e5195 merge: origin/jules-13934028862700831668-99db45e4 into main (Protocol #305, feature-wins conflicts)",
+      "9e5d241 Merge remote-tracking branch 'origin/feature/j2cpp-engine-13243236869697773566'",
+      "05edb61 docs: revise README (honest, current description)",
+      "61d204f refactor: migrate dashboard rendering to html/template (v1.0.84)",
+      "be3ee7d docs: detail submodule operational mechanics (v1.0.83)"
+    ]
+  },
+  {
+    "repo": "jvm-cpp-runtime",
+    "branch": "origin",
+    "current": "main",
+    "ahead": 26,
+    "behind": 0,
+    "cherry_plus": 25,
+    "subjects": [
+      "0b78839 Merge remote-tracking branch 'origin/jules-8847694738038870517-92422947'",
+      "24b7be0 docs: revise README (honest, current description)",
+      "ae251ce Add C++ operator overloading convention helpers and tests",
+      "7c37cd8 Add RTTI type checking and dynamicCast to CppObject and VTable",
+      "297b012 Add pointer stride and allocation scaling benchmarks"
+    ]
+  },
+  {
+    "repo": "jvm-cpp-runtime",
+    "branch": "origin/jules-8847694738038870517-92422947",
+    "current": "main",
+    "ahead": 24,
+    "behind": 1,
+    "cherry_plus": 24,
+    "subjects": [
+      "ae251ce Add C++ operator overloading convention helpers and tests",
+      "7c37cd8 Add RTTI type checking and dynamicCast to CppObject and VTable",
+      "297b012 Add pointer stride and allocation scaling benchmarks",
+      "4992d6e Add StructLayout and off-heap direct throughput benchmarks",
+      "5e9e95d Add memmove overlapping copy and C-string boundary tests to TestRuntime"
+    ]
+  },
+  {
+    "repo": "okgame",
+    "branch": "origin",
+    "current": "main",
+    "ahead": 84,
+    "behind": 0,
+    "cherry_plus": 78,
+    "subjects": [
+      "da75d6d1c docs: freeze okgame as port source only \u00e2\u20ac\u201d canonical build is bobsgameweb (2026-11-19 decision)",
+      "18a17859b fix(build): Block.cpp compiles (Sprite include, shared_ptr BlockType sprite/anim, texture auto)",
+      "c8157f8db fix(build): Grid.cpp + Piece.cpp compile (checkered color .get, BobColor(int)/getRGBA state round-trip, GameType .get)",
+      "34871c838 build: exclude unused OK fork (OKGame/OKGameMenus/OKGameNetwork/OKGameStadium) from bobsgame target - sources kept in tree, BobsGame is the live class",
+      "3568f41f5 fix(build): BobsGame.cpp compiles (merge duplicate update definitions, network sync into main update, ProjectM guard, public GameLogic::initGame)"
+    ]
+  },
+  {
+    "repo": "private_gemini_storage",
+    "branch": "origin",
+    "current": "main",
+    "ahead": 1,
+    "behind": 0,
+    "cherry_plus": 1,
+    "subjects": [
+      "4e823c0 docs: revise README (honest, current description)"
+    ]
+  },
+  {
+    "repo": "HyperNexus2old",
+    "branch": "origin",
+    "current": "main",
+    "ahead": 620,
+    "behind": 2,
+    "cherry_plus": 605,
+    "subjects": [
+      "5357a205 docs(accuracy): pricing conflict banner + verified status (v1.0.89)",
+      "7167f4ab feat(replay): session-replay proof surface \u00e2\u20ac\u201d kernel timeline + dashboard page (v1.0.89)",
+      "1cb65460 chore(release): v1.0.89 \u00e2\u20ac\u201d 100% full power session close (v1.0.89)",
+      "177ceb12 docs(handoff): 100% full power session complete (v1.0.88)",
+      "dced66e9 fix(ops+kernel): dashboard stale-build self-healing + deterministic fact read-after-write (v1.0.88)"
+    ]
+  },
+  {
+    "repo": "hyperporn",
+    "branch": "origin",
+    "current": "main",
+    "ahead": 31,
+    "behind": 0,
+    "cherry_plus": 27,
+    "subjects": [
+      "961ca5d chore: neutralise explicit catalog filenames (content-filter fix)",
+      "7364f7c Merge remote-tracking branch 'origin/main'",
+      "0de6210 feat: pipeline chain driver (run_chain.py) + atom purge after verified builds",
+      "187f437 feat: pipeline chain driver (run_chain.py) + atom purge after verified builds",
+      "2242285 Merge remote-tracking branch 'origin/main'"
+    ]
+  },
+  {
+    "repo": "foone_datetime_short",
+    "branch": "origin",
+    "current": "main",
+    "ahead": 1,
+    "behind": 0,
+    "cherry_plus": 1,
+    "subjects": [
+      "0979cbc docs: revise README (honest, current description)"
+    ]
+  },
+  {
+    "repo": "bob_and_lum_sitcom",
+    "branch": "backup/wip-leader-sync-20261107",
+    "current": "main",
+    "ahead": 3,
+    "behind": 5,
+    "cherry_plus": 2,
+    "subjects": [
+      "5d2f4d4 restore transcribeme IMG media from main (retention, reverse-sync followup)",
+      "bcfa52f Merge branch 'main' into backup/wip-leader-sync-20261107",
+      "a7a280e chore: preserve WIP before leader sync FF (20261107)"
+    ]
+  },
+  {
+    "repo": "bob_and_lum_sitcom",
+    "branch": "origin",
+    "current": "main",
+    "ahead": 41,
+    "behind": 0,
+    "cherry_plus": 38,
+    "subjects": [
+      "e745e74 production: Nov 27 step-back review \u00e2\u20ac\u201d state, what's broken (downloads/assembly gate), quota planning, Dec 3 deadline priority",
+      "bbe964c script+production: retire the mirror-line gag and arc title at Robert's direction (could hurt aging trans women with similar self-criticisms); arc renamed BECOMING BOBBI",
+      "71ea261 production: batch 3 \u00e2\u20ac\u201d E1-03/05/08/09/10 done; E1-11 blocked by Gemini video quota wall (toggle disabled, no reset shown)",
+      "b3638cb script+production: revise LIPSTICK ON A PIG \u00e2\u20ac\u201d detransition avoided as a topic, brief gag only, Bob back as male in Season 3",
+      "8321396 production: log planned Season 2 arc LIPSTICK ON A PIG (Robert's direction, future-season entry only)"
+    ]
+  },
+  {
+    "repo": "gods-eye-view",
+    "branch": "origin",
+    "current": "main",
+    "ahead": 4,
+    "behind": 0,
+    "cherry_plus": 3,
+    "subjects": [
+      "a6a6c446 merge: origin/jules-sovereign-governance-v0.2.0-368247989745874146 into main (Protocol #281)",
+      "8727b352 feat(sovereign): finalize autonomous v0.2.0 governance and test suite",
+      "63387168 feat(sovereign): finalize autonomous v0.2.0 governance and test suite",
+      "6070f9e9 feat(pinokio): complete automated deployment suite and handoff (v0.2.0)"
+    ]
+  },
+  {
+    "repo": "gods-eye-view",
+    "branch": "origin/jules-sovereign-governance-v0.2.0-368247989745874146",
+    "current": "main",
+    "ahead": 3,
+    "behind": 4,
+    "cherry_plus": 3,
+    "subjects": [
+      "8727b352 feat(sovereign): finalize autonomous v0.2.0 governance and test suite",
+      "63387168 feat(sovereign): finalize autonomous v0.2.0 governance and test suite",
+      "6070f9e9 feat(pinokio): complete automated deployment suite and handoff (v0.2.0)"
+    ]
+  },
+  {
+    "repo": "ww3_game",
+    "branch": "backup/wip-leader-sync-20261107",
+    "current": "main",
+    "ahead": 1,
+    "behind": 38,
+    "cherry_plus": 1,
+    "subjects": [
+      "df905ca chore: preserve WIP before leader sync FF (20261107)"
+    ]
+  },
+  {
+    "repo": "ww3_game",
+    "branch": "origin",
+    "current": "main",
+    "ahead": 57,
+    "behind": 0,
+    "cherry_plus": 55,
+    "subjects": [
+      "dfc5ed0 v1.0.7: Health runner scene integrity + Godot engine checks",
+      "14059e3 v1.0.6: Fix Act 1 scene duplicate guard & document wiring gap",
+      "c5963fc v1.0.5: Install & verify Godot 4.3 fallback engine",
+      "8c12ffd v1.0.4: Zero-sqrt corrections & repo hygiene",
+      "8488d1e v1.0.3: Add one-command bootstrap & Unity installer scripts"
+    ]
+  },
+  {
+    "repo": "ww3_game",
+    "branch": "origin/jules-ww3-v0.3.2-command-center-tray-cleanup-5866779385412196809",
+    "current": "main",
+    "ahead": 47,
+    "behind": 10,
+    "cherry_plus": 47,
+    "subjects": [
+      "88a2995 Release v1.0.1: Multi-Guard Raycast Interleaving & Zero-Sqrt Optimization",
+      "0086e6a Release v1.0.0: Act 1 Vertical Slice & Low-Spec Performance Optimization",
+      "0015d36 v0.9.9: Shelter and safehouse distance optimization",
+      "aca980c v0.9.8: Checkpoint bribery audio and squared distance checks",
+      "3b7c746 v0.9.7: Guard investigation flashlight intensity boost"
+    ]
+  },
+  {
+    "repo": "succubus.red",
+    "branch": "origin",
+    "current": "main",
+    "ahead": 27,
+    "behind": 0,
+    "cherry_plus": 25,
+    "subjects": [
+      "b69feba Merge remote-tracking branch 'origin/main'",
+      "e458a02 Protocol #284: merge v0.59.0 viewport drag-and-drop, beacon ray, FBX retargeting & studio (retaining tracked Prisma SQLite db)",
+      "0568534 docs: revise README (honest, current description)",
+      "2c8e169 v0.59.0 - Viewport Drag-and-Drop, Beacon Ray & Studio",
+      "cc169d6 v0.59.0 - Viewport Drag-and-Drop, Beacon Ray & Studio"
+    ]
+  },
+  {
+    "repo": "newz",
+    "branch": "origin",
+    "current": "main",
+    "ahead": 32,
+    "behind": 0,
+    "cherry_plus": 31,
+    "subjects": [
+      "8ca2905 docs: revise README (honest, current description)",
+      "1f8b3b5 merge: origin/omnifeed-unified-dashboard-v0-2-0-6192871868108129425 into main (Protocol #281)",
+      "42751f7 feat(autopilot): orchestrated sync pipeline v1.0.4",
+      "cd005a3 feat: delta sync deep story ingestion & caching v1.0.3",
+      "5142ee1 Release v1.0.2: Web Audio alert tone synthesis and volume governance"
+    ]
+  },
+  {
+    "repo": "autositcom",
+    "branch": "origin",
+    "current": "main",
+    "ahead": 29,
+    "behind": 0,
+    "cherry_plus": 29,
+    "subjects": [
+      "5857afd test: v0.3.7 cover episode-present dashboard branch",
+      "bea2598 fix: v0.3.6 dashboard mid-page crash (st.info help kwarg) found via browser test",
+      "636da6a feat: v0.3.5 editable character bible in dashboard",
+      "a854648 fix: lazy pystray import so tray tests collect headless (CI X-display failure)",
+      "d51fbb5 docs: record git auth root cause and resolution"
+    ]
+  },
+  {
+    "repo": "webapp_factory",
+    "branch": "origin",
+    "current": "main",
+    "ahead": 11,
+    "behind": 0,
+    "cherry_plus": 10,
+    "subjects": [
+      "07ccab2 docs: revise README (honest, current description)",
+      "9f4d645 merge: origin/feat-consolidated-dashboard-and-tray-v4.1.0-5988067505451563780 into main (Protocol #281, feature-wins conflicts)",
+      "6435f88 chore(release): bump version to 4.3.0 and finalize automated pipeline verification",
+      "57c84d1 chore(release): bump version to 4.3.0 with script reorganization and hardened logs API",
+      "49fa42d chore(release): bump version to 4.2.0 with unified dashboard and SEO suite"
+    ]
+  },
+  {
+    "repo": "educational_video_pipeline",
+    "branch": "origin",
+    "current": "main",
+    "ahead": 29,
+    "behind": 0,
+    "cherry_plus": 28,
+    "subjects": [
+      "9a692de docs: revise README (honest, current description)",
+      "7d95abf merge: origin/feat/unified-dashboard-tray-manager-0.4.0-7731780132859260669 into main (Protocol #281, feature-wins conflicts)",
+      "5bb56d0 Add canvas format resolution and subject tag to image engine",
+      "2286252 Add subject consistency tag anchor to visual prompt synthesis",
+      "5f5be3c Add camera motion prompt vectors and calibrate subtitle margins"
+    ]
+  },
+  {
+    "repo": "mparty",
+    "branch": "origin",
+    "current": "main",
+    "ahead": 49,
+    "behind": 0,
+    "cherry_plus": 47,
+    "subjects": [
+      "6208e28 Merge remote-tracking branch 'origin/main'",
+      "0e68ac3 Protocol #284: merge origin/jules-15689288545271426252-5ef46452 (v1.0.6 c_stubber MMIO/PIC/leaf synthesis, MP1-4 splat profiles & WebEngine UI)",
+      "9e66c6d docs: revise README (honest, current description)",
+      "aa4c822 feat: v1.0.6 - add structured function error metrics in c_stubber",
+      "456c886 feat: v1.0.5 - add volatile MMIO pointer return inference in c_stubber"
+    ]
+  },
+  {
+    "repo": "make_elon_laugh",
+    "branch": "origin",
+    "current": "main",
+    "ahead": 45,
+    "behind": 0,
+    "cherry_plus": 44,
+    "subjects": [
+      "8e6b0d6 docs: revise README (honest, current description)",
+      "ccc62b7 merge: origin/jules-8067423937083367268-08d72221 into main (Protocol #281, feature-wins conflicts)",
+      "a1d3b7a Release v0.38.0 - Digest & Queue Visibility Refinement",
+      "a390a3a Release v0.38.0 - Digest & Queue Visibility Refinement",
+      "de3d6b2 Release v0.38.0 - Digest & Queue Visibility Refinement"
+    ]
+  },
+  {
+    "repo": "unitedbeats_site",
+    "branch": "origin",
+    "current": "main",
+    "ahead": 5,
+    "behind": 0,
+    "cherry_plus": 5,
+    "subjects": [
+      "777b357 feat: unitedbeats.net own placeholder site (dedicated vhost, static root; shared vhost now .org-only)",
+      "bed00fd fix: no cross-domain forwards - mu-plugin guard (site/.net never 301 to .org) + domain serving matrix docs",
+      "588084a feat(v1.8.0): move Lum haircut to dedicated page, restore clean v1.5.0 HUD with rainbow palette, fix pre-explosion starburst clipping",
+      "5d7db2b fix(theme): hide Latest Updates heading when no posts are published",
+      "bf08cd4 docs: sync standalone index.html, README, and CHANGELOG with 81-soul v1.7.0 theme"
+    ]
+  },
+  {
+    "repo": "sales_bot",
+    "branch": "origin",
+    "current": "main",
+    "ahead": 7,
+    "behind": 0,
+    "cherry_plus": 5,
+    "subjects": [
+      "d1b494d Merge remote-tracking branch 'origin/main'",
+      "3ada690 Protocol #284: merge origin/jules-3518869660633291422-889bc1a4 (v1.5.1 persona promotional tests & combined handoff)",
+      "9e92cf2 docs: revise README (honest, current description)",
+      "4209901 test(conversation): add persona-based dynamic promotional integration tests",
+      "f460a41 test(conversation): add persona-based dynamic promotional integration tests"
+    ]
+  },
+  {
+    "repo": "borg",
+    "branch": "origin",
+    "current": "main",
+    "ahead": 1,
+    "behind": 0,
+    "cherry_plus": 1,
+    "subjects": [
+      "0af9a54 docs: revise README (honest, current description)"
+    ]
+  },
+  {
+    "repo": "CodeWhale-Extensions",
+    "branch": "origin",
+    "current": "main",
+    "ahead": 2668,
+    "behind": 0,
+    "cherry_plus": 2274,
+    "subjects": [
+      "9a30dee0 chore(lock): sync Cargo.lock after removing unused serial_test dev-dep (Protocol #302)",
+      "d941248a chore: reconcile 5 synthesized/superseded Jules branches (batch 3, Protocol #302)",
+      "3361945b chore: reconcile 10 synthesized/superseded Jules branches (batch 2, Protocol #302)",
+      "eb385b0b chore: reconcile 10 synthesized/superseded Jules branches (batch 1, Protocol #302)",
+      "cb0735c5 test(release,web,tui): add fetchRepoStats suite, unify ReleaseEnvGuard lock, and test has_open_entries"
+    ]
+  },
+  {
+    "repo": "DataStreamBrowser",
+    "branch": "origin",
+    "current": "master",
+    "ahead": 1,
+    "behind": 0,
+    "cherry_plus": 1,
+    "subjects": [
+      "8aeb446 chore: auto checkpoint before sync"
+    ]
+  },
+  {
+    "repo": "ADSFileSystem",
+    "branch": "origin",
+    "current": "master",
+    "ahead": 1,
+    "behind": 0,
+    "cherry_plus": 1,
+    "subjects": [
+      "920b7b6 chore: auto checkpoint before sync"
+    ]
+  }
+]

@@ -1,3 +1,10 @@
+### Protocol #336 Outcomes (2026-12-01)
+
+- [x] v5.346.0 - Protocol #336: 71 fast-forwards of stale local defaults to published origin tips, 2 forward merges (bobmani/Simply-Love-SM5 backup docs branch; bobbybookmarks backup/wip-leader-sync-20261107 via -X theirs), dirty-state commits tracked (realestatecrm deploy scripts, bobfilez bobui_web/fo.db, bob_and_lum_sitcom syncthing marker), phase4 pushed realestatecrm (+2) and bob_and_lum_sitcom (+2), Maestro pushed, 27 root submodule pointers staged (6 skipped as unpublished), pincheck 0 unpublished, STRUCTURAL_MAP regenerated 133/134 (hypercode root pin not initialized)
+- [ ] Robert: disposition retained branches (hypercode jules x2 - clear dirty tree first; freellm x2; bobfilez/marketing_agent sync divergences)
+- [ ] Tenant-isolated API auth + negative regression tests before AICRM/pilot build-out (Bobbi+leader consensus gate)
+- [ ] Windows account (WAM) fix: retest post DISM/SFC, remove duplicate account entry, set Hello PIN
+
 ## v5.345.0 follow-up
 
 - Review DAO’s tracked-file removals and Veilid’s database removal before advancing their root pins.

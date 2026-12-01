@@ -4,7 +4,11 @@
 
 Adopt the published project scope updates for BobFilez, BobSaver, and the Bob toolkit repositories. Treat Bob’s Game Web as the canonical Bob’s Game build and retain the Java repository as a port source. Track the BobMania packaging and documentation fixes and BobTorrent’s expanded Go CI coverage. KSM v2.0.0-alpha33 now carries the unified dashboard and mock ranking receiver on its default branch. Production rankings and the full GUI build remain open.
 
-## Current Status (v5.344.0)
+## Current Status (v5.346.0)
+
+**Protocol #336 (2026-12-01):** 71 fast-forwards of stale local defaults to published origin tips, 2 forward merges (bobmani/Simply-Love-SM5 backup docs branch; bobbybookmarks backup/wip-leader-sync-20261107 via -X theirs), dirty-state commits tracked (realestatecrm deploy scripts, bobfilez bobui_web/fo.db, bob_and_lum_sitcom syncthing marker), phase4 pushed realestatecrm (+2) and bob_and_lum_sitcom (+2), Maestro pushed, 27 root submodule pointers staged (6 skipped as unpublished), pincheck 0 unpublished, STRUCTURAL_MAP regenerated 133/134 (hypercode root pin not initialized). Retained conflicts listed in CHANGELOG v5.346.0. Always-deploy is the standing close-out rule.
+
+ (v5.344.0)
 
 **Protocol #335 (2026-11-16):** triage 56 actionable, 2 fast-forwards, 0 forward merges; retained 10 re-verified conflict-final; reverse veilid pushed; pincheck 0 unpublished. 4 conflict branches retained for Robert. Always-deploy is now the standing close-out rule.
 

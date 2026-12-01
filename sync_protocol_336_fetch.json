@@ -1,0 +1,672 @@
+[
+  {
+    "path": "auto_dj_script",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "skillzhub",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "jules-autopilot",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "hypercode",
+    "status": "OK",
+    "tail": "From https://github.com/robertpelloni/hypercode\n   ad9de6c0b..0cc0ed801  main       -> origin/main\n"
+  },
+  {
+    "path": "hymnmania",
+    "status": "OK",
+    "tail": "From https://github.com/robertpelloni/hymnmania\n   a28911f..0b72fb2  main       -> origin/main\n"
+  },
+  {
+    "path": "GWEN",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "ArrowVortex",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "JWildfire",
+    "status": "OK",
+    "tail": "From https://github.com/robertpelloni/JWildfire\n   308e1f8d..e2539122  master     -> origin/master\n"
+  },
+  {
+    "path": "MarbleBlast",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "Maestro",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "multimousergy",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "MilkDrop3",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "OpenMBU",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "ableton_psytrance_hymn_creator",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "agentirc",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "ai_game_engine",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "apophysis-j",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "bobbybookmarks",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "bg",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "bgtk",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "bobcoin",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "bobium",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "bobfilez",
+    "status": "OK",
+    "tail": "From https://github.com/robertpelloni/bobfilez\n   65884b5a..cb085d81  main       -> origin/main\n"
+  },
+  {
+    "path": "realestatecrm",
+    "status": "OK",
+    "tail": "3e7..a4290a4  main       -> origin/main\nFetching submodule apps/leadg\nFrom https://github.com/RealEstateCRMLLC/leadG\n   1276b80..29b3eff  main       -> origin/main\nFetching submodule apps/legacyleads\nFrom https://github.com/RealEstateCRMLLC/LegacyLeads\n   4974c89..fc6c6a5  main       -> origin/main\n"
+  },
+  {
+    "path": "bobsaver",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "bobsgameonlinejava",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "bobsgameweb",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "bobtrax",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "bobtrader",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "bobtorrent",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "bqt",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "bobzzite",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "bobzilla",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "bcs",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "crowdsourced_dance_club",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "element-web",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "dao",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "f-zerox",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "fwber",
+    "status": "OK",
+    "tail": "t/radix-tooltip-1.2\n - [deleted]             (none)     -> upstream/feat/react-leaflet-5\n - [deleted]             (none)     -> upstream/feat/wallet-login-backend\n - [deleted]             (none)     -> upstream/jules-10314857368856784967-6dd32a46\n   c5461fb67..22b1721ba  main       -> upstream/main\n"
+  },
+  {
+    "path": "bobeditpro",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "geany",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "geiss",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "fcdm",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "hyperharness",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "freellm",
+    "status": "OK",
+    "tail": "From https://github.com/robertpelloni/freellm\n   fdfc74d..b6baca2  main       -> origin/main\n"
+  },
+  {
+    "path": "mcp-superassistant",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "electricsheep",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "marketing_agent",
+    "status": "OK",
+    "tail": "From https://github.com/robertpelloni/marketing_agent\n   b96340a1..9d91dfc4  main       -> origin/main\n"
+  },
+  {
+    "path": "mk64",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "native-fy",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "neverball",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "odcnn",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "onetool-mcp",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "npp",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "openclaw-config",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "openclaw-dashboard",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "planet_fitness_stepmaniax_agent",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "projectm",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "pi-mono",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "psytrance_night_outreach_agent",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "slsk_discography_downloader_script",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "sm64coopdx",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "supersaber",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "tabby",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "timidity",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "veilid_reddit_facebook",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "warp",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "topaz-ffmpeg",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "hyper",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "bobmani",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "xrnet",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "MilkDrop3_fix",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "bg_fix",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "vst_monster",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "bobsaver_fix",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "bobsgameonlinejava_fix",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "browser-use",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "bobmani/Simply-Love-SM5",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "bobfilez_fix",
+    "status": "OK",
+    "tail": "From https://github.com/robertpelloni/bobfilez\n   65884b5a..cb085d81  main       -> origin/main\n"
+  },
+  {
+    "path": "bobmani/arrowvortex",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "bobmani/beatoraja",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "bobmani/bobmania",
+    "status": "OK",
+    "tail": "From github.com:robertpelloni/bobmania\n   feb768d950..b864eb03c3  master     -> origin/master\n"
+  },
+  {
+    "path": "bobmani/ddc_onset",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "bobmani/ddc",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "bobmani/ffr-difficulty-model",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "bobmani/itgmania",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "bobmani/ksm-v2",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "bobmani/leraine-studio",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "bobmani/hymnmania",
+    "status": "OK",
+    "tail": "From github.com:robertpelloni/hymnmania\n   a28911f..0b72fb2  main       -> origin/main\n"
+  },
+  {
+    "path": "superdawmcp",
+    "status": "FAIL",
+    "tail": "TIMEOUT/ERR Command 'git fetch --all --tags --prune' timed out after 120 seconds"
+  },
+  {
+    "path": "bdwgc",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "bobmani/linthesia",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "bobmani/pianogame",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "bobsgameonline",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "libjruntime",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "tokdiet",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "grammars-v4",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "stepmania",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "hermes-agent",
+    "status": "FAIL",
+    "tail": "TIMEOUT/ERR Command 'git fetch --all --tags --prune' timed out after 120 seconds"
+  },
+  {
+    "path": "okgame",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "jvm-cpp-runtime",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "muse",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "jdk",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "FFmpeg",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "llvm-project",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "HyperNexus",
+    "status": "OK",
+    "tail": "Fetching github\nFetching gitlab\nFrom https://gitlab.com/HyperNexusLLC/HyperNexus\n   c154c0193e..5357a20571  main       -> gitlab/main\n"
+  },
+  {
+    "path": "TurntUpToddler",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "ksm-v2",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "projectM-upstream",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "foone_datetime_short",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "hyperporn",
+    "status": "OK",
+    "tail": "From https://github.com/robertpelloni/hyperporn\n   0e1d2e0..961ca5d  main       -> origin/main\n"
+  },
+  {
+    "path": "gods-eye-view",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "succubus.red",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "bobble",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "newz",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "private_gemini_storage",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "explorerexedecompiled",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "bob_and_lum_sitcom",
+    "status": "OK",
+    "tail": "From https://github.com/robertpelloni/bob_and_lum_sitcom\n   f126054..e745e74  main       -> origin/main\n"
+  },
+  {
+    "path": "autositcom",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "webapp_factory",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "ww3_game",
+    "status": "OK",
+    "tail": "From https://github.com/robertpelloni/ww3_game\n   740708e..dfc5ed0  main       -> origin/main\n"
+  },
+  {
+    "path": "educational_video_pipeline",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "mparty",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "make_elon_laugh",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "sales_bot",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "borg",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "Folderum3-The-Last-Attempt",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "unitedbeats_site",
+    "status": "OK",
+    "tail": "From https://github.com/robertpelloni/unitedbeats_site\n   588084a..777b357  main       -> origin/main\n"
+  },
+  {
+    "path": "DataStreamBrowser",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "ADSFileSystem",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "CodeWhale-Extensions",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "unitedbeats_hypernexus_gtm",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "aimoneymachine_site",
+    "status": "FAIL",
+    "tail": "TIMEOUT/ERR Command 'git fetch --all --tags --prune' timed out after 120 seconds"
+  },
+  {
+    "path": "HyperNexus2old",
+    "status": "OK",
+    "tail": "From https://gitlab.com/robertpelloni/HyperNexus\n   c154c019..5357a205  main       -> origin/main\n"
+  }
+]

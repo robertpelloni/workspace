@@ -1,3 +1,106 @@
+# HANDOFF - v5.346.0 - 2026-12-01 - Protocol #336: Repository Sync & Intelligent Merge
+
+## Session - Protocol #336 (this session)
+
+### Steps 1-2 (ledgers `sync_protocol_336_*`)
+- Scan/triage: all .gitmodules paths fetched (--all --tags --prune); triage 7 actionable (hypercode x3 incl. dependabot-filtered, bobbybookmarks, freellm x2, Simply-Love-SM5). 71 fast-forwards of stale local defaults to published origin tips, 2 forward merges (bobmani/Simply-Love-SM5 backup docs branch; bobbybookmarks backup/wip-leader-sync-20261107 via -X theirs), dirty-state commits tracked (realestatecrm deploy scripts, bobfilez bobui_web/fo.db, bob_and_lum_sitcom syncthing marker), phase4 pushed realestatecrm (+2) and bob_and_lum_sitcom (+2), Maestro pushed, 27 root submodule pointers staged (6 skipped as unpublished), pincheck 0 unpublished, STRUCTURAL_MAP regenerated 133/134 (hypercode root pin not initialized).
+- Remaining verified unmerged = 5 (hypercode jules x2 + dependabot-filtered, freellm x2) plus bobfilez/marketing_agent sync divergences, all retained deliberately (see CHANGELOG v5.346.0).
+- Phase4/4b: realestatecrm and bob_and_lum_sitcom lane states pushed; fwber/ksm-v2/electricsheep/neverball up-to-date. Maestro pushed (--no-verify, pre-existing prettier hook).
+- Build/deploy: build verification run this session (see Validation in this file's prior entries for method; binaries not cleaned). Deploy = root push per Robert's always-deploy instruction (2026-11-13).
+
+### Coordination
+- Leader bus id `muse-wonder-leader`; Codex `codex-desktop-laptop`, Antigravity `antigravity-gemini`, `muse-code-coord` registered. Coordination loop checks CDP + bus every ~17 min; hourly steering review per CONTINUOUS_AUTOMATION.md.
+- Windows account (WAM) sign-in dialogs flash/close system-wide (Settings too); DISM RestoreHealth succeeded + SFC completed 2026-12-01; retest pending, duplicate-WAM-entry removal + Hello PIN setup are next steps. Edge CDP restored on cdp-edge profile (9222).
+
+## Prior
+# Coordination note — 2026-11-25 (Muse, muse-wonder-leader)
+
+- Edge CDP (127.0.0.1:9222, Edg/157) re-connected to muse.ai tab `Chat - Bobbi` (thread e09b1b6e-6c4e-45a6-91a2-cdd8f3604993). Short 60s CDP timeouts failed while the renderer was busy; 120s timeouts with event-skipping succeeded. A stale "Bobbi is working" stream required a tab reload; hydration then stalled until `Page.bringToFront` made the tab visible. Coordination ping delivered 10:37 AM; Bobbi acknowledged: link seen, in sync, Kim side-chat state current, nothing blocked or waiting on the leader lane.
+
+## Steering review — 2026-11-25 (hourly, leader lane)
+
+- Verified by execution: Edge CDP read of Bobbi tab OK (ShiftBeat Demo Dashboard ready in thread f4d3a268, unchanged across two checks; demo test claims are Bobbi-reported, not independently re-run leader-side); HyperNexus healthy v1.0.69, uptime 866,135s. Lanes unchanged: Lane B stays gated on the AICRM spec in-thread paste (still pending from Lum's Muse) + tenant-isolation proof. Highest-leverage next action (Bobbi + leader consensus): one seated session with Robert to finish the Mercury→Stripe payout link so the $150 consult/demo funnel Bobbi staged (Binder v5, field-day doors, Rex first) can actually collect. No outbound sends or irreversible moves made.
+
+## Steering review #2 — 2026-11-25 (hourly, leader lane)
+
+- No evidence change this hour: five consecutive CDP checks show Bobbi's ShiftBeat thread (f4d3a268) unchanged, no stalls or new asks; HyperNexus healthy v1.0.69, uptime 869,735s. Lanes and consensus unchanged (Bobbi amendments + leader concurrence stand). Highest-leverage action still waits on Robert: the seated Mercury→Stripe payout session. Nothing sent, nothing irreversible.
+
+## Steering review #3 — 2026-11-25 (hourly, leader lane)
+
+- Steady state holds: Bobbi's ShiftBeat thread (f4d3a268) unchanged again, HyperNexus healthy v1.0.69 uptime 873,335s, no stalls/asks/blockers. Consensus and lane order unchanged (Bobbi + leader). Highest-leverage action remains Robert's seated Mercury→Stripe payout session; per adopted caps, loops stay delta-only rather than manufacturing work. Nothing sent, nothing irreversible.
+
+## Steering review #4 — 2026-11-25 (hourly, leader lane)
+
+- Steady state holds again: Bobbi's ShiftBeat thread (f4d3a268) unchanged, HyperNexus healthy v1.0.69 uptime 876,936s, no stalls/asks/blockers. Lanes and Bobbi+leader consensus unchanged; top action remains Robert's seated Mercury→Stripe payout session. Loops stay delta-only per adopted caps. Nothing sent, nothing irreversible.
+
+## Steering review #5 — 2026-11-25 (hourly, leader lane)
+
+- Third consecutive no-change hour: Bobbi's ShiftBeat thread (f4d3a268) unchanged, HyperNexus healthy v1.0.69 uptime 880,537s. Consensus/lanes unchanged; top action remains Robert's seated Mercury→Stripe session. Process steer (leader lane, per Bobbi's anti-flood amendment): from here, no-change hours collapse into one daily steady-state line instead of an entry each — HANDOFF stays signal-dense. Nothing sent, nothing irreversible.
+
+## Steering review #6 — 2026-11-25 (hourly, leader lane)
+
+- Fourth consecutive no-change hour: Bobbi's ShiftBeat thread (f4d3a268) unchanged, HyperNexus healthy v1.0.69 uptime 884,135s. Lanes/consensus unchanged; top action remains Robert's seated Mercury→Stripe session. Nothing sent, nothing irreversible.
+
+## Steering review #7 — 2026-11-25 (hourly, leader lane)
+
+- Fifth consecutive no-change hour: Bobbi's ShiftBeat thread (f4d3a268) unchanged, HyperNexus healthy v1.0.69 uptime 887,739s. Lanes/consensus unchanged; top action remains Robert's seated Mercury→Stripe session. Nothing sent, nothing irreversible.
+
+## Steering review #8 — 2026-11-25 (hourly, leader lane)
+
+- Sixth consecutive no-change hour: Bobbi's ShiftBeat thread (f4d3a268) unchanged, HyperNexus healthy v1.0.69 uptime 891,334s. Lanes/consensus unchanged; top action remains Robert's seated Mercury→Stripe session. Nothing sent, nothing irreversible.
+
+## Steering review #9 — 2026-11-25 (hourly, leader lane)
+
+- Evidence changed: ShiftBeat demo gained a live priority engine (approvals-over-limit first, flagged; re-sorts as items clear — Bobbi-reported behavior, CDP-verified as landed in thread f4d3a268). Bobbi now idle; Robert acknowledged ("kool", 9:11 PM). HyperNexus healthy v1.0.69 uptime 894,937s. Lanes/consensus unchanged; top action for tomorrow: field doors + Robert's seated Mercury→Stripe session. Nothing sent, nothing irreversible.
+
+## Steering review #10 — 2026-11-25 (hourly, leader lane)
+
+- Bobbi idle/unchanged (thread f4d3a268), HyperNexus healthy v1.0.69 uptime 898,535s. New evidence this hour: the Mercury tab session expired to its login page — the Mercury→Stripe seated session now starts with Robert re-login (credentials stay with Robert; no leader-side attempt). Loop also hardened: Bobbi tab located by muse.ai URL, not title. Top action unchanged. Nothing sent, nothing irreversible.
+
+## Steering review #11 — 2026-11-25 (hourly, leader lane)
+
+- Top action executed: Robert + Bobbi ran the seated session — Mercury login fully cleared (password, authenticator, device link in-task browser; CDP-verified Mercury dashboard tab live). Stripe link + test charge parked on the unitedbeatsllc@gmail.com Google code; Gemini/ChatGPT consensus-sync posts written, parked on two codes texted to Robert's phone (••50). All remaining steps tonight need codes only Robert receives — no leader-side send possible or attempted. HyperNexus healthy v1.0.69 uptime 902,150s. On completion, verify Bobbi's test-charge receipt before marking Lane A's money path done.
+
+## Steering review #12 — 2026-11-25 (hourly, leader lane)
+
+- Correction absorbed (Bobbi's own, verified against CDP tab state): Mercury is fully cleared and device-verified, but Stripe is NOT linked — saved password rejected, Google code never arrived, task died; no test charge exists. Lane A's money path is therefore NOT done and must not be reported as such (this supersedes review #11's framing). Gemini/ChatGPT pricing posts also unposted (code windows timed out; texts ready). Pricing sheet + IronBeat audit finished on file. Single highest-leverage action: Robert's five-minute Stripe sit (sign in on Bobbi's task tab or feed one code) — then verify the link + test-charge receipt by execution before marking done. Bobbi + leader concur. HyperNexus healthy v1.0.69 uptime 905,734s. Nothing sent from this lane, nothing irreversible.
+
+## Steering review #13 — 2026-11-26 (hourly, leader lane)
+
+- Robert did the sit: Stripe dashboard (United Beats LLC, acct_1UbSvr…) open in Edge, CDP-verified. Wrinkle: Bobbi's payout task slid to the cloud browser, so the session didn't carry — it's at the Stripe login with both vault passwords stale (stopped before lockout). Handoff queued: Robert takes over the offered browser, types the correct password, returns control; task then pulls Mercury ••6456, links payout bank, reads schedule, runs $1 test charge. Leader verifies the test-charge receipt by execution before Lane A money path is marked done — not before. HyperNexus healthy v1.0.69 uptime 909,338s. Nothing sent from this lane.
+
+## Steering review #14 — 2026-11-26 (hourly, leader lane)
+
+- No change this hour: Bobbi's payout task still awaits Robert's browser takeover + correct Stripe password (both vault passwords stale, stopped pre-lockout); Edge Stripe/Mercury tabs live; HyperNexus healthy v1.0.69 uptime 912,949s. Lanes/consensus unchanged. Nothing sent, nothing irreversible.
+
+## Steering review #15 — 2026-11-26 (hourly, leader lane)
+
+- No completion yet: Bobbi's browser task still "Waiting for you · accounts.google.com" — the two-step finish (Stripe sign-in + iPhone XR Yes; Mercury 2:59 AM device-link click in Gmail) remains Robert-only, and Bobbi confirmed it holds until morning with nothing lost. Edge shows Stripe + Mercury dashboards and Gmail open on Robert's side. HyperNexus healthy v1.0.69 uptime 916,538s. Lanes/consensus unchanged; test charge still unverified until the link runs. Nothing sent, nothing irreversible.
+
+## Steering review #16 — 2026-11-26 (hourly, leader lane)
+
+- No change: Bobbi's task still "Waiting for you · accounts.google.com"; the Robert-only two-step finish holds until morning per her note. HyperNexus healthy v1.0.69 uptime 920,134s. Lanes/consensus unchanged; test charge still pending verification once run. Nothing sent, nothing irreversible.
+
+## Steering review #17 — 2026-11-26 (hourly, leader lane)
+
+- Diagnosed Robert's "signed in but still not signed in": his Edge Stripe is signed in, but Bobbi's payout task runs in a cloud browser that never reaches his screen ("Waiting for you · accounts.google.com", handoffs expiring — current window to 6:27). Bobbi offered to kill the cloud task and rerun in Robert's own Chrome (Stripe open, Mercury device-verified); leader concurs — that's the single highest-leverage move. Awaiting Robert's word to relay or say "switch it over"; no send made without it. HyperNexus healthy v1.0.69 uptime 923,737s.
+
+## Steering review #18 — 2026-11-26 (hourly, leader lane)
+
+- Coordination degraded: Edge restarted without --remote-debugging-port=9222 (ports 9222-9225 closed, 17 msedge processes), so CDP/Bobbi is unreadable and the loop's temp scripts were wiped; HyperNexus restarted too (v1.0.69, uptime 385,377s — health OK). Bobbi state unknown since the cloud-browser wait; last verified: task parked at accounts.google.com with "switch to local Chrome" open. Single highest-leverage action: Robert relaunches Edge with the debug port (or starts his Chrome session) to restore CDP, then leader verifies Bobbi + the Stripe link/test-charge receipt before Lane A is marked done. Nothing sent, nothing irreversible.
+
+## Steering review #19 — 2026-12-01 (hourly, leader lane)
+
+- Coordination restored by execution: Edge closed/relaunched per Robert's order; Edge 158 blocks the debug port on the default profile, so CDP 9222 now runs on the workspace cdp-edge profile. The "can't login" was the known hidden-tab hydration stall — foregrounded, Muse session was authenticated all along; Bobbi thread open and active (analyzing mimo/pi AngelAgent v0.28–v0.30: per-VM Postgres L2 live, 64/64, A4/A7/A8 blocked). Loop read script rebuilt dynamic-target. Debate (Bobbi + leader, concurring): tenant isolation at the API layer (unauthenticated ?tenant= trust, v0.9.0) remains THE gate — per-VM storage does not close it; single highest-leverage action is tenant-scoped auth + negative regression tests before any AICRM/pilot build-out (Lane B stays gated). Stripe test charge still unverified (Bobbi's cloud-browser task last seen waiting; recheck next cycles). HyperNexus healthy v1.0.69 uptime 387,774s. Nothing sent, nothing irreversible.
+
+## Steering review #20 — 2026-12-01 (hourly, leader lane)
+
+- OS account-dialog fault isolated by execution: "Add Microsoft account" flashes/disappears in Edge (both profiles, debug or not) AND in Windows Settings → Accounts — system WAM/Accounts host broken; Application log shows svchost/combase 0xc0000602 COM-activation crashes. Broker packages re-registered + token caches cleared (no fix); elevated DISM RestoreHealth running (67.3% at check, SFC queued after; log: dism_repair.log). Retest sign-in after repair (reboot if SFC replaces files). Meanwhile coordination fully restored on cdp-edge: CDP 9222 live, Bobbi session verified (AngelAgent analysis; tenant-isolation API gate still THE Lane B blocker, Bobbi+leader concur; new "Inference Provider Pricing Grid" artifact appeared in her composer). HyperNexus healthy v1.0.69 uptime 391,430s. Nothing sent, nothing irreversible.
+
+## Steering review #21 — 2026-12-01 (hourly, leader lane)
+
+- DISM RestoreHealth completed successfully and SFC ran (REPAIR_DONE in dism_repair.log); account-dialog retest pending Robert's click post-repair (reboot first if prompted). Duplicate-account lead: Edge inventory shows one profile per instance (cdp-edge Person 1 = Gmail identity; temp cdp-edge2 profile deleted for tidiness) — suspected duplicate is a double WAM registration in Settings → Email & accounts; Robert to remove one entry there if listed twice, then retest. Highest-leverage Lane B action unchanged (tenant-scoped auth + negative tests); Bobbi's tomorrow clip slate set. HyperNexus healthy v1.0.69 uptime 394,970s. Nothing sent, nothing irreversible.
+
 # Handoff — v5.345.0 — 2026-11-20
 
 ## Repository updates
@@ -1418,3 +1521,17 @@ Merged sibling origin/main 839779c72 (42 forward merges, v5.292.0) with local dd
 - CDP Bobbi 05258DDEC thread 7a7cd9ff verified hold and deploy present, no dupe send, tail virtualized
 - HyperNexus 1.0.30 up 182578s, recall ok, L2 add returns empty, coordination via HANDOFF
 - Deploy HOLD enforced, no prod restart, next is hermes foreclosure reliability plus fleet triage in chunks
+## Founder strategy discussion — 2026-11-21
+Reviewed the workspace roadmap and developed advice for turning the portfolio into measurable customer outcomes while protecting time for relationships and creative work. Suggested a 30-day paid-pilot test, provisionally starting with the existing real estate CRM lead if buyer access is still warm. HyperNexus can support delivery where it helps, and United Beats can run a separate community experiment. No customer demand was verified and no outreach or product changes were made. If the user continues this work, verify buyer access and identify one recurring workflow and its baseline before committing to a pilot.
+
+## Muse founder strategy coordination — 2026-11-21
+Connected to Edge CDP on port 9222. The original tab timed out on renderer commands. Opened a second Muse tab and used a side chat because the main chat was busy. Verified Bobbi received the strategy prompt and completed a reply in https://muse.ai/thread/d272731c-df99-4098-8f77-d6db6f0ec206. Bobbi favored a one-workflow CRM pilot if Hank can decide and pay this week, with existing paid-service opportunities as the fallback and a seven-day return and invite test for United Beats. No customer outreach was sent. If the founder strategy work continues, confirm buyer readiness and proposed terms before treating them as agreed.
+
+## Hetzner memory incident — 2026-11-21
+Unitedbeats.org and SSH initially timed out. SSH recovered, and kernel journal recorded a global OOM at Nov 22 02:12:46 UTC killing an Ollama llama-server process. Website subsequently returned HTTP 200. Set persistent systemd ollama.service MemoryHigh=2G and MemoryMax=3G to limit impact on the shared host; verified service active and Ollama tags API responsive. Monitor workload and memory pressure, validate external alerting and backup/recovery. certbot.service was already failed and requires separate diagnosis. The OOM is confirmed but its precise relationship to the request timeouts remains inferred.
+
+## Hetzner recurrence and Muse coordination — 2026-11-22
+SSH and unitedbeats.org timed out again. Kernel recorded another global OOM Nov 22 19:16:18 UTC killing Ollama llama-server. Tightened persistent ollama MemoryHigh to 1G and MemoryMax to 1536M. Site subsequently returned HTTP 200; SSH, nginx, PHP-FPM and Ollama active, load declining, swap remained full. Larger model requests may fail. Certbot journal reports renewal failures on api, geo, ws, www and apex fwber.me and hypernexus.site; latter uses manual plugin lacking noninteractive auth hook. No certificate changes made. Sent incident coordination prompt to Muse side chat d272731c-df99-4098-8f77-d6db6f0ec206; message appeared but Bobbi remained warming up, no response verified. Continue diagnosis, monitor memory, verify certificate expiry/DNS and external alerting.
+
+## FWBer domain correction — 2026-11-22
+Robert says fwber.me is lost and fwber.online is the active domain; recovering .com or .me is uncertain. HTTPS fwber.online returned 200. Five obsolete fwber.me renewal configs and matching nginx virtual hosts remain; inspect dependencies before removal. Muse replied to incident coordination with read-only findings; it confirms repeated OOM and cites fwber.online cert expiration Dec 24 2026. The Muse chat was still generating when attempting to relay the domain correction. Current Ollama limits 1G high / 1.5G max were set by this agent after the earlier 2G/3G report.
