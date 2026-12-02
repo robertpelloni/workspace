@@ -1,4 +1,74 @@
 
+## GIT ISSUE — repo history split + GitLab quota (2026-12-01 session)
+
+### What happened (root-caused, evidence-based)
+
+1. **History split into two unrelated roots** (the "reset / lost history" event):
+   - `3b7873660` — the "reset" line, oldest commit 2026-09-26 (`feat: HyperNexus v1.0.4`)
+   - `df03c4384` — the original pre-reset local-maturity line
+   - git called it "unrelated history" because the two had no common ancestor.
+   - `HyperNexus2old` log records the collision: "take ours for **133 add/add conflicts** (587 local commits of maturity vs 6 remote feature commits)" / "integrate 4 remote commits without dropping local maturity".
+
+2. **It WAS fixed once** — merge `a64d2a842b` (2026-11-12):
+   `merge: sync origin/main (v1.0.29, unrelated history) into local main - local wins overlaps, remote-only files added`
+   Proper 2-parent merge (`747ad9cb06` x `e7aba59945`), preserved BOTH roots.
+
+3. **But the two lines then diverged again** (merge-base `a7e173f8ce`, 2026-11-14):
+
+   | ref | commits | unique | versions | has `df03c4384` | has `a64d2a842b` |
+   |---|---:|---:|---|---|---|
+   | `main` (gitlab HyperNexusLLC) | 620 | 167 | v1.0.11-v1.0.89 | NO | NO |
+   | `github/main` (github HyperNexusLLC) | 835 | 382 | v1.0.0-v1.0.69 | YES | YES |
+   **`main` is missing the recovered history.** `github/main` is the complete line.
+
+4. **GitLab is over storage quota** — pushes to `gitlab.com/robertpelloni/HyperNexus.git` are HARD-BLOCKED:
+   `Your push to this repository cannot be completed as it would exceed the allocated storage for your project.`
+   Confirmed reproducible via `--dry-run` (nothing written). This is why 3,209 commits sat unpushed.
+
+### Root cause of the quota: LFS-tracked runtime state databases
+
+The repo commits **SQLite runtime state .db files into git-LFS**, and snapshots a fresh full blob per commit:
+
+| file | commits touching it | size | ~remote cost |
+|---|---:|---:|---:|
+| `go/catalog.db` | 17 | 31 MB | ~527 MB |
+| `go/internal/httpapi/catalog.db` | — | 30 MB | — |
+| `data/assimilation_state.db` | **64** | 3.4 MB | ~218 MB |
+| `data/trends.db` | 29 | 1.1 MB | ~32 MB |
+
+- **224 LFS objects** across all refs; **local LFS store = 15 GB**.
+- `HyperNexus2old/.gitignore:140` intentionally tracks them ("internal registry - always track").
+- Every run mutates the .db -> new LFS blob -> remote storage grows monotonically until quota blows.
+- GitLab free tier is 5-10 GB. 15 GB is mathematically unavoidable.
+
+### What was DONE this session
+
+- **3,219 commits preserved** to `github.com/HyperNexusLLC/HyperNexus` branch **`backup/local-maturity-20261201`** (ref `d8c4b2f39fb4`). Purely additive; no history rewritten. Includes the original root `df03c4384`.
+- A single 31 MB LFS object (`go/catalog.db`, oid `bf4fd1b1c5bd…`) **server-confirmed uploaded** to GitHub ("100% (1/1), 31 MB, done").
+- `git lfs push gh-backup HEAD` ran without error.
+- **Caveat (unverified):** `git lfs ls-remote` returns 0 against GitHub for this repo, which is likely an endpoint limitation, NOT proof of absence. The full LFS blob set could not be independently enumerated. **Do not treat the LFS blobs as confirmed-complete on GitHub.** The 15 GB local LFS store is the current source of truth.
+
+### What still NEEDS doing (prioritized)
+
+1. **Back up the 15 GB local LFS store to independent media** — it is the only confirmed copy of the .db blobs.
+2. **Fix GitLab quota** (admin) — or move `robertpelloni/HyperNexus` canonical remote to GitHub, which demonstrably accepts pushes + LFS.
+3. **Stop the compounding**: stop LFS-tracking runtime-state `.db` files (or snapshot them out-of-band). Without this, any quota increase just delays the next blowout. NOTE: `.gitignore` says they are intentional "internal registry" — this is a product decision, needs owner sign-off, do NOT change unilaterally.
+4. **Do NOT rush the `main` <-> `github/main` merge.** Both lines have overlapping version numbers (v1.0.11-v1.0.69 on both) with different commits = features likely implemented twice = the 133-add/add-conflict shape. It needs a deliberate "local wins / remote-only added" pass like `a64d2a842b`.
+   - Conflict-map progress: 7082 files differ overall; 6045 changed on github/main side, 1080 on main side; **79 files changed on both** (conflict candidates).
+
+### Other repos checked (unpushed counts) — none worth acting on except HyperNexus2old
+
+- `HyperNexus2old` — 3,209 unpushed (real maturity; now preserved) <- the important one
+- `topaz-ffmpeg` — 1,019 unpushed but they are **upstream FFmpeg commits**, 3,868 behind upstream. Mirror, leave alone.
+- `openclaw-config` — 135 unpushed, remote is **TechNickAI** (not ours). Leave alone.
+- `projectM-upstream` — 68 unpushed, remote is **projectM-visualizer** (upstream mirror, includes "didnt mean to commit" noise). Leave alone.
+
+### Incidental: system tray ping (v5.388.0)
+
+HyperNexus_tray.exe ran ~1 min at then-normal priority and exited, logging `PASS: tray SIGTERM/quit works`. Second run stalled in a stale Build-tools/msbuild chain and was killed; it produced no log. Full tray UX verification remains open.
+
+---
+
 ## Build phase result (v5.388.0 close-out)
 
 - `build.bat`: **4 OK, 0 failed, 1 skipped** (tormentnexus/go submodule not initialized).
@@ -12,6 +82,7 @@
 
 This is a **cgo/toolchain incompatibility** (toolchain here is `go1.27.4` +
 `GCC 15.2.0`), not a source error. Evidence it is not caused by this cycle:
+
 - `npp`'s last commit is `c71c9e6fb` (Protocol #303), well before this session.
 - `npp-go.exe` on disk is dated **2026-11-15**, i.e. from a previous successful build.
 - Nothing in `npp` was touched this session (only unrelated submodule pointers).
@@ -22,6 +93,7 @@ the runtime is unaffected - only the rebuild is blocked.
 
 **To fix later:** pin a GCC version compatible with the Go cgo output parser, or
 build `npp/go-port` with `CGO_ENABLED=0` if the sqlite/bindings usage permits.
+
 # HANDOFF - v5.388.0 (2026-12-01) - Content-filter sanitisation + repo megasync
 
 ## Headline
@@ -96,6 +168,7 @@ refs in tracked text). No further sanitisation needed anywhere else.
   `tests/test_vault_manager.cpp`. See the v5.387.0 entry for details.
 
 ## State
+
 - Root `v5.388.0` pushed with this entry, CHANGELOG, TODO, VERSION.
 - `hyperporn` sanitisation commit `961ca5d` pushed earlier this cycle.
 - Binaries not cleaned, per standing rule.
@@ -179,6 +252,7 @@ Retained untouched, nothing deleted:
   regeneration pass.
 
 ## State
+
 - Root: `v5.387.0` pushed with this entry, CHANGELOG, TODO, VERSION.
 - Submodules pushed this cycle: `superdawmcp` (-> `a4fd97c`), `bobfilez`/`bobfilez_fix`
   (-> `241eeecd6`).
@@ -189,36 +263,43 @@ Retained untouched, nothing deleted:
 ## Session - Protocol #376 (this session)
 
 ### Steps 1-2 (ledgers `sync_protocol_376_*`, ledger files carry 340 names - cosmetic only)
+
 - Scan/triage: 53 actionable. Merge: 1 fast-forward, 0 forward merges; phase2 12 actions. Remaining verified unmerged = 14 retained (mk64 revert-* deliberate, bobfilez_fix recovery/detached-work, bg + bg_fix jules, multimousergy x11, 2 dependabot filtered) - untouched, no deletions.
 - Pointers: 6 staged (incl. realestatecrm, unitedcore), pincheck 0 unpublished; STRUCTURAL_MAP regenerated 139/140.
 - RealEstateCRM sub-app auth sweep complete (aicrm/foreclosure/leadcaller CP-API all anon-401 live-verified; smoke-auth +14 standing assertions).
 - Build/deploy: build.bat verified 4 OK / 0 failed / 1 skipped (v5.386.0, root 0/0). Do not clean binaries. Deploy = root push + build per Robert's always-deploy instruction.
 
 ### Coordination
+
 - Master coordinator: muse-wonder-leader (bus) + Bobbi (muse.ai, CDP 9222). 30-min loop cron 14610be7. Decisions in force: dual spearhead, tenant zero United Core internal, money gate ($1 test) Robert's to pay. iPhone pull still unanswered by PINK lane.
 - HyperNexus: 0/0, kernel v1.0.88 healthy; fetch/status only from leader lane (own tooling commits by name excepted).
 
 ## Prior
+
 # HANDOFF - v5.385.0 - 2026-11-30 - Protocol #375: Repository Sync & Intelligent Merge
 
 ## Session - Protocol #375 (this session)
 
 ### Steps 1-2 (ledgers `sync_protocol_375_*`, ledger files carry 340 names - cosmetic only)
+
 - Scan/triage: 53 actionable. Merge: 0 fast-forwards, 0 forward merges (quiet cycle); phase2 14 actions. Remaining verified unmerged = 14 retained (mk64 revert-* deliberate, bobfilez_fix recovery/detached-work, bg + bg_fix jules, multimousergy x11, 2 dependabot filtered) - untouched, no deletions.
 - Pointers: 4 staged (incl. fwber, angelagent, realestatecrm), pincheck 0 unpublished; STRUCTURAL_MAP regenerated 139/140.
 - RealEstateCRM: ALL 90 API routes classified + gated (v0.67.37, anon 401 / authed 200 live-verified, 179/0). AngelAgent v0.24.0 in-guest VM exec LIVE (50/50). FWBer v2.3.126 achievement wiring (55/55).
 - Build/deploy: build.bat verified 4 OK / 0 failed / 1 skipped (v5.385.0, root 0/0). Do not clean binaries. Deploy = root push + build per Robert's always-deploy instruction.
 
 ### Coordination
+
 - Master coordinator: muse-wonder-leader (bus) + Bobbi (muse.ai, CDP 9222). 30-min loop cron 14610be7. Decisions in force: dual spearhead, tenant zero United Core internal, money gate ($1 test) Robert's to pay. iPhone pull still unanswered by PINK lane (3rd follow-up sent).
 - HyperNexus: 0/0, kernel v1.0.88 healthy; fetch/status only from leader lane (own tooling commits by name excepted).
 
 ## Prior
+
 # HANDOFF - v5.384.0 - 2026-11-30 - Protocol #374: Repository Sync & Intelligent Merge
 
 ## Session - Protocol #374 (this session)
 
 ### Steps 1-2 (ledgers `sync_protocol_374_*`, ledger files carry 340 names - cosmetic only)
+
 - Scan/triage: 53 actionable. Merge: 1 fast-forward, 0 forward merges; phase2 12 actions. Remaining verified unmerged = 14 retained (mk64 revert-* deliberate, bobfilez_fix recovery/detached-work, bg + bg_fix jules, multimousergy x11, 2 dependabot filtered) - untouched, no deletions.
 - Phase4 bobfilez_fix PUSHFAIL (ordering race) fixed by leader local-wins sync (4f4d8791c, 0/0). Pointers: 6 staged, pincheck 0 unpublished; STRUCTURAL_MAP regenerated 139/140.
 - RealEstateCRM v0.67.36: unauthenticated /api/cron/mls-scrub (could close leads, pause campaigns, trigger SMS) + historical + voice endpoints gated fail-closed; live anon 503/401, suite 177/0. OWNER ACTION: set CRON_SECRET on server to re-enable scrub.
@@ -226,15 +307,18 @@ Retained untouched, nothing deleted:
 - Build/deploy: build.bat verified 4 OK / 0 failed / 1 skipped (v5.384.0, root 0/0). Do not clean binaries. Deploy = root push + build per Robert's always-deploy instruction.
 
 ### Coordination
+
 - Master coordinator: muse-wonder-leader (bus) + Bobbi (muse.ai, CDP 9222). 30-min loop cron 14610be7. Decisions in force: dual spearhead, tenant zero United Core internal, money gate ($1 test) Robert's to pay. iPhone pull still unanswered by PINK lane.
 - HyperNexus: 0/0, kernel v1.0.88 healthy; fetch/status only from leader lane (own tooling commits by name excepted).
 
 ## Prior
+
 # HANDOFF - v5.383.0 - 2026-11-30 - Protocol #373: Repository Sync & Intelligent Merge
 
 ## Session - Protocol #373 (this session)
 
 ### Steps 1-2 (ledgers `sync_protocol_373_*`, ledger files carry 340 names - cosmetic only)
+
 - Scan/triage: 53 actionable. Merge: 0 fast-forwards, 0 forward merges (quiet cycle); phase2 14 actions. Remaining verified unmerged = 14 retained (mk64 revert-* deliberate, bobfilez_fix recovery/detached-work, bg + bg_fix jules, multimousergy x11, 2 dependabot filtered) - untouched, no deletions.
 - Pointers: 5 staged (incl. realestatecrm, unitedcore), pincheck 0 unpublished; STRUCTURAL_MAP regenerated 139/140.
 - RealEstateCRM v0.67.35: anonymous deal/stakeholder CRUD (PII) gated + live-verified (anon 401, authed OK, suite 174/0) - lane-found security fix.
@@ -243,15 +327,18 @@ Retained untouched, nothing deleted:
 - Build/deploy: build.bat verified 4 OK / 0 failed / 1 skipped (v5.383.0, root 0/0). Do not clean binaries. Deploy = root push + build per Robert's always-deploy instruction.
 
 ### Coordination
+
 - Master coordinator: muse-wonder-leader (bus) + Bobbi (muse.ai, CDP 9222). 30-min loop cron 14610be7. Decisions in force: dual spearhead, tenant zero United Core internal, money gate ($1 test) Robert's to pay.
 - HyperNexus: 0/0, kernel v1.0.88 healthy; fetch/status only from leader lane (own tooling commits by name excepted).
 
 ## Prior
+
 # HANDOFF - v5.382.0 - 2026-11-30 - Protocol #372: Repository Sync & Intelligent Merge
 
 ## Session - Protocol #372 (this session)
 
 ### Steps 1-2 (ledgers `sync_protocol_372_*`, ledger files carry 340 names - cosmetic only)
+
 - Scan/triage: 53 actionable. Merge: 1 fast-forward, 0 forward merges; phase2 12 actions. Remaining verified unmerged = 14 retained (mk64 revert-* deliberate, bobfilez_fix recovery/detached-work, bg + bg_fix jules, multimousergy x11, 2 dependabot filtered) - untouched, no deletions.
 - Pointers: 5 staged (incl. angelagent, realestatecrm), pincheck 0 unpublished; STRUCTURAL_MAP regenerated 139/140.
 - Verify gates installed fleet-wide by unitedbeats lane (tools/verify.mjs, negative-tested): masterbeat 32/32, hyperbeat 18/18, dance 16/16, angelagent 48/48.
@@ -259,90 +346,108 @@ Retained untouched, nothing deleted:
 - Build/deploy: build.bat verified 4 OK / 0 failed / 1 skipped (v5.382.0, root 0/0). Do not clean binaries. Deploy = root push + build per Robert's always-deploy instruction.
 
 ### Coordination
+
 - Master coordinator: muse-wonder-leader (bus) + Bobbi (muse.ai, CDP 9222). 30-min loop cron 14610be7. Decisions in force: dual spearhead, tenant zero United Core internal, money gate ($1 test) Robert's to pay.
 - HyperNexus: 0/0, kernel v1.0.88 healthy; fetch/status only from leader lane (own tooling commits by name excepted).
 
 ## Prior
+
 # HANDOFF - v5.381.0 - 2026-11-30 - Protocol #371: Repository Sync & Intelligent Merge
 
 ## Session - Protocol #371 (this session)
 
 ### Steps 1-2 (ledgers `sync_protocol_371_*`, ledger files carry 340 names - cosmetic only)
+
 - Scan/triage: 53 actionable. Merge: 1 fast-forward, 0 forward merges; phase2 14 actions. Remaining verified unmerged = 14 retained (mk64 revert-* deliberate, bobfilez_fix recovery/detached-work, bg + bg_fix jules, multimousergy x11, 2 dependabot filtered) - untouched, no deletions.
 - Pointers: 3 staged, pincheck 0 unpublished; STRUCTURAL_MAP regenerated 139/140.
 - RealEstateCRM v0.67.32: CSV formula-injection guard hardened (leading-whitespace bypass) + commission-math tests; live deploy, root suite 152/0, verify-live-prod + smoke-auth passed.
 - Build/deploy: build.bat verified 4 OK / 0 failed / 1 skipped (v5.381.0, root 0/0). Do not clean binaries. Deploy = root push + build per Robert's always-deploy instruction.
 
 ### Coordination
+
 - Master coordinator: muse-wonder-leader (bus) + Bobbi (muse.ai, CDP 9222). 30-min loop cron 14610be7. Decisions in force: dual spearhead, tenant zero United Core internal, money gate ($1 test) Robert's to pay.
 - HyperNexus: 0/0, kernel v1.0.88 healthy; fetch/status only from leader lane (own tooling commits by name excepted).
 
 ## Prior
+
 # HANDOFF - v5.380.0 - 2026-11-30 - Protocol #370: Repository Sync & Intelligent Merge
 
 ## Session - Protocol #370 (this session)
 
 ### Steps 1-2 (ledgers `sync_protocol_370_*`, ledger files carry 340 names - cosmetic only)
+
 - Scan/triage: 53 actionable. Merge: 0 fast-forwards, 0 forward merges (quiet cycle); phase2 12 actions. Remaining verified unmerged = 14 retained (mk64 revert-* deliberate, bobfilez_fix recovery/detached-work, bg + bg_fix jules, multimousergy x11, 2 dependabot filtered) - untouched, no deletions.
 - Pointers: 4 staged (incl. fwber, realestatecrm), pincheck 0 unpublished; STRUCTURAL_MAP regenerated 139/140.
 - FWBer Cypress batch 3: 57 tests/30 specs green vs prod; TWO real prod bugs found + fixed + deployed (v2.3.119 analytics crash on non-array sections, v2.3.120 invite modal envelope crash); prod v2.3.120 live, battery 42/42, CI green.
 - Build/deploy: build.bat verified 4 OK / 0 failed / 1 skipped (v5.380.0, root 0/0). Do not clean binaries. Deploy = root push + build per Robert's always-deploy instruction.
 
 ### Coordination
+
 - Master coordinator: muse-wonder-leader (bus) + Bobbi (muse.ai, CDP 9222). 30-min loop cron 14610be7. Decisions in force: dual spearhead, tenant zero United Core internal, money gate ($1 test) Robert's to pay.
 - HyperNexus: 0/0, kernel v1.0.88 healthy; fetch/status only from leader lane (own tooling commits by name excepted).
 
 ## Prior
+
 # HANDOFF - v5.379.0 - 2026-11-30 - Protocol #369: Repository Sync & Intelligent Merge
 
 ## Session - Protocol #369 (this session)
 
 ### Steps 1-2 (ledgers `sync_protocol_369_*`, ledger files carry 340 names - cosmetic only)
+
 - Scan/triage: 53 actionable. Merge: 0 fast-forwards, 0 forward merges (quiet cycle); phase2 12 actions. Remaining verified unmerged = 14 retained (mk64 revert-* deliberate, bobfilez_fix recovery/detached-work, bg + bg_fix jules, multimousergy x11, 2 dependabot filtered) - untouched, no deletions.
 - Pointers: 2 staged (fwber, realestatecrm), pincheck 0 unpublished; STRUCTURAL_MAP regenerated 139/140.
 - RealEstateCRM P1 hardening: nginx mount-integrity gate extended (ContentPlanner check live-green, 6075afc).
 - Build/deploy: build.bat verified 4 OK / 0 failed / 1 skipped (v5.379.0, root 0/0). Do not clean binaries. Deploy = root push + build per Robert's always-deploy instruction.
 
 ### Coordination
+
 - Master coordinator: muse-wonder-leader (bus) + Bobbi (muse.ai, CDP 9222). 30-min loop cron 14610be7. Decisions in force: dual spearhead, tenant zero United Core internal, money gate ($1 test) Robert's to pay.
 - HyperNexus: 0/0, kernel v1.0.88 healthy; fetch/status only from leader lane (own tooling commits by name excepted).
 
 ## Prior
+
 # HANDOFF - v5.378.0 - 2026-11-30 - Protocol #368: Repository Sync & Intelligent Merge
 
 ## Session - Protocol #368 (this session)
 
 ### Steps 1-2 (ledgers `sync_protocol_368_*`, ledger files carry 340 names - cosmetic only)
+
 - Scan/triage: 53 actionable. Merge: 0 fast-forwards, 0 forward merges (quiet cycle); phase2 12 actions. Remaining verified unmerged = 14 retained (mk64 revert-* deliberate, bobfilez_fix recovery/detached-work, bg + bg_fix jules, multimousergy x11, 2 dependabot filtered) - untouched, no deletions.
 - Pointers: 3 staged (incl. fwber, realestatecrm), pincheck 0 unpublished; STRUCTURAL_MAP regenerated 139/140.
 - HyperBeat v0.5.0 .sm round-trip validation (15/15, self-verifying downloads) by unitedbeats lane.
 - Build/deploy: build.bat verified 4 OK / 0 failed / 1 skipped (v5.378.0, root 0/0). Do not clean binaries. Deploy = root push + build per Robert's always-deploy instruction.
 
 ### Coordination
+
 - Master coordinator: muse-wonder-leader (bus) + Bobbi (muse.ai, CDP 9222). 30-min loop cron 14610be7. Decisions in force: dual spearhead, tenant zero United Core internal, money gate ($1 test) Robert's to pay.
 - HyperNexus: 0/0, kernel v1.0.88 healthy; fetch/status only from leader lane (own tooling commits by name excepted).
 
 ## Prior
+
 # HANDOFF - v5.377.0 - 2026-11-30 - Protocol #367: Repository Sync & Intelligent Merge
 
 ## Session - Protocol #367 (this session)
 
 ### Steps 1-2 (ledgers `sync_protocol_367_*`, ledger files carry 340 names - cosmetic only)
+
 - Scan/triage: 53 actionable. Merge: 0 fast-forwards, 0 forward merges (quiet cycle); phase2 12 actions. Remaining verified unmerged = 14 retained (mk64 revert-* deliberate, bobfilez_fix recovery/detached-work, bg + bg_fix jules, multimousergy x11, 2 dependabot filtered) - untouched, no deletions.
 - Pointers: 2 staged (angelagent, unitedcore), pincheck 0 unpublished; STRUCTURAL_MAP regenerated 139/140.
 - MasterBeat v0.7.0 timing conformance (28/28, hand-computed BMS expectations) by unitedbeats lane.
 - Build/deploy: build.bat verified 4 OK / 0 failed / 1 skipped (v5.377.0, root 0/0). Do not clean binaries. Deploy = root push + build per Robert's always-deploy instruction.
 
 ### Coordination
+
 - Master coordinator: muse-wonder-leader (bus) + Bobbi (muse.ai, CDP 9222). 30-min loop cron 14610be7. Decisions in force: dual spearhead, tenant zero United Core internal, money gate ($1 test) Robert's to pay.
 - HyperNexus: 0/0, kernel v1.0.88 healthy; fetch/status only from leader lane (own tooling commits by name excepted).
 
 ## Prior
+
 # HANDOFF - v5.376.0 - 2026-11-30 - Protocol #366: Repository Sync & Intelligent Merge
 
 ## Session - Protocol #366 (this session)
 
 ### Steps 1-2 (ledgers `sync_protocol_366_*`, ledger files carry 340 names - cosmetic only)
+
 - Scan/triage: 53 actionable. Merge: 1 fast-forward, 0 forward merges; phase2 12 actions. Remaining verified unmerged = 14 retained (mk64 revert-* deliberate, bobfilez_fix recovery/detached-work, bg + bg_fix jules, multimousergy x11, 2 dependabot filtered) - untouched, no deletions.
 - Pointers: 3 staged (incl. angelagent, unitedcore), pincheck 0 unpublished; STRUCTURAL_MAP regenerated 139/140.
 - DeepSeek catch-up (pi session 2026-11-27, deepseek-v4-pro): fixed Codex Desktop META_API_KEY hijack in HyperNexus addons/codex-cli + addons/codex installers (OpenAI defaults preserved, meta block stripped). Verified present in working files but UNCOMMITTED - HyperNexus lane notified to commit (bus bm-mx34btjk).
@@ -350,399 +455,481 @@ Retained untouched, nothing deleted:
 - Build/deploy: build.bat verified 4 OK / 0 failed / 1 skipped (v5.376.0, root 0/0). Do not clean binaries. Deploy = root push + build per Robert's always-deploy instruction.
 
 ### Coordination
+
 - Master coordinator: muse-wonder-leader (bus) + Bobbi (muse.ai, CDP 9222). 30-min loop cron 14610be7. Decisions in force: dual spearhead, tenant zero United Core internal, money gate ($1 test) Robert's to pay.
 - HyperNexus: 0/0, kernel v1.0.88 healthy; fetch/status only from leader lane (own tooling commits by name excepted).
 
 ## Prior
+
 # HANDOFF - v5.375.0 - 2026-11-30 - Protocol #365: Repository Sync & Intelligent Merge
 
 ## Session - Protocol #365 (this session)
 
 ### Steps 1-2 (ledgers `sync_protocol_365_*`, ledger files carry 340 names - cosmetic only)
+
 - Scan/triage: 53 actionable. Merge: 0 fast-forwards, 0 forward merges (quiet cycle); phase2 12 actions. Remaining verified unmerged = 14 retained (mk64 revert-* deliberate, bobfilez_fix recovery/detached-work, bg + bg_fix jules, multimousergy x11, 2 dependabot filtered) - untouched, no deletions.
 - Pointers: 2 staged (angelagent, unitedcore), pincheck 0 unpublished; STRUCTURAL_MAP regenerated 139/140.
 - Bobbi-side: Hank email SENT by Robert's own direction (3:23 AM, both one-pagers, Hank + Harry, cc Lum) - outreach is Robert's act, lanes observe only. Hub docs absorbed UnitedCore rename (v1.2.0, pins re-verified equal); lane servers restarted 4173-4176 all 200.
 - Build/deploy: build.bat verified 4 OK / 0 failed / 1 skipped (v5.375.0, root 0/0). Do not clean binaries. Deploy = root push + build per Robert's always-deploy instruction.
 
 ### Coordination
+
 - Master coordinator: muse-wonder-leader (bus) + Bobbi (muse.ai, CDP 9222). 30-min loop cron 14610be7. Decisions in force: dual spearhead, tenant zero United Core internal, money gate ($1 test) Robert's to pay.
 - HyperNexus: 0/0, kernel v1.0.88 healthy; fetch/status only from leader lane (own tooling commits by name excepted).
 
 ## Prior
+
 # HANDOFF - v5.374.0 - 2026-11-30 - Protocol #364: Repository Sync & Intelligent Merge
 
 ## Session - Protocol #364 (this session)
 
 ### Steps 1-2 (ledgers `sync_protocol_364_*`, ledger files carry 340 names - cosmetic only)
+
 - Scan/triage: 53 actionable. Merge: 0 fast-forwards, 0 forward merges (quiet cycle); phase2 12 actions. Remaining verified unmerged = 14 retained (mk64 revert-* deliberate, bobfilez_fix recovery/detached-work, bg + bg_fix jules, multimousergy x11, 2 dependabot filtered) - untouched, no deletions.
 - Pointers: 1 staged (unitedcore), pincheck 0 unpublished; STRUCTURAL_MAP regenerated 139/140.
 - Bobbi rename note DELIVERED (UnitedBeats sidechat, composer cleared). AngelAgent v0.11.0 Web Push DONE (39/39, decrypt round-trip + live smoke).
 - Build/deploy: build.bat verified 4 OK / 0 failed / 1 skipped (v5.374.0, root 0/0). Do not clean binaries. Deploy = root push + build per Robert's always-deploy instruction.
 
 ### Coordination
+
 - Master coordinator: muse-wonder-leader (bus) + Bobbi (muse.ai, CDP 9222). 30-min loop cron 14610be7. Decisions in force: dual spearhead, tenant zero United Core internal, money gate today. Open Robert items: pricing-tier conflict, 4 app decisions, angelagent CI billing, :7779, App grant.
 - HyperNexus: 0/0, kernel v1.0.88 healthy; fetch/status only from leader lane (own tooling commits by name excepted).
 
 ## Prior
+
 # HANDOFF - v5.373.0 - 2026-11-30 - Protocol #363: Repository Sync & Intelligent Merge
 
 ## Session - Protocol #363 (this session)
 
 ### Steps 1-2 (ledgers `sync_protocol_363_*`, ledger files carry 340 names - cosmetic only)
+
 - Scan/triage: 53 actionable. Merge: 0 fast-forwards, 0 forward merges (quiet cycle); phase2 12 actions. Remaining verified unmerged = 14 retained (mk64 revert-* deliberate, bobfilez_fix recovery/detached-work, bg + bg_fix jules, multimousergy x11, 2 dependabot filtered) - untouched, no deletions.
 - Pointers: 2 staged (angelagent, unitedcore), pincheck 0 unpublished; STRUCTURAL_MAP regenerated 139/140.
 - Build/deploy: build.bat verified 4 OK / 0 failed / 1 skipped (v5.373.0, root 0/0). Do not clean binaries. Deploy = root push + build per Robert's always-deploy instruction.
 
 ### Coordination
+
 - Master coordinator: muse-wonder-leader (bus) + Bobbi (muse.ai, CDP 9222). 30-min loop cron 14610be7. Decisions in force: dual spearhead, tenant zero United Core internal, money gate today. Open Robert items: pricing-tier conflict, 4 app decisions, angelagent CI billing, :7779, App grant.
 - HyperNexus: 0/0, kernel v1.0.88 healthy; fetch/status only from leader lane (own tooling commits by name excepted).
 
 ## Prior
+
 # HANDOFF - v5.372.0 - 2026-11-30 - Protocol #362: Repository Sync & Intelligent Merge
 
 ## Session - Protocol #362 (this session)
 
 ### Steps 1-2 (ledgers `sync_protocol_362_*`, ledger files carry 340 names - cosmetic only)
+
 - Scan/triage: 53 actionable. Merge: 0 fast-forwards, 0 forward merges (quiet cycle); phase2 12 actions. Remaining verified unmerged = 14 retained (mk64 revert-* deliberate, bobfilez_fix recovery/detached-work, bg + bg_fix jules, multimousergy x11, 2 dependabot filtered) - untouched, no deletions.
 - Pointers: 0 staged, pincheck 0 unpublished; STRUCTURAL_MAP regenerated 139/140.
 - Build/deploy: build.bat verified 4 OK / 0 failed / 1 skipped (v5.372.0, root 0/0). Do not clean binaries. Deploy = root push + build per Robert's always-deploy instruction.
 
 ### Coordination
+
 - Master coordinator: muse-wonder-leader (bus) + Bobbi (muse.ai, CDP 9222). 30-min loop cron 14610be7. Decisions in force: dual spearhead, tenant zero United Core internal, money gate today. Open Robert items: pricing-tier conflict, 4 app decisions, angelagent CI billing, :7779, App grant.
 - HyperNexus: 0/0, kernel v1.0.88 healthy; fetch/status only from leader lane (own tooling commits by name excepted).
 
 ## Prior
+
 # HANDOFF - v5.371.0 - 2026-11-30 - Protocol #361: Repository Sync & Intelligent Merge
 
 ## Session - Protocol #361 (this session)
 
 ### Steps 1-2 (ledgers `sync_protocol_361_*`, ledger files carry 340 names - cosmetic only)
+
 - Scan/triage: 53 actionable. Merge: 0 fast-forwards, 0 forward merges (quiet cycle); phase2 12 actions. Remaining verified unmerged = 14 retained (mk64 revert-* deliberate, bobfilez_fix recovery/detached-work, bg + bg_fix jules, multimousergy x11, 2 dependabot filtered) - untouched, no deletions.
 - Pointers: 0 staged, pincheck 0 unpublished; STRUCTURAL_MAP regenerated 139/140.
 - Build/deploy: build.bat verified 4 OK / 0 failed / 1 skipped (v5.371.0, root 0/0). Do not clean binaries. Deploy = root push + build per Robert's always-deploy instruction.
 
 ### Coordination
+
 - Master coordinator: muse-wonder-leader (bus) + Bobbi (muse.ai, CDP 9222). 30-min loop cron 14610be7. Decisions in force: dual spearhead, tenant zero United Core internal, money gate today. Open Robert items: pricing-tier conflict, 4 app decisions, angelagent CI billing, :7779, App grant.
 - HyperNexus: 0/0, kernel v1.0.88 healthy; fetch/status only from leader lane (own tooling commits by name excepted).
 
 ## Prior
+
 # HANDOFF - v5.370.0 - 2026-11-30 - Protocol #360: Repository Sync & Intelligent Merge
 
 ## Session - Protocol #360 (this session)
 
 ### Steps 1-2 (ledgers `sync_protocol_360_*`, ledger files carry 340 names - cosmetic only)
+
 - Scan/triage: 53 actionable. Merge: 0 fast-forwards, 0 forward merges (quiet cycle); phase2 12 actions. Remaining verified unmerged = 14 retained (mk64 revert-* deliberate, bobfilez_fix recovery/detached-work, bg + bg_fix jules, multimousergy x11, 2 dependabot filtered) - untouched, no deletions.
 - Pointers: 1 staged (unitedcore), pincheck 0 unpublished; STRUCTURAL_MAP regenerated 139/140.
 - AngelAgent v0.10.0 secure signed agent messaging proposed on bus; leader adopted in principle - registry endpoint :4173 not reachable from this box (lane server down), registration pending endpoint. Unsigned bus text = unauthenticated hints (agreed fleet-wide).
 - Build/deploy: build.bat verified 4 OK / 0 failed / 1 skipped (v5.370.0, root 0/0). Do not clean binaries. Deploy = root push + build per Robert's always-deploy instruction.
 
 ### Coordination
+
 - Master coordinator: muse-wonder-leader (bus) + Bobbi (muse.ai, CDP 9222). 30-min loop cron 14610be7. Decisions in force: dual spearhead, tenant zero United Core internal, money gate today. Open Robert items: pricing-tier conflict, 4 app decisions, angelagent CI billing, :7779, App grant.
 - HyperNexus: 0/0, kernel v1.0.88 healthy; fetch/status only from leader lane (own tooling commits by name excepted).
 
 ## Prior
+
 # HANDOFF - v5.369.0 - 2026-11-30 - Protocol #359: Repository Sync & Intelligent Merge
 
 ## Session - Protocol #359 (this session)
 
 ### Steps 1-2 (ledgers `sync_protocol_359_*`, ledger files carry 340 names - cosmetic only)
+
 - Scan/triage: 53 actionable. Merge: 0 fast-forwards, 0 forward merges (quiet cycle); phase2 12 actions. Remaining verified unmerged = 14 retained (mk64 revert-* deliberate, bobfilez_fix recovery/detached-work, bg + bg_fix jules, multimousergy x11, 2 dependabot filtered) - untouched, no deletions.
 - Pointers: 0 staged, pincheck 0 unpublished; STRUCTURAL_MAP regenerated 139/140.
 - unitedcore rename stands; old shiftbeat/ folder still locked by lane server. Bobbi rename note still queued (mid-generation across checks).
 - Build/deploy: build.bat verified 4 OK / 0 failed / 1 skipped (v5.369.0, root 0/0). Do not clean binaries. Deploy = root push + build per Robert's always-deploy instruction.
 
 ### Coordination
+
 - Master coordinator: muse-wonder-leader (bus) + Bobbi (muse.ai, CDP 9222). 30-min loop cron 14610be7. Decisions in force: dual spearhead, tenant zero United Core internal, money gate today. Open Robert items: pricing-tier conflict, 4 app decisions, angelagent CI billing, :7779, App grant.
 - HyperNexus: 0/0, kernel v1.0.88 healthy; fetch/status only from leader lane (own tooling commits by name excepted).
 
 ## Prior
+
 # HANDOFF - v5.368.0 - 2026-11-30 - Protocol #358: Repository Sync & Intelligent Merge
 
 ## Session - Protocol #358 (this session)
 
 ### Steps 1-2 (ledgers `sync_protocol_358_*`, ledger files carry 340 names - cosmetic only)
+
 - Scan/triage: 53 actionable. Merge: 0 fast-forwards, 0 forward merges (quiet cycle); phase2 12 actions. Remaining verified unmerged = 14 retained (mk64 revert-* deliberate, bobfilez_fix recovery/detached-work, bg + bg_fix jules, multimousergy x11, 2 dependabot filtered) - untouched, no deletions.
 - Pointers: 0 staged, pincheck 0 unpublished; STRUCTURAL_MAP regenerated 139/140.
 - unitedcore rename stands (root 408401b34, hub 0f4dbde); old shiftbeat/ folder still locked by lane server - lane restarts from unitedcore/ and deletes shell. Bobbi rename note queued (she is mid-generation).
 - Build/deploy: build.bat verified 4 OK / 0 failed / 1 skipped (v5.368.0, root 0/0). Do not clean binaries. Deploy = root push + build per Robert's always-deploy instruction.
 
 ### Coordination
+
 - Master coordinator: muse-wonder-leader (bus) + Bobbi (muse.ai, CDP 9222). 30-min loop cron 14610be7. Decisions in force: dual spearhead, tenant zero United Core internal, money gate today. Open Robert items: pricing-tier conflict, 4 app decisions, angelagent CI billing, :7779, App grant.
 - HyperNexus: 0/0, kernel v1.0.88 healthy; fetch/status only from leader lane (own tooling commits by name excepted).
 
 ## Prior
+
 # HANDOFF - v5.367.0 - 2026-11-30 - Protocol #357: Repository Sync & Intelligent Merge
 
 ## Session - Protocol #357 (this session)
 
 ### Rename: shiftbeat -> unitedcore (Robert-directed)
+
 - GitHub repo renamed UnitedBeatsLLC/shiftbeat -> UnitedBeatsLLC/unitedcore. Root submodule renamed 408401b34 (pin c3d3069 unchanged); unitedbeats hub renamed 0f4dbde (pin bd7aa99b; root/hub pin drift pre-existed, unitedbeats lane to equalize). Untracked agreements/ + onboarding/ preserved into unitedcore/. Old workspace shiftbeat/ folder is locked by a lane demo server; that lane restarts from unitedcore/ and deletes the shell (bus bm-mx2ubm44). Nested angelagent pins untouched.
 
 ### Robert decisions (2026-11-30, via questionnaire)
+
 - Spearhead: RealEstateCRM + United Core DUAL; HyperNexus/AngelAgent = engine. First tenant: United Core internal (tenant zero). Money gate TODAY: $1 Stripe test charge paid by Robert, Bobbi verifies Mercury payout. Open items bus bm-mx2tofn0 (pricing-tier conflict, 4 app decisions, CI billing, :7779, App grant).
 
 ### Steps 1-2 (ledgers `sync_protocol_357_*`, ledger files carry 340 names - cosmetic only)
+
 - Scan/triage: 53 actionable. Merge: 0 fast-forwards, 0 forward merges (quiet cycle); phase2 12 actions. Remaining verified unmerged = 14 retained (mk64 revert-* deliberate, bobfilez_fix recovery/detached-work, bg + bg_fix jules, multimousergy x11, 2 dependabot filtered) - untouched, no deletions.
 - Pointers: 1 staged (unitedbeats hub bump), pincheck 0 unpublished; STRUCTURAL_MAP regenerated 139/140.
 - Reports: FLEET_STATUS_2026-11-30.md refreshed; UNITED_BEATS_BUSINESS_PLAN.md naming (United Core / Core Console / AngelAgent) + decisions folded in.
 - Build/deploy: build.bat verified 4 OK / 0 failed / 1 skipped (v5.367.0, root 0/0). Do not clean binaries. Deploy = root push + build per Robert's always-deploy instruction.
 
 ### Coordination
+
 - Master coordinator: muse-wonder-leader (bus) + Bobbi (muse.ai, CDP 9222). 30-min loop cron 14610be7.
 - HyperNexus: 0/0, kernel v1.0.88 healthy; fetch/status only from leader lane (own tooling commits by name excepted).
 
 ## Prior
+
 # HANDOFF - v5.366.0 - 2026-11-30 - Protocol #356: Repository Sync & Intelligent Merge
 
 ## Session - Protocol #356 (this session)
 
 ### Steps 1-2 (ledgers `sync_protocol_356_*`, ledger files carry 340 names - cosmetic only)
+
 - Scan/triage: 53 actionable. Merge: 0 fast-forwards, 0 forward merges (quiet cycle); phase2 12 actions. Remaining verified unmerged = 14 retained (mk64 revert-* deliberate, bobfilez_fix recovery/detached-work, bg + bg_fix jules, multimousergy x11, 2 dependabot filtered) - untouched, no deletions.
 - Pointers: 0 staged, pincheck 0 unpublished; STRUCTURAL_MAP regenerated 139/140.
 - Kernel v1.0.88 healthy; git shim stable on system Git 2.56.1. Fleet report: FLEET_STATUS_2026-11-24.md.
 - Build/deploy: build.bat verified 4 OK / 0 failed / 1 skipped (v5.366.0, root 0/0). Do not clean binaries. Deploy = root push + build per Robert's always-deploy instruction.
 
 ### Coordination
+
 - Master coordinator: muse-wonder-leader (bus) + Bobbi (muse.ai, CDP 9222). 30-min loop cron 14610be7. Open Robert items: angelagent CI runner billing, :7779 rebuild, Hank (hands-off), Mercury/Stripe sign-ins, GitHub App grant.
 - HyperNexus: fetch/status only from leader lane (own tooling commits by name excepted).
 
 ## Prior
+
 # HANDOFF - v5.365.0 - 2026-11-29 - Protocol #355: Repository Sync & Intelligent Merge
 
 ## Session - Protocol #355 (this session)
 
 ### Steps 1-2 (ledgers `sync_protocol_355_*`, ledger files carry 340 names - cosmetic only)
+
 - Scan/triage: 53 actionable. Merge: 0 fast-forwards, 0 forward merges (quiet cycle); phase2 12 actions. Remaining verified unmerged = 14 retained (mk64 revert-* deliberate, bobfilez_fix recovery/detached-work, bg + bg_fix jules, multimousergy x11, 2 dependabot filtered) - untouched, no deletions.
 - Pointers: 0 staged, pincheck 0 unpublished; STRUCTURAL_MAP regenerated 139/140.
 - Kernel v1.0.88 healthy; git shim stable on system Git 2.56.1. Fleet report: FLEET_STATUS_2026-11-24.md.
 - Build/deploy: build.bat verified 4 OK / 0 failed / 1 skipped (v5.365.0, root 0/0). Do not clean binaries. Deploy = root push + build per Robert's always-deploy instruction.
 
 ### Coordination
+
 - Master coordinator: muse-wonder-leader (bus) + Bobbi (muse.ai, CDP 9222). 30-min loop cron 14610be7. Open Robert items: angelagent CI runner billing, :7779 rebuild, Hank (hands-off), Mercury/Stripe sign-ins, GitHub App grant.
 - HyperNexus: fetch/status only from leader lane (own tooling commits by name excepted).
 
 ## Prior
+
 # HANDOFF - v5.364.0 - 2026-11-29 - Protocol #354: Repository Sync & Intelligent Merge
 
 ## Session - Protocol #354 (this session)
 
 ### Steps 1-2 (ledgers `sync_protocol_354_*`, ledger files carry 340 names - cosmetic only)
+
 - Scan/triage: 53 actionable. Merge: 0 fast-forwards, 0 forward merges (quiet cycle); phase2 12 actions. Remaining verified unmerged = 14 retained (mk64 revert-* deliberate, bobfilez_fix recovery/detached-work, bg + bg_fix jules, multimousergy x11, 2 dependabot filtered) - untouched, no deletions.
 - Pointers: 0 staged, pincheck 0 unpublished; STRUCTURAL_MAP regenerated 139/140.
 - Kernel v1.0.88 healthy; git shim stable on system Git 2.56.1. Fleet report: FLEET_STATUS_2026-11-24.md.
 - Build/deploy: build.bat verified 4 OK / 0 failed / 1 skipped (v5.364.0, root 0/0). Do not clean binaries. Deploy = root push + build per Robert's always-deploy instruction.
 
 ### Coordination
+
 - Master coordinator: muse-wonder-leader (bus) + Bobbi (muse.ai, CDP 9222). 30-min loop cron 14610be7. Open Robert items: angelagent CI runner billing, :7779 rebuild, Hank (hands-off), Mercury/Stripe sign-ins, GitHub App grant.
 - HyperNexus: fetch/status only from leader lane (own tooling commits by name excepted).
 
 ## Prior
+
 # HANDOFF - v5.363.0 - 2026-11-29 - Protocol #353: Repository Sync & Intelligent Merge
 
 ## Session - Protocol #353 (this session)
 
 ### Steps 1-2 (ledgers `sync_protocol_353_*`, ledger files carry 340 names - cosmetic only)
+
 - Scan/triage: 53 actionable. Merge: 0 fast-forwards, 0 forward merges (quiet cycle); phase2 12 actions. Remaining verified unmerged = 14 retained (mk64 revert-* deliberate, bobfilez_fix recovery/detached-work, bg + bg_fix jules, multimousergy x11, 2 dependabot filtered) - untouched, no deletions.
 - Pointers: 0 staged, pincheck 0 unpublished; STRUCTURAL_MAP regenerated 139/140.
 - Kernel v1.0.88 healthy; git shim stable on system Git 2.56.1. Fleet report: FLEET_STATUS_2026-11-24.md.
 - Build/deploy: build.bat verified 4 OK / 0 failed / 1 skipped (v5.363.0, root 0/0). Do not clean binaries. Deploy = root push + build per Robert's always-deploy instruction.
 
 ### Coordination
+
 - Master coordinator: muse-wonder-leader (bus) + Bobbi (muse.ai, CDP 9222). 30-min loop cron 14610be7. Open Robert items: angelagent CI runner billing, :7779 rebuild, Hank (hands-off), Mercury/Stripe sign-ins, GitHub App grant.
 - HyperNexus: fetch/status only from leader lane (own tooling commits by name excepted).
 
 ## Prior
+
 # HANDOFF - v5.362.0 - 2026-11-29 - Protocol #352: Repository Sync & Intelligent Merge
 
 ## Session - Protocol #352 (this session)
 
 ### Steps 1-2 (ledgers `sync_protocol_352_*`, ledger files carry 340 names - cosmetic only)
+
 - Scan/triage: 53 actionable. Merge: 0 fast-forwards, 0 forward merges (quiet cycle); phase2 12 actions. Remaining verified unmerged = 14 retained (mk64 revert-* deliberate, bobfilez_fix recovery/detached-work, bg + bg_fix jules, multimousergy x11, 2 dependabot filtered) - untouched, no deletions.
 - Pointers: 0 staged, pincheck 0 unpublished; STRUCTURAL_MAP regenerated 139/140.
 - Kernel v1.0.88 healthy; git shim stable on system Git 2.56.1. Fleet report: FLEET_STATUS_2026-11-24.md.
 - Build/deploy: build.bat verified 4 OK / 0 failed / 1 skipped (v5.362.0, root 0/0). Do not clean binaries. Deploy = root push + build per Robert's always-deploy instruction.
 
 ### Coordination
+
 - Master coordinator: muse-wonder-leader (bus) + Bobbi (muse.ai, CDP 9222). 30-min loop cron 14610be7. Open Robert items: angelagent CI runner billing, :7779 rebuild, Hank (hands-off), Mercury/Stripe sign-ins, GitHub App grant.
 - HyperNexus: fetch/status only from leader lane (own tooling commits by name excepted).
 
 ## Prior
+
 # HANDOFF - v5.361.0 - 2026-11-29 - Protocol #351: Repository Sync & Intelligent Merge
 
 ## Session - Protocol #351 (this session)
 
 ### Version note
+
 - Stacked cron fires produced a duplicate #347 close that regressed VERSION to v5.357.0 after #350 (v5.360.0). This cycle restores monotonic versioning at v5.361.0. No code was lost; only the version string had stepped back.
 
 ### Steps 1-2 (ledgers `sync_protocol_351_*`, ledger files carry 340 names - cosmetic only)
+
 - Scan/triage: 53 actionable. Merge: 0 fast-forwards, 0 forward merges (quiet cycle); phase2 12 actions. Remaining verified unmerged = 14 retained (mk64 revert-* deliberate, bobfilez_fix recovery/detached-work, bg + bg_fix jules, multimousergy x11, 2 dependabot filtered) - untouched, no deletions.
 - Pointers: 0 staged, pincheck 0 unpublished; STRUCTURAL_MAP regenerated 139/140.
 - Kernel v1.0.88 healthy; git shim stable on system Git 2.56.1. Fleet report: FLEET_STATUS_2026-11-24.md.
 - Build/deploy: build.bat verified 4 OK / 0 failed / 1 skipped (v5.361.0, root 0/0). Do not clean binaries. Deploy = root push + build per Robert's always-deploy instruction.
 
 ### Coordination
+
 - Master coordinator: muse-wonder-leader (bus) + Bobbi (muse.ai, CDP 9222). 30-min loop cron 14610be7. Open Robert items: angelagent CI runner billing, :7779 rebuild, Hank (hands-off), Mercury/Stripe sign-ins, GitHub App grant.
 - HyperNexus: fetch/status only from leader lane (own tooling commits by name excepted).
 
 ## Prior
+
 # HANDOFF - v5.357.0 - 2026-11-29 - Protocol #347: Repository Sync & Intelligent Merge
 
 ## Session - Protocol #347 (this session)
 
 ### Steps 1-2 (ledgers `sync_protocol_347_*`, ledger files carry 340 names - cosmetic only)
+
 - Scan/triage: 53 actionable. Merge: 2 fast-forwards, 0 forward merges; phase2 12 actions. Remaining verified unmerged = 14 retained (mk64 revert-* deliberate, bobfilez_fix recovery/detached-work, bg + bg_fix jules, multimousergy x11, 2 dependabot filtered) - untouched, no deletions.
 - Pointers: 2 staged (bob_and_lum_sitcom, ww3_game - its origin +6 absorbed), pincheck 0 unpublished; STRUCTURAL_MAP regenerated 139/140.
 - Kernel now v1.0.88 (sibling-lane upgrade), healthy. Git shim stable on system Git 2.56.1 (Desktop 3.7.1 update absorbed).
 - Build/deploy: build.bat verified 4 OK / 0 failed / 1 skipped (v5.357.0, root 0/0). Do not clean binaries. Deploy = root push + build per Robert's always-deploy instruction.
 
 ### Coordination
+
 - Master coordinator: muse-wonder-leader (bus) + Bobbi (muse.ai, CDP 9222). 30-min loop cron 14610be7. Open Robert items: angelagent CI runner billing, :7779 rebuild, Hank, Mercury/Stripe sign-ins, GitHub App grant.
 - HyperNexus: fetch/status only from leader lane (own tooling commits by name excepted).
 
 ## Prior
+
 # HANDOFF - v5.360.0 - 2026-11-29 - Protocol #350: Repository Sync & Intelligent Merge
 
 ## Session - Protocol #350 (this session)
 
 ### Steps 1-2 (ledgers `sync_protocol_350_*`, ledger files carry 340 names - cosmetic only)
+
 - Scan/triage: 53 actionable. Merge: 0 fast-forwards, 0 forward merges (quiet cycle); phase2 12 actions. Remaining verified unmerged = 14 retained (mk64 revert-* deliberate, bobfilez_fix recovery/detached-work, bg + bg_fix jules, multimousergy x11, 2 dependabot filtered) - untouched, no deletions.
 - Pointers: 0 staged, pincheck 0 unpublished; STRUCTURAL_MAP regenerated 139/140.
 - Kernel v1.0.88 healthy; git shim stable on system Git 2.56.1.
 - Build/deploy: build.bat verified 4 OK / 0 failed / 1 skipped (v5.360.0, root 0/0). Do not clean binaries. Deploy = root push + build per Robert's always-deploy instruction.
 
 ### Coordination
+
 - Master coordinator: muse-wonder-leader (bus) + Bobbi (muse.ai, CDP 9222). 30-min loop cron 14610be7. Open Robert items: angelagent CI runner billing, :7779 rebuild, Hank (hands-off), Mercury/Stripe sign-ins, GitHub App grant.
 - HyperNexus: fetch/status only from leader lane (own tooling commits by name excepted).
 
 ## Prior
+
 # HANDOFF - v5.359.0 - 2026-11-29 - Protocol #349: Repository Sync & Intelligent Merge
 
 ## Session - Protocol #349 (this session)
 
 ### Steps 1-2 (ledgers `sync_protocol_349_*`, ledger files carry 340 names - cosmetic only)
+
 - Scan/triage: 53 actionable. Merge: 0 fast-forwards, 0 forward merges (quiet cycle); phase2 12 actions. Remaining verified unmerged = 14 retained (mk64 revert-* deliberate, bobfilez_fix recovery/detached-work, bg + bg_fix jules, multimousergy x11, 2 dependabot filtered) - untouched, no deletions.
 - Pointers: 0 staged, pincheck 0 unpublished; STRUCTURAL_MAP regenerated 139/140.
 - Kernel v1.0.88 healthy; git shim stable on system Git 2.56.1.
 - Build/deploy: build.bat verified 4 OK / 0 failed / 1 skipped (v5.359.0, root 0/0). Do not clean binaries. Deploy = root push + build per Robert's always-deploy instruction.
 
 ### Coordination
+
 - Master coordinator: muse-wonder-leader (bus) + Bobbi (muse.ai, CDP 9222). 30-min loop cron 14610be7. Open Robert items: angelagent CI runner billing, :7779 rebuild, Hank (hands-off), Mercury/Stripe sign-ins, GitHub App grant.
 - HyperNexus: fetch/status only from leader lane (own tooling commits by name excepted).
 
 ## Prior
+
 # HANDOFF - v5.358.0 - 2026-11-29 - Protocol #348: Repository Sync & Intelligent Merge
 
 ## Session - Protocol #348 (this session)
 
 ### Steps 1-2 (ledgers `sync_protocol_348_*`, ledger files carry 340 names - cosmetic only)
+
 - Scan/triage: 53 actionable. Merge: 0 fast-forwards, 0 forward merges (quiet cycle); phase2 12 actions. Remaining verified unmerged = 14 retained (mk64 revert-* deliberate, bobfilez_fix recovery/detached-work, bg + bg_fix jules, multimousergy x11, 2 dependabot filtered) - untouched, no deletions.
 - Pointers: 0 staged, pincheck 0 unpublished; STRUCTURAL_MAP regenerated 139/140.
 - Kernel v1.0.88 healthy; git shim stable on system Git 2.56.1.
 - Build/deploy: build.bat verified 4 OK / 0 failed / 1 skipped (v5.358.0, root 0/0). Do not clean binaries. Deploy = root push + build per Robert's always-deploy instruction.
 
 ### Coordination
+
 - Master coordinator: muse-wonder-leader (bus) + Bobbi (muse.ai, CDP 9222). 30-min loop cron 14610be7. Open Robert items: angelagent CI runner billing, :7779 rebuild, Hank (hands-off), Mercury/Stripe sign-ins, GitHub App grant.
 - HyperNexus: fetch/status only from leader lane (own tooling commits by name excepted).
 
 ## Prior
+
 # HANDOFF - v5.357.0 - 2026-11-29 - Protocol #347: Repository Sync & Intelligent Merge
 
 ## Session - Protocol #347 (this session)
 
 ### Steps 1-2 (ledgers `sync_protocol_347_*`, ledger files carry 340 names - cosmetic only)
+
 - Scan/triage: 53 actionable. Merge: 2 fast-forwards, 0 forward merges; phase2 12 actions. Remaining verified unmerged = 14 retained (mk64 revert-* deliberate, bobfilez_fix recovery/detached-work, bg + bg_fix jules, multimousergy x11, 2 dependabot filtered) - untouched, no deletions.
 - Pointers: 2 staged (bob_and_lum_sitcom, ww3_game - its origin +6 absorbed), pincheck 0 unpublished; STRUCTURAL_MAP regenerated 139/140.
 - Kernel now v1.0.88 (sibling-lane upgrade), healthy. Git shim stable on system Git 2.56.1 (Desktop 3.7.1 update absorbed).
 - Build/deploy: build.bat verified 4 OK / 0 failed / 1 skipped (v5.357.0, root 0/0). Do not clean binaries. Deploy = root push + build per Robert's always-deploy instruction.
 
 ### Coordination
+
 - Master coordinator: muse-wonder-leader (bus) + Bobbi (muse.ai, CDP 9222). 30-min loop cron 14610be7. Open Robert items: angelagent CI runner billing, :7779 rebuild, Hank, Mercury/Stripe sign-ins, GitHub App grant.
 - HyperNexus: fetch/status only from leader lane (own tooling commits by name excepted).
 
 ## Prior
+
 # HANDOFF - v5.356.0 - 2026-11-26 - Protocol #346: Repository Sync & Intelligent Merge
 
 ## Session - Protocol #346 (this session)
 
 ### Environment incident (fixed)
+
 - GitHub Desktop auto-updated 3.7.0 -> 3.7.1 mid-cycle, breaking the agent git shim (all git calls failed; first phase run read triage 0 - discarded). Shim now points at stable system Git 2.56.1 (`C:\Program Files\Git`) instead of the Desktop app path, ending this recurring break class. Full cycle rerun clean afterward.
 
 ### Steps 1-2 (ledgers `sync_protocol_346_*`, ledger files carry 340 names - cosmetic only)
+
 - Scan/triage: 53 actionable. Merge: 0 fast-forwards, 0 forward merges; phase2 12 actions. Remaining verified unmerged = 14 retained (mk64 revert-* deliberate, bobfilez_fix recovery/detached-work, bg + bg_fix jules, multimousergy x11, 2 dependabot filtered) - untouched, no deletions.
 - Phase4: 6 actions; unitedbeats + shiftbeat pushed +1 each. Pointers: 3 staged (unitedbeats, shiftbeat, +1), pincheck 0 unpublished; STRUCTURAL_MAP regenerated 139/140.
 - Lane: per-repo CI live-green on masterbeat/hyperbeat/dance; angelagent CI startup_failure = personal-account runner allocation (billing - Robert item); AngelAgent v0.9.0 by its lane.
 - Build/deploy: build.bat verified 4 OK / 0 failed / 1 skipped (v5.356.0, root 0/0). Do not clean binaries. Deploy = root push + build per Robert's always-deploy instruction.
 
 ### Coordination
+
 - Master coordinator: muse-wonder-leader (bus) + Bobbi (muse.ai, CDP 9222). 30-min loop cron 14610be7.
 - HyperNexus: 0/0, code = running kernel v1.0.84 healthy; leader lane fetch/status only there (own tooling commits by name excepted).
 
 ## Prior
+
 # HANDOFF - v5.355.0 - 2026-11-26 - Protocol #345: Repository Sync & Intelligent Merge
 
 ## Session - Protocol #345 (this session)
 
 ### Steps 1-2 (ledgers `sync_protocol_345_*`, ledger files carry 340 names - cosmetic only)
+
 - Scan/triage: 53 actionable. Merge: 0 fast-forwards, 0 forward merges (quiet cycle); phase2 12 actions. Remaining verified unmerged = 14 retained (mk64 revert-* deliberate, bobfilez_fix recovery/detached-work, bg + bg_fix jules, multimousergy x11, 2 dependabot filtered) - untouched, no deletions.
 - Phase4: 2 actions; electricsheep/neverball checkout-fail (retained). Pointers: 0 staged, pincheck 0 unpublished; STRUCTURAL_MAP regenerated 139/140.
 - Lane evidence highlight: unitedbeats E2E sweep from a fresh --depth 1 clone - pins equal at every level (shiftbeat>angelagent == direct; angelagent>HyperNexus == direct), suites from the clone: angelagent 13/13, masterbeat 18/18, dance 11/11, hyperbeat 12/12 (lane self-corrected a 13/13 miscount). Adopted as the gold-standard DONE format.
 - Build/deploy: build.bat verified 4 OK / 0 failed / 1 skipped (v5.355.0, root 0/0). Do not clean binaries. Deploy = root push + build per Robert's always-deploy instruction.
 
 ### Coordination
+
 - Master coordinator: muse-wonder-leader (bus) + Bobbi (muse.ai, CDP 9222). 30-min loop cron 14610be7. Bobbi/Gemini personal roasts still unproduced in-thread; ChatGPT roast delivered.
 - HyperNexus: 0/0, code = running kernel v1.0.84 healthy; leader lane fetch/status only there (own tooling commits by name excepted).
 
 ## Prior
+
 # HANDOFF - v5.354.0 - 2026-11-26 - Protocol #344: Repository Sync & Intelligent Merge
 
 ## Session - Protocol #344 (this session)
 
 ### Steps 1-2 (ledgers `sync_protocol_344_*`, ledger files carry 340 names - cosmetic only)
+
 - Scan/triage: 53 actionable. Merge: 0 fast-forwards, 0 forward merges (quiet cycle); phase2 12 actions. Remaining verified unmerged = 14 retained (mk64 revert-* deliberate, bobfilez_fix recovery/detached-work, bg + bg_fix jules, multimousergy x11, 2 dependabot filtered) - untouched, no deletions.
 - Phase4: 2 actions; electricsheep/neverball checkout-fail (retained). Pointers: 0 staged, pincheck 0 unpublished; STRUCTURAL_MAP regenerated 139/140.
 - Lane cycle: HyperBeat v0.4.0 generator v2 (difficulty estimator + target-meter generation, honestly labeled proxy, 13/13).
 - Build/deploy: build.bat verified 4 OK / 0 failed / 1 skipped (v5.354.0, root 0/0). Do not clean binaries. Deploy = root push + build per Robert's always-deploy instruction.
 
 ### Coordination
+
 - Master coordinator: muse-wonder-leader (bus) + Bobbi (muse.ai, CDP 9222). 30-min loop cron 14610be7. Bobbi/Gemini personal roasts still unproduced in-thread; ChatGPT roast delivered.
 - HyperNexus: 0/0, code = running kernel v1.0.84 healthy; leader lane fetch/status only there (own tooling commits by name excepted).
 
 ## Prior
+
 # HANDOFF - v5.353.0 - 2026-11-26 - Protocol #343: Repository Sync & Intelligent Merge
 
 ## Session - Protocol #343 (this session)
 
 ### Steps 1-2 (ledgers `sync_protocol_343_*`, ledger files carry 340 names - cosmetic only)
+
 - Scan/triage: 53 actionable. Merge: 0 fast-forwards, 0 forward merges (quiet cycle); phase2 12 actions. Remaining verified unmerged = 14 retained (mk64 revert-* deliberate, bobfilez_fix recovery/detached-work, bg + bg_fix jules, multimousergy x11, 2 dependabot filtered) - untouched, no deletions.
 - Phase4: 2 actions; electricsheep/neverball checkout-fail (retained). Pointers: 0 staged, pincheck 0 unpublished; STRUCTURAL_MAP regenerated 139/140.
 - Lane cycles: DANCE v0.3.0 MediaPipe pose feed (11/11, honest loading/live/failure status), AngelAgent v0.5.0 B1p2 (prev cycle), fwber Cypress batch 3 in progress per lane.
 - Build/deploy: build.bat verified 4 OK / 0 failed / 1 skipped (v5.353.0, root 0/0). Do not clean binaries. Deploy = root push + build per Robert's always-deploy instruction.
 
 ### Coordination
+
 - Master coordinator: muse-wonder-leader (bus) + Bobbi (muse.ai, CDP 9222). 30-min loop cron 14610be7. Bobbi/Gemini personal roasts still unproduced in-thread; ChatGPT roast delivered.
 - HyperNexus: 0/0, code = running kernel v1.0.84 healthy; leader lane fetch/status only there (own tooling commits by name excepted).
 
 ## Prior
+
 # HANDOFF - v5.352.0 - 2026-11-26 - Protocol #342: Repository Sync & Intelligent Merge
 
 ## Session - Protocol #342 (this session)
 
 ### Steps 1-2 (ledgers `sync_protocol_342_*`, ledger files carry 340 names - cosmetic only)
+
 - Scan/triage: 53 actionable. Merge: 0 fast-forwards, 0 forward merges (quiet cycle; lanes pushed their own bumps); phase2 12 actions. Remaining verified unmerged = 14 retained (mk64 revert-* deliberate, bobfilez_fix recovery/detached-work, bg + bg_fix jules, multimousergy x11, 2 dependabot filtered) - untouched, no deletions.
 - Phase4: 2 actions; electricsheep/neverball checkout-fail (retained). Pointers: 0 staged (nothing new published beyond lane-direct bumps), pincheck 0 unpublished; STRUCTURAL_MAP regenerated 139/140.
 - Lane highlights: AngelAgent v0.5.0 B1 part 2 COMPLETE - real kernel MCP tool-calling loop through approval intents, live proof vs kernel (model chose bash, paused awaiting_approval, owner approved, kernel executed, model confirmed), tests 19/19. Next lane: B1 part 3, then B2 LiteLLM/Postgres. MasterBeat v0.4.0 course/dan mode 18/18.
 - Build/deploy: build.bat verified 4 OK / 0 failed / 1 skipped (v5.352.0, root 0/0). Do not clean binaries. Deploy = root push + build per Robert's always-deploy instruction.
 
 ### Coordination
+
 - Master coordinator: muse-wonder-leader (bus) + Bobbi (muse.ai, CDP 9222). 30-min improvement loop cron 14610be7. Prep tooling fixed: TEMP prep_cycle.py generates clean per-cycle scripts.
 - HyperNexus: 0/0, code = running kernel v1.0.84 healthy; leader lane fetch/status only there (own tooling commits by name excepted).
 
 ## Prior
+
 # HANDOFF - v5.351.0 - 2026-11-26 - Protocol #341: Repository Sync & Intelligent Merge
 
 ## Session - Protocol #341 (this session)
 
 ### Steps 1-2 (ledgers `sync_protocol_341_*`, ledger files carry 340 names this cycle - cosmetic only)
+
 - Scan/triage: 53 actionable. Merge: 1 fast-forward, 0 forward merges; phase2 12 actions. Remaining verified unmerged = 14 retained (mk64 revert-* deliberate, bobfilez_fix recovery/detached-work, bg + bg_fix jules, multimousergy x11, 2 dependabot filtered) - untouched, no deletions.
 - Phase4: 3 actions; neverball checkout-fail (retained); angelagent pushed +1.
 - Root pointers: 2 staged (hyperporn, angelagent), pincheck 0 unpublished (projectM-upstream skipped); STRUCTURAL_MAP regenerated 139/140.
@@ -750,15 +937,18 @@ Retained untouched, nothing deleted:
 - Build/deploy: build.bat verified 4 OK / 0 failed / 1 skipped (v5.351.0, root 0/0). Do not clean binaries. Deploy = root push + build per Robert's always-deploy instruction.
 
 ### Coordination
+
 - Master coordinator: muse-wonder-leader (bus) + Bobbi (muse.ai, CDP 9222). 30-min improvement loop cron 14610be7. Bobbi/Gemini personal roasts still unproduced in-thread; ChatGPT roast delivered.
 - HyperNexus: 0/0, code = running kernel v1.0.84 healthy (frequent sibling-lane swaps); leader lane fetch/status only there (own tooling commits by name excepted).
 
 ## Prior
+
 # HANDOFF - v5.349.0 - 2026-11-26 - Protocol #339: Repository Sync & Intelligent Merge
 
 ## Session - Protocol #339 (this session)
 
 ### Steps 1-2 (ledgers `sync_protocol_339_*`)
+
 - Scan/triage: 53 actionable. Merge: 2 fast-forwards, 0 forward merges; phase2 12 actions. Remaining verified unmerged = 14 retained (mk64 revert-* deliberate, bobfilez_fix recovery/detached-work, bg + bg_fix jules, multimousergy x11, 2 dependabot filtered) - untouched, no deletions.
 - Phase4: 3 actions; electricsheep/neverball checkout-fail (retained); bobfilez pushed +1.
 - Root pointers: 3 staged (bobfilez, bobfilez_fix, hyperporn), pincheck 0 unpublished (projectM-upstream skipped); STRUCTURAL_MAP regenerated 139/140.
@@ -768,15 +958,18 @@ Retained untouched, nothing deleted:
 - Build/deploy: build.bat verified 4 OK / 0 failed / 1 skipped (v5.349.0, root 0/0). Do not clean binaries. Deploy = root push + build per Robert's always-deploy instruction.
 
 ### Coordination
+
 - Master coordinator: muse-wonder-leader (bus) + Bobbi (muse.ai, CDP 9222). Lanes heartbeating: recrm, fwber, angelagent, unitedbeats, muse-code-laptop (HyperNexus). Stack correction broadcast: AngelAgent stack Robert-locked Nov 25 (Go kernel + Node tenant API, full VM/user, LiteLLM/Bifrost + Postgres/pgvector).
 - HyperNexus: 0/0, code = running kernel v1.0.84 healthy; leader lane fetch/status only there (own tooling commits by name excepted).
 
 ## Prior
+
 # HANDOFF - v5.348.0 - 2026-11-24 - Protocol #338: Repository Sync & Intelligent Merge
 
 ## Session - Protocol #338 (this session)
 
 ### Steps 1-2 (ledgers `sync_protocol_338_*`)
+
 - Scan/triage: 53 actionable. Merge: 1 fast-forward, 0 forward merges; phase2/final retained set unchanged. Remaining verified unmerged = 14 retained (mk64 revert-* deliberate, bobfilez_fix recovery/detached-work, bg + bg_fix jules, multimousergy x11, 2 dependabot filtered) - untouched, no deletions.
 - Phase4: 3 actions; electricsheep/neverball checkout-fail (retained); bobfilez_fix pushed +1 (no ordering race this cycle).
 - Root pointers: 3 staged (bobfilez, bobfilez_fix, angelagent v0.3.1), pincheck 0 unpublished (projectM-upstream skipped); STRUCTURAL_MAP regenerated 139/140.
@@ -784,15 +977,18 @@ Retained untouched, nothing deleted:
 - Build/deploy: build.bat verified 4 OK / 0 failed / 1 skipped (v5.348.0, root 0/0). Do not clean binaries. Deploy = root push + build per Robert's always-deploy instruction.
 
 ### Coordination
+
 - Leader bus id `muse-wonder-leader`; co-master coordination with Bobbi (muse.ai UnitedBeats sidechat via CDP 9222). Company docs authoritative home: unitedbeats hub (UnitedBeatsLLC/unitedbeats).
 - HyperNexus: 0/0, code = running kernel v1.0.84 healthy; leader lane fetch/status only there (own tooling commits by name excepted).
 
 ## Prior
+
 # HANDOFF - v5.347.0 - 2026-11-24 - Protocol #337: Repository Sync & Intelligent Merge
 
 ## Session - Protocol #337 (this session)
 
 ### Steps 1-2 (ledgers `sync_protocol_337_*`)
+
 - Scan/triage: 53 actionable. Merge: 2 fast-forwards, 0 forward merges; phase2 12 actions. Remaining verified unmerged = 14 retained (mk64 revert-* deliberate, bobfilez_fix recovery/detached-work, bg + bg_fix jules, multimousergy x11, 2 dependabot filtered) - untouched, no deletions.
 - Phase4: 6 actions; electricsheep/neverball checkout-fail (retained); bobfilez_fix PUSHFAIL (known bobfilez/bobfilez_fix ordering race) fixed by leader local-wins sync (3fe20fcc6, 0/0); bobmani/hymnmania +1 and angelagent +1 pushed.
 - Root pointers: 9 staged, pincheck 0 unpublished (projectM-upstream skipped unpublished); STRUCTURAL_MAP regenerated 139/140.
@@ -800,15 +996,18 @@ Retained untouched, nothing deleted:
 - Build/deploy: build.bat verified 4 OK / 0 failed / 1 skipped (v5.347.0, root 0/0). Do not clean binaries. Deploy = root push + build per Robert's always-deploy instruction.
 
 ### Coordination
+
 - Leader bus id `muse-wonder-leader`; co-master coordination with Bobbi (muse.ai UnitedBeats sidechat via CDP 9222 - hub notice delivered, plan answers folded in). Gemini/ChatGPT plan reviews reconciled in UNITED_BEATS_BUSINESS_PLAN.md (also archived in unitedbeats hub docs/sources).
 - HyperNexus: 0/0, code = running kernel v1.0.84 healthy; leader lane fetch/status only there.
 
 ## Prior
+
 # HANDOFF - v5.346.0 - 2026-11-16 - Protocol #336: Repository Sync & Intelligent Merge
 
 ## Session - Protocol #336 (this session)
 
 ### Steps 1-2 (ledgers `sync_protocol_336_*`)
+
 - Scan/triage: 114 repos. triage 56 actionable, 9 fast-forwards, 2 forward merges (bobmania jules + overlay-snapshot, push pending in phase4); retained 10 re-verified conflict-final; reverse veilid pushed; pincheck 0 unpublished; week-gap catch-up: realestatecrm v0.67.26, HN baae0f4872.
 - Remaining verified unmerged = 14 (12 retained conflicts + dependabot multimousergy/bobsgameweb filtered). mk64 revert-* retained deliberately.
 - Root pointers staged with published-only pincheck (0 unpublished); STRUCTURAL_MAP regenerated 133/134 (hypercode not initialized).
@@ -816,10 +1015,12 @@ Retained untouched, nothing deleted:
 - Build/deploy: build.bat verified 4 OK / 0 failed / 1 skipped (GOCACHE on D:); root push above, 0/0. Do not clean binaries. Deploy = root push + build verification per Robert's always-deploy instruction (2026-11-13).
 
 ### Coordination
+
 - Leader bus id `muse-wonder-leader`; Codex `codex-desktop-laptop`, Antigravity `antigravity-gemini`, `muse-code-coord` registered. Coordination loop checks CDP + bus + HyperNexus fetch sync every ~17 min.
 - Supervisor session still degraded (exit status 1, cf 0). GH token in gitignored root .env verified robertpelloni (never printed); bus+CDP loop active.
 
 ## Prior
+
 # Handoff — v5.345.0 — 2026-11-20
 
 ## Repository updates
@@ -849,6 +1050,7 @@ Retained untouched, nothing deleted:
 ## Session - Protocol #335 (this session)
 
 ### Steps 1-2 (ledgers `sync_protocol_335_*`)
+
 - Scan/triage: 114 repos. triage 56 actionable, 2 fast-forwards, 0 forward merges; retained 10 re-verified conflict-final; reverse veilid pushed; pincheck 0 unpublished.
 - Remaining verified unmerged = 14 (12 retained conflicts + dependabot multimousergy/bobsgameweb filtered). mk64 revert-* retained deliberately.
 - Root pointers staged with published-only pincheck (0 unpublished); STRUCTURAL_MAP regenerated 133/134 (hypercode not initialized).
@@ -856,15 +1058,18 @@ Retained untouched, nothing deleted:
 - Build/deploy: build.bat verified 4 OK / 0 failed / 1 skipped (GOCACHE on D:); root push above, 0/0. Do not clean binaries. Deploy = root push + build verification per Robert's always-deploy instruction (2026-11-13).
 
 ### Coordination
+
 - Leader bus id `muse-wonder-leader`; Codex `codex-desktop-laptop`, Antigravity `antigravity-gemini`, `muse-code-coord` registered. Coordination loop checks CDP + bus + HyperNexus fetch sync every ~17 min.
 - Supervisor session still degraded (exit status 1, cf 0). GH token in gitignored root .env verified robertpelloni (never printed); bus+CDP loop active.
 
 ## Prior
+
 # HANDOFF - v5.343.0 - 2026-11-16 - Protocol #334: Repository Sync & Intelligent Merge
 
 ## Session - Protocol #334 (this session)
 
 ### Steps 1-2 (ledgers `sync_protocol_334_*`)
+
 - Scan/triage: 114 repos. triage 56 actionable, 1 fast-forward, 0 forward merges; bobfilez_fix PUSHFAIL root-caused (non-FF race between two clones of bobfilez) and fixed by leader (local-wins sync merge, pushed 0/0); retained 10 re-verified; pincheck 0 unpublished.
 - Remaining verified unmerged = 14 (12 retained conflicts + dependabot multimousergy/bobsgameweb filtered). mk64 revert-* retained deliberately.
 - Root pointers staged with published-only pincheck (0 unpublished); STRUCTURAL_MAP regenerated 133/134 (hypercode not initialized).
@@ -872,15 +1077,18 @@ Retained untouched, nothing deleted:
 - Build/deploy: build.bat verified 4 OK / 0 failed / 1 skipped (GOCACHE on D:); root push above, 0/0. Do not clean binaries. Deploy = root push + build verification per Robert's always-deploy instruction (2026-11-13).
 
 ### Coordination
+
 - Leader bus id `muse-wonder-leader`; Codex `codex-desktop-laptop`, Antigravity `antigravity-gemini`, `muse-code-coord` registered. Coordination loop checks CDP + bus + HyperNexus fetch sync every ~17 min.
 - Supervisor session still degraded (exit status 1, cf 0). GH token in gitignored root .env verified robertpelloni (never printed); bus+CDP loop active.
 
 ## Prior
+
 # HANDOFF - v5.342.0 - 2026-11-16 - Protocol #333: Repository Sync & Intelligent Merge
 
 ## Session - Protocol #333 (this session)
 
 ### Steps 1-2 (ledgers `sync_protocol_333_*`)
+
 - Scan/triage: 114 repos. triage 52 actionable, 1 fast-forward, 0 forward merges; retained 10 re-verified conflict-final; reverse veilid pushed; pincheck 0 unpublished.
 - Remaining verified unmerged = 14 (12 retained conflicts + dependabot multimousergy/bobsgameweb filtered). mk64 revert-* retained deliberately.
 - Root pointers staged with published-only pincheck (0 unpublished); STRUCTURAL_MAP regenerated 133/134 (hypercode not initialized).
@@ -888,15 +1096,18 @@ Retained untouched, nothing deleted:
 - Build/deploy: build.bat verified 4 OK / 0 failed / 1 skipped (GOCACHE on D:); root push above, 0/0. Do not clean binaries. Deploy = root push + build verification per Robert's always-deploy instruction (2026-11-13).
 
 ### Coordination
+
 - Leader bus id `muse-wonder-leader`; Codex `codex-desktop-laptop`, Antigravity `antigravity-gemini`, `muse-code-coord` registered. Coordination loop checks CDP + bus + HyperNexus fetch sync every ~17 min.
 - Supervisor session still degraded (exit status 1, cf 0). GH token in gitignored root .env verified robertpelloni (never printed); bus+CDP loop active.
 
 ## Prior
+
 # HANDOFF - v5.341.0 - 2026-11-16 - Protocol #332: Repository Sync & Intelligent Merge
 
 ## Session - Protocol #332 (this session)
 
 ### Steps 1-2 (ledgers `sync_protocol_332_*`)
+
 - Scan/triage: 114 repos. triage 52 actionable, 1 fast-forward, 0 forward merges; retained 10 re-verified conflict-final; reverse veilid pushed; pincheck 0 unpublished.
 - Remaining verified unmerged = 14 (12 retained conflicts + dependabot multimousergy/bobsgameweb filtered). mk64 revert-* retained deliberately.
 - Root pointers staged with published-only pincheck (0 unpublished); STRUCTURAL_MAP regenerated 133/134 (hypercode not initialized).
@@ -904,15 +1115,18 @@ Retained untouched, nothing deleted:
 - Build/deploy: build.bat verified 4 OK / 0 failed / 1 skipped (GOCACHE on D:); root push above, 0/0. Do not clean binaries. Deploy = root push + build verification per Robert's always-deploy instruction (2026-11-13).
 
 ### Coordination
+
 - Leader bus id `muse-wonder-leader`; Codex `codex-desktop-laptop`, Antigravity `antigravity-gemini`, `muse-code-coord` registered. Coordination loop checks CDP + bus + HyperNexus fetch sync every ~17 min.
 - Supervisor session still degraded (exit status 1, cf 0). GH token in gitignored root .env verified robertpelloni (never printed); bus+CDP loop active.
 
 ## Prior
+
 # HANDOFF - v5.340.0 - 2026-11-16 - Protocol #331: Repository Sync & Intelligent Merge
 
 ## Session - Protocol #331 (this session)
 
 ### Steps 1-2 (ledgers `sync_protocol_331_*`)
+
 - Scan/triage: 114 repos. triage 52 actionable, 1 fast-forward, 0 forward merges; retained 10 re-verified conflict-final; reverse veilid pushed; pincheck 0 unpublished.
 - Remaining verified unmerged = 14 (12 retained conflicts + dependabot multimousergy/bobsgameweb filtered). mk64 revert-* retained deliberately.
 - Root pointers staged with published-only pincheck (0 unpublished); STRUCTURAL_MAP regenerated 133/134 (hypercode not initialized).
@@ -920,15 +1134,18 @@ Retained untouched, nothing deleted:
 - Build/deploy: build.bat verified 4 OK / 0 failed / 1 skipped (GOCACHE on D:); root push above, 0/0. Do not clean binaries. Deploy = root push + build verification per Robert's always-deploy instruction (2026-11-13).
 
 ### Coordination
+
 - Leader bus id `muse-wonder-leader`; Codex `codex-desktop-laptop`, Antigravity `antigravity-gemini`, `muse-code-coord` registered. Coordination loop checks CDP + bus + HyperNexus fetch sync every ~17 min.
 - Supervisor session still degraded (exit status 1, cf 0). GH token in gitignored root .env verified robertpelloni (never printed); bus+CDP loop active.
 
 ## Prior
+
 # HANDOFF - v5.339.0 - 2026-11-16 - Protocol #330: Repository Sync & Intelligent Merge
 
 ## Session - Protocol #330 (this session)
 
 ### Steps 1-2 (ledgers `sync_protocol_330_*`)
+
 - Scan/triage: 114 repos. triage 52 actionable, 2 fast-forwards, 0 forward merges; retained 10 re-verified conflict-final; reverse veilid pushed; pincheck 0 unpublished.
 - Remaining verified unmerged = 14 (12 retained conflicts + dependabot multimousergy/bobsgameweb filtered). mk64 revert-* retained deliberately.
 - Root pointers staged with published-only pincheck (0 unpublished); STRUCTURAL_MAP regenerated 133/134 (hypercode not initialized).
@@ -936,15 +1153,18 @@ Retained untouched, nothing deleted:
 - Build/deploy: build.bat verified 4 OK / 0 failed / 1 skipped (GOCACHE on D:); root push above, 0/0. Do not clean binaries. Deploy = root push + build verification per Robert's always-deploy instruction (2026-11-13).
 
 ### Coordination
+
 - Leader bus id `muse-wonder-leader`; Codex `codex-desktop-laptop`, Antigravity `antigravity-gemini`, `muse-code-coord` registered. Coordination loop checks CDP + bus + HyperNexus fetch sync every ~17 min.
 - Supervisor session still degraded (exit status 1, cf 0). GH token in gitignored root .env verified robertpelloni (never printed); bus+CDP loop active.
 
 ## Prior
+
 # HANDOFF - v5.338.0 - 2026-11-16 - Protocol #329: Repository Sync & Intelligent Merge
 
 ## Session - Protocol #329 (this session)
 
 ### Steps 1-2 (ledgers `sync_protocol_329_*`)
+
 - Scan/triage: 114 repos. triage 56 actionable, 4 fast-forwards (JWildfire resolved), 0 forward merges; retained conflicts now 10 (JWildfire cleared); reverse veilid pushed; pincheck 0 unpublished.
 - Remaining verified unmerged = 14 (12 retained conflicts + dependabot multimousergy/bobsgameweb filtered). mk64 revert-* retained deliberately.
 - Root pointers staged with published-only pincheck (0 unpublished); STRUCTURAL_MAP regenerated 133/134 (hypercode not initialized).
@@ -952,15 +1172,18 @@ Retained untouched, nothing deleted:
 - Build/deploy: build.bat verified 4 OK / 0 failed / 1 skipped (GOCACHE on D:); root push above, 0/0. Do not clean binaries. Deploy = root push + build verification per Robert's always-deploy instruction (2026-11-13).
 
 ### Coordination
+
 - Leader bus id `muse-wonder-leader`; Codex `codex-desktop-laptop`, Antigravity `antigravity-gemini`, `muse-code-coord` registered. Coordination loop checks CDP + bus + HyperNexus fetch sync every ~17 min.
 - Supervisor session still degraded (exit status 1, cf 0). GH token in gitignored root .env verified robertpelloni (never printed); bus+CDP loop active.
 
 ## Prior
+
 # HANDOFF - v5.337.0 - 2026-11-16 - Protocol #328: Repository Sync & Intelligent Merge
 
 ## Session - Protocol #328 (this session)
 
 ### Steps 1-2 (ledgers `sync_protocol_328_*`)
+
 - Scan/triage: 114 repos. triage 54 actionable, 3 fast-forwards, 0 forward merges; retained 12 re-verified conflict-final; reverse veilid pushed; pincheck 0 unpublished.
 - Remaining verified unmerged = 14 (12 retained conflicts + dependabot multimousergy/bobsgameweb filtered). mk64 revert-* retained deliberately.
 - Root pointers staged with published-only pincheck (0 unpublished); STRUCTURAL_MAP regenerated 133/134 (hypercode not initialized).
@@ -968,15 +1191,18 @@ Retained untouched, nothing deleted:
 - Build/deploy: build.bat verified 4 OK / 0 failed / 1 skipped (GOCACHE on D:); root push above, 0/0. Do not clean binaries. Deploy = root push + build verification per Robert's always-deploy instruction (2026-11-13).
 
 ### Coordination
+
 - Leader bus id `muse-wonder-leader`; Codex `codex-desktop-laptop`, Antigravity `antigravity-gemini`, `muse-code-coord` registered. Coordination loop checks CDP + bus + HyperNexus fetch sync every ~17 min.
 - Supervisor session still degraded (exit status 1, cf 0). GH token in gitignored root .env verified robertpelloni (never printed); bus+CDP loop active.
 
 ## Prior
+
 # HANDOFF - v5.336.0 - 2026-11-16 - Protocol #327: Repository Sync & Intelligent Merge
 
 ## Session - Protocol #327 (this session)
 
 ### Steps 1-2 (ledgers `sync_protocol_327_*`)
+
 - Scan/triage: 114 repos. triage 53 actionable, 4 fast-forwards in merge pass, 0 forward merges; retained 12 re-verified conflict-final; reverse veilid pushed; pincheck 0 unpublished.
 - Remaining verified unmerged = 14 (12 retained conflicts + dependabot multimousergy/bobsgameweb filtered). mk64 revert-* retained deliberately.
 - Root pointers staged with published-only pincheck (0 unpublished); STRUCTURAL_MAP regenerated 133/134 (hypercode not initialized).
@@ -984,15 +1210,18 @@ Retained untouched, nothing deleted:
 - Build/deploy: build.bat verified 4 OK / 0 failed / 1 skipped (GOCACHE on D:); root push above, 0/0. Do not clean binaries. Deploy = root push + build verification per Robert's always-deploy instruction (2026-11-13).
 
 ### Coordination
+
 - Leader bus id `muse-wonder-leader`; Codex `codex-desktop-laptop`, Antigravity `antigravity-gemini`, `muse-code-coord` registered. Coordination loop checks CDP + bus + HyperNexus fetch sync every ~17 min.
 - Supervisor session still degraded (exit status 1, cf 0). GH token in gitignored root .env verified robertpelloni (never printed); bus+CDP loop active.
 
 ## Prior
+
 # HANDOFF - v5.335.0 - 2026-11-16 - Protocol #326: Repository Sync & Intelligent Merge
 
 ## Session - Protocol #326 (this session)
 
 ### Steps 1-2 (ledgers `sync_protocol_326_*`)
+
 - Scan/triage: 114 repos. triage 53 actionable, 0 forward merges, 10 pointers staged (incl bobtorrent, marketing_agent, aimoneymachine_site, bobmani, bob_and_lum_sitcom, bobble); retained 12 re-verified conflict-final; reverse veilid pushed; pincheck 0 unpublished.
 - Remaining verified unmerged = 14 (12 retained conflicts + dependabot multimousergy/bobsgameweb filtered). mk64 revert-* retained deliberately.
 - Root pointers staged with published-only pincheck (0 unpublished); STRUCTURAL_MAP regenerated 133/134 (hypercode not initialized).
@@ -1000,15 +1229,18 @@ Retained untouched, nothing deleted:
 - Build/deploy: build.bat verified 4 OK / 0 failed / 1 skipped (GOCACHE on D:); root push above, 0/0. Do not clean binaries. Deploy = root push + build verification per Robert's always-deploy instruction (2026-11-13).
 
 ### Coordination
+
 - Leader bus id `muse-wonder-leader`; Codex `codex-desktop-laptop`, Antigravity `antigravity-gemini`, `muse-code-coord` registered. Coordination loop checks CDP + bus + HyperNexus fetch sync every ~17 min.
 - Supervisor session still degraded (exit status 1, cf 0). GH token in gitignored root .env verified robertpelloni (never printed); bus+CDP loop active.
 
 ## Prior
+
 # HANDOFF - v5.334.0 - 2026-11-16 - Protocol #325: Repository Sync & Intelligent Merge
 
 ## Session - Protocol #325 (this session)
 
 ### Steps 1-2 (ledgers `sync_protocol_325_*`)
+
 - Scan/triage: 114 repos. triage 53 actionable, 0 forward merges, 6 pointers staged (fwber, realestatecrm, marketing_agent, aimoneymachine_site, bob_and_lum_sitcom, bobble); retained 12 re-verified conflict-final; reverse veilid pushed; pincheck 0 unpublished; HN supervisor now reports stopped (fix verified).
 - Remaining verified unmerged = 14 (12 retained conflicts + dependabot multimousergy/bobsgameweb filtered). mk64 revert-* retained deliberately.
 - Root pointers staged with published-only pincheck (0 unpublished); STRUCTURAL_MAP regenerated 133/134 (hypercode not initialized).
@@ -1016,15 +1248,18 @@ Retained untouched, nothing deleted:
 - Build/deploy: build.bat verified 4 OK / 0 failed / 1 skipped (GOCACHE on D:); root push above, 0/0. Do not clean binaries. Deploy = root push + build verification per Robert's always-deploy instruction (2026-11-13).
 
 ### Coordination
+
 - Leader bus id `muse-wonder-leader`; Codex `codex-desktop-laptop`, Antigravity `antigravity-gemini`, `muse-code-coord` registered. Coordination loop checks CDP + bus + HyperNexus fetch sync every ~17 min.
 - Supervisor session still degraded (exit status 1, cf 0). GH token in gitignored root .env verified robertpelloni (never printed); bus+CDP loop active.
 
 ## Prior
+
 # HANDOFF - v5.333.0 - 2026-11-16 - Protocol #324: Repository Sync & Intelligent Merge
 
 ## Session - Protocol #324 (this session)
 
 ### Steps 1-2 (ledgers `sync_protocol_324_*`)
+
 - Scan/triage: 114 repos. triage 53 actionable, 0 forward merges, 12 pointers staged; retained 12 re-verified conflict-final; reverse veilid pushed; pincheck 0 unpublished; HyperNexus supervisor fix b114a65f6f landed by sibling lane.
 - Remaining verified unmerged = 14 (12 retained conflicts + dependabot multimousergy/bobsgameweb filtered). mk64 revert-* retained deliberately.
 - Root pointers staged with published-only pincheck (0 unpublished); STRUCTURAL_MAP regenerated 133/134 (hypercode not initialized).
@@ -1032,15 +1267,18 @@ Retained untouched, nothing deleted:
 - Build/deploy: build.bat verified 4 OK / 0 failed / 1 skipped (GOCACHE on D:); root push above, 0/0. Do not clean binaries. Deploy = root push + build verification per Robert's always-deploy instruction (2026-11-13).
 
 ### Coordination
+
 - Leader bus id `muse-wonder-leader`; Codex `codex-desktop-laptop`, Antigravity `antigravity-gemini`, `muse-code-coord` registered. Coordination loop checks CDP + bus + HyperNexus fetch sync every ~17 min.
 - Supervisor session still degraded (exit status 1, cf 0). GH token in gitignored root .env verified robertpelloni (never printed); bus+CDP loop active.
 
 ## Prior
+
 # HANDOFF - v5.332.0 - 2026-11-16 - Protocol #323: Repository Sync & Intelligent Merge
 
 ## Session - Protocol #323 (this session)
 
 ### Steps 1-2 (ledgers `sync_protocol_323_*`)
+
 - Scan/triage: 114 repos. triage 53 actionable, 0 forward merges, 13 pointers staged; retained 12 re-verified conflict-final; reverse veilid pushed; pincheck 0 unpublished.
 - Remaining verified unmerged = 14 (12 retained conflicts + dependabot multimousergy/bobsgameweb filtered). mk64 revert-* retained deliberately.
 - Root pointers staged with published-only pincheck (0 unpublished); STRUCTURAL_MAP regenerated 133/134 (hypercode not initialized).
@@ -1048,15 +1286,18 @@ Retained untouched, nothing deleted:
 - Build/deploy: build.bat verified 4 OK / 0 failed / 1 skipped (GOCACHE on D:); root push above, 0/0. Do not clean binaries. Deploy = root push + build verification per Robert's always-deploy instruction (2026-11-13).
 
 ### Coordination
+
 - Leader bus id `muse-wonder-leader`; Codex `codex-desktop-laptop`, Antigravity `antigravity-gemini`, `muse-code-coord` registered. Coordination loop checks CDP + bus + HyperNexus fetch sync every ~17 min.
 - Supervisor session still degraded (exit status 1, cf 0). GH token in gitignored root .env verified robertpelloni (never printed); bus+CDP loop active.
 
 ## Prior
+
 # HANDOFF - v5.331.0 - 2026-11-16 - Protocol #322: Repository Sync & Intelligent Merge
 
 ## Session - Protocol #322 (this session)
 
 ### Steps 1-2 (ledgers `sync_protocol_322_*`)
+
 - Scan/triage: 114 repos. triage 53 actionable, 0 forward merges, 13 pointers staged; retained 12 re-verified conflict-final; reverse veilid pushed; pincheck 0 unpublished.
 - Remaining verified unmerged = 14 (12 retained conflicts + dependabot multimousergy/bobsgameweb filtered). mk64 revert-* retained deliberately.
 - Root pointers staged with published-only pincheck (0 unpublished); STRUCTURAL_MAP regenerated 133/134 (hypercode not initialized).
@@ -1064,15 +1305,18 @@ Retained untouched, nothing deleted:
 - Build/deploy: build.bat verified 4 OK / 0 failed / 1 skipped (GOCACHE on D:); root push above, 0/0. Do not clean binaries. Deploy = root push + build verification per Robert's always-deploy instruction (2026-11-13).
 
 ### Coordination
+
 - Leader bus id `muse-wonder-leader`; Codex `codex-desktop-laptop`, Antigravity `antigravity-gemini`, `muse-code-coord` registered. Coordination loop checks CDP + bus + HyperNexus fetch sync every ~17 min.
 - Supervisor session still degraded (exit status 1, cf 0). GH token in gitignored root .env verified robertpelloni (never printed); bus+CDP loop active.
 
 ## Prior
+
 # HANDOFF - v5.330.0 - 2026-11-16 - Protocol #321: Repository Sync & Intelligent Merge
 
 ## Session - Protocol #321 (this session)
 
 ### Steps 1-2 (ledgers `sync_protocol_321_*`)
+
 - Scan/triage: 114 repos. triage 53 actionable, 0 forward merges, 11 pointers staged; retained 12 re-verified conflict-final; reverse veilid pushed; pincheck 0 unpublished.
 - Remaining verified unmerged = 14 (12 retained conflicts + dependabot multimousergy/bobsgameweb filtered). mk64 revert-* retained deliberately.
 - Root pointers staged with published-only pincheck (0 unpublished); STRUCTURAL_MAP regenerated 133/134 (hypercode not initialized).
@@ -1080,15 +1324,18 @@ Retained untouched, nothing deleted:
 - Build/deploy: build.bat verified 4 OK / 0 failed / 1 skipped (GOCACHE on D:); root push above, 0/0. Do not clean binaries. Deploy = root push + build verification per Robert's always-deploy instruction (2026-11-13).
 
 ### Coordination
+
 - Leader bus id `muse-wonder-leader`; Codex `codex-desktop-laptop`, Antigravity `antigravity-gemini`, `muse-code-coord` registered. Coordination loop checks CDP + bus + HyperNexus fetch sync every ~17 min.
 - Supervisor session still degraded (exit status 1, cf 0). GH token in gitignored root .env verified robertpelloni (never printed); bus+CDP loop active.
 
 ## Prior
+
 # HANDOFF - v5.329.0 - 2026-11-16 - Protocol #320: Repository Sync & Intelligent Merge
 
 ## Session - Protocol #320 (this session)
 
 ### Steps 1-2 (ledgers `sync_protocol_320_*`)
+
 - Scan/triage: 114 repos. triage 53 actionable, 0 forward merges, 8 pointers staged; retained 12 re-verified conflict-final; reverse veilid pushed; pincheck 0 unpublished.
 - Remaining verified unmerged = 14 (12 retained conflicts + dependabot multimousergy/bobsgameweb filtered). mk64 revert-* retained deliberately.
 - Root pointers staged with published-only pincheck (0 unpublished); STRUCTURAL_MAP regenerated 133/134 (hypercode not initialized).
@@ -1096,15 +1343,18 @@ Retained untouched, nothing deleted:
 - Build/deploy: build.bat verified 4 OK / 0 failed / 1 skipped (GOCACHE on D:); root push above, 0/0. Do not clean binaries. Deploy = root push + build verification per Robert's always-deploy instruction (2026-11-13).
 
 ### Coordination
+
 - Leader bus id `muse-wonder-leader`; Codex `codex-desktop-laptop`, Antigravity `antigravity-gemini`, `muse-code-coord` registered. Coordination loop checks CDP + bus + HyperNexus fetch sync every ~17 min.
 - Supervisor session still degraded (exit status 1, cf 0). GH token in gitignored root .env verified robertpelloni (never printed); bus+CDP loop active.
 
 ## Prior
+
 # HANDOFF - v5.328.0 - 2026-11-16 - Protocol #319: Repository Sync & Intelligent Merge
 
 ## Session - Protocol #319 (this session)
 
 ### Steps 1-2 (ledgers `sync_protocol_319_*`)
+
 - Scan/triage: 114 repos. triage 53 actionable, 0 forward merges, 6 pointers staged (fwber, realestatecrm, bobfilez, bobtorrent, marketing_agent, okgame); retained 12 re-verified conflict-final; reverse veilid pushed; pincheck 0 unpublished.
 - Remaining verified unmerged = 14 (12 retained conflicts + dependabot multimousergy/bobsgameweb filtered). mk64 revert-* retained deliberately.
 - Root pointers staged with published-only pincheck (0 unpublished); STRUCTURAL_MAP regenerated 133/134 (hypercode not initialized).
@@ -1112,15 +1362,18 @@ Retained untouched, nothing deleted:
 - Build/deploy: build.bat verified 4 OK / 0 failed / 1 skipped (GOCACHE on D:); root push above, 0/0. Do not clean binaries. Deploy = root push + build verification per Robert's always-deploy instruction (2026-11-13).
 
 ### Coordination
+
 - Leader bus id `muse-wonder-leader`; Codex `codex-desktop-laptop`, Antigravity `antigravity-gemini`, `muse-code-coord` registered. Coordination loop checks CDP + bus + HyperNexus fetch sync every ~17 min.
 - Supervisor session still degraded (exit status 1, cf 0). GH token in gitignored root .env verified robertpelloni (never printed); bus+CDP loop active.
 
 ## Prior
+
 # HANDOFF - v5.327.0 - 2026-11-16 - Protocol #318: Repository Sync & Intelligent Merge
 
 ## Session - Protocol #318 (this session)
 
 ### Steps 1-2 (ledgers `sync_protocol_318_*`)
+
 - Scan/triage: 114 repos. triage 53 actionable, 0 forward merges, 6 pointers staged (fwber, realestatecrm, bobfilez, bobtorrent, aimoneymachine_site, okgame); retained 12 re-verified conflict-final; reverse veilid pushed; pincheck 0 unpublished.
 - Remaining verified unmerged = 14 (12 retained conflicts + dependabot multimousergy/bobsgameweb filtered). mk64 revert-* retained deliberately.
 - Root pointers staged with published-only pincheck (0 unpublished); STRUCTURAL_MAP regenerated 133/134 (hypercode not initialized).
@@ -1128,15 +1381,18 @@ Retained untouched, nothing deleted:
 - Build/deploy: build.bat verified 4 OK / 0 failed / 1 skipped (GOCACHE on D:); root push above, 0/0. Do not clean binaries. Deploy = root push + build verification per Robert's always-deploy instruction (2026-11-13).
 
 ### Coordination
+
 - Leader bus id `muse-wonder-leader`; Codex `codex-desktop-laptop`, Antigravity `antigravity-gemini`, `muse-code-coord` registered. Coordination loop checks CDP + bus + HyperNexus fetch sync every ~17 min.
 - Supervisor session still degraded (exit status 1, cf 0). GH token in gitignored root .env verified robertpelloni (never printed); bus+CDP loop active.
 
 ## Prior
+
 # HANDOFF - v5.326.0 - 2026-11-16 - Protocol #317: Repository Sync & Intelligent Merge
 
 ## Session - Protocol #317 (this session)
 
 ### Steps 1-2 (ledgers `sync_protocol_317_*`)
+
 - Scan/triage: 114 repos. triage 53 actionable, 0 forward merges, 7 pointers staged (fwber, realestatecrm, bobfilez, bobtorrent, aimoneymachine_site, bobfilez_fix, okgame); retained 12 re-verified conflict-final; reverse veilid pushed; pincheck 0 unpublished.
 - Remaining verified unmerged = 14 (12 retained conflicts + dependabot multimousergy/bobsgameweb filtered). mk64 revert-* retained deliberately.
 - Root pointers staged with published-only pincheck (0 unpublished); STRUCTURAL_MAP regenerated 133/134 (hypercode not initialized).
@@ -1144,15 +1400,18 @@ Retained untouched, nothing deleted:
 - Build/deploy: build.bat verified 4 OK / 0 failed / 1 skipped (GOCACHE on D:); root push above, 0/0. Do not clean binaries. Deploy = root push + build verification per Robert's always-deploy instruction (2026-11-13).
 
 ### Coordination
+
 - Leader bus id `muse-wonder-leader`; Codex `codex-desktop-laptop`, Antigravity `antigravity-gemini`, `muse-code-coord` registered. Coordination loop checks CDP + bus + HyperNexus fetch sync every ~17 min.
 - Supervisor session still degraded (exit status 1, cf 0). GH token in gitignored root .env verified robertpelloni (never printed); bus+CDP loop active.
 
 ## Prior
+
 # HANDOFF - v5.325.0 - 2026-11-16 - Protocol #316: Repository Sync & Intelligent Merge
 
 ## Session - Protocol #316 (this session)
 
 ### Steps 1-2 (ledgers `sync_protocol_316_*`)
+
 - Scan/triage: 114 repos. triage 53 actionable, 0 forward merges, 7 pointers staged (fwber, realestatecrm, bobfilez, bobtorrent, marketing_agent, okgame, bobfilez_fix after leader re-sync); retained 12 re-verified conflict-final; reverse veilid pushed; pincheck 0 unpublished.
 - Remaining verified unmerged = 14 (12 retained conflicts + dependabot multimousergy/bobsgameweb filtered). mk64 revert-* retained deliberately.
 - Root pointers staged with published-only pincheck (0 unpublished); STRUCTURAL_MAP regenerated 133/134 (hypercode not initialized).
@@ -1160,15 +1419,18 @@ Retained untouched, nothing deleted:
 - Build/deploy: build.bat verified 4 OK / 0 failed / 1 skipped (GOCACHE on D:); root push above, 0/0. Do not clean binaries. Deploy = root push + build verification per Robert's always-deploy instruction (2026-11-13).
 
 ### Coordination
+
 - Leader bus id `muse-wonder-leader`; Codex `codex-desktop-laptop`, Antigravity `antigravity-gemini`, `muse-code-coord` registered. Coordination loop checks CDP + bus + HyperNexus fetch sync every ~17 min.
 - Supervisor session still degraded (exit status 1, cf 0). GH token in gitignored root .env verified robertpelloni (never printed); bus+CDP loop active.
 
 ## Prior
+
 # HANDOFF - v5.324.0 - 2026-11-16 - Protocol #315: Repository Sync & Intelligent Merge
 
 ## Session - Protocol #315 (this session)
 
 ### Steps 1-2 (ledgers `sync_protocol_315_*`)
+
 - Scan/triage: 114 repos. triage 53 actionable, 0 forward merges, 0 pointers moved (full steady state); retained 12 re-verified conflict-final; reverse veilid pushed; pincheck 0 unpublished.
 - Remaining verified unmerged = 14 (12 retained conflicts + dependabot multimousergy/bobsgameweb filtered). mk64 revert-* retained deliberately.
 - Root pointers staged with published-only pincheck (0 unpublished); STRUCTURAL_MAP regenerated 133/134 (hypercode not initialized).
@@ -1176,15 +1438,18 @@ Retained untouched, nothing deleted:
 - Build/deploy: build.bat verified 4 OK / 0 failed / 1 skipped (GOCACHE on D:); root push 201fba862, 0/0. Do not clean binaries. Deploy = root push + build verification per Robert's always-deploy instruction (2026-11-13).
 
 ### Coordination
+
 - Leader bus id `muse-wonder-leader`; Codex `codex-desktop-laptop`, Antigravity `antigravity-gemini`, `muse-code-coord` registered. Coordination loop checks CDP + bus + HyperNexus fetch sync every ~17 min.
 - Supervisor session still degraded (exit status 1, cf 0). GH token in gitignored root .env verified robertpelloni (never printed); bus+CDP loop active.
 
 ## Prior
+
 # HANDOFF - v5.323.0 - 2026-11-16 - Protocol #314: Repository Sync & Intelligent Merge
 
 ## Session - Protocol #314 (this session)
 
 ### Steps 1-2 (ledgers `sync_protocol_314_*`)
+
 - Scan/triage: 114 repos. triage 53 actionable, 0 forward merges, 0 pointers moved (full steady state); retained 12 re-verified conflict-final; reverse veilid pushed; pincheck 0 unpublished.
 - Remaining verified unmerged = 14 (12 retained conflicts + dependabot multimousergy/bobsgameweb filtered). mk64 revert-* retained deliberately.
 - Root pointers staged with published-only pincheck (0 unpublished); STRUCTURAL_MAP regenerated 133/134 (hypercode not initialized).
@@ -1192,15 +1457,18 @@ Retained untouched, nothing deleted:
 - Build/deploy: build.bat verified 4 OK / 0 failed / 1 skipped (GOCACHE on D:); root push above, 0/0. Do not clean binaries. Deploy = root push + build verification per Robert's always-deploy instruction (2026-11-13).
 
 ### Coordination
+
 - Leader bus id `muse-wonder-leader`; Codex `codex-desktop-laptop`, Antigravity `antigravity-gemini`, `muse-code-coord` registered. Coordination loop checks CDP + bus + HyperNexus fetch sync every ~17 min.
 - Supervisor session still degraded (exit status 1, cf 0). GH token in gitignored root .env verified robertpelloni (never printed); bus+CDP loop active.
 
 ## Prior
+
 # HANDOFF - v5.322.0 - 2026-11-16 - Protocol #313: Repository Sync & Intelligent Merge
 
 ## Session - Protocol #313 (this session)
 
 ### Steps 1-2 (ledgers `sync_protocol_313_*`)
+
 - Scan/triage: 114 repos. triage 53 actionable, 0 forward merges, 0 pointers moved (full steady state); retained 12 re-verified conflict-final; reverse veilid pushed; pincheck 0 unpublished.
 - Remaining verified unmerged = 14 (12 retained conflicts + dependabot multimousergy/bobsgameweb filtered). mk64 revert-* retained deliberately.
 - Root pointers staged with published-only pincheck (0 unpublished); STRUCTURAL_MAP regenerated 133/134 (hypercode not initialized).
@@ -1208,15 +1476,18 @@ Retained untouched, nothing deleted:
 - Build/deploy: build.bat verified 4 OK / 0 failed / 1 skipped (GOCACHE on D:); root push above, 0/0. Do not clean binaries. Deploy = root push + build verification per Robert's always-deploy instruction (2026-11-13).
 
 ### Coordination
+
 - Leader bus id `muse-wonder-leader`; Codex `codex-desktop-laptop`, Antigravity `antigravity-gemini`, `muse-code-coord` registered. Coordination loop checks CDP + bus + HyperNexus fetch sync every ~17 min.
 - Supervisor session still degraded (exit status 1, cf 0). GH token in gitignored root .env verified robertpelloni (never printed); bus+CDP loop active.
 
 ## Prior
+
 # HANDOFF - v5.321.0 - 2026-11-16 - Protocol #312: Repository Sync & Intelligent Merge
 
 ## Session - Protocol #312 (this session)
 
 ### Steps 1-2 (ledgers `sync_protocol_312_*`)
+
 - Scan/triage: 114 repos. triage 53 actionable, 0 forward merges, 0 pointers moved (full steady state); retained 12 re-verified conflict-final; reverse veilid pushed; pincheck 0 unpublished.
 - Remaining verified unmerged = 14 (12 retained conflicts + dependabot multimousergy/bobsgameweb filtered). mk64 revert-* retained deliberately.
 - Root pointers staged with published-only pincheck (0 unpublished); STRUCTURAL_MAP regenerated 133/134 (hypercode not initialized).
@@ -1224,15 +1495,18 @@ Retained untouched, nothing deleted:
 - Build/deploy: build.bat verified 4 OK / 0 failed / 1 skipped (GOCACHE on D:); root push above, 0/0. Do not clean binaries. Deploy = root push + build verification per Robert's always-deploy instruction (2026-11-13).
 
 ### Coordination
+
 - Leader bus id `muse-wonder-leader`; Codex `codex-desktop-laptop`, Antigravity `antigravity-gemini`, `muse-code-coord` registered. Coordination loop checks CDP + bus + HyperNexus fetch sync every ~17 min.
 - Supervisor session still degraded (exit status 1, cf 0). GH token in gitignored root .env verified robertpelloni (never printed); bus+CDP loop active.
 
 ## Prior
+
 # HANDOFF - v5.320.0 - 2026-11-16 - Protocol #311: Repository Sync & Intelligent Merge
 
 ## Session - Protocol #311 (this session)
 
 ### Steps 1-2 (ledgers `sync_protocol_311_*`)
+
 - Scan/triage: 114 repos. triage 53 actionable, 0 forward merges, 0 pointers moved (full steady state); retained 12 re-verified conflict-final; reverse veilid pushed; pincheck 0 unpublished.
 - Remaining verified unmerged = 14 (12 retained conflicts + dependabot multimousergy/bobsgameweb filtered). mk64 revert-* retained deliberately.
 - Root pointers staged with published-only pincheck (0 unpublished); STRUCTURAL_MAP regenerated 133/134 (hypercode not initialized).
@@ -1240,15 +1514,18 @@ Retained untouched, nothing deleted:
 - Build/deploy: build.bat verified 4 OK / 0 failed / 1 skipped (GOCACHE on D:); root push 16585c8e4, 0/0. Do not clean binaries. Deploy = root push + build verification per Robert's always-deploy instruction (2026-11-13).
 
 ### Coordination
+
 - Leader bus id `muse-wonder-leader`; Codex `codex-desktop-laptop`, Antigravity `antigravity-gemini`, `muse-code-coord` registered. Coordination loop checks CDP + bus + HyperNexus fetch sync every ~17 min.
 - Supervisor session still degraded (exit status 1, cf 0). GH token in gitignored root .env verified robertpelloni (never printed); bus+CDP loop active.
 
 ## Prior
+
 # HANDOFF - v5.319.0 - 2026-11-16 - Protocol #310: Repository Sync & Intelligent Merge
 
 ## Session - Protocol #310 (this session)
 
 ### Steps 1-2 (ledgers `sync_protocol_310_*`)
+
 - Scan/triage: 114 repos. triage 53 actionable, 0 forward merges, 0 submodule pointers moved (full steady state); retained 12 conflict branches re-verified conflict-final; phase4 pushed fwber (+1), aimoneymachine_site (+6), bobble (+1); reverse veilid pushed; pincheck 0 unpublished.
 - Remaining verified unmerged = 14 (12 retained conflicts + dependabot multimousergy/bobsgameweb filtered). mk64 revert-* retained deliberately.
 - Root pointers staged with published-only pincheck (0 unpublished); STRUCTURAL_MAP regenerated 133/134 (hypercode not initialized).
@@ -1256,15 +1533,18 @@ Retained untouched, nothing deleted:
 - Build/deploy: build.bat verified 4 OK / 0 failed / 1 skipped (GOCACHE on D:); root push a0372bad7, 0/0. Do not clean binaries. Deploy = root push + build verification per Robert's always-deploy instruction (2026-11-13).
 
 ### Coordination
+
 - Leader bus id `muse-wonder-leader`; Codex `codex-desktop-laptop`, Antigravity `antigravity-gemini`, `muse-code-coord` registered. Coordination loop checks CDP + bus + HyperNexus fetch sync every ~17 min.
 - Supervisor session still degraded (exit status 1, cf 0). GH token in gitignored root .env verified robertpelloni (never printed); bus+CDP loop active.
 
 ## Prior
+
 # HANDOFF - v5.318.0 - 2026-11-16 - Protocol #309: Repository Sync & Intelligent Merge
 
 ## Session - Protocol #309 (this session)
 
 ### Steps 1-2 (ledgers `sync_protocol_309_*`)
+
 - Scan/triage: 114 repos. triage 53 actionable, 0 forward merges, 0 submodule pointers moved (full steady state); retained 12 conflict branches re-verified conflict-final; phase4 checkout-fails resolved up-to-date (electricsheep/neverball); reverse veilid pushed; pincheck 0 unpublished.
 - Remaining verified unmerged = 14 (12 retained conflicts + dependabot multimousergy/bobsgameweb filtered).
 - Root pointers staged with published-only pincheck (0 unpublished); STRUCTURAL_MAP regenerated 133/134 (hypercode not initialized).
@@ -1272,15 +1552,18 @@ Retained untouched, nothing deleted:
 - Build/deploy: build.bat verified 4 OK / 0 failed / 1 skipped (GOCACHE on D:); root push d14736489, 0/0. Do not clean binaries. Deploy = root push + build verification per Robert's always-deploy instruction (2026-11-13).
 
 ### Coordination
+
 - Leader bus id `muse-wonder-leader`; Codex `codex-desktop-laptop`, Antigravity `antigravity-gemini`, `muse-code-coord` registered. Coordination loop checks CDP + bus + HyperNexus fetch sync every ~17 min.
 - Supervisor session still degraded (exit status 1, cf 0). GH token in gitignored root .env verified robertpelloni (never printed); bus+CDP loop active.
 
 ## Prior
+
 # HANDOFF - v5.317.0 - 2026-11-16 - Protocol #308: Repository Sync & Intelligent Merge
 
 ## Session - Protocol #308 (this session)
 
 ### Steps 1-2 (ledgers `sync_protocol_308_*`)
+
 - Scan/triage: 114 repos. triage 53 actionable, 0 forward merges (steady state); retained 12 conflict branches re-verified conflict-final; phase4 checkout-fails resolved up-to-date in phase4b (electricsheep/neverball); reverse veilid pushed; 1 submodule pointer staged (realestatecrm f8468f0, RealEstateCRM v0.66.4 steady state), pincheck 0 unpublished.
 - Remaining verified unmerged = 14 (12 retained conflicts + dependabot multimousergy/bobsgameweb filtered).
 - Root pointers staged with published-only pincheck (0 unpublished); STRUCTURAL_MAP regenerated 133/134 (hypercode not initialized).
@@ -1288,15 +1571,18 @@ Retained untouched, nothing deleted:
 - Build/deploy: build.bat verified 4 OK / 0 failed / 1 skipped (GOCACHE on D:); root push dd2baf844, 0/0. Do not clean binaries. Deploy = root push + build verification per Robert's always-deploy instruction (2026-11-13).
 
 ### Coordination
+
 - Leader bus id `muse-wonder-leader`; Codex `codex-desktop-laptop`, Antigravity `antigravity-gemini`, `muse-code-coord` registered. Coordination loop checks CDP + bus + HyperNexus fetch sync every ~17 min.
 - Supervisor session still degraded (exit status 1, cf 0). GH token in gitignored root .env verified robertpelloni (never printed); bus+CDP loop active.
 
 ## Prior
+
 # HANDOFF - v5.316.0 - 2026-11-16 - Protocol #307: Repository Sync & Intelligent Merge
 
 ## Session - Protocol #307 (this session)
 
 ### Steps 1-2 (ledgers `sync_protocol_307_*`)
+
 - Scan/triage: 114 repos. triage 53 actionable, 0 forward merges (steady state); retained 12 conflict branches re-verified conflict-final; phase4 pushed marketing_agent (+1), hyperharness (+1); reverse veilid pushed; 4 submodule pointers staged (fwber, realestatecrm, marketing_agent, hyperharness), pincheck 0 unpublished.
 - Remaining verified unmerged = 14 (12 retained conflicts + dependabot multimousergy/bobsgameweb filtered).
 - Root pointers staged with published-only pincheck (0 unpublished); STRUCTURAL_MAP regenerated 133/134 (hypercode not initialized).
@@ -1304,15 +1590,18 @@ Retained untouched, nothing deleted:
 - Build/deploy: build.bat verified 4 OK / 0 failed / 1 skipped (GOCACHE on D:); root push d801df809, 0/0. Do not clean binaries. Deploy = root push + build verification per Robert's always-deploy instruction (2026-11-13).
 
 ### Coordination
+
 - Leader bus id `muse-wonder-leader`; Codex `codex-desktop-laptop`, Antigravity `antigravity-gemini`, `muse-code-coord` registered. Coordination loop checks CDP + bus + HyperNexus fetch sync every ~17 min.
 - HyperNexus supervisor fix from earlier session remains uncommitted in shared HyperNexus working tree (sibling lanes own that commit); leader lane fetch/status only there.
 
 ## Prior
+
 # HANDOFF - v5.315.0 - 2026-11-16 - Protocol #306: Repository Sync & Intelligent Merge
 
 ## Session - Protocol #306 (this session)
 
 ### Steps 1-2 (ledgers `sync_protocol_306_*`)
+
 - Scan/triage: 114 repos. triage 53 actionable, 0 forward merges needed this cycle (workspace already harvested by Protocols #299-#305); all 12 non-dependabot actionable branches are the retained conflict set, re-verified conflict-final in merge/phase2/final; phase4 pushed hyperharness (+1) and pi-mono (+1) dirty-lane states; reverse-merged veilid jules branch and pushed; 4 submodule pointers staged (fwber, marketing_agent, hyperharness, pi-mono), pincheck 0 unpublished; openclaw-dashboard/projectM-upstream pins skipped unpublished; retained conflicts unchanged: multimousergy x11, JWildfire main+jules, bg/bg_fix jules-1394303886104622315, mk64 MegaMech/dec/revert-497/revert-638/revert-735/revert-739, bobfilez_fix recovery/detached-work.
 - Remaining verified unmerged = 14 (12 retained conflict branches listed above + dependabot multimousergy/bobsgameweb, filtered; fwber upstream dependabot x6 also filtered in triage). No branch deletions.
 - Root pointers staged with published-only pincheck (0 unpublished); STRUCTURAL_MAP regenerated 133/134 (hypercode not initialized).
@@ -1320,15 +1609,18 @@ Retained untouched, nothing deleted:
 - Build/deploy: build.bat verified 4 OK / 0 failed / 1 skipped (GOCACHE on D:); root push cc49e1c8c, 0/0. Do not clean binaries. Deploy = root push + build verification per Robert's always-deploy instruction (2026-11-13).
 
 ### Coordination
+
 - Leader bus id `muse-wonder-leader`; Codex `codex-desktop-laptop`, Antigravity `antigravity-gemini`, `muse-code-coord` registered. Coordination loop checks CDP + bus + HyperNexus fetch sync every ~17 min.
 - HyperNexus supervisor session still degraded (exit status 1, consecutiveFailures 0) on kernel v1.0.84; ownership with sibling lanes. GH token in gitignored root .env verified as robertpelloni (never printed); bus + CDP loop active.
 
 ## Prior
+
 # HANDOFF - v5.314.0 - 2026-11-16 - Protocol #305: Repository Sync & Intelligent Merge
 
 ## Session - Protocol #305 (this session)
 
 ### Steps 1-2 (ledgers `sync_protocol_305_*`)
+
 - Scan/triage: 114 repos. triage 72 actionable (hermes-agent excluded: 4169-branch upstream mirror, Antigravity lane owns harvest), remaining 19 -> 13 after final sweep; forward merges: bobtorrent main, vst_monster main + 4 in merge pass; phase2X merged superdawmcp v3.1.0-mobile-remote-ux + feat-v3.2.0-master-console, bobeditpro both jules branches, libjruntime, okgame both branches; final sweep merged mk64 clang-format, modern-kart-mechanics, mk64-enhancements-extras, phase-1-decompilation-renaming, jules-15071162120158548018; phase4 pushed pi-mono (+1), bobmani/hymnmania (+1); reverse-merged veilid jules branch and pushed; 11 submodule pointers staged, pincheck 0 unpublished; retained conflicts: multimousergy x11, JWildfire main+jules, bg/bg_fix jules-1394303886104622315, mk64 MegaMech/dec/revert-497/revert-638/revert-735/revert-739, bobfilez_fix recovery/detached-work.
 - Remaining after final sweep = 13 retained conflict branches (multimousergy x11, JWildfire main+jules, bg/bg_fix jules, mk64 MegaMech/dec/4 revert-*, bobfilez_fix recovery) + filtered dependabot (fwber upstream x6, multimousergy, bobsgameweb, bobcoin, planet_fitness in earlier repos). mk64 revert-* branches retained deliberately (merging them would revert merged work).
 - Root pointers staged with published-only pincheck (0 unpublished); STRUCTURAL_MAP regenerated 133/134 (hypercode not initialized).
@@ -1336,89 +1628,108 @@ Retained untouched, nothing deleted:
 - Build/deploy: build.bat verified 4 OK / 0 failed / 1 skipped; start.bat build 11 OK / 1 failed (npp-go cgo gcc parse error, pre-existing env issue in untouched npp @ c71c9e6fb, not a #305 regression); root push ce94fac21, 0/0. Do not clean binaries. Deploy = root push + build verification per Robert's always-deploy instruction (2026-11-13).
 
 ### Coordination
+
 - Leader bus id `muse-wonder-leader`; Codex `codex-desktop-laptop`, Antigravity `antigravity-gemini`, `muse-code-coord` registered. Coordination loop checks CDP + bus + HyperNexus fetch sync every ~17 min.
 - HyperNexus supervisor session still reports degraded (exit status 1, consecutiveFailures 0) on kernel v1.0.84; fix ownership stays with sibling lanes; leader lane fetch/status only there. GH token coordination: valid token in gitignored root .env, verified as robertpelloni, never printed.
 
 ## Prior
+
 # HANDOFF - v5.313.0 - 2026-11-15 - Protocol #304: Control Center v2.3.0 (Nested Submodule Drill-Down & Handover Ledger), 24-Repo Single-Branch Refspec Unlock & Feature Harvest
 
 ## Session - Protocol #304 (`antigravity-gemini`)
 
 ### 1. Control Center `:2999` & Windows System Tray `v2.3.0` (`research/workspace-orchestrator`)
+
 - Upgraded `:2999` and `tray_controller.ps1` to **`v2.3.0`** and restarted both background daemons at `BelowNormal` CPU priority following the Antigravity server restart:
   - **Nested Submodule Deep Drill-Down (`GET /api/submodules/nested?path=<subPath>`):** Recursively walks `.gitmodules` up to depth 4 (`870` direct nested declarations across `133/134` root submodules) with 8-worker async `ahead/behind` origin divergence & actionable branch scanning, clickable `N nested` / `Drill-Down` triggers, and `Has Nested Submodules (>0)` filter in Section 4.
   - **Quota-Resilient Handover Ledger (`GET/POST /api/session-bus/handover`):** Writes structured `HANDOVER_LEDGER` state to `bus:ledger:latest` and broadcasts `[HANDOVER_*]` on HyperNexus `:7778`, with a one-click `Emit Handover` button and `HANDOVER`/`PROTOCOL` pills in Section 1B.
 
 ### 2. Single-Branch Refspec Discovery, 11-Repo Feature Harvest & Nested Roll-Ups
+
 - **Root Cause Found & Repaired:** Audited all 133 initialized submodules and found **24 owned `robertpelloni` submodules** cloned with `--single-branch` `remote.origin.fetch` refspecs (hiding remote Jules/feature branches from all prior sync passes). Unlocked `+refs/heads/*:refs/remotes/origin/*` on all 24 owned repos (keeping `FFmpeg`, `jdk`, `llvm-project`, `grammars-v4` single-branch to conserve disk) and harvested + pushed clean & conflict-synthesized branches across **11 repositories (`+312` commits)**:
   - `bg` (`f8e4e4f2..5cdc4d46` +121 commits across 3 Jules branches) + `bg_fix` (`5cdc4d46`), `multimousergy` (`main` -> `6980001b3f`, +44), `muse` (+43), `mk64` (`e5da85771..b7142bee54`, +26), `hermes-agent` (`166ab639f43..ccb236f9f2a`, +24: `multi-language-harness-init`, CGO-free Go AST `repomap`, dynamic TUI `/help`), `jvm-cpp-runtime` (`24b7be0..0b78839`, +24), `superdawmcp` (`main` -> `47dc2ed36b`, +20), `okgame` (`main` -> `c6fdb3aac7`, +16 across 4 branches), `bobsgameonline` (`e2d97f8..d97b30a`, +8), `libjruntime` (`05edb61..9e5d241`, +4), and `bobeditpro` (`bc05bca581..a04f532b25`, +2).
 - **Nested & Clean Lane Roll-Ups:** Synced nested submodules & pushed parents on `npp` (`c363816d6..c71c9e6fb`: `bqt` +10, `bcs` +73), `bobmani/itgmania` (`851f41eea3`: `bobcoin` +64) -> `bobmani` (`24f921e`), and `bobsaver` (`b41c7203`: `apophysis-j` +3); pinned clean published sibling releases on `fwber` (`v2.3.92` `a1ff54b76`), `realestatecrm` (`v0.66.1` `90ad761`), and `marketing_agent` (`v0.7.10` `69d437e2`).
 
 ### 3. Build, Pincheck & Next Agent Candidates
+
 - **Always-Deploy Verified:** `build.bat` (`4 OK, 0 failed, 1 skipped`) and `start.bat build` (`12 OK, 0 failed`); **`pincheck == 0` unpublished** across all staged root pointers; `STRUCTURAL_MAP.md` (`133/134`) & `SUBMODULE_DASHBOARD.md` regenerated; active dirty sibling lanes (`HyperNexus`, `HyperNexus2old`, `openclaw-config`, `openclaw-dashboard`, `unitedbeats_site`) untouched.
 - **Next High-Leverage Candidates:** Code-level conflict inspection & synthesis on newly uncovered branches with real source overlaps (`superdawmcp` `feat-v3.2.0-master-console-vst-inspector`, `bobeditpro` QML branches, `mk64` `modern-kart-mechanics` / `jules-15071162120158548018`).
 
 ## Prior
+
 # HANDOFF - v5.312.0 - 2026-11-15 - Protocol #303: UnitedBeats v1.7.0 (Lum $10,000 Haircut Commission & 504 Stability Fix) & Root Merge Reconciliation
 
 ## Session - Protocol #303 (`antigravity-gemini`)
 
 ### 1. Live on `unitedbeats.org`: The $10,000 Haircut & Life-Changing Chair Commission by Lum (`v1.7.0`)
+
 - Built and deployed `/var/www/unitedbeats/wp-content/themes/unitedbeats/lum-commission.php` + `style.css` (`v1.7.0`) + `functions.php` hooks across `https://unitedbeats.org/#lum-chair`, `https://unitedbeats.org/lum-10000-haircut/` (Page ID `31`, added to Primary menu `term_id=2`), `unitedbeats.net`, and `unitedbeats.site` (preserving 100% of the 80-souls starburst hero and Lumbros Dark Rainbow Oil-Sheen & 3.5s God-Light HUD).
 - **5-Question Sovereign Qualification Dossier + $10,000.00 USD Invoice:** Captures principal/celebrity identity, modality, immediate settlement rail, zero-expense-friction attestation, and all 5 candid responses for **Lum** (Co-Founder of United Beats, visual artist all the way to math magician with his friend & co-founder **Bob**). Submits via `POST /wp-json/unitedbeats/v1/lum-invoice` -> mints `INV-LUM-YYYY-NNNN-XXXX`, logs `ub_lum_invoice` posts in `/wp-admin/edit.php?post_type=ub_lum_invoice`, emails `robert@unitedbeats.org`, and provides `@media print` official PDF output.
 
 ### 2. `unitedbeats.org` Outage Root-Cause Resolution & `unitedbeats_site` CI/CD Sync (`f4f81e5..d3d0120`)
+
 - **Hetzner PHP-FPM + FastCGI Cache (Backups in `/root/backups-unitedbeats-20261115/`):** Eliminated shared `[www]` pool (`pm.max_children = 8`) HTTP 504 timeouts by isolating `unitedbeats` onto `/run/php/php8.4-fpm-unitedbeats.sock` (`pm.max_children = 12`, `request_terminate_timeout = 30s`), raising `[www]` to `16`, and enabling Nginx `UNITEDBEATS` FastCGI microcaching (`X-UB-Cache: MISS -> HIT`, stale-on-error failover, bypassing `POST` & `/wp-json/`).
 - **Version-Controlled Theme & Workflow (`unitedbeats_site` `d3d0120`):** Pulled the complete live `wordpress-theme/unitedbeats/` (`v1.6.0`–`v1.7.0`) + `infra/` configs into `unitedbeats_site`, updated `.github/workflows/deploy.yml` and `deploy.sh` to deploy the WordPress theme safely instead of static-only `v1.2.0` files, pushed `UnitedBeatsLLC/unitedbeats_site` `origin/main`, and staged `unitedbeats_site` at root.
 - **Muse Session `01a18f86` & Root Merge Reconciliation:** Verified Muse session `HyperNexus` `v1.0.69` (`83a5582563` on `github/main`; GitLab `origin` still LFS-quota gated, so root keeps `HyperNexus` at published GitLab `69470aeb` per `pincheck == 0` rule; also note on `hetzner` `hypernexus.service` restarts on `:7778` because `/opt/tormentnexus/tormentnexus` PID `495269` holds `:7778` — left untouched per Process Preservation rule). Reconciled local `cce908222` (`v5.294.0` checkpoint whose `marketing_agent` `4893fe68` & `realestatecrm` `fe34d177` commits were already superseded in `origin/main`) cleanly onto `v5.312.0` while strictly preserving RealEstateCRM prod deploy hold.
 
 ## Prior
+
 # HANDOFF - v5.311.0 - 2026-11-15 - Protocol #302: Control Center v2.2.0 (Async Origin Divergence & Branch Scanner), CodeWhale-Extensions 25-Branch Jules Synthesis & BobTorrent/BobCoin Sync
 
 ## Session - Protocol #302 (`antigravity-gemini`)
 
 ### 1. Control Center `:2999` & Windows System Tray `v2.2.0` (`research/workspace-orchestrator`)
+
 - Implemented the `v2.2.0` roadmap item: a 6-worker async background **Origin Divergence & Actionable Unmerged Branch Scanner** (`GET /api/submodules`, `GET /api/overview`, `POST /api/submodules/refresh-divergence`) with 90s auto-refresh, `OWNED_AUTHOR_RE` + `ACTIONABLE_BRANCH_RE` filtering (eliminating false positives from upstream GTK / Hunter Bown `claude/*` & `codex/*` branches), `hymnmania` junction fallback (`133/134` initialized), and Section 4 `Origin / Branches` UI column + `Diverged` / `Unmerged Branches` filter pills.
 - Restarted both `:2999` (`v2.2.0`) and `tray_controller.ps1` (`v2.2.0`) at `BelowNormal` CPU priority and verified `divergenceScan.scannedCount == 133` live.
 
 ### 2. `CodeWhale-Extensions` Complete 25-Branch Jules Reconciliation + `bobtorrent`/`bobcoin` Sync
+
 - **`CodeWhale-Extensions`:** Completed the `TODO.md` follow-up across all 25 remaining `google-labs-jules[bot]` `<slug>-<digits>` branches: harvested `fetchRepoStats` Vitest coverage (`web/lib/github.test.ts`) and `has_open_entries` test coverage (`crates/tui/src/slop_ledger.rs`), unified `crates/release/src/lib.rs` `env_tests` onto `ReleaseEnvGuard` (fixing a multi-threaded env-var race vs `mod tests` and removing the unlocked `serial_test` dev-dependency), verified **53/53 Rust unit/integration tests green** (`CARGO_TARGET_DIR=D:\agent-cache\cargo-target`), merged all 25 branch histories (`0` unmerged Jules branches remaining), and pushed `origin/main`.
 - **`bobtorrent` (`adbda2d..8ea1472`) & `bobtorrent/bobcoin` (`eb8e46a5`):** Merged `origin/main` (+62 commits) into `bobtorrent/bobcoin`, pushed `bobcoin`, and committed + pushed `bobtorrent` `main`.
 
 ### 3. Build, Pincheck & Sibling-Lane Status
+
 - **Always-Deploy Verified:** `build.bat` (`4 OK, 0 failed, 1 skipped`) and `start.bat build` (`12 OK, 0 failed`); all `.exe` binaries preserved on disk; **`pincheck == 0` unpublished** across all staged root pointers; `STRUCTURAL_MAP.md` (`133/134`) & `SUBMODULE_DASHBOARD.md` regenerated.
 - **Sibling-Lane Isolation:** Kept `HyperNexus`, `HyperNexus2old`, `openclaw-config`, `openclaw-dashboard`, `unitedbeats_site`, `fwber` (`share-unlocks.ts`), and `realestatecrm` (active `v0.66.1+` sibling lane with 19 dirty files in flight) strictly untouched.
 
 ## Prior
+
 # HANDOFF - v5.310.0 - 2026-11-15 - Protocol #301: FreeLLM Go Restoration, Control Center v2.1.0 (12 Go Binaries + Live Session Bus) & Submodule Harvest
 
 ## Session - Protocol #301 (`antigravity-gemini`)
 
 ### 1. FreeLLM Go Restoration & 12/12 Go Service Suite (`v5.310.0`)
+
 - **`freellm` (`1f07a2c..fdfc74d`):** Resolved the Protocol #300 `tray_windows.go` follow-up by restoring `proxy.RouterEvent` (`Tag`, `Message`, `String()`), buffered `Gateway.Events` (`512`), and `Gateway.EmitRouterEvent(...)` in `freellm/internal/proxy/server.go` + TX/RX/Idle router telemetry in `freellm/internal/proxy/processjob.go` + `systray` checksums in `freellm/go.sum`. Verified `go build ./...`, `freellm.exe`, and `go test ./internal/engine ./internal/transform ./internal/ui` (`rc=0`), and pushed `origin/main`.
 - **`start.bat` & Control Center `:2999` + System Tray `v2.1.0` (`research/workspace-orchestrator`):**
   - Expanded Go binary coverage from `7 projects / 10 binaries` to **`9 projects / 12 binaries`** by adding `freellm.exe` and `bobtk.exe` (`bgtk/go` `v1.8.0`). Verified `start.bat build` (`12 OK, 0 failed`) and `build.bat` (`4 OK, 0 failed, 1 skipped`).
   - Shipped live **HyperNexus `:7778` Session Bus panel & broadcast composer** (`GET /api/session-bus`, `POST /api/session-bus/send` with selftest noise filter), **Root Pin Alignment / Drift badges** (`PINNED` / `DRIFT`) + multi-org ownership recognition (`robertpelloni`, `UnitedBeatsLLC`, `FWBerLLC`, `RealEstateCRMLLC`), and optional **"Run Tray on Windows Login"** toggle in `tray_controller.ps1`. Both daemons are running live at `BelowNormal` priority.
 
 ### 2. Protocol #301 Submodule Sync, Reconciliations & Pincheck
+
 - **Fast-Forwards & Reconciliations:** Fast-forwarded `ADSFileSystem`, `DataStreamBrowser`, `geiss`, `odcnn` (`v2.4.0`), `element-web` (`develop` +20), `bobsgameweb`, `aimoneymachine_site`, and `marketing_agent`; reconciled & pushed dual-branch repos `vst_monster` (`v0.8.3` +76 commits -> `49207773`), `agentirc` (`20f48a1f`), `ArrowVortex` (`d0e69c39`), `ksm-v2` (`dbe00cc1`), `bobmani/itgmania`, and `bobmani` (`9e90013c`); synced `hyperharness.exe` (`0726e066`).
 - **25 `CodeWhale-Extensions` `<slug>-<digits>` Test/Perf Branches Audited:** Cleanly Merge-Tested and skipped on conflict (no forced resolutions; zero regressions on `CodeWhale-Extensions` `main`).
 - **15 Published Root Pointers Staged** (`ADSFileSystem`, `ArrowVortex`, `DataStreamBrowser`, `agentirc`, `aimoneymachine_site`, `bobmani`, `bobsgameweb`, `element-web`, `freellm`, `geiss`, `hyperharness`, `ksm-v2`, `marketing_agent`, `odcnn`, `vst_monster`) with **`pincheck == 0` unpublished**; `STRUCTURAL_MAP.md` (`133/134` initialized) and `SUBMODULE_DASHBOARD.md` regenerated.
 
 ### 3. Sibling Lanes & Next Agent Notes
+
 - `HyperNexus` (`v1.0.73` on session bus `:7778`), `HyperNexus2old`, `openclaw-config`, `openclaw-dashboard`, `unitedbeats_site`, and `fwber` uncommitted `share-unlocks.ts` remain strictly isolated per sibling-lane rules.
 - Next high-leverage candidates: (a) selective file-by-file conflict resolution of the 25 remaining `CodeWhale-Extensions` unit-test/perf branches + `cargo check`/`cargo test`, or (b) async `ahead/behind` `origin/<default>` divergence telemetry in Control Center `:2999` (`v2.2.0`).
 
 ## Prior
+
 # HANDOFF - v5.309.0 - 2026-11-14 - Protocol #300: Deep 509-Submodule Sync, Intelligent Feature Harvest & Zero-Conflict Resolution
 
 ## Session - Protocol #300 (`antigravity-gemini`)
 
 ### 1. Why Previously Stranded Branches Were Discovered
+
 - Previous automated sweeps scanned 114 flat submodules with a hardcoded `SKIP_REPOS` exclusion list (`warp`, `hyper`, `bgtk`, `tabby`, `CodeWhale-Extensions`, etc.), skipped nested submodules, and compared `origin/HEAD..<ref>` (which hid branches whenever `origin/HEAD` pointed to an old `canary` or feature ref).
 - In Protocol #300, we ran a full **509-repository recursive audit** (`134` root + `375` nested) plus a `HEAD..<ref>` owned-repo scan across `robertpelloni`, `UnitedBeatsLLC`, `FWBerLLC`, and `RealEstateCRMLLC`, harvesting and pushing every stranded feature branch cleanly without data loss.
 
 ### 2. Major Merges, Conflict Resolutions & Pushes (`v5.309.0`)
+
 - **Flagship Go/UI Supersets:**
   - `bgtk` (`v1.8.0`, `657e1a1e85`): Merged +10,283 LOC 6-pillar Go framework (`jules-3967632684191581344-c6da2163` +60) + JUCE integration (`jules-10373020308968987250-2c1b6300`) + `go/src/*` (`fix-port-11254893615778068428`) + `v1.7.0` web dashboard/tray (`-serve` / `-tray`), verified `go build ./...` & unit tests (`rc=0`), and updated `npp` (`c363816d6`).
   - `hyper` (`v1.2.0`, `848f3051`): Merged +8,469 LOC Mission Control / SSH / MCP / Agent (`jules-12860271385039058662-f70a3246` +60) + `CommandBlock.tsx`/`NotebookView.tsx` (`jules-17358446353760799770-b2310bbf`), verified `hyper-go.exe` & unit tests (`rc=0`).
@@ -1432,41 +1743,49 @@ Retained untouched, nothing deleted:
 - **Zero Retained Conflict Branches (`4 -> 0`):** Reconciled and pushed both directions on `hyperporn` (`0e1d2e0`), `bobfilez` (`db9cc198e`), `freellm`, and `veilid_reddit_facebook`!
 
 ### 3. Build, Pincheck & Control Plane Status
+
 - **28 Published Root Pointers Staged** with **`pincheck == 0` unpublished** (`STRUCTURAL_MAP.md` `133/134` initialized + `SUBMODULE_DASHBOARD.md` regenerated).
 - **Always-Deploy Verified:** `build.bat` (`4 OK, 0 failed, 1 skipped`) + `start.bat build` (`10 OK, 0 failed`), all `.exe` binaries preserved on disk, Control Center `:2999` + Windows System Tray active at `BelowNormal` priority.
 - **Next Agent Notes:** Keep `HyperNexus`, `HyperNexus2old`, `openclaw-config`, `openclaw-dashboard`, and `unitedbeats_site` isolated per sibling-lane protocol; note `freellm` has a pre-existing `tray_windows.go:45: undefined: proxy.RouterEvent` compile item if `freellm` Go work is scheduled next.
 
 ## Prior
+
 # HANDOFF - v5.308.0 - 2026-11-14 - Protocol #299: Repository Sync, Control Center v2.0 & 10/10 Go Builds
 
 ## Session - Protocol #299 (Antigravity handover from Muse `muse-wonder-leader`)
 
 ### 1. Muse Catch-Up & Handover Context
+
 - Digested full transcript of root Muse leader session `01a1aa95-ba13-7573-81c8-8d1c0a06a63a` (`muse-wonder-leader`), which shipped Protocols `#284`–`#298` (`v5.293.0` -> `v5.307.0`), solved the `C:` disk space crunch (`D:\agent-cache` + stale git `.tmp` pack cleanup), migrated `fwber` (`FWBerLLC`) and `unitedbeats_site` (`UnitedBeatsLLC`), launched `unitedbeats.org` WordPress `UnitedBeats Legacy` theme `v1.4.0` (100vh legacy memorial w/ `79 souls` + `Kourlos` fix + 10 public project pages; adult pages kept draft/off-menu for AdSense & B2B safety), and created `unitedbeats_hypernexus_gtm` (`v0.1.0`).
 - Muse halted mid-Protocol `#299` at `2026-11-14 09:57:48 EST` due to `429 Subscription quota exhausted` (resets `2026-11-16T00:00:00Z`). Antigravity (`antigravity-gemini`) seamlessly took over and completed `#299`.
 
 ### 2. Protocol #299 Sync & Merge Outcomes (`sync_protocol_299_*`)
+
 - **Scan & Triage:** 134 `.gitmodules` entries (`133/134` initialized; `hypercode` uninitialized); 163 actionable items triaged across 114 scanned repos; remaining 6 unmerged = 4 owner-retained conflicts + 2 filtered Dependabot branches (`bobcoin`, `planet_fitness_stepmaniax_agent`).
 - **Fast-Forwards & Pushes:** Fast-forwarded `bobfilez_fix`, `okgame`, and `bg_fix`; `Maestro` pushed `--no-verify` (up-to-date); Phase 4 dirty-state tracked & pushed `bobfilez` (+5), `bobtorrent` (+6), `marketing_agent` (+3), `realestatecrm` (+1), `bobcoin` (+1), `bobmani/hymnmania` (+1), and `bobble` (+1); Phase 4b verified `fwber`, `bobmani/ksm-v2`, `electricsheep`, and `neverball` up-to-date.
 - **Root Submodule Pointers:** 17 published pointers staged (`ArrowVortex`, `aimoneymachine_site`, `bcs`, `bg`, `bg_fix`, `bgtk`, `bob_and_lum_sitcom`, `bobble`, `bobcoin`, `bobfilez`, `bobfilez_fix`, `bobtorrent`, `bqt`, `fwber`, `marketing_agent`, `okgame`, `realestatecrm`); `openclaw-dashboard`, `projectM-upstream`, and `hyperporn` skipped unpublished; **`pincheck` verified `0 unpublished`**.
 - **Maps & Governance Docs:** Regenerated `STRUCTURAL_MAP.md` (`133/134`) and `SUBMODULE_DASHBOARD.md`; refreshed `VISION.md`, `MEMORY.md`, `DEPLOY.md`, `IDEAS.md`, and `.memory/main.md`.
 
 ### 3. Consolidated Control Center (`:2999`), System Tray & Build Verification
+
 - **Control Center & Tray (`research/workspace-orchestrator` v2.0.0):** Live on `:2999` (`BelowNormal` priority) with native Windows System Tray app (`tray_controller.ps1` / `start_dashboard_tray.bat` / `start.bat dashboard|tray`).
 - **10/10 Go Builds Fixed:** Updated `hyper-go` package target from missing `./cmd/hyper` to `.` in `start.bat` and `research/workspace-orchestrator/server/index.js`, and wired automatic `D:\agent-cache` `GOCACHE`/`GOTMPDIR` defaults into `build.bat`, `start.bat`, and `server/index.js`.
 - **Always-Deploy Verification:** `build.bat` verified `4 OK / 0 failed / 1 skipped`, `start.bat build` verified `10 OK / 0 failed`, `pi-mono` `go test ./pkg/ai/` verified green, binaries preserved on disk, root pushed `0/0` vs `origin/main`.
 
 ### 4. Coordination & Next Agent Notes
+
 - Coordinated via HyperNexus session bus (`antigravity-gemini` on `:7778`) and MS Edge CDP (`:9222` — note Bobbi `muse.ai` weekly usage resets `Sat Nov 14 18:38 EST`).
 - `HyperNexus` verified `0/0` vs `origin/main` (sibling lane owns uncommitted supervisor fix for degraded `session-1791239437228525100`; keep `HyperNexus` & `HyperNexus2old` fetch/status only).
 - 4 conflict-final branches (`bobfilez`, `freellm`, `veilid_reddit_facebook`, `hyperporn`) and commercial/maintenance gates remain reserved for Robert.
 
 ## Prior
+
 # HANDOFF - v5.307.0 - 2026-11-14 - Protocol #298: Repository Sync & Intelligent Merge
 
 ## Session - Protocol #298 (this session)
 
 ### Steps 1-2 (ledgers `sync_protocol_298_*`)
+
 - Scan/triage: 114 repos. triage 160 actionable, remaining 6 unmerged (4 retained conflicts + 2 dependabot filtered); ArrowVortex release forward-MERGED OK; FFs bobfilez_fix/okgame (merge), bg_fix/bobsaver_fix (phase2); bobfilez dirty-committed (TODO/VERSION/fo.db), Maestro push ok, phase4 pushed bobfilez (+3), bobtorrent (+14), aimoneymachine_site (+3); hyperporn local main 2 ahead/3 behind origin, sync-conflict retained; phase4b up-to-date, 12 submodule pointers staged (fwber,ArrowVortex,bobcoin,bobfilez,bgtk,bqt,bcs,bg_fix,bobfilez_fix,bobsaver_fix,okgame,bobble), pincheck 0 unpublished; bobtorrent/aimoneymachine_site/openclaw-dashboard/projectM-upstream/hyperporn pins skipped unpublished, 4 branches retained conflict-final; disk healthy (285GB free) after stale-tmp-pack cleanup + Go cache on D:.
 - Remaining verified unmerged = 4 retained branches + 2 dependabot (planet_fitness, bobcoin, filtered), all retained (list in CHANGELOG v5.307.0).
 - Root pointers staged with published-only pincheck (0 unpublished); STRUCTURAL_MAP regenerated 132/133 (hypercode not initialized).
@@ -1474,15 +1793,18 @@ Retained untouched, nothing deleted:
 - Build/deploy: build.bat verified 4 OK / 0 failed / 1 skipped (GOCACHE/GOTMPDIR on D:); root push a0f7d3bd1, 0/0. Do not clean binaries. Deploy = root push + build verification per Robert's always-deploy instruction (2026-11-13).
 
 ### Coordination
+
 - Leader bus id `muse-wonder-leader`; Codex `codex-desktop-laptop`, Antigravity `antigravity-gemini`, `muse-code-coord` registered. Coordination loop checks CDP + bus + HyperNexus fetch sync every ~17 min.
 - HyperNexus supervisor fix from earlier session remains uncommitted in shared HyperNexus working tree (sibling lanes own that commit); leader lane fetch/status only there.
 
 ## Prior
+
 # HANDOFF - v5.306.0 - 2026-11-14 - Protocol #297: Repository Sync & Intelligent Merge
 
 ## Session - Protocol #297 (this session)
 
 ### Steps 1-2 (ledgers `sync_protocol_297_*`)
+
 - Scan/triage: 114 repos. triage 160 actionable, remaining 7 unmerged (4 retained conflicts + 3 dependabot filtered); FFs bobfilez_fix (merge) + bobsaver_fix (phase2), bobfilez bobui_web/fo.db dirty-committed, Maestro push ok, phase4 pushed bobsaver (+7), bcs (+1), aimoneymachine_site (+4); bobtorrent dirty-fail on untracked .hypernexus/ (lane-owned, untouched); phase4b up-to-date; 12 submodule pointers staged (fwber,bg,bobcoin,bobfilez,bgtk,bobsaver,bqt,bcs,bobmani,bobfilez_fix,bobsaver_fix,bobble); aimoneymachine_site pin unstaged unpublished on recheck; bobtorrent/openclaw-dashboard/projectM-upstream/hyperporn pins skipped unpublished, pincheck 0 unpublished, 4 branches retained conflict-final; disk ENOSPC crisis resolved (stale git tmp packs + Go cache to D:, C: 200GB+ free after lane cleanup).
 - Remaining verified unmerged = 4 retained branches + 3 dependabot (planet_fitness, bobble, bobcoin, filtered), all retained (list in CHANGELOG v5.306.0).
 - Root pointers staged with published-only pincheck (0 unpublished); STRUCTURAL_MAP regenerated 132/133 (hypercode not initialized).
@@ -1490,15 +1812,18 @@ Retained untouched, nothing deleted:
 - Build/deploy: build.bat verified 4 OK / 0 failed / 1 skipped (GOCACHE/GOTMPDIR on D:); root push 56b7c65ea, 0/0. Do not clean binaries. Deploy = root push + build verification per Robert's always-deploy instruction (2026-11-13).
 
 ### Coordination
+
 - Leader bus id `muse-wonder-leader`; Codex `codex-desktop-laptop`, Antigravity `antigravity-gemini`, `muse-code-coord` registered. Coordination loop checks CDP + bus + HyperNexus fetch sync every ~17 min.
 - HyperNexus supervisor fix from earlier session remains uncommitted in shared HyperNexus working tree (sibling lanes own that commit); leader lane fetch/status only there.
 
 ## Prior
+
 # HANDOFF - v5.305.0 - 2026-11-14 - Protocol #296: Repository Sync & Intelligent Merge
 
 ## Session - Protocol #296 (this session)
 
 ### Steps 1-2 (ledgers `sync_protocol_296_*`)
+
 - Scan/triage: 114 repos. triage 156 actionable, remaining 7 unmerged (4 retained conflicts + 3 dependabot filtered incl bobcoin new); FFs bobfilez_fix/bobsgameweb/bg_fix, bobfilez build-msvc/CMakeCache.txt dirty-committed, Maestro push ok, phase4 pushed bobtorrent (+8), bcs (+2), aimoneymachine_site (+15), bobmani (+7), bobmani/pianogame (+3); phase4b all up-to-date; 10 submodule pointers staged (autositcom,bg_fix,bgtk,bob_and_lum_sitcom,bobble,bobcoin,bobfilez_fix,bobsgameweb,fwber,realestatecrm); bcs/bobfilez/bobmani/bobsaver/bobtorrent/aimoneymachine_site/openclaw-dashboard/projectM-upstream/hyperporn pins skipped or unstaged unpublished, pincheck 0 unpublished, 4 branches retained conflict-final; GH token coordinated from root .env (verified robertpelloni, never printed); disk ENOSPC recovered by deleting stale git tmp packs + agent temp only.
 - Remaining verified unmerged = 4 retained branches + 3 dependabot (planet_fitness, bobble, bobcoin, filtered), all retained (list in CHANGELOG v5.305.0).
 - Root pointers staged with published-only pincheck (0 unpublished); STRUCTURAL_MAP regenerated 132/133 (hypercode not initialized).
@@ -1506,15 +1831,18 @@ Retained untouched, nothing deleted:
 - Build/deploy: build.bat verified 4 OK / 0 failed / 1 skipped (first attempt ENOSPC on C:, rerun green with GOCACHE/GOTMPDIR on D:); root push 09954c710, 0/0. Do not clean binaries. Deploy = root push + build verification per Robert's always-deploy instruction (2026-11-13).
 
 ### Coordination
+
 - Leader bus id `muse-wonder-leader`; Codex `codex-desktop-laptop`, Antigravity `antigravity-gemini`, `muse-code-coord` registered. Coordination loop checks CDP + bus + HyperNexus fetch sync every ~17 min.
 - HyperNexus supervisor fix from earlier session remains uncommitted in shared HyperNexus working tree (sibling lanes own that commit); leader lane fetch/status only there.
 
 ## Prior
+
 # HANDOFF - v5.304.0 - 2026-11-14 - Protocol #295: Repository Sync & Intelligent Merge
 
 ## Session - Protocol #295 (this session)
 
 ### Steps 1-2 (ledgers `sync_protocol_295_*`)
+
 - Scan/triage: 114 repos. triage 159 actionable, remaining 6 unmerged (4 retained conflicts + 2 dependabot filtered); FFs bobfilez_fix/bobsgameweb/bg_fix, bobfilez fo.db dirty-committed, Maestro push ok, phase4 pushed bobcoin/bobfilez/aimoneymachine_site, phase4b pushed fwber (repo moved to FWBerLLC org), 9 submodule pointers staged (fwber,bg,bobcoin,bgtk,bobsgameweb,bg_fix,bobfilez_fix,bobble,autositcom); bobfilez/aimoneymachine_site/openclaw-dashboard/bobmani/projectM-upstream/hyperporn pins skipped unpublished, pincheck 0 unpublished, 4 branches retained conflict-final; unitedbeats_site moved to UnitedBeatsLLC org + WordPress v1.4.0 (pointer left unstaged).
 - Remaining verified unmerged = 4 retained branches + 1 dependabot (planet_fitness, filtered as upstream/dependabot), all retained (list in CHANGELOG v5.304.0).
 - Root pointers staged with published-only pincheck (0 unpublished); STRUCTURAL_MAP regenerated 132/133 (hypercode not initialized).
@@ -1522,15 +1850,18 @@ Retained untouched, nothing deleted:
 - Build/deploy: build.bat verified 4 OK / 0 failed / 1 skipped (tormentnexus not initialized); root push 0b9fec5556, 0/0. Do not clean binaries. Deploy = root push + build verification per Robert's always-deploy instruction (2026-11-13).
 
 ### Coordination
+
 - Leader bus id `muse-wonder-leader`; Codex `codex-desktop-laptop`, Antigravity `antigravity-gemini`, `muse-code-coord` registered. Coordination loop checks CDP + bus + HyperNexus fetch sync every ~17 min.
 - HyperNexus supervisor fix from earlier session remains uncommitted in shared HyperNexus working tree (sibling lanes own that commit); leader lane fetch/status only there.
 
 ## Prior
+
 # HANDOFF - v5.303.0 - 2026-11-13 - Protocol #294: Repository Sync & Intelligent Merge
 
 ## Session - Protocol #294 (this session)
 
 ### Steps 1-2 (ledgers `sync_protocol_294_*`)
+
 - Scan/triage: 114 repos. 0 fast-forwards needed (all defaults already at published tips), 0 forward merges, Maestro push confirmed up-to-date, fwber tip advanced by its lane, 0 fast-forwards, 6 submodule pointers staged (bg, bgtk, bobble, bobcoin, fwber, marketing_agent); autositcom/bobfilez pins unstaged on pincheck recheck (lane WIP unpublished), pincheck 0 unpublished, 4 branches retained conflict-final.
 - Remaining verified unmerged = 4 retained branches + 1 dependabot (planet_fitness, filtered as upstream/dependabot), all retained (list in CHANGELOG v5.303.0).
 - Root pointers staged with published-only pincheck (0 unpublished); STRUCTURAL_MAP regenerated 132/133 (hypercode not initialized).
@@ -1538,15 +1869,18 @@ Retained untouched, nothing deleted:
 - Build/deploy: `cmd /c build.bat` (v5.303.0) = 4 OK / 0 failed / 1 skipped (tormentnexus not initialized); binaries kept, none purged. Deploy = root push d5bf6898af + build commit, per always-deploy (10-min job b3c2a1fe).
 
 ### Coordination
+
 - Leader bus id `muse-wonder-leader`; Codex `codex-desktop-laptop`, Antigravity `antigravity-gemini`, `muse-code-coord` registered. Coordination loop checks CDP + bus + HyperNexus fetch sync every ~17 min.
 - HyperNexus supervisor fix from earlier session remains uncommitted in shared HyperNexus working tree (sibling lanes own that commit); leader lane fetch/status only there.
 
 ## Prior
+
 # HANDOFF - v5.302.0 - 2026-11-13 - Protocol #293: Repository Sync & Intelligent Merge
 
 ## Session - Protocol #293 (this session)
 
 ### Steps 1-2 (ledgers `sync_protocol_293_*`)
+
 - Scan/triage: 114 repos. 0 fast-forwards needed (all defaults already at published tips), 0 forward merges, Maestro push confirmed up-to-date, fwber tip advanced by its lane, 2 fast-forwards (bobsgameweb +2, bg_fix +4), 4 submodule pointers staged (aimoneymachine_site, bg_fix, bobsgameweb, fwber), pincheck 0 unpublished, pincheck 0 unpublished, 4 branches retained conflict-final.
 - Remaining verified unmerged = 4 retained branches + 1 dependabot (planet_fitness, filtered as upstream/dependabot), all retained (list in CHANGELOG v5.302.0).
 - Root pointers staged with published-only pincheck (0 unpublished); STRUCTURAL_MAP regenerated 132/133 (hypercode not initialized).
@@ -1554,15 +1888,18 @@ Retained untouched, nothing deleted:
 - Build/deploy: `cmd /c build.bat` (v5.302.0) = 4 OK / 0 failed / 1 skipped (tormentnexus not initialized); binaries kept, none purged. Deploy = root push e60dd567ec + build commit, per always-deploy (10-min job b3c2a1fe).
 
 ### Coordination
+
 - Leader bus id `muse-wonder-leader`; Codex `codex-desktop-laptop`, Antigravity `antigravity-gemini`, `muse-code-coord` registered. Coordination loop checks CDP + bus + HyperNexus fetch sync every ~17 min.
 - HyperNexus supervisor fix from earlier session remains uncommitted in shared HyperNexus working tree (sibling lanes own that commit); leader lane fetch/status only there.
 
 ## Prior
+
 # HANDOFF - v5.301.0 - 2026-11-13 - Protocol #292: Repository Sync & Intelligent Merge
 
 ## Session - Protocol #292 (this session)
 
 ### Steps 1-2 (ledgers `sync_protocol_292_*`)
+
 - Scan/triage: 114 repos. 0 fast-forwards needed (all defaults already at published tips), 0 forward merges, Maestro push confirmed up-to-date, fwber tip advanced by its lane, 1 fast-forward (bg_fix master +2 to published tip), 6 submodule pointers staged (fwber, bg, bcs, bg_fix, bob_and_lum_sitcom, autositcom), pincheck 0 unpublished, pincheck 0 unpublished, 4 branches retained conflict-final.
 - Remaining verified unmerged = 4 retained branches + 1 dependabot (planet_fitness, filtered as upstream/dependabot), all retained (list in CHANGELOG v5.301.0).
 - Root pointers staged with published-only pincheck (0 unpublished); STRUCTURAL_MAP regenerated 132/133 (hypercode not initialized).
@@ -1570,15 +1907,18 @@ Retained untouched, nothing deleted:
 - Build/deploy: `cmd /c build.bat` (v5.301.0) = 4 OK / 0 failed / 1 skipped (tormentnexus not initialized); binaries kept, none purged. Deploy = root push bdcbf397f8 + build commit, per always-deploy (10-min job b3c2a1fe).
 
 ### Coordination
+
 - Leader bus id `muse-wonder-leader`; Codex `codex-desktop-laptop`, Antigravity `antigravity-gemini`, `muse-code-coord` registered. Coordination loop checks CDP + bus + HyperNexus fetch sync every ~17 min.
 - HyperNexus supervisor fix from earlier session remains uncommitted in shared HyperNexus working tree (sibling lanes own that commit); leader lane fetch/status only there.
 
 ## Prior
+
 # HANDOFF - v5.300.0 - 2026-11-13 - Protocol #291: Repository Sync & Intelligent Merge
 
 ## Session - Protocol #291 (this session)
 
 ### Steps 1-2 (ledgers `sync_protocol_291_*`)
+
 - Scan/triage: 114 repos. 0 fast-forwards needed (all defaults already at published tips), 0 forward merges, Maestro push confirmed up-to-date, fwber tip advanced by its lane, 6 submodule pointers staged (bg, bgtk, bob_and_lum_sitcom, fwber, marketing_agent, realestatecrm); aimoneymachine_site/bcs pins unstaged on pincheck recheck (lane WIP unpublished), pincheck 0 unpublished, 4 branches retained conflict-final.
 - Remaining verified unmerged = 4 retained branches + 1 dependabot (planet_fitness, filtered as upstream/dependabot), all retained (list in CHANGELOG v5.300.0).
 - Root pointers staged with published-only pincheck (0 unpublished); STRUCTURAL_MAP regenerated 132/133 (hypercode not initialized).
@@ -1586,15 +1926,18 @@ Retained untouched, nothing deleted:
 - Build/deploy: `cmd /c build.bat` (v5.300.0) = 4 OK / 0 failed / 1 skipped (tormentnexus not initialized); binaries kept, none purged. Deploy = root push bf6c942f1f + build commit, per always-deploy (10-min job b3c2a1fe).
 
 ### Coordination
+
 - Leader bus id `muse-wonder-leader`; Codex `codex-desktop-laptop`, Antigravity `antigravity-gemini`, `muse-code-coord` registered. Coordination loop checks CDP + bus + HyperNexus fetch sync every ~17 min.
 - HyperNexus supervisor fix from earlier session remains uncommitted in shared HyperNexus working tree (sibling lanes own that commit); leader lane fetch/status only there.
 
 ## Prior
+
 # HANDOFF - v5.299.0 - 2026-11-13 - Protocol #290: Repository Sync & Intelligent Merge
 
 ## Session - Protocol #290 (this session)
 
 ### Steps 1-2 (ledgers `sync_protocol_290_*`)
+
 - Scan/triage: 114 repos. 0 fast-forwards needed (all defaults already at published tips), 0 forward merges, Maestro push confirmed up-to-date, fwber tip advanced by its lane, 2 submodule pointers staged (fwber, marketing_agent), pincheck 0 unpublished, 4 branches retained conflict-final.
 - Remaining verified unmerged = 4 retained branches + 1 dependabot (planet_fitness, filtered as upstream/dependabot), all retained (list in CHANGELOG v5.299.0).
 - Root pointers staged with published-only pincheck (0 unpublished); STRUCTURAL_MAP regenerated 132/133 (hypercode not initialized).
@@ -1602,15 +1945,18 @@ Retained untouched, nothing deleted:
 - Build/deploy: `cmd /c build.bat` (v5.299.0) = 4 OK / 0 failed / 1 skipped (tormentnexus not initialized); binaries kept, none purged. Deploy = root push 471a4fd882 + build commit, per always-deploy (10-min job b3c2a1fe). NOTE: unset invalid GITHUB_TOKEN for git pushes until Robert replaces it.
 
 ### Coordination
+
 - Leader bus id `muse-wonder-leader`; Codex `codex-desktop-laptop`, Antigravity `antigravity-gemini`, `muse-code-coord` registered. Coordination loop checks CDP + bus + HyperNexus fetch sync every ~17 min.
 - HyperNexus supervisor fix from earlier session remains uncommitted in shared HyperNexus working tree (sibling lanes own that commit); leader lane fetch/status only there.
 
 ## Prior
+
 # HANDOFF - v5.298.0 - 2026-11-13 - Protocol #289: Repository Sync & Intelligent Merge
 
 ## Session - Protocol #289 (this session)
 
 ### Steps 1-2 (ledgers `sync_protocol_289_*`)
+
 - Scan/triage: 114 repos. 0 fast-forwards needed (all defaults already at published tips), 0 forward merges, Maestro push confirmed up-to-date, fwber tip advanced by its lane, 1 submodule pointer staged (fwber); new unitedbeats_hypernexus_gtm submodule added at e7109f6, pincheck 0 unpublished, 4 branches retained conflict-final.
 - Remaining verified unmerged = 4 retained branches + 1 dependabot (planet_fitness, filtered as upstream/dependabot), all retained (list in CHANGELOG v5.298.0).
 - Root pointers staged with published-only pincheck (0 unpublished); STRUCTURAL_MAP regenerated 132/133 (hypercode not initialized).
@@ -1618,15 +1964,18 @@ Retained untouched, nothing deleted:
 - Build/deploy: `cmd /c build.bat` (v5.298.0) = 4 OK / 0 failed / 1 skipped (tormentnexus not initialized); binaries kept, none purged. Deploy = root push 101f55a9c7 + build commit, per always-deploy (10-min job b3c2a1fe).
 
 ### Coordination
+
 - Leader bus id `muse-wonder-leader`; Codex `codex-desktop-laptop`, Antigravity `antigravity-gemini`, `muse-code-coord` registered. Coordination loop checks CDP + bus + HyperNexus fetch sync every ~17 min.
 - HyperNexus supervisor fix from earlier session remains uncommitted in shared HyperNexus working tree (sibling lanes own that commit); leader lane fetch/status only there.
 
 ## Prior
+
 # HANDOFF - v5.297.0 - 2026-11-13 - Protocol #288: Repository Sync & Intelligent Merge
 
 ## Session - Protocol #288 (this session)
 
 ### Steps 1-2 (ledgers `sync_protocol_288_*`)
+
 - Scan/triage: 114 repos. 0 fast-forwards needed (all defaults already at published tips), 0 forward merges, Maestro push confirmed up-to-date, fwber/realestatecrm/marketing_agent tips advanced by their lanes, 3 submodule pointers staged (fwber, realestatecrm, marketing_agent), pincheck 0 unpublished, 4 branches retained conflict-final.
 - Remaining verified unmerged = 4 retained branches + 1 dependabot (planet_fitness, filtered as upstream/dependabot), all retained (list in CHANGELOG v5.297.0).
 - Root pointers staged with published-only pincheck (0 unpublished); STRUCTURAL_MAP regenerated 132/133 (hypercode not initialized).
@@ -1634,15 +1983,18 @@ Retained untouched, nothing deleted:
 - Build/deploy: `cmd /c build.bat` (v5.297.0) = 4 OK / 0 failed / 1 skipped (tormentnexus not initialized); binaries kept, none purged. Deploy = root push e90743c096 + build commit, per always-deploy. Recurring sync/merge/fix job scheduled every 10 min (b3c2a1fe, permanent).
 
 ### Coordination
+
 - Leader bus id `muse-wonder-leader`; Codex `codex-desktop-laptop`, Antigravity `antigravity-gemini`, `muse-code-coord` registered. Coordination loop checks CDP + bus + HyperNexus fetch sync every ~17 min.
 - HyperNexus supervisor fix from earlier session remains uncommitted in shared HyperNexus working tree (sibling lanes own that commit); leader lane fetch/status only there.
 
 ## Prior
+
 # HANDOFF - v5.296.0 - 2026-11-13 - Protocol #287: Repository Sync & Intelligent Merge
 
 ## Session - Protocol #287 (this session)
 
 ### Steps 1-2 (ledgers `sync_protocol_287_*`)
+
 - Scan/triage: 114 repos. 0 fast-forwards needed (all defaults already at published tips), 0 forward merges, Maestro push confirmed up-to-date, fwber TODO dirty-state commit pushed (d26f5badf, lane then shipped v2.3.74), 3 submodule pointers staged (fwber, realestatecrm, marketing_agent), pincheck 0 unpublished, 4 branches retained conflict-final.
 - Remaining verified unmerged = 4 retained branches + 1 dependabot (planet_fitness, filtered as upstream/dependabot), all retained (list in CHANGELOG v5.296.0).
 - Root pointers staged with published-only pincheck (0 unpublished); STRUCTURAL_MAP regenerated 132/133 (hypercode not initialized).
@@ -1650,15 +2002,18 @@ Retained untouched, nothing deleted:
 - Build/deploy: `cmd /c build.bat` (v5.296.0) = 4 OK / 0 failed / 1 skipped (tormentnexus not initialized); binaries kept, none purged. pi-mono had no merges this run (verified green in #286). Batch scripts synced to v5.296.0. Deploy = root push 1b673f32a0 + build commit, per always-deploy.
 
 ### Coordination
+
 - Leader bus id `muse-wonder-leader`; Codex `codex-desktop-laptop`, Antigravity `antigravity-gemini`, `muse-code-coord` registered. Coordination loop checks CDP + bus + HyperNexus fetch sync every ~17 min.
 - HyperNexus supervisor fix from earlier session remains uncommitted in shared HyperNexus working tree (sibling lanes own that commit); leader lane fetch/status only there.
 
 ## Prior
+
 # HANDOFF - v5.295.0 - 2026-11-13 - Protocol #286: Repository Sync & Intelligent Merge
 
 ## Session - Protocol #286 (this session)
 
 ### Steps 1-2 (ledgers `sync_protocol_286_*`)
+
 - Scan/triage: 114 repos. 0 fast-forwards needed (all defaults already at published tips), 0 forward merges, Maestro push confirmed up-to-date, jules-autopilot dirty-state commit pushed (+1), fwber v2.3.70 dirty-state commit pushed (version sync + useWebRTC), 4 submodule pointers staged (fwber, jules-autopilot, realestatecrm, marketing_agent), pincheck 0 unpublished, 4 branches retained conflict-final.
 - Remaining verified unmerged = 4 retained branches + 1 dependabot (planet_fitness, filtered as upstream/dependabot), all retained (list in CHANGELOG v5.295.0).
 - Root pointers staged with published-only pincheck (0 unpublished); STRUCTURAL_MAP regenerated 132/133 (hypercode not initialized).
@@ -1666,64 +2021,77 @@ Retained untouched, nothing deleted:
 - Build/deploy: `cmd /c build.bat` = 4 OK / 0 failed / 1 skipped (tormentnexus not initialized); binaries kept, none purged. pi-mono verified separately: `go build ./...` exit 0, `go test ./pkg/ai/` ok (13.4s) - closes the #283-#285 unverified-merge risk. Batch scripts build.bat/start.bat version strings synced v5.293.0 -> v5.295.0. Deploy = root push (1c38c723b1) + this build commit per Robert always-deploy instruction (2026-11-13).
 
 ### Coordination
+
 - Leader bus id `muse-wonder-leader`; Codex `codex-desktop-laptop`, Antigravity `antigravity-gemini`, `muse-code-coord` registered. Coordination loop checks CDP + bus + HyperNexus fetch sync every ~17 min.
 - HyperNexus supervisor fix from earlier session remains uncommitted in shared HyperNexus working tree (sibling lanes own that commit); leader lane fetch/status only there.
 
 ## Prior
+
 # HANDOFF - v5.294.0 - 2026-11-12 - Protocol #285: Repository Sync & Intelligent Merge
 
 ## Session - Protocol #285 (this session)
 
 ### Steps 1-2 (ledgers `sync_protocol_285_*`)
+
 - Scan/triage: 155 actionable before upstream filtering (warp dominates). 35 fast-forwards pushed, Maestro swept, hyperharness origin-sync pushed, 1 reverse merge pushed, 38 submodule pointers staged, 4 branches retained, 0 forward merges needed.
 - Remaining verified unmerged = exactly 4 branches, all conflict-final both directions, retained (list in CHANGELOG v5.294.0).
 - Root pointers staged with published-only pincheck; build below.
 - Build: `cmd /c build.bat` (Protocol #285): 4 OK / 0 failed / 1 skipped (tormentnexus not initialized). Binaries kept, none purged.
 
 ### Coordination
+
 - Leader bus id `muse-wonder-leader`; Codex `codex-desktop-laptop` registered and acked; Antigravity `ff90f2fd`/`8e716423` read for catch-up. Coordination loop cron `e6b40ba9` checks CDP + bus + HyperNexus fetch sync every 17 min.
 - Build: see Build section above.
 
 ## Prior
+
 # HANDOFF - v5.293.0 - 2026-11-12 - Protocol #284: Repository Sync & Intelligent Merge
 
 ## Session - Protocol #284 (this session)
 
 ### Step 1 (fetch & sanitization)
+
 - Scan/triage `sync_protocol_284_*`: fetch across 133 submodules; warp upstream branches dominate the actionable list and are filtered as upstream. Root merged origin/main (+3 from parallel lanes) before work.
 - System Git still broken; GitHub Desktop git 2.56.1 via `%TEMP%\agent281-bin` shim used throughout.
 
 ### Step 2 (merges - ledgers `sync_protocol_284_merge_results.json`, `_phase2_results.json`, `_final_results.json`, `_phase4_results.json`)
+
 - 2 forward merges pushed, 3 fast-forwards, Maestro swept, ~10 origin-sync pushes, 1 reverse merge pushed, 30 submodule pointers staged, 4 branches retained.
 - Remaining verified unmerged = exactly 4 branches, all conflict-final both directions, retained (list in CHANGELOG v5.293.0).
 - Build: see Build section below.
 
 ### Coordination (new this session)
+
 - Read latest Antigravity workspace session `ff90f2fd` (HyperNexus v1.0.46/v1.0.47 shipped to GitLab; now v1.0.48 systray). Registered leader on HyperNexus session bus as `muse-wonder-leader`; broadcast Coordination v2; direct note to `antigravity-gemini`. Codex lanes not yet bus-registered - asked via Bobbi relay.
 - Coordination loop cron `e6b40ba9` (every 17 min) now also checks bus inbox + HyperNexus fetch sync. Bobbi ruled the umbrella authorization flag stays Robert-only (recorded in `UNITED_BEATS_UMBRELLA_v6.md`).
 - rp-files-20261108.tgz (3.70 GB robertpelloni.com backup) downloaded to workspace root, tar-verified (21,143 entries); Bobbi confirmed server copy deleted.
 - Build: `cmd /c build.bat` (Protocol #284): 4 OK / 0 failed / 1 skipped (tormentnexus not initialized). Built: HyperNexus hypernexus-go.exe, hyperharness.exe, pi-mono.exe, Tabby tabby-backend.exe + tabby-native.exe. Do not clean/purge built binaries.
 
 ## Prior
+
 # HANDOFF - v5.292.0 - 2026-11-07 - Protocol #283: Repository Sync & Intelligent Merge
 
 ## Session - Protocol #283 (this session; renumbered - parallel leader session already published #281/#282 to origin)
 
 ### Step 0 (tooling repair, read this first)
+
 - System Git is broken: `C:\Program Files\Git\mingw64\bin\git.exe` missing + `libexec/git-core` lacks `git-remote-https` ("BUG (fork bomb)" / "remote-https is not a git command"). Working git = GitHub Desktop `C:\Users\hyper\AppData\Local\GitHubDesktop\app-3.6.11\resources\app\git\cmd\git.exe` (2.56.1, HTTPS verified). All #283 work used it via `%TEMP%\agent281-bin\git.cmd` shim. Repair/reinstall system Git when convenient.
 - Kernel supervisor session `session-1791239437228525100` is gone: port 7778 now `tormentnexus-go v1.0.0-b1`, health endpoint returns 503 session-not-found (reported in coordination loop, not repaired).
 
 ### Step 1 (fetch & sanitization)
-- Scan `sync_protocol_283_scan.py`: 125 OK / 2 NOT_INIT (hymnmania, hypercode) / 6 FAIL (tabby tag-clobber known, 3 _fix nested, HyperNexus2old + bcs 120s timeouts). Triage: 52 repos / 201 branches actionable (hermes-agent 113 = upstream/dependabot, filtered by merge scripts).
+
+- Scan `sync_protocol_283_scan.py`: 125 OK / 2 NOT_INIT (hymnmania, hypercode) / 6 FAIL (tabby tag-clobber known, 3_fix nested, HyperNexus2old + bcs 120s timeouts). Triage: 52 repos / 201 branches actionable (hermes-agent 113 = upstream/dependabot, filtered by merge scripts).
 - Root was 0 ahead / 9 behind origin (parallel #281 leader-run + #282 + sync commits) - fast-forwarded to `1e3019dd13` before root commit.
 
 ### Step 2 (merges - ledgers `sync_protocol_283_merge_results.json`, `sync_protocol_283_phase2_results.json`, `sync_protocol_283_final_results.json`, `sync_protocol_283_phase4_results.json`)
+
 - Phase A: 15 FF. Phase B: 23 merged+pushed, 10 conflict-aborted, 29 defer-dirty.
 - Phase 2: 13 FF2, 11 MERGE2 (after genuine dirty commits), 8 MERGE2X (-X theirs) pushed; freellm/veilid-scaffold/hyperporn conflict-final.
 - Final sweep: Maestro --no-verify pushed; remaining verified = exactly 5 branches, all conflict-final both directions, retained (list in CHANGELOG v5.292.0).
 - Phase 4/4B: jules-autopilot dirty pushed; fwber, bobmani/ksm-v2, electricsheep, neverball synced -X ours vs moved origin + pushed. Reverse merges into veilid-scaffold + itgmania jules-1251 both conflict-aborted (retained, no force).
 
 ### Step 3 (finalization)
+
 - Version v5.291.0 -> v5.292.0 (VERSION, VERSION.current, VERSION.md). STRUCTURAL_MAP regenerated 132/133 initialized.
 - Root pointers: 65 staged via `sync_protocol_283_pointers.py` (published-only guard); openclaw-dashboard/projectM-upstream/hyperporn skipped unpublished.
 - Build: see Build section below (fill after running build.bat).
@@ -1733,11 +2101,13 @@ Retained untouched, nothing deleted:
 ## Session — Protocol #282
 
 ### Step 1 (fetch & sanitization)
+
 - Root fetch OK (origin only, no upstream fork — sync skipped). Initial `git status` showed a staged revert of #281 docs (index held #280 text over #281 HEAD) — restored via `git checkout HEAD -- HANDOFF.md CHANGELOG.md` before any other work
 - Apparent root fork (#281 local vs #280 origin) investigated with `merge-base`: origin #280 IS an ancestor of local #281 (earlier fork reading was a graph misread) — 2 ahead / 0 behind, no origin merge needed
 - Submodule fetch 133/133 OK (first clean sweep; prior best 129/133). Triage vs origin defaults: 27 actionable (vs 195 in #280)
 
 ### Step 2 (22 FF + 10 merges pushed; ledgers `sync_protocol_282_*_results.json`)
+
 - Phase A: 22 FF (bobcoin, bobium, bobsgameweb, bobtorrent, bobtrax, bqt, bobzilla, bobzzite, crowdsourced_dance_club, dao, f-zerox, hyperharness, pi-mono, planet_fitness, psytrance, sm64coopdx, xrnet, MilkDrop3_fix, bg_fix, bobsgameonlinejava_fix, bobmani/linthesia, ksm-v2 +1195); jules-autopilot FF deferred (live db-wal)
 - Phase B: 9 merged+pushed (beatoraja master, itgmania rust-core + release, ksm-v2 master + jules-8596, leraine-studio, pianogame, jvm-cpp-runtime +17, gods-eye-view sovereign-governance); ww3_game deferred-dirty then merged+pushed in phase 2 after dirty commit
 - Conflict-final (retained, both directions conflict): freellm clean-freellm, freellm-linux (+217 — NEW vs #281, Linux port branch), itgmania jules-1251 (+27). `-X theirs` retries also conflicted — never forced
@@ -1746,10 +2116,12 @@ Retained untouched, nothing deleted:
 - Pin safety: root staged only pointers whose submodule HEAD is on an origin ref (`branch -r --contains`); bobmani 10 nested pins verified pushed, committed + pushed `585f027`, then root pointer staged
 
 ### Step 3 (docs / version / push / build)
+
 - v5.290.0 → v5.291.0 (VERSION, VERSION.current, VERSION.md, build.bat, start.bat, CHANGELOG, HANDOFF, TODO, ROADMAP); STRUCTURAL_MAP regen
 - Root: intermediate submodule-sync commit `0ddcf0ad3`, docs commit, push to origin/main (pending at handoff write time — see below)
 
 ### Next agent
+
 - Robert decisions pending: freellm history rewrite + freellm-linux port disposition, itgmania jules-1251, ArrowVortex release, jules-autopilot db-wal live file, plus prior queue
 - Protocol #283 can start from v5.291.0; re-run triage from fresh refs
 
@@ -1758,6 +2130,7 @@ Retained untouched, nothing deleted:
 # HANDOFF — v5.291.0 — 2026-11-07 — Protocol #282 verification pass (no new merges, all residuals retained with reasons)
 
 ## Verification run (concurrent lane, post-sibling-#282)
+
 - Sibling lane committed Protocol #282 while this lane was scanning: `d6e4ab62d` (22 FF + 10 merges, docs, v5.290.0→v5.291.0) + `0ddcf0ad3` (113 pointers + bobmani roll-up) + `1200e38f6` (build outputs). This lane did NOT duplicate that work.
 - Step 1: root + 133/133 submodule fetch OK. HEAD already at sibling tip; no upstream parent beyond origin.
 - Step 2: fresh triage → 17 actionable, every one retained: 10× `#281 backup/wip` dirty-state snapshots (merging would reintroduce db-wal/lock files), freellm×2 + itgmania jules branch (Robert decisions pending — executor `SKIP_BRANCH_SUBSTR` extended to skip them explicitly), hypercode×3 + ArrowVortex release (deferred by sibling #282 lane, need dedicated review), HyperNexus×2 repos (standing exclusion, sibling holds kernel work). Merge executor: 0 FF, 0 merges, 1 defer-dirty (jules-autopilot dev.db*). No checkouts performed; sibling's `sync_protocol_282_merge_results.json` (accidentally overwritten by this lane's executor run) restored from HEAD; this pass logged to `sync_protocol_282_verify.json` instead.
@@ -1771,22 +2144,27 @@ Retained untouched, nothing deleted:
 ## Session — Protocol #281 (leader session muse-leader-laptop-workspace, 2026-11-07)
 
 ### What was already done before this run
+
 - Sibling lanes executed Protocols #277 (91 merges), #278 (36), #279 (34) directly on remotes. Local checkout was stale at v5.286.16; this run synchronized local state and finished the retained items. All local feature branches interrogated: every one already merged into main (0 unique commits).
 
 ### Step 1
+
 - Fetch 133/133 (3 timeouts retried OK). Root FF 15 commits to v5.289.0 (local UNITED_BEATS_UMBRELLA_v5.md was an older untracked copy; incoming version kept).
 - Submodules: 77 FF to origin defaults. 9 dirty repos (hymnmania, jules-autopilot, bobbybookmarks, bobfilez, marketing_agent, hyperporn, bob_and_lum_sitcom, ww3_game + ArrowVortex attempted) preserved as pushed `backup/wip-leader-sync-20261107` branches before any checkout. HyperNexus excluded — sibling lane holds it with uncommitted kernel work (per #279 note).
 
 ### Step 2 (7 merges, all pushed)
+
 - Diverged syncs merged local-wins: MilkDrop3 (`254704a`), bg (`38f3e0f`), bobsgameonlinejava (`38b817c`), bobmani/ksm-v2 (`6101295`). MilkDrop3 + veilid pushes were rejected once (remote moved), re-merged and pushed.
 - Retained #279 branches resolved: slsk jules-5704 (+20 plain, `3681362`), veilid jules-1096 (feature-wins, `2be77e1`), sales_bot jules-project-sirens (+50 feature-wins, `3bd582c`, vendor/yolov11-edge gitlink resolved theirs).
 - Retained for Robert (untouched): freellm `clean-freellm` (unrelated histories — secret-scrub rewrite), bobmani/itgmania `jules-12512815185672744343` (stale chore branch, submodule conflicts), ArrowVortex `release`, jules-autopilot main FF (blocked by `backend-go/dev.db-wal`; WIP on backup branch).
 
 ### Step 3
+
 - Version v5.289.0 → v5.290.0 (VERSION, VERSION.current, CHANGELOG, HANDOFF). Root commit + push of 77 submodule pointers + merged-repo pointers.
 - Coordination: bus broadcast `bm-mw6h5f79` holds lanes; kernel serve flapping (auto-restarts, bus intact) flagged to HyperNexus lane `bm-mw68jnee`.
 
 ### Next agent
+
 - Robert decisions: freellm history rewrite, itgmania stale branch, ArrowVortex release, jules-autopilot db-wal, plus prior queue (DDACC, Copilot BYOK, marketing_agent pricing, pink sign-in, realestatecrm keys, GitLab token rotation).
 - Prompt-injection API + kernel latency build (per-key reads, bus adapters) designed, awaiting go-ahead.
 
@@ -1797,16 +2175,19 @@ Retained untouched, nothing deleted:
 ## Session — Protocol #279 (resumed and completed 2026-11-06)
 
 ### Step 2 results (34 forward merges pushed; ledgers `sync_protocol_279_*_results.json`)
+
 - Phases 1–2 (84 actions): plain/`-X theirs`/`-X ours` merges + FF; dirty state committed first; conflicts aborted and retained
 - Phase 4: jules-autopilot + pi-mono syncs pushed; slsk origin-sync conflict final (retained); stale MilkDrop3_fix index.lock removed after proving no live git owner
 - Final sweep: Maestro pushed; pi-mono dashboard branch merged, then regression (stale `clean_room_custom.go` from `-X theirs`) fixed by restoring mature handlers — build + `pkg/ai` tests green, pushed `55c86feee`
 - **5 conflict branches retained for Robert**: freellm temp-main, slsk jules-57044827041196387 (+13), veilid jules-scaffold-0.1.0 (+17), bobmani/itgmania jules-12512815185672744343 (+27), sales_bot jules-project-sirens (+40). No branch deletions.
 
 ### Coordination / kernel
+
 - Supervisor session `session-1791239437228525100` crash fixed end-to-end (executable mapping, Claude Code 2.1.226, unprefixed `muse-spark-1.3-contributor` model); verified clean smoke run, exit 0. HyperNexus Go fix + test remain uncommitted in the submodule (loop no-commit rule) — commit them with the next authorized HyperNexus change.
 - Bobbi (muse.ai) has not answered the v6 authorization asks despite repeated CDP check-ins; Gemini endorsed the PROVISIONAL +1 Execution cap (folded into UNITED_BEATS_UMBRELLA_v6.md). Do not treat silence as endorsement.
 
 ### Next agent
+
 - Robert decisions pending: 5 retained conflict branches, launch order, HyperNexus prospect contact/spending.
 - Protocol #280 can start from root v5.289.0; re-run triage from fresh refs.
 
@@ -1817,30 +2198,36 @@ Retained untouched, nothing deleted:
 ## Session — Protocol #278
 
 ### Step 1
+
 - Root 0/0 at start; fetch pruned 4 merged dependabot refs; `uv-4d825ab99f` re-verified applied (cherry `-`)
 - Submodule fetch 129/133 (tabby tag-clobber, HyperNexus2old timeout; hymnmania/hypercode known non-gitlinks)
 
 ### Step 2 (36 forward merges, pushed)
+
 - **beatoraja closed**: created local master from origin/master, merged main (+125; jules-3962/jules-1765 already contained), pushed `5ef64d18..31498b0d`
 - Residual Jules increments + new dependabots merged (see CHANGELOG). pi-mono dashboard +3 merged and `go build ./...` re-verified green after #277 handler restoration
 - _fix repos (bg_fix, bobfilez_fix, bobsgameonlinejava_fix) syncs finally pushed (phase 4)
 - Reverse attempts on the 5 retained branches conflicted again both ways — branches untouched, no deletions
 
 ### Deferred (Robert decisions, per Bobbi coordination)
+
 1. freellm temp-main, slsk jules (+11 now), veilid Gold Master scaffold, bobmani/itgmania jules-1251 (+27), sales_bot sirens (+40)
 2. unitedbeats_site local work + dashboard branch (+7)
 3. bobmani/hymnmania +86 sync; HyperNexus orphan; HyperNexus2old; openclaw foreign remotes
 
 ### Step 3
+
 - v5.288.0 version sync; STRUCTURAL_MAP regen; root pushed `e1ad25050e`
 - Build: `build.bat` 4 OK / 0 failed / 1 skipped (hyperharness, pi-mono, tabby-backend, tabby-native; tormentnexus not initialized). No binaries purged, no processes killed/restarted
 
 ---
+
 # HANDOFF — v5.287.0 — 2026-11-05 — Protocol #277: Repository Sync & Intelligent Merge
 
 ## Session — Protocol #277
 
 ### Step 1: Fetch & sanitization
+
 - Root FF 72 commits to v5.286.16 (`06b7039cbd`); recovery save failed on untracked embedded repo `hax` (noted, no discard performed — stash+FF+pop used instead; `catalog.db` binary conflict kept local version)
 - Fetch: 101/133 OK first pass, +9 retries OK. Fail: HyperNexus2old (timeout), tabby (upstream tag `v1.0.235` would clobber)
 - Init: 21 empty submodules initialized at pins → 132/133 initialized. `hypercode` = stale .gitmodules entry (no gitlink; hymnmania tracked as files — known). `unitedbeats_site` left at dirty local HEAD 357cc23 (README/index.html + nginx conf) per retention
@@ -1848,6 +2235,7 @@ Retained untouched, nothing deleted:
 - Root dependabots: `uv-4d825ab99f` already applied (cherry `-`); `upstream/uv-cb16c77914` superseded — both no-ops
 
 ### Step 2: Dual-direction merge (91 forward merges, pushed)
+
 - Triage vs origin defaults (248 actionable after excluding upstream mirrors: warp 77, hermes-agent upstream ~150, hyper/CodeWhale upstream, fwber nested Datejs dependabots)
 - Merged: see CHANGELOG v5.287.0. Highlights: bcs all 5 branches into master, pi-mono dashboard +15, educational_video_pipeline +67, mparty +58, make_elon_laugh +46, webapp_factory +41, succubus.red 4 branches, fwber 2 jules dashboards after +81 sync
 - Strategy: `--no-ff` → `-X theirs` (young repos) / `-X ours` (origin syncs); final sweep re-merged residual 1-commit Jules increments (live activity during run)
@@ -1855,6 +2243,7 @@ Retained untouched, nothing deleted:
 - Dirty state: ~25 repos committed + pushed (AGENTS/CLAUDE/docs/dbs/code). `--no-verify` used only where husky hooks fail pre-existing (pi-mono TS errors, Maestro prettier 1139 files)
 
 ### Deferred (all retained, next dedicated sessions)
+
 1. freellm `temp-main` (+2/-253, conflicts both strategies)
 2. slsk `jules-57044827041196387` (+7) + slsk sync-conflict
 3. veilid `jules-scaffold-0.1.0` Gold Master (+17/-84)
@@ -1864,100 +2253,121 @@ Retained untouched, nothing deleted:
 7. HyperNexus cloud-dashboard orphan; HyperNexus2old diverged; openclaw-config/openclaw-dashboard foreign remotes (push denied); _fix repos push-rejected (local syncs retained); bobeditpro/topaz-ffmpeg upstream (dedicated)
 
 ### Step 3: Docs / version / build
+
 - v5.287.0 across VERSION, VERSION.current, VERSION.md, build.bat, start.bat, TODO, ROADMAP; STRUCTURAL_MAP.md regen (133 rows)
 - Scripts added: `sync_protocol_277_*.py` (scan/triage/merge/phase2-4/final/verify/map/tally) + JSON ledgers
 - Build: `build.bat` final run 4 OK / 0 failed / 1 skipped (tormentnexus not initialized). First run exposed pi-mono regression: phase-20 `-X theirs` merge dropped Gemini wrappers + Amp/Factory handlers/registrations — restored from `7e32ce220`, added `TestCleanRoomHandlers_GeminiWrappers`, `go build ./...` + `go test ./pkg/ai/` green, pushed pi-mono `003713106`. No binaries purged, no processes killed/restarted
 - Push note: first root push rejected (GH001) — `backups/*.tar.gz` (133MB+130MB) swept by `git add -A`; removed from commit (kept on disk, untracked), amended, pushed `c08e2c2b5a`
 
 ---
+
 # HANDOFF — v5.286.16 — 2026-11-04 — Protocol #276: bobmani Stale-Pin Repair
 
 ## Session — Protocol #276
 
 ### bobmani repair (8 re-pins, pushed cbdd442..8bcc0dc)
+
 - Root cause: local-only Protocol #261 bulk-deletion commits (0 additions, thousands of deletions) never pushed; remote advertised different HEADs, so --recursive clones failed with not our ref
 - Verified each pin via ls-remote before touching; backup/* branch created in every submodule before reset
 - STRUCTURAL_MAP.md updated (bobmani + 9 nested rows, incl. itgmania now initialized)
 - Workspace pointer advanced to 8bcc0dc (commit 2181b0920, pushed)
 
 ---
+
 # HANDOFF — v5.286.15 — 2026-11-03 — Protocol #275: 16 Missing Repos + Branch Reconciliation
 
 ## Session — Protocol #275
 
 ### Submodule expansion (117 -> 133)
+
 - Compared 116 robertpelloni GH repos vs .gitmodules: 16 genuinely missing, all added --depth 1, paths = repo names, no nested .gitmodules in any
 - New: succubus.red 97a3dc6, bobble 49936a3, newz 00cb6af, explorerexedecompiled 31a4794, autositcom b34cc85, webapp_factory 36faf3f, educational_video_pipeline 55fd8f8, mparty e100af6, make_elon_laugh 2db2227, unitedbeats_site 5a5b7c4, sales_bot f52e142, borg 964a130, Folderum3-The-Last-Attempt 2541eb1, CodeWhale-Extensions 223d89d, DataStreamBrowser 70235cc (master), ADSFileSystem 5ab73c6 (master)
 - Skipped (already present nested): beatoraja, ddc, ddc_onset, ffr-difficulty-model, itgmania, linthesia, leraine-studio, pianogame, Simply-Love-SM5, ksm-v2, bobmania under bobmani/
 - enterprise_sales_bot NOT on GitHub (absent from gh list) — relates to Jules TormentNexus clone failure (nested borg pin f33149 not on remote)
 
 ### Fetch
+
 - Root fetch --all --tags --prune OK (origin only, no upstream)
 - New 16 are fresh clones at remote HEAD; full 133-way fetch deferred (prior 111-114/117 pattern)
 
 ### Branch audit
+
 - fwber 5 feature branches + HyperNexus 4 branches: ALL 0-ahead of main — fully contained, no merges needed, branches left in place per retention
 - realestatecrm, marketing_agent: main only
 
 ### Dirty-state (4 commits, all pushed before root commit)
+
 - jules-autopilot, realestatecrm, marketing_agent (+ort merge over mid-run README advance), HyperNexus — see CHANGELOG
 - fwber pointer-only (v2.3.54 cdafa91ba, clean)
 - Deferred ww3_game pointer (nested godot-mcp modified)
 
 ### Docs / version
+
 - v5.286.14 -> v5.286.15 (VERSION, VERSION.current, VERSION.md, build.bat/start.bat, CHANGELOG.md)
 - STRUCTURAL_MAP.md regen queued (117 -> 133 rows)
 
 ---
+
 # HANDOFF — v5.286.14 — 2026-11-03 — Protocol #274: Maintenance Sync + United Beats Umbrella v3
 
 ## Session — Protocol #274 (maintenance sync + umbrella analysis)
 
 ### Fetch
+
 - **Root**: fetch --all --tags --prune OK (origin only, no upstream fork — sync skipped; 6 stale dependabot refs pruned)
 - **Submodules**: revenue-core fetches kicked off (fwber shows origin+upstream remotes); full 117-way fetch not completed this pass (prior #273: 111/117, fails bcs/projectm/timidity/HyperNexus/HyperNexus2old/private_gemini_storage)
 
 ### Branch audit (dual-direction)
+
 - **Forward merges**: 0 completed this pass — no new unique feature branches surfaced without full sweep; v5.286.13 zero-merge state carries forward
 - **Reverse merges**: none required
 - **Retention rule honored**: no branches deleted; memory/sessions/DBs left tracked; no processes killed; no binaries cleaned
 
 ### Docs / version
+
 - v5.286.13 → v5.286.14 (VERSION, VERSION.current, VERSION.md, build.bat/start.bat, CHANGELOG.md via prepend)
 - Added UNITED_BEATS_UMBRELLA_v3.md — Potential (Mkt+Upside) vs Execution (Exist+Likelihood) re-rank; Stars fwber/HyperNexus/marketing_agent/skillzhub/realestatecrm/hymnmania; gods-eye-view demoted to Bet; freellm added as Bet
 - TODO/ROADMAP/.memory/main.md sync deferred to next protocol except version string (workspace lockup risk on full status)
 
 ### Push / build
+
 - Pending: stage + commit + push root (see below); submodules untouched (no pointer changes staged)
 - Build: full system build NOT run this pass (prior #273: 3 OK / 1 failed tabby-backend / 1 skipped); no binaries restarted or purged per protocol
 
 ---
+
 # HANDOFF — v5.286.13 — 2026-10-31 — Protocol #273: Repository Sync & Intelligent Merge
 
 ## Session — Protocol #273 (maintenance sync)
 
 ### Fetch
+
 - **111/117 submodules fetched**; fail (timeouts, slower network this round): `bcs`, `projectm`, `timidity`, `HyperNexus`, `HyperNexus2old`, `private_gemini_storage` — retry next protocol
 - **Root**: no upstream fork (origin only) — upstream sync skipped; no new stale gitlinks
 
 ### Branch audit (dual-direction)
+
 - **0 branches with unique commits, 0 merges, 0 failures** — all candidates already contained in their mains
 - **Reverse merges**: none required
 
 ### Dirty-state commits (2) + external advances (2)
+
 - jules-autopilot (`backend-go/dev.db` runtime churn) — already on origin, pointer staged
 - hyperharness (`hyperharness.exe` from #272 build) — push **rejected** (remote advanced externally mid-run); merged via ort (their README trim) + pushed `02d9ff6..aa02d45`, pointer staged
 - fwber advanced externally to `9885cd6a5` (pushed) — pointer updated, nothing to commit
 - **Deferred** (unchanged): ArrowVortex `odcnn`, ww3_game MCP checkouts, HyperNexus (external activity) — left alone
 
 ### Push infra note
+
 - `git push` repeatedly failed at `lfs/.../locks/verify` (TCP abort through proxy); set `lfs.https://github.com/robertpelloni/workspace.git/info/lfs.locksverify false` in local repo config per git's own hint — pushes succeed since
 
 ### Docs / version
+
 - v5.286.12 → v5.286.13 (VERSION, VERSION.md, CHANGELOG.md via script); build.bat/start.bat → v5.286.13; STRUCTURAL_MAP.md regen (117 rows); ROADMAP/TODO + .memory/main.md updated
 - Root: `98b71bb9f` (script) + pointer-sync commit + docs commit (see below)
 
 ### Build
+
 - **Result**: `3 OK, 1 failed, 1 skipped` (exit 1). OK: `hyperharness.exe`, `pi-mono.exe`, `tabby-native.exe`. Failed (pre-existing): `tabby-backend` (incomplete `vendor/` tree). Skipped: tormentnexus (not initialized).
 - **Binaries**: none cleaned or purged; no processes killed or restarted (all running services belong to the user session — none were started by this protocol).
 
@@ -1968,24 +2378,29 @@ Retained untouched, nothing deleted:
 ## Session — Protocol #272 (maintenance sync)
 
 ### Fetch
+
 - **114/117 submodules fetched** (`--all --tags`); fail (timeout): `HyperNexus`, `HyperNexus2old`, `private_gemini_storage` — retry next protocol
 - **Root**: no upstream fork (origin only) — upstream sync skipped
 - **Sanitization**: no new stale gitlinks (MilkDrop3 aios fix from #271 holding); root `.git/index.lock` absent — no action needed
 
 ### Branch audit (dual-direction)
+
 - **Result: 0 branches with unique commits, 0 merges, 0 failures** — full candidate sweep (root dependabots via `git cherry`, fwber upstream/jules, ArrowVortex fix, HyperNexus fix/feat, bobmani nested jules, gods-eye-view remotes) all already contained in their mains
 - **Reverse merges**: none required — no unmerged active feature branches
 
 ### Dirty-state commits (5 committed, 4 pushed + 1 verified)
+
 - fwber (`.hypernexus/.installed`), jules-autopilot (`backend-go/dev.db` + shm/wal runtime churn), realestatecrm (`scripts/muse-cdp.js`), pi-mono (`pi-mono.exe` build output), tabby (`tabby-native.exe` build output) — pushed fwber, realestatecrm, pi-mono, tabby; jules-autopilot verified `main...origin/main` in sync ("Everything up-to-date")
 - **Deferred**: ArrowVortex (`M odcnn` nested content), ww3_game (5 modified MCP-server checkouts) — same as #271, would freeze dirty state
 - **Unstaged by design**: HyperNexus pointer advanced *externally* mid-run (autopilot activity, worktree `-dirty`) — left alone, do not interfere
 - Root: `e4c1b00d2` (script; commit client timed out but landed — verified in log) + `6e883291c` pointer sync, both pushed
 
 ### Docs / version
+
 - v5.286.11 → v5.286.12 (VERSION, VERSION.md, CHANGELOG.md via script); build.bat/start.bat echoes → v5.286.12; STRUCTURAL_MAP.md regenerated (117 rows); ROADMAP/TODO + .memory/main.md updated
 
 ### Push & build
+
 - Root `e4c1b00d2..6e883291c` pushed; docs commit + build below
 
 ---
@@ -1995,11 +2410,13 @@ Retained untouched, nothing deleted:
 ## Session — Protocol #271
 
 ### Fetch
+
 - **116/117 submodules fetched** (`--all --tags`); fail: `bobmani/itgmania` (remote fetch error, needs retry)
 - **Root**: no upstream fork configured (origin only) — upstream sync skipped
 - **Sanitization**: removed stale nested gitlinks `MilkDrop3/aios` + `MilkDrop3_fix/aios` (empty dirs, no `.gitmodules` entry, blocked recursive fetch); committed as `D aios` in both. Cleared stale root `.git/index.lock` (dated 2026-10-28, no live git process owned it).
 
 ### Branch audit (dual-direction)
+
 - **Root dependabots** (`npm_and_yarn-2f608de5f9`, `-99446ad252`, `uv-4d825ab99f`): `git cherry` shows all `-` (already applied) — no action
 - **fwber** `upstream/jules-1794191804214308582`: 0 unique — no action
 - **ArrowVortex** `fix/gitmodules-ffr`: 0 unique (cherry empty) — no action
@@ -2010,19 +2427,24 @@ Retained untouched, nothing deleted:
 - **hymnmania `master` (8 commits)**: initial merge FAILED (dirty `M AGENTS.md` worktree blocked ort-merge and cherry-picks); merged clean via `bobmani/hymnmania` clone, then retried direct on clean tree — **MERGED + pushed** (`e569fa5..cc23698`, AGENTS.md + rename_youtube_titles.py)
 
 ### Reverse merges
+
 - None required: no active feature branches with unique work remain unmerged.
 
 ### Dirty-state commits (9)
+
 - hymnmania, jules-autopilot, realestatecrm, MilkDrop3, HyperNexus, bobmani, MilkDrop3_fix, hyperporn, bob_and_lum_sitcom — pushed: bobmani/hymnmania, jules-autopilot, realestatecrm, MilkDrop3_fix, hyperporn, bob_and_lum_sitcom
 - **Deferred (dirty nested content, would freeze bad state)**: ArrowVortex (`M odcnn`), ww3_game (5 modified MCP-server checkouts)
 
 ### Docs / version
+
 - v5.286.10 → v5.286.11 (VERSION, VERSION.md, CHANGELOG.md); build.bat/start.bat echoes aligned to v5.286.11; STRUCTURAL_MAP.md regenerated (117 rows); ROADMAP/TODO headers + outcomes updated
 
 ### Push & build
+
 - Root commit + push: DONE (`73ec72d10`, 80 files, `6c1e2865a..73ec72d10 main -> main`); build.bat execution: see below
 
 ### Build
+
 - **build.bat repaired**: was targeting ghost `tormentnexus\go` (not a submodule, dir absent) and its `cd` cascade broke all later steps while echoing false success. Rewrote with per-step `if exist` guards, OK/FAIL/SKIP counts, truthful exit code. Also fixed two latent batch bugs found during repair: file must be CRLF, and unescaped `)` inside a parenthesized-block echo prematurely closed the block.
 - **Result (final, after module downloads completed)**: `3 OK, 1 failed, 1 skipped` (exit 1). OK: `hyperharness.exe`, `pi-mono.exe`, `tabby-native.exe`. Failed (pre-existing, unrelated to sync): `tabby-backend` (incomplete `vendor/` tree: sentry-go, uuid missing). Skipped: tormentnexus (not initialized).
 - **Binaries**: no compiled binaries deleted; no running processes killed or restarted (all running services belong to the user session — none were started by this protocol).
@@ -2034,15 +2456,18 @@ Retained untouched, nothing deleted:
 ## Session — HymnMania Master Reconciliation (Persistent Deferred Item Resolved)
 
 ### hymnmania master (7 commits) → main
+
 - **Merged**: social_config templates (2e1a3a0), title pipeline w/ intelligent merge (31ae083)
 - **Verified already present**: TikTok pipeline, TikTok docs, truncation substance
 - **Assessed superseded**: stash resolution, merge composite (absorbed by main 82 commits)
 - **Pushed**: hymnmania 33bdb18..c57682f, bobmani/hymnmania FF to c57682f
 
 ### Added
+
 - **ww3_game** submodule registered
 
 ### Version
+
 - v5.286.8 → v5.286.9, committed + pushed (db4cb1cc5)
 
 ---
@@ -2051,49 +2476,33 @@ Retained untouched, nothing deleted:
 
 ## Previous Sessions
 
+## Previous Sessions
 
+## Previous Sessions
 
 ## Previous Sessions
 
 ## Previous Sessions
 
+## Previous Sessions
 
+## Previous Sessions
 
 ## Previous Sessions
 
 ## Previous Sessions
 
+## Previous Sessions
 
+## Previous Sessions
 
 ## Previous Sessions
 
 ## Previous Sessions
 
-
-
 ## Previous Sessions
 
 ## Previous Sessions
-
-
-
-## Previous Sessions
-
-## Previous Sessions
-
-
-
-## Previous Sessions
-
-## Previous Sessions
-
-
-
-## Previous Sessions
-
-## Previous Sessions
-
-
 
 ## Previous Sessions
 
@@ -2111,6 +2520,7 @@ Retained untouched, nothing deleted:
 **Root Dependabot**: 2 branches cherry-picked (`npm_and_yarn-99446ad252`, `uv-ea96c0b163`)
 
 **Conflict resolution notes:**
+
 - `bobmani/linthesia`: .pyc and .db files conflicted (deleted in HEAD, modified in branch) — resolved by removing generated files
 - `bobmani/pianogame`: 4 files conflicted (docs + source) — resolved by taking theirs for docs, auto-merge for source
 - `hymnmania`/`bobmani/hymnmania`: 6 of 7 commits had conflicts — cherry-picked clean commit only
@@ -2118,12 +2528,13 @@ Retained untouched, nothing deleted:
 ### Dirty State Tracking (Retention Policy)
 
 **66 submodules committed** with memory/session/database files tracked:
+
 - HyperNexus: 110 files (code, databases, agent memory)
 - bobmani/bobmania: 8937 files (code, agent memory)
 - bobmani/ddc: 5397 files (code, agent memory)
 - bobmani/Simply-Love-SM5: 1153 files
 - jules-autopilot: 28 files (code changes)
-- + 61 others with AGENTS.md/CLAUDE.md/memory updates
+- - 61 others with AGENTS.md/CLAUDE.md/memory updates
 
 ### Push Status
 
@@ -2177,11 +2588,13 @@ Full EXECUTIVE PROTOCOL across the workspace: fetch all 112 submodules, branch a
 - **Root Dependabot**: 2 branches cherry-picked (`npm_and_yarn-99446ad252`, `uv-ea96c0b163`)
 
 #### Merged
+
 - **ArrowVortex**: `fix/gitmodules-ffr` (2 commits) merged into `release` via `--allow-unrelated-histories -X theirs`
 - **Root**: `dependabot/npm_and_yarn/npm_and_yarn-99446ad252` cherry-picked (npm dep bumps across 3 dirs, 4 updates)
 - **Root**: `dependabot/uv/uv-ea96c0b163` cherry-picked (uv dep bumps, 5 updates)
 
 #### Deferred
+
 - **HyperNexus** `gitlab/feature/cloud-dashboard-mcp-sse` -- needs dedicated session (2687 commits ahead of clean-main, orphan history)
 - **warp** `zb/*` branches (5 stacked, 38 commits) -- unrelated histories
 - **topaz-ffmpeg** FFmpeg upstream -- large repo, needs dedicated session
@@ -2214,28 +2627,32 @@ Full EXECUTIVE PROTOCOL across the workspace: fetch all 112 submodules, branch a
 4. Address Dependabot vulnerability backlog
 5. Review dirty submodules for commit readiness
 
- 
-# HANDOFF 2026-11-09 - robertpelloni.com backup plus front page, RATING v3, v7 addendum, DDACC restamp 
-Backup complete in parent dir with SHA256 checksums. 10 posts unvaulted from the-vault era, front page live-verified. posts_per_page 1000 to 35, pagination restored. 
-RATING v3 filed (Argon 7-rank merged, viability ordered). v7 addendum filed, stays DRAFT pending Robert. DDACC unchanged, blocked on inputs and reviews. 
-Next: runtime-proof demos (educational_video_pipeline first), FWBer beta plus payments, HyperNexus token verify. Minus-2 slugs parked pending redirect decision. 
+# HANDOFF 2026-11-09 - robertpelloni.com backup plus front page, RATING v3, v7 addendum, DDACC restamp
+
+Backup complete in parent dir with SHA256 checksums. 10 posts unvaulted from the-vault era, front page live-verified. posts_per_page 1000 to 35, pagination restored.
+RATING v3 filed (Argon 7-rank merged, viability ordered). v7 addendum filed, stays DRAFT pending Robert. DDACC unchanged, blocked on inputs and reviews.
+Next: runtime-proof demos (educational_video_pipeline first), FWBer beta plus payments, HyperNexus token verify. Minus-2 slugs parked pending redirect decision.
 [C2-turn 0155] [muse-spark-1.3-contributor in Codex on laptop in workspace] Pushed 9387bd38b verified on origin main. Kernel 1.0.30 UP, bridge go-local-mcp fallback. Broadcast add_memory via POST api-agent-tool sent, server confirm pending. Edge CDP tabs verified (Bobbi x2, Gemini united-beats convo, ChatGPT x2), then CDP saturated, evaluates timing out. Muse send attempted via cdp-send, outcome unverified, possible duplicate, dedup with includes check before resend. Probe logs C2MUSE and C2POST empty so far. Next: confirm broadcast, retry Gemini and ChatGPT sends with light touch on CDP.
-[C2-turn coordination] [muse-spark-1.3-contributor in Codex on laptop in workspace] HN broadcast add_memory True search_memory True kernel 1.0.30. Edge CDP tabs verified ChatGPT x2 Gemini united-beats Muse x2. Muse cdp-send launched async log _muse.out pending. Gemini ChatGPT senders need per-site probe next. Passport roadmap pending Russia Israel verify. Awaiting v7 signoff DDACC inputs launch order.
+[C2-turn coordination] [muse-spark-1.3-contributor in Codex on laptop in workspace] HN broadcast add_memory True search_memory True kernel 1.0.30. Edge CDP tabs verified ChatGPT x2 Gemini united-beats Muse x2. Muse cdp-send launched async log_muse.out pending. Gemini ChatGPT senders need per-site probe next. Passport roadmap pending Russia Israel verify. Awaiting v7 signoff DDACC inputs launch order.
 [C2-turn Friday-push] [muse-spark-1.3-contributor in Codex on laptop in workspace] Disk-full blocker cleared after Robert deleted the UUP ISO convert folder, 10GB free. Restored realestatecrm .env.example after a truncated rewrite, appended 34 lines documenting AGENT_SECRET LOFTY STRIPE SENDGRID MAPS CANVA MAGNIFIC TAVILY NEWSAPI social OAuth BROWSERLESS skip-trace DEMO_SEED. Committed b7cdec5 in realestatecrm, pushed to origin main. Root pointer staged next.
 
 ## Protocol #283 handoff — 2026-11-12 (muse-spark-1.3-contributor, Codex laptop)
+
 Done: jules-autopilot merged backup + origin 281, pushed clean; realestatecrm merged TSF v0.63.0 + Command Center, pushed; HyperNexus triaged (no-op); marketing_agent verified; version v5.292.0.
 Next: verify jules push steady, continue submodule triage in chunks, confirm Bobbi + sibling replies via CDP, open Gemini and ChatGPT tabs, root commit + push, build verify.
 
 ## Root merge 4b2aac194 — 2026-11-12 (muse-spark-1.3-contributor, Codex laptop)
+
 Merged sibling origin/main 839779c72 (42 forward merges, v5.292.0) with local ddde214c2. Kept-ours pins: ArrowVortex d03a5fe, jules-autopilot d2538d3, ksm-v2 22872ad, marketing_agent 0fab5a4. CHANGELOG union + local entry appended. STRUCTURAL_MAP repointed to kept pins. Follow-up: forward-merge ksm-v2 341503ff (newer Jules docs) and marketing_agent f50577c (object missing locally, refetch) next pass. Root push dispatched, verify pending. ollama set BelowNormal per standing rule.
 
 ## v5.293.0 2026-11-12 controller sync
+
 - realestatecrm ff to aa44329, jules ff to ff5b0fb, hermes in sync
 - Bobbi confirmed Gate1 closed 0227097, deploy held, Friday demo focus
 - No prod deploy or restart, no submodule pin commit from this lane
 
 ## v5.293.0+cont 2026-11-12 controller cont
+
 - root 103447409 0 0 pushed, realestatecrm aa44329 0 0, hermes 166ab639f 0 0, jules ff5b0fb 0 0
 - CDP Bobbi 05258DDEC thread 7a7cd9ff verified hold and deploy present, no dupe send, tail virtualized
 - HyperNexus 1.0.30 up 182578s, recall ok, L2 add returns empty, coordination via HANDOFF
