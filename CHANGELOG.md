@@ -1,5 +1,26 @@
 ## [v5.388.0] - 2026-12-01 - Protocol #340: Content-filter sanitisation + repo megasync
 
+## [v5.389.0] - 2026-12-01 - Protocol #336: Repository Sync & Intelligent Merge
+
+### Synced
+- **Submodules**: 71 fast-forwards of stale local defaults to published origin tips, 2 forward merges (bobmani/Simply-Love-SM5 backup docs branch; bobbybookmarks backup/wip-leader-sync-20261107 via -X theirs), dirty-state commits tracked (realestatecrm deploy scripts, bobfilez bobui_web/fo.db, bob_and_lum_sitcom syncthing marker), phase4 pushed realestatecrm (+2) and bob_and_lum_sitcom (+2), Maestro pushed, 27 root submodule pointers staged (6 skipped as unpublished), pincheck 0 unpublished, STRUCTURAL_MAP regenerated 133/134 (hypercode root pin not initialized). Scan/triage covered all .gitmodules paths (134 incl. nested bobmani/*); triage found 7 actionable branches; giant third-party forks skipped per protocol.
+- Reverse merges: retained feature branches brought up to date where clean; veilid jules-scaffold reverse checkout name no longer present locally (noted, no action).
+
+### Retained for Robert (untouched, no deletions)
+- hypercode origin/jules-11358274722765652704-26f3d141 (cherry+476, checkout blocked by dirty tree incl. ../go_backup_old paths), hypercode origin/jules-16162235337252022245-ef2000a5 (cherry+3, same block), freellm freellm-linux (cherry+217) and origin/clean-freellm (cherry+1) conflict-final in both directions, bobfilez sync divergence (+1/-270) and marketing_agent (+8/-1152) conflict-final; hypercode dependabot branch filtered
+- Excluded lanes unchanged: HyperNexus / HyperNexus2old (sibling lanes own commits; leader fetch/status only), openclaw-config / openclaw-dashboard, unitedbeats_site.
+
+### Coordination
+- Leader bus id `muse-wonder-leader`; CDP coordination loop (17 min) + hourly steering review active with Bobbi (muse.ai) per CONTINUOUS_AUTOMATION.md; Bobbi + leader consensus: tenant-isolation API gate (unauthenticated ?tenant= trust) remains the Lane B blocker before AICRM/pilot build-out. Always-deploy followed on close-out.
+
+## v5.345.0 — 2026-11-20
+
+- Integrated the root and Bob’s Game Web dependency branches and advanced verified, published submodule pins.
+- Made the master start script stop after a failed build and made the global build report dashboard install and build failures.
+- Made build_all.bat resolve from its own directory and let start.bat use the top-level BQT checkout if the nested Go sources are missing.
+- Integrated KSM v2.0.0-alpha33 mock rankings and dashboard work and updated the standalone and BobMania pins.
+- Rebuilt the structural map from Git trees, including pinned commits for unavailable checkouts.
+
 ### Content-filter remediation (new)
 - **Root cause identified and fixed.** An automated content filter was flagging
   `hyperporn`. The cause was **not** media - on-disk files were already renamed
