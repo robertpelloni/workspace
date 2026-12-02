@@ -1,12 +1,24 @@
 # ROADMAP.md â€” HymnMania & Workspace
 
-## v5.345.0 — 2026-11-20
+## Current Status (v5.350.0)
 
-Adopt the published project scope updates for BobFilez, BobSaver, and the Bob toolkit repositories. Treat Bob’s Game Web as the canonical Bob’s Game build and retain the Java repository as a port source. Track the BobMania packaging and documentation fixes and BobTorrent’s expanded Go CI coverage. KSM v2.0.0-alpha33 now carries the unified dashboard and mock ranking receiver on its default branch. Production rankings and the full GUI build remain open.
+**Protocol #340 (2026-11-26):** Protocol #340: triage 53 actionable; 1 fast-forward, 0 forward merges; phase2 12 actions; remaining unmerged 14 retained (mk64 revert-* deliberate, bobfilez_fix recovery, bg/bg_fix jules, multimousergy x11, 2 dependabot filtered); phase4 2 actions (electricsheep/neverball checkout-fail retained); 1 pointer staged (bobfilez_fix), pincheck 0 unpublished; STRUCTURAL_MAP 139/140. Dashboard: HyperNexus lane DONE - /dashboard/mcp consolidated to 9 labeled tabs (orphaned views mounted), sweep 155/155, tsc clean (2b51032026); tray verified in kernel binary (Open Dashboard :7779, API Index :7778, log window, autostart, confirm-gated Exit All; not clicked - would stop servers); :7779 rebuild Robert-gated. Lane cycles: MasterBeat v0.3.0 settings 12/12, HyperBeat v0.3.0 calibration 10/10, DANCE v0.2.1 8/8. HyperNexus 0/0 kernel v1.0.84 healthy. Build/deploy: build.bat verified after commit; do not clean binaries.. 4 conflict branches retained for Robert. Always-deploy is now the standing close-out rule.
 
-## Current Status (v5.346.0)
+ (v5.349.0)
 
-**Protocol #336 (2026-12-01):** 71 fast-forwards of stale local defaults to published origin tips, 2 forward merges (bobmani/Simply-Love-SM5 backup docs branch; bobbybookmarks backup/wip-leader-sync-20261107 via -X theirs), dirty-state commits tracked (realestatecrm deploy scripts, bobfilez bobui_web/fo.db, bob_and_lum_sitcom syncthing marker), phase4 pushed realestatecrm (+2) and bob_and_lum_sitcom (+2), Maestro pushed, 27 root submodule pointers staged (6 skipped as unpublished), pincheck 0 unpublished, STRUCTURAL_MAP regenerated 133/134 (hypercode root pin not initialized). Retained conflicts listed in CHANGELOG v5.346.0. Always-deploy is the standing close-out rule.
+**Protocol #339 (2026-11-26):** Protocol #339: triage 53 actionable; 2 fast-forwards, 0 forward merges; phase2 12 actions; remaining unmerged 14 retained (mk64 revert-* deliberate, bobfilez_fix recovery, bg/bg_fix jules, multimousergy x11, 2 dependabot filtered); phase4 3 actions (electricsheep/neverball checkout-fail retained; bobfilez pushed +1); 3 pointers staged (bobfilez, bobfilez_fix, hyperporn), pincheck 0 unpublished; STRUCTURAL_MAP 139/140. Scan sped up: warp/hermes-agent excluded from branch scan (upstream mirrors, merge-filtered anyway) + parallel scan. Cycle extras: HYPERNEXUS_DASHBOARD_ANALYSIS (55+ pages to 7 sections) tasked to dashboard lane; unitedbeats Control Center v1.1.0 + tray delivered by lane; Gemini corrections folded into business plan (Hank 500+500, hands-off; tax-copy purge); lane DONE cycles verified (MasterBeat/DANCE/HyperBeat, HyperNexus 155/155). HyperNexus 0/0 kernel v1.0.84 healthy. Build/deploy: build.bat verified after commit; do not clean binaries.. 4 conflict branches retained for Robert. Always-deploy is now the standing close-out rule.
+
+ (v5.348.0)
+
+**Protocol #338 (2026-11-24):** Protocol #338: triage 53 actionable; 1 fast-forward, 0 forward merges; phase2/final retained set unchanged; remaining unmerged 14 retained (mk64 revert-* deliberate, bobfilez_fix recovery, bg/bg_fix jules, multimousergy x11, 2 dependabot filtered); phase4 3 actions (electricsheep/neverball checkout-fail retained; bobfilez_fix pushed +1, no race this cycle); 3 pointers staged (bobfilez, bobfilez_fix, ironbeat v0.3.1), pincheck 0 unpublished; STRUCTURAL_MAP 139/140. Coordination cycle: bus stress-tested end-to-end; sessions --fresh liveness tooling committed in HyperNexus (39719ef23a); per-project success criteria issued to realestatecrm/HyperNexus/ironbeat/fwber/bobfilez/unitedbeats-shiftbeat lanes; outcome check verified from repos (realestatecrm v0.67.29 smoke 32, ironbeat v0.3.1 live vs :7778, fwber Cypress 20 green, bobfilez v6.5.122); shiftbeat nested ironbeat pin drift (v0.2.0 vs v0.3.1) re-tasked. HyperNexus 0/0 kernel v1.0.84 healthy. Build/deploy: build.bat verified after commit; do not clean binaries.. 4 conflict branches retained for Robert. Always-deploy is now the standing close-out rule.
+
+ (v5.345.0)
+
+**Protocol #337 (2026-11-16):** triage 56 actionable, 9 fast-forwards, 2 forward merges (bobmania jules + overlay-snapshot, push pending in phase4); retained 10 re-verified conflict-final; reverse veilid pushed; pincheck 0 unpublished; week-gap catch-up: realestatecrm v0.67.26, HN baae0f4872. 4 conflict branches retained for Robert. Always-deploy is now the standing close-out rule.
+
+ (v5.345.0)
+
+**Protocol #336 (2026-11-16):** triage 56 actionable, 9 fast-forwards, 2 forward merges (bobmania jules + overlay-snapshot, push pending in phase4); retained 10 re-verified conflict-final; reverse veilid pushed; pincheck 0 unpublished; week-gap catch-up: realestatecrm v0.67.26, HN baae0f4872. 4 conflict branches retained for Robert. Always-deploy is now the standing close-out rule.
 
  (v5.344.0)
 
@@ -285,3 +297,6 @@ Adopt the published project scope updates for BobFilez, BobSaver, and the Bob to
 - v5.267.0: Feature branch merge round 2
 - v5.266.0: Repository sync, hyperharness merge
 - v5.265.0: Dependabot branch sweep
+## v5.345.0 — 2026-11-20
+Adopt the published project scope updates for BobFilez, BobSaver, and the Bob toolkit repositories. Treat Bob’s Game Web as the canonical Bob’s Game build and retain the Java repository as a port source. Track the BobMania packaging and documentation fixes and BobTorrent’s expanded Go CI coverage. KSM v2.0.0-alpha33 now carries the unified dashboard and mock ranking receiver on its default branch. Production rankings and the full GUI build remain open.
+## Current Status (v5.344.0)

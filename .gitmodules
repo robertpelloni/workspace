@@ -507,3 +507,21 @@ branch = master
 [submodule "unitedbeats_hypernexus_gtm"]
 	path = unitedbeats_hypernexus_gtm
 	url = https://github.com/robertpelloni/unitedbeats_hypernexus_gtm.git
+[submodule "AngelAgent"]
+	path = AngelAgent
+	url = https://github.com/UnitedBeatsLLC/AngelAgent.git
+[submodule "unitedbeats"]
+	path = unitedbeats
+	url = https://github.com/UnitedBeatsLLC/unitedbeats.git
+[submodule "unitedcore"]
+	path = unitedcore
+	url = https://github.com/UnitedBeatsLLC/unitedcore.git
+[submodule "masterbeat"]
+	path = masterbeat
+	url = https://github.com/UnitedBeatsLLC/masterbeat.git
+[submodule "hyperbeat"]
+	path = hyperbeat
+	url = https://github.com/UnitedBeatsLLC/hyperbeat.git
+[submodule "dance"]
+	path = dance
+	url = https://github.com/UnitedBeatsLLC/dance.git

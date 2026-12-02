@@ -1,14 +1,34 @@
-### Protocol #336 Outcomes (2026-12-01)
+- [x] v5.388.0 - Protocol #340: Content-filter sanitisation + megasync. Root cause of the content-filter flag found: hyperporn's catalog/rename-map DOCS preserved original explicit video titles (media itself already renamed to extNN.mp4 and gitignored). 35 filename refs across 5 files neutralised to `__ORIGnnn__` codes, each reversible via a .originals.txt sidecar; SANITIZATION.md + README callout added. False positives caught and NOT touched: bare anal/ass inside "analysis"/"assembles"/"PASS"/"4090-class", and "porn" inside the project's own name "hyperporn" (v9_list.txt, reassemble_upscaled.py, PIPELINE/STORAGE/TODO/TOPAZ/HANDOFF .md) - a naive sweep would have broken every path in the repo. Left alone as risky: audio_src/*.txt (TTS scripts), vendor/** tokenizer vocabs, hypernexus.db (binary SQLite). Tool is allowlist-only + round-trip gated. succubus.red and fwber verified clean. Megasync: 126/126 submodules initialized, all fetched; 5 repos with unpushed commits are known excluded lanes (HyperNexus2old 3209, topaz-ffmpeg 1019, openclaw-config 135, projectM-upstream 68, openclaw-dashboard 6) left untouched per sibling-lane-isolation + published-only pincheck. STRUCTURAL_MAP pin rows refreshed. Build/deploy: build.bat verification follows this commit; do not clean binaries.
+- [x] v5.387.0 - Protocol #340: Repository Sync & Intelligent Merge - fetch/upstream checked (upstream == origin, no fork parent to sync); 126 gitlinks, 49 dirty dirs dominated by tracked runtime artefacts (HyperNexus imported_sessions 2367, superdawmcp lancedb 414). Forward merges: **superdawmcp main fast-forwarded 44 commits -> a4fd97c** (v3.20-v3.26 release train + both feature branches already folded in under Protocol #305; all three verified contained); **bobfilez recovery branch cherry-picked** for the one unique artefact (tests/test_vault_manager.cpp, 251 lines additive), overlapping impls resolved in main's favour (main is 6-7 months more mature). Already-reconciled (verified, no action): bobeditpro jules branch 0 unique, multimousergy base 0/0, veilid empty reverse-merge artefact. Branch scan of 75 submodules = 2500+ non-main refs but nearly all are upstream work in third-party forks (bgtk 1500 wip/otte+wip/smcv, browser-use 526, hermes-agent 152 upstream/*) - filtered per the ignore-upstream rule along with dependabot/* and gh-pages-*. Retained untouched: HyperNexus feature/cloud-dashboard-mcp-sse (TODO says archive), bobfilez recovery/detached-work (730), concurrent lanes' uncommitted work. STRUCTURAL_MAP 142 rows / 126 gitlinks. Build/deploy: build.bat verification follows this commit; do not clean binaries.
+### Protocol #340 Outcomes (2026-11-26)
 
-- [x] v5.346.0 - Protocol #336: 71 fast-forwards of stale local defaults to published origin tips, 2 forward merges (bobmani/Simply-Love-SM5 backup docs branch; bobbybookmarks backup/wip-leader-sync-20261107 via -X theirs), dirty-state commits tracked (realestatecrm deploy scripts, bobfilez bobui_web/fo.db, bob_and_lum_sitcom syncthing marker), phase4 pushed realestatecrm (+2) and bob_and_lum_sitcom (+2), Maestro pushed, 27 root submodule pointers staged (6 skipped as unpublished), pincheck 0 unpublished, STRUCTURAL_MAP regenerated 133/134 (hypercode root pin not initialized)
-- [ ] Robert: disposition retained branches (hypercode jules x2 - clear dirty tree first; freellm x2; bobfilez/marketing_agent sync divergences)
-- [ ] Tenant-isolated API auth + negative regression tests before AICRM/pilot build-out (Bobbi+leader consensus gate)
-- [ ] Windows account (WAM) fix: retest post DISM/SFC, remove duplicate account entry, set Hello PIN
+- [x] v5.350.0 - Protocol #340: Protocol #340: triage 53 actionable; 1 fast-forward, 0 forward merges; phase2 12 actions; remaining unmerged 14 retained (mk64 revert-* deliberate, bobfilez_fix recovery, bg/bg_fix jules, multimousergy x11, 2 dependabot filtered); phase4 2 actions (electricsheep/neverball checkout-fail retained); 1 pointer staged (bobfilez_fix), pincheck 0 unpublished; STRUCTURAL_MAP 139/140. Dashboard: HyperNexus lane DONE - /dashboard/mcp consolidated to 9 labeled tabs (orphaned views mounted), sweep 155/155, tsc clean (2b51032026); tray verified in kernel binary (Open Dashboard :7779, API Index :7778, log window, autostart, confirm-gated Exit All; not clicked - would stop servers); :7779 rebuild Robert-gated. Lane cycles: MasterBeat v0.3.0 settings 12/12, HyperBeat v0.3.0 calibration 10/10, DANCE v0.2.1 8/8. HyperNexus 0/0 kernel v1.0.84 healthy. Build/deploy: build.bat verified after commit; do not clean binaries.
+- [ ] Robert: disposition 4 retained conflict branches; umbrella v6 corrections window still open with Bobbi
+- [x] pi-mono verified in #286 (`go build ./...` exit 0, `go test ./pkg/ai/` ok); re-run only if pi-mono merges land
 
-## v5.345.0 follow-up
+### Protocol #339 Outcomes (2026-11-26)
 
-- Review DAO’s tracked-file removals and Veilid’s database removal before advancing their root pins.
-- Reconcile the remaining feature branches with overlapping implementations and verify nested pins whose commit objects are absent locally.
+- [x] v5.349.0 - Protocol #339: Protocol #339: triage 53 actionable; 2 fast-forwards, 0 forward merges; phase2 12 actions; remaining unmerged 14 retained (mk64 revert-* deliberate, bobfilez_fix recovery, bg/bg_fix jules, multimousergy x11, 2 dependabot filtered); phase4 3 actions (electricsheep/neverball checkout-fail retained; bobfilez pushed +1); 3 pointers staged (bobfilez, bobfilez_fix, hyperporn), pincheck 0 unpublished; STRUCTURAL_MAP 139/140. Scan sped up: warp/hermes-agent excluded from branch scan (upstream mirrors, merge-filtered anyway) + parallel scan. Cycle extras: HYPERNEXUS_DASHBOARD_ANALYSIS (55+ pages to 7 sections) tasked to dashboard lane; unitedbeats Control Center v1.1.0 + tray delivered by lane; Gemini corrections folded into business plan (Hank 500+500, hands-off; tax-copy purge); lane DONE cycles verified (MasterBeat/DANCE/HyperBeat, HyperNexus 155/155). HyperNexus 0/0 kernel v1.0.84 healthy. Build/deploy: build.bat verified after commit; do not clean binaries.
+- [ ] Robert: disposition 4 retained conflict branches; umbrella v6 corrections window still open with Bobbi
+- [x] pi-mono verified in #286 (`go build ./...` exit 0, `go test ./pkg/ai/` ok); re-run only if pi-mono merges land
+
+### Protocol #338 Outcomes (2026-11-24)
+
+- [x] v5.348.0 - Protocol #338: Protocol #338: triage 53 actionable; 1 fast-forward, 0 forward merges; phase2/final retained set unchanged; remaining unmerged 14 retained (mk64 revert-* deliberate, bobfilez_fix recovery, bg/bg_fix jules, multimousergy x11, 2 dependabot filtered); phase4 3 actions (electricsheep/neverball checkout-fail retained; bobfilez_fix pushed +1, no race this cycle); 3 pointers staged (bobfilez, bobfilez_fix, ironbeat v0.3.1), pincheck 0 unpublished; STRUCTURAL_MAP 139/140. Coordination cycle: bus stress-tested end-to-end; sessions --fresh liveness tooling committed in HyperNexus (39719ef23a); per-project success criteria issued to realestatecrm/HyperNexus/ironbeat/fwber/bobfilez/unitedbeats-shiftbeat lanes; outcome check verified from repos (realestatecrm v0.67.29 smoke 32, ironbeat v0.3.1 live vs :7778, fwber Cypress 20 green, bobfilez v6.5.122); shiftbeat nested ironbeat pin drift (v0.2.0 vs v0.3.1) re-tasked. HyperNexus 0/0 kernel v1.0.84 healthy. Build/deploy: build.bat verified after commit; do not clean binaries.
+- [ ] Robert: disposition 4 retained conflict branches; umbrella v6 corrections window still open with Bobbi
+- [x] pi-mono verified in #286 (`go build ./...` exit 0, `go test ./pkg/ai/` ok); re-run only if pi-mono merges land
+
+### Protocol #337 Outcomes (2026-11-16)
+
+- [x] v5.345.0 - Protocol #337: triage 56 actionable, 9 fast-forwards, 2 forward merges (bobmania jules + overlay-snapshot, push pending in phase4); retained 10 re-verified conflict-final; reverse veilid pushed; pincheck 0 unpublished; week-gap catch-up: realestatecrm v0.67.26, HN baae0f4872
+- [ ] Robert: disposition 4 retained conflict branches; umbrella v6 corrections window still open with Bobbi
+- [x] pi-mono verified in #286 (`go build ./...` exit 0, `go test ./pkg/ai/` ok); re-run only if pi-mono merges land
+
+### Protocol #336 Outcomes (2026-11-16)
+
+- [x] v5.345.0 - Protocol #336: triage 56 actionable, 9 fast-forwards, 2 forward merges (bobmania jules + overlay-snapshot, push pending in phase4); retained 10 re-verified conflict-final; reverse veilid pushed; pincheck 0 unpublished; week-gap catch-up: realestatecrm v0.67.26, HN baae0f4872
+- [ ] Robert: disposition 4 retained conflict branches; umbrella v6 corrections window still open with Bobbi
+- [x] pi-mono verified in #286 (`go build ./...` exit 0, `go test ./pkg/ai/` ok); re-run only if pi-mono merges land
 
 ### Protocol #335 Outcomes (2026-11-16)
 
@@ -590,3 +610,6 @@ The ROADMAP calls for **Phase 4: Production Hardening**. With all upstreams sync
 *Last updated: 2026-06-20*
 *Previous: v5.20.2 â€” geany btk submodule fix*
 *Next: v5.21.0 â€” pi-mono Phase 19/20 Assimilation Forward Merge*
+## v5.345.0 follow-up
+- Review DAO’s tracked-file removals and Veilid’s database removal before advancing their root pins.
+- Reconcile the remaining feature branches with overlapping implementations and verify nested pins whose commit objects are absent locally.
