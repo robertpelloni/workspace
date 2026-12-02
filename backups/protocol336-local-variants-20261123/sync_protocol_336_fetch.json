@@ -1,0 +1,672 @@
+[
+  {
+    "path": "hymnmania",
+    "status": "NOT_INIT",
+    "tail": ""
+  },
+  {
+    "path": "hypercode",
+    "status": "NOT_INIT",
+    "tail": ""
+  },
+  {
+    "path": "auto_dj_script",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "ArrowVortex",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "skillzhub",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "multimousergy",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "jules-autopilot",
+    "status": "OK",
+    "tail": "Fetching origin\nFetching upstream\n"
+  },
+  {
+    "path": "realestatecrm",
+    "status": "OK",
+    "tail": "Fetching legacy\nFetching origin\nFrom https://github.com/candlestixxx/realestatecrm\n * [new branch]      FOOM-AI-CRM -> legacy/FOOM-AI-CRM\n   bfe1ed2..6742f7b  main        -> legacy/main\nFrom https://github.com/RealEstateCRMLLC/RealEstateCRM\n * [new branch]      FOOM-AI-CRM -> origin/FOOM-AI-CRM\n"
+  },
+  {
+    "path": "GWEN",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "superdawmcp",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "fwber",
+    "status": "OK",
+    "tail": "Fetching upstream\nFetching origin\n"
+  },
+  {
+    "path": "JWildfire",
+    "status": "OK",
+    "tail": "From https://github.com/robertpelloni/JWildfire\n + e2539122...308e1f8d master     -> origin/master  (forced update)\n"
+  },
+  {
+    "path": "Maestro",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "MarbleBlast",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "ableton_psytrance_hymn_creator",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "MilkDrop3",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "OpenMBU",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "ai_game_engine",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "agentirc",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "apophysis-j",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "bg",
+    "status": "OK",
+    "tail": "From https://github.com/robertpelloni/bg\n   5cdc4d46..c4af53b5  master     -> origin/master\n"
+  },
+  {
+    "path": "bobcoin",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "bobbybookmarks",
+    "status": "OK",
+    "tail": "Fetching upstream\nFetching origin\n"
+  },
+  {
+    "path": "bobium",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "bobfilez",
+    "status": "OK",
+    "tail": "Fetching origin\nFetching upstream\nFrom https://github.com/robertpelloni/bobfilez\n   c747076f3..65884b5a8  main       -> origin/main\n"
+  },
+  {
+    "path": "bobsgameonlinejava",
+    "status": "OK",
+    "tail": "From https://github.com/robertpelloni/bobsgameonlinejava\n   61629d3..e3fde1a  main       -> origin/main\n"
+  },
+  {
+    "path": "bobtrax",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "bgtk",
+    "status": "OK",
+    "tail": "From https://github.com/robertpelloni/bgtk\n   657e1a1e85..91c13da344  main       -> origin/main\n"
+  },
+  {
+    "path": "bobtrader",
+    "status": "OK",
+    "tail": "Fetching origin\nFetching upstream\n"
+  },
+  {
+    "path": "bobzilla",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "bobtorrent",
+    "status": "OK",
+    "tail": "t/bittorrent-tracker\n   4ad7c6d..bd09d7c  master             -> upstream/master\n + e8ba7b0...4fce6ba renovate_major-semantic-release-monorepo -> upstream/renovate_major-semantic-release-monorepo  (forced update)\n + 2fced3f...e61b84e renovate_node-26.x -> upstream/renovate_node-26.x  (forced update)\n"
+  },
+  {
+    "path": "bobzzite",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "bqt",
+    "status": "OK",
+    "tail": "From https://github.com/robertpelloni/bqt\n   92bb40654b6..1fb9530163e  main       -> origin/main\n"
+  },
+  {
+    "path": "bobeditpro",
+    "status": "OK",
+    "tail": "tching origin\nFetching upstream\nFrom https://github.com/audacity/audacity\n - [deleted]               (none)           -> upstream/copilot/fix-au4-build-windows-job\n * [new branch]            dozzzzer-patch-2 -> upstream/dozzzzer-patch-2\n   9c6e0e3d16..f56f25d4c2  master           -> upstream/master\n"
+  },
+  {
+    "path": "crowdsourced_dance_club",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "electricsheep",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "bcs",
+    "status": "OK",
+    "tail": "From https://github.com/robertpelloni/bcs\n   598f23352..ab46093ef  master     -> origin/master\n   598f23352..faf921d5b  main       -> origin/main\n"
+  },
+  {
+    "path": "f-zerox",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "fcdm",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "element-web",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "aimoneymachine_site",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "geany",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "geiss",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "dao",
+    "status": "OK",
+    "tail": "ttps://github.com/robertpelloni/dao\n - [deleted]         (none)     -> origin/dependabot/npm_and_yarn/npm_and_yarn-dbc95880b5\n   5340b75..ffb2cf6  main       -> origin/main\n * [new branch]      dependabot/npm_and_yarn/npm_and_yarn-53e63645f2 -> origin/dependabot/npm_and_yarn/npm_and_yarn-53e63645f2\n"
+  },
+  {
+    "path": "hyper",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "hyperharness",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "freellm",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "marketing_agent",
+    "status": "OK",
+    "tail": "d_yarn-78eca905a6\n * [new branch]        dependabot/npm_and_yarn/npm_and_yarn-8d1a34ad63 -> github/dependabot/npm_and_yarn/npm_and_yarn-8d1a34ad63\n * [new branch]        dependabot/npm_and_yarn/packages/ui/npm_and_yarn-bd372b4136 -> github/dependabot/npm_and_yarn/packages/ui/npm_and_yarn-bd372b4136\n"
+  },
+  {
+    "path": "native-fy",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "neverball",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "mk64",
+    "status": "OK",
+    "tail": "Fetching origin\nFetching upstream\n"
+  },
+  {
+    "path": "mcp-superassistant",
+    "status": "OK",
+    "tail": "\nFetching upstream\nFrom https://github.com/srbhptl39/MCP-SuperAssistant\n   d1c905a..d415983  chore/deps-refresh -> upstream/chore/deps-refresh\n   d1c905a..30bb204  main               -> upstream/main\n * [new tag]         v0.7.2             -> v0.7.2\n * [new tag]         v0.7.3             -> v0.7.3\n"
+  },
+  {
+    "path": "odcnn",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "npp",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "onetool-mcp",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "planet_fitness_stepmaniax_agent",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "openclaw-dashboard",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "openclaw-config",
+    "status": "OK",
+    "tail": "Fetching upstream\nFetching origin\n"
+  },
+  {
+    "path": "psytrance_night_outreach_agent",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "projectm",
+    "status": "OK",
+    "tail": "Fetching origin\nFetching upstream\nFrom https://github.com/projectM-visualizer/projectM\n   eae22de40..9e26f5b5b  master     -> upstream/master\n"
+  },
+  {
+    "path": "supersaber",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "slsk_discography_downloader_script",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "timidity",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "sm64coopdx",
+    "status": "OK",
+    "tail": "Fetching origin\nFetching upstream\nFrom https://github.com/coop-deluxe/sm64coopdx\n   41482185a..84b93eeb0  dev        -> upstream/dev\n"
+  },
+  {
+    "path": "pi-mono",
+    "status": "OK",
+    "tail": "eachable commits in commit graph: 2569\nExpanding reachable commits in commit graph: 3862, done.\nerror: Could not read 671155307eca5177678d857d6f370ab14dcad7f3\nfatal: unable to parse commit 671155307eca5177678d857d6f370ab14dcad7f3\nerror: failed to write commit-graph\nerror: task 'commit-graph' failed\n"
+  },
+  {
+    "path": "tabby",
+    "status": "FAIL",
+    "tail": "n/app/node-abi-4.43.0\n * [new branch]        dependabot/npm_and_yarn/app/npmcli/arborist-10.0.5 -> upstream/dependabot/npm_and_yarn/app/npmcli/arborist-10.0.5\n * [new branch]        dependabot/npm_and_yarn/tabby-settings/marked-18.2.1 -> upstream/dependabot/npm_and_yarn/tabby-settings/marked-18.2.1\n"
+  },
+  {
+    "path": "bobsgameweb",
+    "status": "OK",
+    "tail": "From https://github.com/robertpelloni/bobsgameweb\n - [deleted]           (none)     -> origin/dependabot/npm_and_yarn/npm_and_yarn-6161362b33\n   8e7c06d0..e241959a  main       -> origin/main\n"
+  },
+  {
+    "path": "warp",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "veilid_reddit_facebook",
+    "status": "OK",
+    "tail": "From https://github.com/robertpelloni/veilid_reddit_facebook\n   a7dd72a..6419def  main       -> origin/main\n"
+  },
+  {
+    "path": "vst_monster",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "xrnet",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "MilkDrop3_fix",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "bg_fix",
+    "status": "OK",
+    "tail": "From https://github.com/robertpelloni/bg\n   5cdc4d46..c4af53b5  master     -> origin/master\n"
+  },
+  {
+    "path": "bobsaver",
+    "status": "OK",
+    "tail": "From https://github.com/robertpelloni/bobsaver\n   11ad1cee..91fa68ac  main       -> origin/main\n"
+  },
+  {
+    "path": "bobsaver_fix",
+    "status": "OK",
+    "tail": "From https://github.com/robertpelloni/bobsaver\n   11ad1cee..91fa68ac  main       -> origin/main\n"
+  },
+  {
+    "path": "bobmani",
+    "status": "OK",
+    "tail": "From https://github.com/robertpelloni/bobmani\n   f93708f..6d62fdf  main       -> origin/main\nFetching submodule ksm-v2\nFrom https://github.com/robertpelloni/ksm-v2\n   dbe00cc1..8f8c6d22  master     -> origin/master\n   22872ad8..d58401f7  main       -> origin/main\n"
+  },
+  {
+    "path": "bobsgameonlinejava_fix",
+    "status": "OK",
+    "tail": "From https://github.com/robertpelloni/bobsgameonlinejava\n   61629d3..e3fde1a  main       -> origin/main\n"
+  },
+  {
+    "path": "HyperNexus",
+    "status": "OK",
+    "tail": "t/mimo-plugin-max-surface -> origin/feat/mimo-plugin-max-surface\n   87b0592bce..40a4ee37a4  fix/functionality-hardening -> origin/fix/functionality-hardening\n   87b0592bce..40a4ee37a4  fix/test-local-embed -> origin/fix/test-local-embed\n   c154c0193e..baae0f4872  main                 -> origin/main\n"
+  },
+  {
+    "path": "browser-use",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "bobmani/Simply-Love-SM5",
+    "status": "OK",
+    "tail": "Fetching origin\nFetching upstream\n"
+  },
+  {
+    "path": "bobmani/arrowvortex",
+    "status": "OK",
+    "tail": "Fetching origin\nFetching upstream\n"
+  },
+  {
+    "path": "bobmani/beatoraja",
+    "status": "OK",
+    "tail": "Fetching origin\nFetching upstream\nFrom https://github.com/exch-bms2/beatoraja\n   93e704d9..7ed72aa6  master     -> upstream/master\n"
+  },
+  {
+    "path": "bobmani/ddc",
+    "status": "OK",
+    "tail": "Fetching upstream\nFetching origin\n"
+  },
+  {
+    "path": "bobmani/bobmania",
+    "status": "OK",
+    "tail": " origin\nFetching upstream\nFrom https://github.com/robertpelloni/bobmania\n + a80903eb3d...feb768d950 master      -> origin/master  (forced update)\n * [new branch]            overlay-snapshot-2026-11-19 -> origin/overlay-snapshot-2026-11-19\n * [new branch]            restore-f86 -> origin/restore-f86\n"
+  },
+  {
+    "path": "bobmani/ddc_onset",
+    "status": "OK",
+    "tail": "Fetching origin\nFetching upstream\n"
+  },
+  {
+    "path": "bobmani/hymnmania",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "bobmani/ffr-difficulty-model",
+    "status": "OK",
+    "tail": "Fetching origin\nFetching upstream\n"
+  },
+  {
+    "path": "bobmani/leraine-studio",
+    "status": "OK",
+    "tail": "Fetching origin\nFetching upstream\n"
+  },
+  {
+    "path": "bobmani/linthesia",
+    "status": "OK",
+    "tail": "Fetching origin\nFetching upstream\n"
+  },
+  {
+    "path": "bobmani/pianogame",
+    "status": "OK",
+    "tail": "Fetching origin\nFetching upstream\n"
+  },
+  {
+    "path": "bdwgc",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "bobsgameonline",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "libjruntime",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "bobmani/ksm-v2",
+    "status": "OK",
+    "tail": "shootmania/ksm-v2\n   63d65468..5f654dd8  develop    -> upstream/develop\n   63d65468..5f654dd8  master     -> upstream/master\n * [new tag]           v2.3.0     -> v2.3.0\nFetching submodule kson at commit de6e13dc\nFrom https://github.com/m4saka/libkson\n   16c435f..b13afae  master     -> origin/master\n"
+  },
+  {
+    "path": "bobmani/itgmania",
+    "status": "OK",
+    "tail": "9f672d281..e3396c5c60  main       -> origin/main\nFrom https://github.com/itgmania/itgmania\n   6a4351f866..9778a4e36a  beta       -> upstream/beta\n + 4999f8319e...b3aba3d6c9 dependabot/submodules/beta/extern/ffmpeg-5385979 -> upstream/dependabot/submodules/beta/extern/ffmpeg-5385979  (forced update)\n"
+  },
+  {
+    "path": "grammars-v4",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "stepmania",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "tokdiet",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "jvm-cpp-runtime",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "muse",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "jdk",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "FFmpeg",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "llvm-project",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "okgame",
+    "status": "OK",
+    "tail": "From https://github.com/robertpelloni/okgame\n   a6b206028..da75d6d1c  main       -> origin/main\n"
+  },
+  {
+    "path": "TurntUpToddler",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "private_gemini_storage",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "hyperporn",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "projectM-upstream",
+    "status": "OK",
+    "tail": "From https://github.com/projectM-visualizer/projectM\n   eae22de40..9e26f5b5b  master     -> origin/master\n"
+  },
+  {
+    "path": "foone_datetime_short",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "gods-eye-view",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "bob_and_lum_sitcom",
+    "status": "OK",
+    "tail": "From https://github.com/robertpelloni/bob_and_lum_sitcom\n   7c598b1..bbe964c  main       -> origin/main\n"
+  },
+  {
+    "path": "ww3_game",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "succubus.red",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "ksm-v2",
+    "status": "OK",
+    "tail": "sm-v2\n   dbe00cc1..8f8c6d22  master     -> origin/master\n   22872ad8..d58401f7  main       -> origin/main\nFrom https://github.com/kshootmania/ksm-v2\n   63d65468..5f654dd8  develop    -> upstream/develop\n   63d65468..5f654dd8  master     -> upstream/master\n * [new tag]           v2.3.0     -> v2.3.0\n"
+  },
+  {
+    "path": "newz",
+    "status": "OK",
+    "tail": "From https://github.com/robertpelloni/newz\n * [new branch]      dependabot/npm_and_yarn/frontend/npm_and_yarn-c9a801986b -> origin/dependabot/npm_and_yarn/frontend/npm_and_yarn-c9a801986b\n"
+  },
+  {
+    "path": "bobble",
+    "status": "OK",
+    "tail": "From https://github.com/robertpelloni/bobble\n   e14abab..652904a  main       -> origin/main\n"
+  },
+  {
+    "path": "explorerexedecompiled",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "autositcom",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "topaz-ffmpeg",
+    "status": "OK",
+    "tail": "/release/7.1\n   4ea01b43b6..476e81f1aa  release/8.0 -> upstream/release/8.0\n   f1acb0a266..660b5aa7db  release/8.1 -> upstream/release/8.1\n   d838f9f9ae..ac1c6e003f  release/9.0 -> upstream/release/9.0\n * [new tag]               n9.1        -> n9.1\n * [new tag]               n9.2-dev    -> n9.2-dev\n"
+  },
+  {
+    "path": "webapp_factory",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "educational_video_pipeline",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "mparty",
+    "status": "OK",
+    "tail": "From https://github.com/robertpelloni/mparty\n * [new branch]      dependabot/npm_and_yarn/web/npm_and_yarn-c9a801986b -> origin/dependabot/npm_and_yarn/web/npm_and_yarn-c9a801986b\n"
+  },
+  {
+    "path": "make_elon_laugh",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "borg",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "sales_bot",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "unitedbeats_site",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "Folderum3-The-Last-Attempt",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "DataStreamBrowser",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "ADSFileSystem",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "CodeWhale-Extensions",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "unitedbeats_hypernexus_gtm",
+    "status": "OK",
+    "tail": ""
+  },
+  {
+    "path": "hermes-agent",
+    "status": "OK",
+    "tail": "8T064620Z -> v0.23.2+canary.20261118T064620Z\n * [new tag]                 v0.23.2+canary.20261119T064637Z -> v0.23.2+canary.20261119T064637Z\n * [new tag]                 v0.23.3                -> v0.23.3\n * [new tag]                 v0.23.3+canary.20261120T064609Z -> v0.23.3+canary.20261120T064609Z\n"
+  },
+  {
+    "path": "bobfilez_fix",
+    "status": "OK",
+    "tail": "From https://github.com/robertpelloni/bobfilez\n   4fcea0124..65884b5a8  main       -> origin/main\n"
+  },
+  {
+    "path": "HyperNexus2old",
+    "status": "FAIL",
+    "tail": "TIMEOUT/ERR Command 'git fetch --all --tags --prune' timed out after 120 seconds"
+  }
+]
