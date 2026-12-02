@@ -254,10 +254,6 @@ url = https://github.com/robertpelloni/onetool-mcp
 path = openclaw-config
 url = https://github.com/TechNickAI/openclaw-config.git
 
-[submodule "openclaw-dashboard"]
-path = openclaw-dashboard
-url = https://github.com/tugcantopaloglu/openclaw-dashboard.git
-
 [submodule "pi-mono"]
 path = pi-mono
 url = https://github.com/robertpelloni/pi-mono
