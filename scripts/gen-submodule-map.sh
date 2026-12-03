@@ -1,107 +1,118 @@
 #!/usr/bin/env bash
-# Regenerate SUBMODULES.md as a real structural map: name, location, remote
-# URL, pinned commit, and current checkout. Kept as a script because the
-# harness wraps one-liners in bash -c "..." and the nested quotes/parens in
-# markdown output get mangled on the way through.
-# NOTE: no `set -e` here on purpose. The generator walks 141 nested submodule
-# paths and `git ls-tree` legitimately returns non-zero for some of them (a
-# path that is not a direct child of the current tree). Under `set -e` that
-# aborted the loop after ~14 rows and silently truncated the table.
+# Regenerate SUBMODULES.md: name, location, remote URL, pinned commit, actual
+# checkout, and sync state.
+#
+# THE BUG THIS FIXES
+# ------------------
+# Earlier versions resolved the pinned sha with `git ls-tree HEAD -- <name>`
+# from the workspace root. That only works for TOP-LEVEL submodules. For a
+# nested path like AngelAgent/HyperNexus the root tree has no entry - the
+# gitlink lives in the PARENT submodule's tree. Those rows either vanished or
+# were reported as a bogus "unreachable pin".
+#
+# Correct rule: the pin for a nested path comes from its immediate parent's
+# tree. A top-level module is its own parent (the workspace root).
+#
+# Also: git commands must have stdin redirected. Inside a `while read` loop
+# they otherwise consume the remaining lines of the pipe and silently
+# truncate the table - which is why an earlier build emitted only 15 of 141
+# rows while the loop itself iterated all 141 times.
+#
+# And: no `set -e`. `git ls-tree` legitimately returns non-zero for paths it
+# does not own, which would abort the walk.
 set -u
 
-cd ~/workspace
+cd ~/workspace || exit 1
 OUT=SUBMODULES.md
+LIST=/tmp/submod_names.txt
+
+git submodule status --recursive 2>/dev/null | awk '{print $2}' > "$LIST"
+TOTAL=$(grep -c . "$LIST")
 
 {
   echo "# Submodule Map"
   echo ""
-  echo "Auto-generated structural map of every submodule: where it lives, where"
-  echo "it comes from, what the parent pins, and what is actually checked out."
+  echo "Structural map of every submodule: location, remote source, pinned"
+  echo "commit, and what is actually checked out."
   echo ""
   echo "Regenerate with: \`bash scripts/gen-submodule-map.sh\`"
   echo ""
   echo "Generated: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
   echo ""
-  echo "Total submodules: $(git submodule status 2>/dev/null | wc -l)"
+  echo "Total submodule paths: $TOTAL"
   echo ""
   echo "## Legend"
   echo ""
-  echo "- **pinned** - the commit the parent repo records (the gitlink)"
-  echo "- **checked out** - what is actually on disk right now"
-  echo "- **state** - \`in sync\`, \`ahead\` (local work not yet recorded by the"
-  echo "  parent), \`behind\` (parent pin is newer than the checkout), or"
-  echo "  \`unreachable\` (the pinned commit does not exist in the submodule -"
-  echo "  a dangling pin, usually left by an earlier history rewrite)"
+  echo "- **pinned** - the commit the parent records (the gitlink)"
+  echo "- **checked out** - what is on disk right now"
+  echo "- **state**:"
+  echo "  - \`in sync\` - pin matches the checkout"
+  echo "  - \`ahead +N\` - local work the parent has not recorded"
+  echo "  - \`behind -N\` - parent pin is newer than the checkout"
+  echo "  - \`diverged\` - both directions"
+  echo "  - \`unreachable pin\` - the pinned commit does not exist in the"
+  echo "    submodule. A dangling pin, usually left by an earlier history"
+  echo "    rewrite. Safe to advance once you confirm the checkout is pushed"
+  echo "    and merged upstream (0 unpushed, HEAD an ancestor of origin/main)."
   echo ""
   echo "## Submodules"
   echo ""
   echo "| Submodule | Remote | Pinned | Checked out | State |"
   echo "|---|---|---|---|---|"
+} > "$OUT"
 
-  # Parse with awk, not bash substrings. Nested submodules are indented with
-  # extra leading whitespace in `git submodule status --recursive`, so taking
-  # the flag as ${line:0:1} and the rest as ${line:1} shifts the whole line by
-  # one and silently mangles the pinned sha (20b7b63d25df for what is really
-  # 920b7b63d25d). That produced a bogus pile of "unreachable pin" rows.
-  # awk's default field splitting handles the indentation for free.
-  # Iterate over a list built up-front, NOT a pipe into `while read`. Git
-  # commands inside a `while read` loop inherit the loop's stdin and eat the
-  # remaining lines, which silently truncated the table at 15 rows.
-  MODULES="$(git submodule status --recursive 2>/dev/null | awk '{print $2}')"
-  for name in $MODULES; do
-    [ -n "$name" ] || continue
+while read -r name; do
+  [ -n "$name" ] || continue
 
-    # Get the PINNED sha from the index/HEAD tree rather than parsing it out
-    # of the status line. `git submodule status` prefixes the sha with a
-    # one-char flag and indents nested modules, which made bash substring
-    # slicing shift the hash by a character and report "unreachable pin" for
-    # modules that were perfectly in sync. git ls-tree is authoritative.
-    sha="$(git ls-tree HEAD -- "$name" 2>/dev/null | awk '{print $3}')"
-    [ -n "$sha" ] || continue
-    [ -d "$name" ] || { printf "| %s | - | \`%s\` | - | not initialized |\n" "$name" "${sha:0:12}"; continue; }
+  # Parent is the immediate container; for a top-level module that is the
+  # workspace root, which is where we already are.
+  case "$name" in
+    */*) parent="${name%/*}"; leaf="${name##*/}" ;;
+    *)   parent=".";         leaf="$name" ;;
+  esac
 
-    cur="$(git -C "$name" rev-parse HEAD 2>/dev/null || echo '-')"
-    [ -n "$cur" ] || cur='-'
+  # Pin lives in the PARENT's tree. Redirect stdin so we do not eat the loop.
+  sha=$(git -C "$parent" ls-tree HEAD -- "$leaf" 2>/dev/null < /dev/null | awk '{print $3}')
+  [ -n "$sha" ] || continue
 
-    # Resolve state. Prefer real ahead/behind numbers; fall back to a simple
-    # equality check, which is what "in sync" actually means.
-    state="in sync"
-    if [ "$sha" != "$cur" ] && [ "$cur" != "-" ]; then
-      if git -C "$name" cat-file -e "$sha" 2>/dev/null; then
-        ahead="$(git -C "$name" rev-list --count "$sha".."$cur" 2>/dev/null || echo '?')"
-        behind="$(git -C "$name" rev-list --count "$cur".."$sha" 2>/dev/null || echo '?')"
-        if [ "$ahead" != "0" ] && [ "$behind" = "0" ]; then state="ahead +$ahead"
-        elif [ "$behind" != "0" ] && [ "$ahead" = "0" ]; then state="behind -$behind"
-        else state="diverged +$ahead/-$behind"; fi
-      else
-        state="unreachable pin"
-      fi
-    elif [ "$cur" = "-" ]; then
-      state="not checked out"
-    fi
+  cur=$(git -C "$name" rev-parse HEAD 2>/dev/null < /dev/null)
+  url=$(git -C "$name" remote get-url origin 2>/dev/null < /dev/null)
+  [ -n "$cur" ] || cur="-"
+  [ -n "$url" ] || url="-"
 
-    url="$(git -C "$name" remote get-url origin 2>/dev/null || echo '-')"
+  if [ "$cur" = "-" ]; then
+    st="not checked out"
+  elif [ "$sha" = "$cur" ]; then
+    st="in sync"
+  elif git -C "$name" cat-file -e "$sha" 2>/dev/null < /dev/null; then
+    a=$(git -C "$name" rev-list --count "$sha".."$cur" 2>/dev/null < /dev/null || echo "?")
+    b=$(git -C "$name" rev-list --count "$cur".."$sha" 2>/dev/null < /dev/null || echo "?")
+    if [ "$b" = "0" ] && [ "$a" != "?" ]; then st="ahead +$a"
+    elif [ "$a" = "0" ] && [ "$b" != "?" ]; then st="behind -$b"
+    else st="diverged +$a/-$b"; fi
+  else
+    st="unreachable pin"
+  fi
 
-    # NOTE: single-quoted format string. With double quotes the markdown
-    # backticks would be evaluated as command substitution by the shell -
-    # which produced a bogus "fg: no job control" and rows split across two
-    # lines. Arguments are passed separately so nothing is interpolated into
-    # the format itself.
-    printf '| %s | %s | `%s` | `%s` | %s |\n' "$name" "$url" "${sha:0:12}" "${cur:0:12}" "$state"
-  done
+  printf '| %s | %s | `%s` | `%s` | %s |\n' "$name" "$url" "${sha:0:12}" "${cur:0:12}" "$st" >> "$OUT"
+done < "$LIST"
+
+{
   echo ""
   echo "## Notes"
   echo ""
-  echo "- \`unreachable pin\` entries are safe to advance: verify the checkout is"
-  echo "  pushed and merged upstream first (0 unpushed, and HEAD is an ancestor of"
-  echo "  origin/main), then \`git add <name>\` to record it. Two such pins were"
-  echo "  repaired this way in Protocol #341 (bobbybookmarks, bobfilez_fix)."
   echo "- Vendored mirrors under \`libs/\` inside bobfilez point at OFFICIAL"
-  echo "  upstreams we do not own (FFmpeg/FFmpeg, ImageMagick/ImageMagick). Their"
-  echo "  commits cannot be pushed. Do not attempt it."
-} > "$OUT"
+  echo "  upstreams we do not own (FFmpeg/FFmpeg, ImageMagick/ImageMagick,"
+  echo "  nicehash/NiceHashQuickMiner). Their commits cannot be pushed."
+  echo "  Do not attempt it."
+  echo "- \`unreachable pin\` rows are the actionable ones. Two such pins were"
+  echo "  repaired in Protocol #341 (bobbybookmarks, bobfilez_fix) after"
+  echo "  verifying 0 unpushed and HEAD == ancestor of origin/main."
+} >> "$OUT"
 
 echo "wrote $OUT"
-echo "  lines: $(wc -l < "$OUT")"
+echo "  paths processed: $TOTAL"
+echo "  rows written: $(grep -c '^| ' "$OUT")"
 echo "  remote URLs: $(grep -c 'github.com\|gitlab.com' "$OUT")"
-echo "  rows: $(grep -c '^| ' "$OUT")"
+echo "--- state distribution ---"
+grep '^| ' "$OUT" | awk -F'|' '{print $6}' | sed 's/^ *//;s/ *$//;s/+[0-9][0-9]*/+N/;s/-[0-9][0-9]*/-N/' | sort | uniq -c | sort -rn | head -8
