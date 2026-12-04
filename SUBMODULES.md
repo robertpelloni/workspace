@@ -5,7 +5,7 @@ commit, and what is actually checked out.
 
 Regenerate with: `bash scripts/gen-submodule-map.sh`
 
-Generated: 2026-12-03T21:55:16Z
+Generated: 2026-12-04T06:09:09Z
 
 Total submodule paths: 141
 
@@ -28,7 +28,7 @@ Total submodule paths: 141
 | Submodule | Remote | Pinned | Checked out | State |
 |---|---|---|---|---|
 | ADSFileSystem | https://github.com/robertpelloni/ADSFileSystem.git | `920b7b63d25d` | `920b7b63d25d` | in sync |
-| AngelAgent | https://github.com/UnitedBeatsLLC/AngelAgent.git | `8bc75c5da522` | `a0a630b13dab` | ahead +9 |
+| AngelAgent | https://github.com/UnitedBeatsLLC/AngelAgent.git | `8bc75c5da522` | `96bcdfb43f28` | ahead +13 |
 | AngelAgent/HyperNexus | https://github.com/HyperNexusLLC/HyperNexus.git | `83a558256373` | `83a558256373` | in sync |
 | AngelAgent/HyperNexus/lumbros.me | https://github.com/candlestixxx/lumbros.me | `16261e00c12a` | `16261e00c12a` | in sync |
 | AngelAgent/HyperNexus/vendor/deepseek-harness | https://github.com/deepseek-ai/deepseek-harness.git | `e8f7b93a3449` | `e8f7b93a3449` | in sync |
@@ -45,7 +45,7 @@ Total submodule paths: 141
 | FFmpeg | https://github.com/robertpelloni/FFmpeg | `4c2700257ce5` | `4c2700257ce5` | in sync |
 | Folderum3-The-Last-Attempt | https://github.com/robertpelloni/Folderum3-The-Last-Attempt.git | `2541eb114b78` | `2541eb114b78` | in sync |
 | GWEN | https://github.com/robertpelloni/GWEN.git | `d4e2ebcc68a4` | `d4e2ebcc68a4` | in sync |
-| HyperNexus | https://gitlab.com/HyperNexusLLC/HyperNexus.git | `1ed46c713ad6` | `6b6d584be5f5` | ahead +6 |
+| HyperNexus | https://gitlab.com/HyperNexusLLC/HyperNexus.git | `1ed46c713ad6` | `0c00c860fb6d` | ahead +14 |
 | HyperNexus/lumbros.me | https://github.com/candlestixxx/lumbros.me | `16261e00c12a` | `16261e00c12a` | in sync |
 | HyperNexus/vendor/deepseek-harness | https://github.com/deepseek-ai/deepseek-harness.git | `e8f7b93a3449` | `e8f7b93a3449` | in sync |
 | HyperNexus/vendor/grok-build | https://github.com/xai-org/grok-build.git | `2bdd1d6a6369` | `2bdd1d6a6369` | in sync |

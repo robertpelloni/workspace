@@ -1,3 +1,55 @@
+## Protocol #342 session — session-loss root cause + preservation + honest triage (v5.391.0)
+
+### The headline: the "tons of unmerged branches" are mostly upstream forks, and sessions were being lost
+
+Two findings that change how this protocol should be run:
+
+1. **Sessions were silently being dropped.** `.gitignore` ignored
+   `.pi-lens/sessions/` + `*.json`, contradicting its own "must be tracked"
+   policy. Every *new* session file vanished. Fixed (removed the ignore, added
+   negations) and restored 4 already-deleted session JSONs. This is the real
+   mechanism behind "don't drop memory/sessions/db."
+
+2. **The branch backlog is an upstream-fork mirage.** 113 remote + 8 local
+   branches carry unique patches, but ~90% are third-party upstream branches
+   inside forks (CodeWhale-Extensions 95 `codex/0868-#39xx` PRs, mk64 6
+   decomp `revert-#7xx` PRs, hyper = Hyper-terminal fork, browser-use/warp/
+   muse). Merging these to main would corrupt it. The genuine AI-feature
+   branches are ~10 and are the set ROADMAP logs as "retained pending Robert."
+
+### What I did
+
+- Fetched 135/140 submodules (NOT_INIT hymnmania/hypercode; FAIL
+  HyperNexus2old/tabby/hyperporn).
+- **Preserved** `bobfilez_fix :: recovery/detached-work` (605 unique reflog-
+  salvaged commits; local diverged 730/309 vs remote) to backup ref
+  `recovery/detached-work-preserved-20261204` — non-destructive, zero loss.
+  Did NOT blanket-merge (the documented 730-commit trap).
+- Fixed `.gitignore`, restored sessions, bumped v5.390.0 -> v5.391.0, synced
+  stale `v5.346.0` in build.bat/start.bat, regenerated SUBMODULES.md (141
+  rows; 19 unreachable pins, 54 ahead).
+- No `-X theirs` blind merges; no force-push; no force-clean of dirty
+  submodules (they are active dev per prior handoffs); no process kills.
+
+### Needs Robert (unchanged decision points, now with a cleaner map)
+
+- Disposition the retained conflict branches (multimousergy x11, bg/bg_fix
+  jules, hyper jules/tormentnexus, explorerexedecompiled jules) — genuinely
+  your work vs. abandoned AI experiments; I did not guess.
+- bobfilez_fix recovery/detached-work: reconcile the diverged 730/309 histories.
+- 19 unreachable submodule pins (dangling) — repair each after verifying the
+  checkout is pushed & ancestor of origin/main.
+- build.bat still targets defunct `tormentnexus\go`.
+
+### Next Steps
+
+1. Robert: above dispositions.
+2. Consider retiring the auto-checkpoint noise generator (~183 `chore: auto
+   checkpoint` commits in vendored upstream mirrors — still unidentified).
+3. Retry the 3 failed fetches (HyperNexus2old, tabby, hyperporn).
+
+---
+
 ## Protocol #341 session — branch reconciliation + GitLab quota fix (v5.390.0)
 
 ### The headline: there were no unmerged feature branches

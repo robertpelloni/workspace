@@ -1,0 +1,1299 @@
+[
+  {
+    "repo": "mk64",
+    "branch": "revert-739-vtx",
+    "default": "master",
+    "ahead": 653,
+    "cherry_plus": 647,
+    "subjects": [
+      "7252f92e7 Revert \"Fix alfa for `find_vtx_and_set_colours()` (#739)\"",
+      "a5526cc5b Document effects and define magic values (#733)",
+      "0a27fbbba Revert \"Document sound effects (#735)\" (#741)",
+      "e88f33fb1 Document sound effects (#735)",
+      "6c60f5d78 Fix alfa for `find_vtx_and_set_colours()` (#739)"
+    ]
+  },
+  {
+    "repo": "mk64",
+    "branch": "revert-735-sound_effects",
+    "default": "master",
+    "ahead": 651,
+    "cherry_plus": 645,
+    "subjects": [
+      "8dd542a5a Revert \"Document sound effects (#735)\"",
+      "e88f33fb1 Document sound effects (#735)",
+      "6c60f5d78 Fix alfa for `find_vtx_and_set_colours()` (#739)",
+      "b8823f12a Update cpu_vehicles_camera_path.c (#738)",
+      "e19b3b702 Update torch (#736)"
+    ]
+  },
+  {
+    "repo": "mk64",
+    "branch": "MegaMech-patch-1",
+    "default": "master",
+    "ahead": 632,
+    "cherry_plus": 627,
+    "subjects": [
+      "a6ae8e980 Update README.md",
+      "89fb42055 Match Mario Kart 64 (#709)",
+      "30fef62f8 Fix EU build and related cleanup and fixes (#710)",
+      "1f9e0d7e6 Square is a Bad Company (#708)",
+      "6d900d30a PR Matching func_80086074 (#707)"
+    ]
+  },
+  {
+    "repo": "bobfilez_fix",
+    "branch": "recovery/detached-work-preserved-20261204",
+    "default": "main",
+    "ahead": 730,
+    "cherry_plus": 605,
+    "subjects": [
+      "0f90520a5 chore: update ai-file-sorter submodule to HEAD cd9a0242",
+      "8feb674ad chore: workspace cleanup and remove deeply nested test artifacts",
+      "238877a8d chore: update btk to proxy-compatible commit 532b12f02 (juce fixed)",
+      "91679adce docs: update submodule dashboard [skip ci]",
+      "7561b34df fix: recover lost OpenSSL CMake fix, Delete Dupes server.js, core/test cleanup from reflog (6 commits)"
+    ]
+  },
+  {
+    "repo": "mk64",
+    "branch": "revert-638-collide",
+    "default": "master",
+    "ahead": 569,
+    "cherry_plus": 564,
+    "subjects": [
+      "51aa296c1 Revert \"Rename some stack vars (#638)\"",
+      "a3cfaae2b Rename some stack vars (#638)",
+      "8389b7100 Rename surface map to collision mesh (#637)",
+      "bbf45b44d Renames for screenId and other changes (#636)",
+      "aa7e9146c Update common_data.yml (#635)"
+    ]
+  },
+  {
+    "repo": "mk64",
+    "branch": "revert-497-yml",
+    "default": "master",
+    "ahead": 527,
+    "cherry_plus": 522,
+    "subjects": [
+      "b256c9e5c Revert \"Add ymls for Torch code generator (#497)\"",
+      "3da5a4f34 Add ymls for Torch code generator (#497)",
+      "2b66867af Rename cpu behaviour related symbols (#586)",
+      "c4d596d29 trig tables shiftable (#596)",
+      "12f332614 move actors code in actors folder and rename thing related to actor (#584)"
+    ]
+  },
+  {
+    "repo": "mk64",
+    "branch": "dec",
+    "default": "master",
+    "ahead": 475,
+    "cherry_plus": 470,
+    "subjects": [
+      "b923157c6 Match func_8000BBD8 (#526)",
+      "7c44252da Finish bss (#527)",
+      "21a639a48 some rename in player controller and spawn players (#524)",
+      "98474c5b9 fix todo, bug not appears and change theme (#525)",
+      "2727a5e5d Turn loop unrolling back on for code_8006E9C0 (#523)"
+    ]
+  },
+  {
+    "repo": "bg",
+    "branch": "jules-1394303886104622315-aa648523",
+    "default": "master",
+    "ahead": 183,
+    "cherry_plus": 176,
+    "subjects": [
+      "c905abfe Auto-sync: update all files",
+      "07f61442 fix: update 8 stale submodule pointers (bobsgameonlinejava, bobsgameweb, aseprite, voidsprite, Pixelorama, PixiEditor, tiled, diffusers)",
+      "27934aad feat: merge Jules bg branch (4 commits \u2014 editor subsystems, submodule sync, archive cleanup)",
+      "bb07e220 chore: auto-commit pending changes before workspace sync v4.14.0",
+      "e3c50582 chore: auto-commit pending changes before workspace sync v4.14.0"
+    ]
+  },
+  {
+    "repo": "bg_fix",
+    "branch": "jules-1394303886104622315-aa648523",
+    "default": "master",
+    "ahead": 183,
+    "cherry_plus": 176,
+    "subjects": [
+      "c905abfe Auto-sync: update all files",
+      "07f61442 fix: update 8 stale submodule pointers (bobsgameonlinejava, bobsgameweb, aseprite, voidsprite, Pixelorama, PixiEditor, tiled, diffusers)",
+      "27934aad feat: merge Jules bg branch (4 commits \u2014 editor subsystems, submodule sync, archive cleanup)",
+      "bb07e220 chore: auto-commit pending changes before workspace sync v4.14.0",
+      "e3c50582 chore: auto-commit pending changes before workspace sync v4.14.0"
+    ]
+  },
+  {
+    "repo": "CodeWhale-Extensions",
+    "branch": "work/v0.9.0-cutover",
+    "default": "main",
+    "ahead": 91,
+    "cherry_plus": 86,
+    "subjects": [
+      "c15e46ed refactor(fleet): clarify role hierarchy, adversarial reviewer, prune dead vocabulary",
+      "e1068748 docs(changelog): call out the subagent concurrency default bump",
+      "027cc7fd docs(changelog): record operator model inheritance, /workflow, and bare /goal",
+      "9487a690 feat(goal): bare /goal declares a goal from conversation context",
+      "df56c4d3 feat(commands): add context-dependent /workflow orchestration opt-in"
+    ]
+  },
+  {
+    "repo": "CodeWhale-Extensions",
+    "branch": "work/fleet-model-selection",
+    "default": "main",
+    "ahead": 84,
+    "cherry_plus": 79,
+    "subjects": [
+      "3d00cb01 feat(fleet): frame /model as the operator, /fleet as the operator's team",
+      "439505f4 feat(fleet): roster shows concrete model or 'inherits operator', not class",
+      "56ee9a8a fix(fleet): box large FleetLedgerRecord variants (clippy::large_enum_variant)",
+      "c833e961 test(fleet): lock operator + concrete-model slots resolve to distinct models",
+      "65ee138f fix(fleet): make model classes inert; slots pin concrete model or inherit operator"
+    ]
+  },
+  {
+    "repo": "hyper",
+    "branch": "jules-12860271385039058662-f70a3246",
+    "default": "canary",
+    "ahead": 60,
+    "cherry_plus": 60,
+    "subjects": [
+      "e467b155 feat(dashboard): add minimal required parameter helper and pre-validation v1.1.0",
+      "cd0220ac feat(ui): add minimal required parameter helper and pre-validation v1.1.0",
+      "665d39c5 feat: finalize v1.1.0 mission control consolidation and tests",
+      "f04ef912 feat: expand Playwright E2E UX tests for workflow templates v1.1.0",
+      "3331f6a1 feat: release v1.1.0 mission control and automation suites"
+    ]
+  },
+  {
+    "repo": "CodeWhale-Extensions",
+    "branch": "harvest/v0.8.48-community",
+    "default": "main",
+    "ahead": 84,
+    "cherry_plus": 42,
+    "subjects": [
+      "0643d55e feat(integrations): add Railway Telegram agent",
+      "73fefb41 docs: expand Mac Studio PR harvest handoff",
+      "5b79d5e2 docs: add v0.8.48 contributor credits",
+      "41f97ffb chore: tighten v0.8.48 release readiness",
+      "41a6f977 chore: prepare v0.8.48 release harvest"
+    ]
+  },
+  {
+    "repo": "hyper",
+    "branch": "tormentnexus-v0.0.1-8135786255242808305",
+    "default": "canary",
+    "ahead": 34,
+    "cherry_plus": 34,
+    "subjects": [
+      "3146e396 feat: TormentNexus v1.1.0 - The Ultimate LLM Harness Core Integration",
+      "29762e75 release: TormentNexus v1.1.0 - Hybrid Core & Rebranding Completion",
+      "b30c891a release: TormentNexus v1.1.0 - Hybrid Core & Rebranding Finalization",
+      "a6e8ec8c release: TormentNexus v1.1.0 - The Ultimate LLM Harness Final Release",
+      "ff0dde3b release: TormentNexus v1.1.0 - The Ultimate LLM Harness"
+    ]
+  },
+  {
+    "repo": "hyper",
+    "branch": "multi-language-agent-foundation-15982191326969464860",
+    "default": "canary",
+    "ahead": 27,
+    "cherry_plus": 27,
+    "subjects": [
+      "b471b361 feat: comprehensive semantic UI upgrades and documentation tooltips",
+      "acb4366d chore: final project synchronization",
+      "2514b4f8 chore: cleanup remaining patch files",
+      "e8af3e89 docs: fix DEPLOY.md macOS instructions and finish ROADMAP.md sync",
+      "643d18d2 docs: final synchronization of TODO trackers and scripts"
+    ]
+  },
+  {
+    "repo": "CodeWhale-Extensions",
+    "branch": "feat/execpolicy-persist-rules-ui",
+    "default": "main",
+    "ahead": 24,
+    "cherry_plus": 23,
+    "subjects": [
+      "52fb200c Merge main into feat/execpolicy-persist-rules-ui (resolve conflicts)",
+      "26ffc109 fix(execpolicy): share permission path normalization",
+      "9e4ea0df fix(tui): persist approval rules separately",
+      "41a3fe35 fix(tui): persist permission rules to resolved config",
+      "43adc166 fix(tui): pass approval input through events"
+    ]
+  },
+  {
+    "repo": "hyper",
+    "branch": "hyper-2",
+    "default": "canary",
+    "ahead": 63,
+    "cherry_plus": 20,
+    "subjects": [
+      "571231e4 2.1.2",
+      "17fcae57 Fix electron window.open vulnerability (#3457)",
+      "1a82866f 2.1.1",
+      "a89145ea Update xterm to v3.9.2 (#3399)",
+      "74a3ef28 2.1.0"
+    ]
+  },
+  {
+    "repo": "CodeWhale-Extensions",
+    "branch": "codex/0868-next",
+    "default": "main",
+    "ahead": 21,
+    "cherry_plus": 18,
+    "subjects": [
+      "e7c4c0b1 feat(status): show policy narrowing diagnostics",
+      "b25ff412 test(engine): cover policy narrowing turn metadata",
+      "a75a34e5 refactor(approval): split risk policy from modal view",
+      "3aaa3f7e refactor(commands): share slash selection behavior",
+      "c2e56a5f feat(engine): surface policy narrowing in turn metadata"
+    ]
+  },
+  {
+    "repo": "CodeWhale-Extensions",
+    "branch": "feature/v0.8.48-crate-consolidation",
+    "default": "main",
+    "ahead": 18,
+    "cherry_plus": 14,
+    "subjects": [
+      "8658ef29 fix(tui): tighten verification gate correctness",
+      "70743997 chore(release): finalize v0.8.47 \u2014 clippy fixes, npm bumps, contributor credits",
+      "503b82b8 feat(verify): Fin Flash inner-loop for edit_file correction (Option B)",
+      "64f97bdd feat(verify): fuzzy edit_file search correction (Option A)",
+      "a3a8723b feat(verify): auto-retry on verification failure"
+    ]
+  },
+  {
+    "repo": "CodeWhale-Extensions",
+    "branch": "integration/v0.8.47-unified",
+    "default": "main",
+    "ahead": 17,
+    "cherry_plus": 13,
+    "subjects": [
+      "70743997 chore(release): finalize v0.8.47 \u2014 clippy fixes, npm bumps, contributor credits",
+      "503b82b8 feat(verify): Fin Flash inner-loop for edit_file correction (Option B)",
+      "64f97bdd feat(verify): fuzzy edit_file search correction (Option A)",
+      "a3a8723b feat(verify): auto-retry on verification failure",
+      "1cc84601 fix: MiMo model reset, remove cache-savings display, CHANGELOG symlink"
+    ]
+  },
+  {
+    "repo": "CodeWhale-Extensions",
+    "branch": "codex/v0867-final-longcat-rebuild-20260705",
+    "default": "main",
+    "ahead": 11,
+    "cherry_plus": 10,
+    "subjects": [
+      "1c8178c8 docs(release): note v0.8.67 LongCat polish",
+      "a54a8dec fix(web): map LongCat in provider facts drift check",
+      "242ef6df feat(providers): add Meituan LongCat as a first-class provider",
+      "a8e5a018 docs(plugins): clarify overrides_path invariant",
+      "b12a7374 fix(onboarding): don't let Enter silently trust the workspace"
+    ]
+  },
+  {
+    "repo": "CodeWhale-Extensions",
+    "branch": "claude/codewhale-release-lane-steward-b9ytcs",
+    "default": "main",
+    "ahead": 7,
+    "cherry_plus": 7,
+    "subjects": [
+      "e883ac83 fix(web): map LongCat in provider facts drift check",
+      "f02c3abd chore(release): bump workspace to 0.8.67",
+      "1c461388 feat(providers): add Meituan LongCat as a first-class provider",
+      "c4b4ad57 docs(plugins): clarify overrides_path invariant",
+      "6446a3ea fix(onboarding): don't let Enter silently trust the workspace"
+    ]
+  },
+  {
+    "repo": "CodeWhale-Extensions",
+    "branch": "claude/performance-improvement-issues-bjknbf",
+    "default": "main",
+    "ahead": 8,
+    "cherry_plus": 7,
+    "subjects": [
+      "ebf2313d fix(tui): close both @mention follow-ups from the PR #3902 review",
+      "45041538 Merge origin/main (v0.8.67) into the perf branch",
+      "80e058a7 fix(tui): close the async-window regressions found by adversarial review",
+      "5ee6893b perf(tui): render streaming markdown incrementally instead of re-parsing the whole message",
+      "0fc32aa5 perf(tui): move @mention completion walks off the UI thread"
+    ]
+  },
+  {
+    "repo": "CodeWhale-Extensions",
+    "branch": "codex/0868-3946-prompt-turn-metadata",
+    "default": "main",
+    "ahead": 6,
+    "cherry_plus": 6,
+    "subjects": [
+      "a07a626a refactor(#3946): extract turn metadata rendering",
+      "cbd95679 refactor(#3942): centralize subagent launch policy",
+      "ecba6df2 feat(#3947): surface policy narrowing metadata",
+      "ef7d6af6 feat(#3941): type effective turn policy",
+      "5797f9d1 refactor(#3939): split turn policy resolver"
+    ]
+  },
+  {
+    "repo": "CodeWhale-Extensions",
+    "branch": "issue/2608-route-foundation",
+    "default": "main",
+    "ahead": 6,
+    "cherry_plus": 6,
+    "subjects": [
+      "6f79b30f refactor(config): enforce ReadyRouteCandidate constructor monopoly + tighten empty-model guard",
+      "c600bde5 test(config): resolver + descriptor conformance tests for route foundation (#3084, #3384)",
+      "8575e1f6 feat(config): add RouteResolver as sole constructor of ReadyRouteCandidate (#3384)",
+      "3acc2f8c feat(config): add ReadyRouteCandidate with private constructor + route types (#3384)",
+      "4b9767ee feat(config): add ProviderDescriptor + ProviderModelOffering over existing registry (#3084)"
+    ]
+  },
+  {
+    "repo": "CodeWhale-Extensions",
+    "branch": "codex/0868-3942-subagent-policy",
+    "default": "main",
+    "ahead": 5,
+    "cherry_plus": 5,
+    "subjects": [
+      "cbd95679 refactor(#3942): centralize subagent launch policy",
+      "ecba6df2 feat(#3947): surface policy narrowing metadata",
+      "ef7d6af6 feat(#3941): type effective turn policy",
+      "5797f9d1 refactor(#3939): split turn policy resolver",
+      "e70672f0 feat(#3944): add typed turn authority"
+    ]
+  },
+  {
+    "repo": "CodeWhale-Extensions",
+    "branch": "codex/0868-3947-policy-narrowing-observable",
+    "default": "main",
+    "ahead": 4,
+    "cherry_plus": 4,
+    "subjects": [
+      "ecba6df2 feat(#3947): surface policy narrowing metadata",
+      "ef7d6af6 feat(#3941): type effective turn policy",
+      "5797f9d1 refactor(#3939): split turn policy resolver",
+      "e70672f0 feat(#3944): add typed turn authority"
+    ]
+  },
+  {
+    "repo": "CodeWhale-Extensions",
+    "branch": "codex/0868-4010-whaleflow-runner",
+    "default": "main",
+    "ahead": 4,
+    "cherry_plus": 4,
+    "subjects": [
+      "90f18952 test(#4010): cover whaleflow pipeline orchestration",
+      "ca4da54c test(#4010): cover whaleflow agent orchestration paths",
+      "848ea4e3 feat(#4010): add agent-backed whaleflow executor",
+      "c1a45507 refactor(#4010): extract whaleflow leaf runner"
+    ]
+  },
+  {
+    "repo": "CodeWhale-Extensions",
+    "branch": "codex/0868-4012-whaleflow-topologies",
+    "default": "main",
+    "ahead": 4,
+    "cherry_plus": 4,
+    "subjects": [
+      "7b4a11d4 feat(#4012): add whaleflow topology primitives",
+      "ca4da54c test(#4010): cover whaleflow agent orchestration paths",
+      "848ea4e3 feat(#4010): add agent-backed whaleflow executor",
+      "c1a45507 refactor(#4010): extract whaleflow leaf runner"
+    ]
+  },
+  {
+    "repo": "CodeWhale-Extensions",
+    "branch": "codex/0868-4013-whaleflow-gates",
+    "default": "main",
+    "ahead": 4,
+    "cherry_plus": 4,
+    "subjects": [
+      "2e034422 feat(#4013): add whaleflow verification gates",
+      "ca4da54c test(#4010): cover whaleflow agent orchestration paths",
+      "848ea4e3 feat(#4010): add agent-backed whaleflow executor",
+      "c1a45507 refactor(#4010): extract whaleflow leaf runner"
+    ]
+  },
+  {
+    "repo": "explorerexedecompiled",
+    "branch": "jules-6133662596379609278-2c8e4a26",
+    "default": "main",
+    "ahead": 4,
+    "cherry_plus": 4,
+    "subjects": [
+      "3caa01e v1.2.35 Pipeline Extension Artifact Synthesis & Test Hardening",
+      "1d2c41f v1.2.34 UI Consolidation, System Tray & Script Unification",
+      "141edd6 v1.2.34 UI Consolidation, System Tray & Script Unification",
+      "ddc8335 v1.2.34 UI Consolidation, System Tray & Script Unification"
+    ]
+  },
+  {
+    "repo": "CodeWhale-Extensions",
+    "branch": "codex/0868-3941-effective-turn-policy",
+    "default": "main",
+    "ahead": 3,
+    "cherry_plus": 3,
+    "subjects": [
+      "ef7d6af6 feat(#3941): type effective turn policy",
+      "5797f9d1 refactor(#3939): split turn policy resolver",
+      "e70672f0 feat(#3944): add typed turn authority"
+    ]
+  },
+  {
+    "repo": "CodeWhale-Extensions",
+    "branch": "codex/0868-3977-notebooks-archives",
+    "default": "main",
+    "ahead": 3,
+    "cherry_plus": 3,
+    "subjects": [
+      "994b7765 test(#3977): cover notebook and archive reads",
+      "793d9021 chore(#3977): clean archive reader warning",
+      "4e2a72ef feat(#3977): add notebook (.ipynb) and archive (.zip/.tar/.tgz) read support"
+    ]
+  },
+  {
+    "repo": "CodeWhale-Extensions",
+    "branch": "codex/0868-4015-whaleflow-context-budget",
+    "default": "main",
+    "ahead": 3,
+    "cherry_plus": 3,
+    "subjects": [
+      "43cf1e89 test(#4015): verify compact subagent artifact handoffs",
+      "51862173 perf(#4015): compact subagent completion handoffs",
+      "16f11f94 perf(subagents): batch parent completion handoffs"
+    ]
+  },
+  {
+    "repo": "CodeWhale-Extensions",
+    "branch": "codex/v0.8.63-wiki-terminology",
+    "default": "main",
+    "ahead": 3,
+    "cherry_plus": 3,
+    "subjects": [
+      "3489d2cc fix: satisfy rust lint on provider check",
+      "b7fb823d fix: stabilize v0.8.63 wiki branch checks",
+      "899037ad docs: add v0.8.63 wiki and orchestration terminology"
+    ]
+  },
+  {
+    "repo": "CodeWhale-Extensions",
+    "branch": "codex/v0.8.65-ablate-guards-dispositions",
+    "default": "main",
+    "ahead": 3,
+    "cherry_plus": 3,
+    "subjects": [
+      "74e975e8 fix(engine): drop unused with_tool_timeout builder; cover the generous default",
+      "fa53dd32 docs(prompt): encode reasoning dispositions in the constitution (B1-B9)",
+      "81ffa953 refactor(engine): remove in-turn loop_guard and raise execution caps"
+    ]
+  },
+  {
+    "repo": "CodeWhale-Extensions",
+    "branch": "codex/v0867-constitution-article-anchors",
+    "default": "main",
+    "ahead": 4,
+    "cherry_plus": 3,
+    "subjects": [
+      "37a7d50b polish 0.8.67 updater and fleet docs",
+      "e5394b8c Merge remote-tracking branch 'origin/main' into codex/v0867-constitution-article-anchors",
+      "cb8a3cef feat(v0.8.67): WhaleFlow tool, Codex sub-agent fix, fleet party, and release QA sweep",
+      "ebb37a44 release: prepare v0.8.67 local candidate"
+    ]
+  },
+  {
+    "repo": "CodeWhale-Extensions",
+    "branch": "devin/1782247950-tui-composer-polish",
+    "default": "main",
+    "ahead": 3,
+    "cherry_plus": 3,
+    "subjects": [
+      "220392a5 Cover untitled composer chrome",
+      "4f2780d6 Update TUI QA composer readiness checks",
+      "600ec960 Polish composer panel title chrome"
+    ]
+  },
+  {
+    "repo": "CodeWhale-Extensions",
+    "branch": "docs/live-truth-agent-guidance",
+    "default": "main",
+    "ahead": 3,
+    "cherry_plus": 3,
+    "subjects": [
+      "465f585f Make merge completion the normal issue workflow",
+      "45460272 Add PR completion loop to agent guidance",
+      "e8d96dea Refresh agent guidance around live state"
+    ]
+  },
+  {
+    "repo": "CodeWhale-Extensions",
+    "branch": "issue/3357-qianfan-provider-fixture",
+    "default": "main",
+    "ahead": 3,
+    "cherry_plus": 3,
+    "subjects": [
+      "84e8ad5e fix(provider): qianfan env-var alias fallback skips empty values",
+      "35d9f224 Add Qianfan to web facts maps",
+      "402cfba6 feat(provider): add Qianfan route fixture"
+    ]
+  },
+  {
+    "repo": "CodeWhale-Extensions",
+    "branch": "codex/0868-3939-turn-policy-resolver",
+    "default": "main",
+    "ahead": 2,
+    "cherry_plus": 2,
+    "subjects": [
+      "5797f9d1 refactor(#3939): split turn policy resolver",
+      "e70672f0 feat(#3944): add typed turn authority"
+    ]
+  },
+  {
+    "repo": "CodeWhale-Extensions",
+    "branch": "codex/0868-3949-refactor-config-split",
+    "default": "main",
+    "ahead": 2,
+    "cherry_plus": 2,
+    "subjects": [
+      "c6446ee6 refactor(#3949): extract provider capabilities to config module",
+      "309894a8 refactor(#3949): extract ApiProvider to config/provider.rs"
+    ]
+  },
+  {
+    "repo": "CodeWhale-Extensions",
+    "branch": "codex/0868-3978-rival-rule-imports",
+    "default": "main",
+    "ahead": 2,
+    "cherry_plus": 2,
+    "subjects": [
+      "228d464d test(#3978): cover rival instruction imports",
+      "ee7c5d77 feat(#3978): import common rival project instruction files"
+    ]
+  },
+  {
+    "repo": "CodeWhale-Extensions",
+    "branch": "codex/0868-3979-content-hash-edits",
+    "default": "main",
+    "ahead": 2,
+    "cherry_plus": 2,
+    "subjects": [
+      "b9853a1f fix(#3979): enforce apply patch expected hash target",
+      "deb3845d feat(#3979): add content-hash guarded edits"
+    ]
+  },
+  {
+    "repo": "CodeWhale-Extensions",
+    "branch": "codex/0868-3983-parent-turn-work-state",
+    "default": "main",
+    "ahead": 2,
+    "cherry_plus": 2,
+    "subjects": [
+      "3a286ff0 chore(#3983): fix clippy warnings in work_state formatter",
+      "496c069f feat(#3983): inject Work-state block into parent model turns"
+    ]
+  },
+  {
+    "repo": "CodeWhale-Extensions",
+    "branch": "codex/0868-3986-onboarding-config-path",
+    "default": "main",
+    "ahead": 2,
+    "cherry_plus": 2,
+    "subjects": [
+      "36c5baf4 test(#3986): pin onboarding config path display",
+      "ba80d9a6 fix(#3986): show effective config path in API-key onboarding"
+    ]
+  },
+  {
+    "repo": "CodeWhale-Extensions",
+    "branch": "codex/0868-3991-ux-links-narrow-layout",
+    "default": "main",
+    "ahead": 2,
+    "cherry_plus": 2,
+    "subjects": [
+      "218cff2e test(#3991): cover narrow links URL rendering",
+      "3b0996c3 fix(#3991): make /links readable at narrow TUI widths"
+    ]
+  },
+  {
+    "repo": "CodeWhale-Extensions",
+    "branch": "codex/0868-3993-ux-fleet-role-step-layout",
+    "default": "main",
+    "ahead": 2,
+    "cherry_plus": 2,
+    "subjects": [
+      "b56d7430 test(#3993): cover fleet role layout at 80 cols",
+      "751c1da0 fix(#3993): prevent fleet role detail from overlapping list at 80 cols"
+    ]
+  },
+  {
+    "repo": "CodeWhale-Extensions",
+    "branch": "codex/0868-3995-ux-model-picker-titles",
+    "default": "main",
+    "ahead": 2,
+    "cherry_plus": 2,
+    "subjects": [
+      "37e88bc6 test(#3995): cover model picker short-pane titles",
+      "8d53fcb0 fix(#3995): show single-row titles as 'N/total' not 'N-N/total'"
+    ]
+  },
+  {
+    "repo": "CodeWhale-Extensions",
+    "branch": "codex/0868-4011-subagent-checkpoint-resume",
+    "default": "main",
+    "ahead": 2,
+    "cherry_plus": 2,
+    "subjects": [
+      "cc3d3d7b feat(#4011): persist checkpoint worktree branches",
+      "9c030cc9 feat(#4011): resume subagents from checkpoints"
+    ]
+  },
+  {
+    "repo": "CodeWhale-Extensions",
+    "branch": "codex/0868-4016-worktree-pool-root-detection",
+    "default": "main",
+    "ahead": 2,
+    "cherry_plus": 2,
+    "subjects": [
+      "941f1837 feat(#4016): manage subagent worktree leases",
+      "f292b4c1 fix(subagents): resolve worktree repos from container roots"
+    ]
+  },
+  {
+    "repo": "CodeWhale-Extensions",
+    "branch": "codex/0868-refactor-codewhale-tools-crate-split",
+    "default": "main",
+    "ahead": 2,
+    "cherry_plus": 2,
+    "subjects": [
+      "49ddb53a chore(tools): clean split module formatting",
+      "85de92f8 refactor(#3950): split agent/tool module into sub-modules"
+    ]
+  },
+  {
+    "repo": "CodeWhale-Extensions",
+    "branch": "codex/config-extract-provider-kind",
+    "default": "main",
+    "ahead": 2,
+    "cherry_plus": 2,
+    "subjects": [
+      "6f2ed3ed fix(ci): keep provider-registry drift check working after ProviderKind move",
+      "193cfa0c refactor(config): extract ProviderKind into a provider_kind module (#3311)"
+    ]
+  },
+  {
+    "repo": "CodeWhale-Extensions",
+    "branch": "codex/config-split-providerkind",
+    "default": "main",
+    "ahead": 2,
+    "cherry_plus": 2,
+    "subjects": [
+      "615e2bed docs(config): fix stale 'test below' comment after extraction",
+      "16a9d0e3 refactor(config): extract provider default seeds into provider_defaults (#3311)"
+    ]
+  },
+  {
+    "repo": "CodeWhale-Extensions",
+    "branch": "codex/models-dev-catalog-cache",
+    "default": "main",
+    "ahead": 2,
+    "cherry_plus": 2,
+    "subjects": [
+      "ae8258b6 fix(config): address catalog cache review feedback",
+      "7abbb1c8 feat(config): Models.dev-backed catalog snapshot + secret-free live cache"
+    ]
+  },
+  {
+    "repo": "CodeWhale-Extensions",
+    "branch": "codex/models-dev-catalog-foundation",
+    "default": "main",
+    "ahead": 2,
+    "cherry_plus": 2,
+    "subjects": [
+      "32c1a646 fix(config): address Models.dev catalog review feedback",
+      "c02b8fd7 feat(config): add Models.dev catalog route foundation"
+    ]
+  },
+  {
+    "repo": "CodeWhale-Extensions",
+    "branch": "codex/models-dev-pricing",
+    "default": "main",
+    "ahead": 2,
+    "cherry_plus": 2,
+    "subjects": [
+      "6c19ad08 fix(config): address pricing review feedback",
+      "4f4c5fbb feat(config): offering pricing projection with provenance (#3085)"
+    ]
+  },
+  {
+    "repo": "CodeWhale-Extensions",
+    "branch": "codex/v0.8.65-release-ledger",
+    "default": "main",
+    "ahead": 2,
+    "cherry_plus": 2,
+    "subjects": [
+      "a9b5d301 docs: update v0.8.65 phase one ledger",
+      "c2dc25fe docs: add v0.8.65 release ledger"
+    ]
+  },
+  {
+    "repo": "CodeWhale-Extensions",
+    "branch": "codex/v0.8.65-storage-hardening",
+    "default": "main",
+    "ahead": 2,
+    "cherry_plus": 2,
+    "subjects": [
+      "095d084e WIP validate task before PR attempt artifact",
+      "d4746a28 Harden local state storage boundaries"
+    ]
+  },
+  {
+    "repo": "CodeWhale-Extensions",
+    "branch": "codex/wip-v0865-milestone-checkout-snapshot",
+    "default": "main",
+    "ahead": 2,
+    "cherry_plus": 2,
+    "subjects": [
+      "0fbb03e4 WIP(docs): de-hardcoded agent guidance + roadmap feed updates",
+      "81091097 WIP(route): route_catalog + route_resolver modules and wiring"
+    ]
+  },
+  {
+    "repo": "CodeWhale-Extensions",
+    "branch": "fix/paste-large-text-hang",
+    "default": "main",
+    "ahead": 3,
+    "cherry_plus": 2,
+    "subjects": [
+      "e09e60d1 Merge main into fix/paste-large-text-hang (resolve conflicts)",
+      "ef55d972 fix: defer paste consolidation to submit time \u2014 keep pasted text visible (#2159)",
+      "f54f89f5 fix: raise paste consolidation threshold to 32k chars + add progress message (#2159)"
+    ]
+  },
+  {
+    "repo": "CodeWhale-Extensions",
+    "branch": "work/v0.8.49/home-polish",
+    "default": "main",
+    "ahead": 2,
+    "cherry_plus": 2,
+    "subjects": [
+      "b4e4d1d8 docs: add v0.8.49 overnight prep NOTES.md",
+      "bb71d6ca chore: home-polish for v0.8.49"
+    ]
+  },
+  {
+    "repo": "explorerexedecompiled",
+    "branch": "jules-1698514437276361025-a4c560e7",
+    "default": "main",
+    "ahead": 2,
+    "cherry_plus": 2,
+    "subjects": [
+      "2487025 v1.2.33 Phase 3 Pseudocode Refinement & Header Synthesis",
+      "ac668e4 v1.2.32 UI Redesign, System Tray & Script Consolidation"
+    ]
+  },
+  {
+    "repo": "CodeWhale-Extensions",
+    "branch": "ci/light-change-runner-efficiency",
+    "default": "main",
+    "ahead": 1,
+    "cherry_plus": 1,
+    "subjects": [
+      "1bf43a70 ci: keep light-change PRs off macOS/Windows runners"
+    ]
+  },
+  {
+    "repo": "CodeWhale-Extensions",
+    "branch": "codex/0868-3389-hotbar-command-surface-epic",
+    "default": "main",
+    "ahead": 1,
+    "cherry_plus": 1,
+    "subjects": [
+      "8778b44d Add hotbar command surface"
+    ]
+  },
+  {
+    "repo": "CodeWhale-Extensions",
+    "branch": "codex/0868-3399-hotbar-action-source-adapters",
+    "default": "main",
+    "ahead": 1,
+    "cherry_plus": 1,
+    "subjects": [
+      "3e8237c2 Prepare hotbar action source adapters"
+    ]
+  },
+  {
+    "repo": "CodeWhale-Extensions",
+    "branch": "codex/0868-3407-setup-tools-mcp-skills-plugins",
+    "default": "main",
+    "ahead": 1,
+    "cherry_plus": 1,
+    "subjects": [
+      "b1516d4a Add setup tools inventory onboarding"
+    ]
+  },
+  {
+    "repo": "CodeWhale-Extensions",
+    "branch": "codex/0868-3408-setup-hotbar-optin",
+    "default": "main",
+    "ahead": 1,
+    "cherry_plus": 1,
+    "subjects": [
+      "f40d2ea0 fix(setup): make Hotbar opt-in handoff returnable"
+    ]
+  },
+  {
+    "repo": "CodeWhale-Extensions",
+    "branch": "codex/0868-3488-unicode-cjk-width-qa",
+    "default": "main",
+    "ahead": 1,
+    "cherry_plus": 1,
+    "subjects": [
+      "1781dbd5 test(tui): cover unicode markdown widths"
+    ]
+  },
+  {
+    "repo": "CodeWhale-Extensions",
+    "branch": "codex/0868-3731-hotbar-activation-affordances",
+    "default": "main",
+    "ahead": 1,
+    "cherry_plus": 1,
+    "subjects": [
+      "7a616ba2 Polish hotbar activation affordances"
+    ]
+  },
+  {
+    "repo": "CodeWhale-Extensions",
+    "branch": "codex/0868-3757-startup-profile",
+    "default": "main",
+    "ahead": 1,
+    "cherry_plus": 1,
+    "subjects": [
+      "4cd1c47a perf(tui): defer optional startup client work"
+    ]
+  },
+  {
+    "repo": "CodeWhale-Extensions",
+    "branch": "codex/0868-3875-provider-setup-wizard",
+    "default": "main",
+    "ahead": 1,
+    "cherry_plus": 1,
+    "subjects": [
+      "2d0bb893 Validate provider keys before wizard persistence"
+    ]
+  },
+  {
+    "repo": "CodeWhale-Extensions",
+    "branch": "codex/0868-3939-engine-turn-policy-split",
+    "default": "main",
+    "ahead": 1,
+    "cherry_plus": 1,
+    "subjects": [
+      "96b7acb3 refactor(engine): split turn policy helpers"
+    ]
+  },
+  {
+    "repo": "CodeWhale-Extensions",
+    "branch": "codex/0868-3940-engine-tool-catalog-policy",
+    "default": "main",
+    "ahead": 1,
+    "cherry_plus": 1,
+    "subjects": [
+      "2b25e239 refactor(engine): add tool surface policy contract"
+    ]
+  },
+  {
+    "repo": "CodeWhale-Extensions",
+    "branch": "codex/0868-3941-engine-session-mode-split",
+    "default": "main",
+    "ahead": 1,
+    "cherry_plus": 1,
+    "subjects": [
+      "22da8550 Split visible session mode from turn policy"
+    ]
+  },
+  {
+    "repo": "CodeWhale-Extensions",
+    "branch": "codex/0868-3942-engine-subagent-policy-out",
+    "default": "main",
+    "ahead": 1,
+    "cherry_plus": 1,
+    "subjects": [
+      "f8e5b797 refactor(engine): centralize subagent launch policy"
+    ]
+  },
+  {
+    "repo": "CodeWhale-Extensions",
+    "branch": "codex/0868-3943-engine-prompt-metadata-extract",
+    "default": "main",
+    "ahead": 1,
+    "cherry_plus": 1,
+    "subjects": [
+      "d4296785 refactor(engine): extract turn metadata assembly"
+    ]
+  },
+  {
+    "repo": "CodeWhale-Extensions",
+    "branch": "codex/0868-3944-engine-mode-approval-trust",
+    "default": "main",
+    "ahead": 1,
+    "cherry_plus": 1,
+    "subjects": [
+      "2118c8da Extract engine mode and trust policy"
+    ]
+  },
+  {
+    "repo": "CodeWhale-Extensions",
+    "branch": "codex/0868-3944-turn-authority",
+    "default": "main",
+    "ahead": 1,
+    "cherry_plus": 1,
+    "subjects": [
+      "e70672f0 feat(#3944): add typed turn authority"
+    ]
+  },
+  {
+    "repo": "CodeWhale-Extensions",
+    "branch": "codex/0868-3945-engine-mode-invariant-tests",
+    "default": "main",
+    "ahead": 1,
+    "cherry_plus": 1,
+    "subjects": [
+      "ce712cfc test(engine): add mode policy invariant matrix"
+    ]
+  },
+  {
+    "repo": "CodeWhale-Extensions",
+    "branch": "codex/0868-3950-subagent-runtime-split",
+    "default": "main",
+    "ahead": 1,
+    "cherry_plus": 1,
+    "subjects": [
+      "3b291ccf refactor(#3950): split subagent routing and worktree helpers"
+    ]
+  },
+  {
+    "repo": "CodeWhale-Extensions",
+    "branch": "codex/0868-3952-refactor-chat-client-split",
+    "default": "main",
+    "ahead": 1,
+    "cherry_plus": 1,
+    "subjects": [
+      "016cdec8 refactor(client): split SSE stream helpers"
+    ]
+  },
+  {
+    "repo": "CodeWhale-Extensions",
+    "branch": "codex/0868-3954-refactor-setup-wizard-split",
+    "default": "main",
+    "ahead": 1,
+    "cherry_plus": 1,
+    "subjects": [
+      "5c0096c1 refactor(setup): split wizard model helpers"
+    ]
+  },
+  {
+    "repo": "CodeWhale-Extensions",
+    "branch": "codex/0868-3955-refactor-approval-risk-split",
+    "default": "main",
+    "ahead": 1,
+    "cherry_plus": 1,
+    "subjects": [
+      "ac4f17f4 refactor(approval): split risk policy from modal view"
+    ]
+  },
+  {
+    "repo": "CodeWhale-Extensions",
+    "branch": "codex/0868-3956-prompt-source-modules",
+    "default": "main",
+    "ahead": 1,
+    "cherry_plus": 1,
+    "subjects": [
+      "35f222b2 refactor(#3956): split prompt source modules"
+    ]
+  },
+  {
+    "repo": "CodeWhale-Extensions",
+    "branch": "codex/0868-3958-refactor-shell-process-split",
+    "default": "main",
+    "ahead": 1,
+    "cherry_plus": 1,
+    "subjects": [
+      "17ea8c5f Refactor shell tool into split modules"
+    ]
+  },
+  {
+    "repo": "CodeWhale-Extensions",
+    "branch": "codex/0868-3961-version-prompt-persist",
+    "default": "main",
+    "ahead": 1,
+    "cherry_plus": 1,
+    "subjects": [
+      "fb36940d feat(ui): make new-version prompt persistent and actionable (#3961)"
+    ]
+  },
+  {
+    "repo": "CodeWhale-Extensions",
+    "branch": "codex/0868-3975-lsp-tool-surface",
+    "default": "main",
+    "ahead": 1,
+    "cherry_plus": 1,
+    "subjects": [
+      "135fffef feat(#3975): expose LSP code intelligence tool"
+    ]
+  },
+  {
+    "repo": "CodeWhale-Extensions",
+    "branch": "codex/0868-3976-project-memory-recall",
+    "default": "main",
+    "ahead": 1,
+    "cherry_plus": 1,
+    "subjects": [
+      "7fbd00e9 feat(#3976): add project-scoped memory recall"
+    ]
+  },
+  {
+    "repo": "CodeWhale-Extensions",
+    "branch": "codex/0868-3980-structural-code-tool",
+    "default": "main",
+    "ahead": 1,
+    "cherry_plus": 1,
+    "subjects": [
+      "d0eb17d3 feat(#3980): add structural code search previews"
+    ]
+  },
+  {
+    "repo": "CodeWhale-Extensions",
+    "branch": "codex/0868-3981-dap-debugger-surface",
+    "default": "main",
+    "ahead": 1,
+    "cherry_plus": 1,
+    "subjects": [
+      "224d1659 feat(#3981): add debugpy DAP tool surface"
+    ]
+  },
+  {
+    "repo": "CodeWhale-Extensions",
+    "branch": "codex/0868-3982-advisor-watcher-slice",
+    "default": "main",
+    "ahead": 1,
+    "cherry_plus": 1,
+    "subjects": [
+      "50e51e8e feat(#3982): add optional advisor watcher"
+    ]
+  },
+  {
+    "repo": "CodeWhale-Extensions",
+    "branch": "codex/0868-3984-work-state-docs",
+    "default": "main",
+    "ahead": 1,
+    "cherry_plus": 1,
+    "subjects": [
+      "b1af3a2a docs(#3984): document work-state block injection for parent turns"
+    ]
+  },
+  {
+    "repo": "CodeWhale-Extensions",
+    "branch": "codex/0868-3985-feature-intro-ux",
+    "default": "main",
+    "ahead": 1,
+    "cherry_plus": 1,
+    "subjects": [
+      "69482492 fix(#3985): gate feature-intro readiness on auth state"
+    ]
+  },
+  {
+    "repo": "CodeWhale-Extensions",
+    "branch": "codex/0868-3987-ux-dense-rows-truncate-wrap",
+    "default": "main",
+    "ahead": 1,
+    "cherry_plus": 1,
+    "subjects": [
+      "d8ac1b63 Tighten dense row truncation"
+    ]
+  },
+  {
+    "repo": "CodeWhale-Extensions",
+    "branch": "codex/0868-3990-ux-slash-autocomplete-aliases",
+    "default": "main",
+    "ahead": 1,
+    "cherry_plus": 1,
+    "subjects": [
+      "3c862d62 fix(#3990): deduplicate alias display in slash autocomplete"
+    ]
+  },
+  {
+    "repo": "CodeWhale-Extensions",
+    "branch": "codex/0868-4014-subagent-completion-batching",
+    "default": "main",
+    "ahead": 1,
+    "cherry_plus": 1,
+    "subjects": [
+      "16f11f94 perf(subagents): batch parent completion handoffs"
+    ]
+  },
+  {
+    "repo": "CodeWhale-Extensions",
+    "branch": "codex/config-extract-harness-posture",
+    "default": "main",
+    "ahead": 1,
+    "cherry_plus": 1,
+    "subjects": [
+      "de8c62d8 refactor(config): extract harness posture module"
+    ]
+  },
+  {
+    "repo": "CodeWhale-Extensions",
+    "branch": "codex/issue-3083-provider-dashboard-actions",
+    "default": "main",
+    "ahead": 1,
+    "cherry_plus": 1,
+    "subjects": [
+      "35706067 feat(tui): show provider reasoning readiness"
+    ]
+  },
+  {
+    "repo": "CodeWhale-Extensions",
+    "branch": "codex/issue-3086-route-context-budget",
+    "default": "main",
+    "ahead": 2,
+    "cherry_plus": 1,
+    "subjects": [
+      "f839a0e4 test(tui): close route_budget review nits from #3523",
+      "54981c7c feat(tui): feed route limits into context budgets"
+    ]
+  },
+  {
+    "repo": "CodeWhale-Extensions",
+    "branch": "codex/v0.8.65-automation-id-hardening",
+    "default": "main",
+    "ahead": 1,
+    "cherry_plus": 1,
+    "subjects": [
+      "4466267e Harden automation storage ids"
+    ]
+  },
+  {
+    "repo": "CodeWhale-Extensions",
+    "branch": "codex/v0.8.65-ledger-update",
+    "default": "main",
+    "ahead": 1,
+    "cherry_plus": 1,
+    "subjects": [
+      "4d288bdb docs: refresh v0.8.65 release ledger after Phase 1 merges"
+    ]
+  },
+  {
+    "repo": "CodeWhale-Extensions",
+    "branch": "codex/v0.8.65-state-foreign-keys",
+    "default": "main",
+    "ahead": 1,
+    "cherry_plus": 1,
+    "subjects": [
+      "643e275d Enable state store foreign key cascades"
+    ]
+  },
+  {
+    "repo": "CodeWhale-Extensions",
+    "branch": "contribution-gate/pr-noaft-1782438551326",
+    "default": "main",
+    "ahead": 1,
+    "cherry_plus": 1,
+    "subjects": [
+      "dc2a6f37 chore: approve @noaft for pr contributions"
+    ]
+  },
+  {
+    "repo": "CodeWhale-Extensions",
+    "branch": "copilot/fix-macos-runtime-issue",
+    "default": "main",
+    "ahead": 2,
+    "cherry_plus": 1,
+    "subjects": [
+      "2bf84509 docs: note macOS Gatekeeper warning",
+      "52b4fdbb Initial plan"
+    ]
+  },
+  {
+    "repo": "CodeWhale-Extensions",
+    "branch": "devin/1781229000-3095-provider-wait-observability",
+    "default": "main",
+    "ahead": 1,
+    "cherry_plus": 1,
+    "subjects": [
+      "4390c960 feat(tui): make provider wait observable with route, idle budget, and fanout preflight state"
+    ]
+  },
+  {
+    "repo": "CodeWhale-Extensions",
+    "branch": "feat/ctrl-s-send-queued-steer",
+    "default": "main",
+    "ahead": 4,
+    "cherry_plus": 1,
+    "subjects": [
+      "f03ed213 Merge branch 'main' into feat/ctrl-s-send-queued-steer",
+      "c095402b Merge branch 'main' into feat/ctrl-s-send-queued-steer",
+      "ed56d313 Merge branch 'main' into feat/ctrl-s-send-queued-steer",
+      "716af373 feat(tui): Ctrl+S sends next queued message as a steer"
+    ]
+  },
+  {
+    "repo": "CodeWhale-Extensions",
+    "branch": "fix/1779-windows-shell-dispatch",
+    "default": "main",
+    "ahead": 1,
+    "cherry_plus": 1,
+    "subjects": [
+      "7089b84c fix(tui): resolve Windows shell commands via PowerShell"
+    ]
+  },
+  {
+    "repo": "CodeWhale-Extensions",
+    "branch": "issue/3382-together-offering-validation",
+    "default": "main",
+    "ahead": 1,
+    "cherry_plus": 1,
+    "subjects": [
+      "764ed16f fix(tui): accept Together-owned DeepSeek routes"
+    ]
+  },
+  {
+    "repo": "CodeWhale-Extensions",
+    "branch": "issue/v0865-storage-path-hardening",
+    "default": "main",
+    "ahead": 1,
+    "cherry_plus": 1,
+    "subjects": [
+      "5fe9b0cb WIP harden local state storage boundaries"
+    ]
+  },
+  {
+    "repo": "hyper",
+    "branch": "jules-17358446353760799770-b2310bbf",
+    "default": "canary",
+    "ahead": 1,
+    "cherry_plus": 1,
+    "subjects": [
+      "128922a1 docs: add COMMAND_BLOCKS_INSIGHTS.md detailing feature implementation"
+    ]
+  },
+  {
+    "repo": "multimousergy",
+    "branch": "jules-implement-x11-frame-capture-7326937164353706536",
+    "default": "netmux-initial-architecture-10413382364036026152",
+    "ahead": 1,
+    "cherry_plus": 1,
+    "subjects": [
+      "282a7be feat: finalize drag and drop file transfer with streaming SHA-256 validation"
+    ]
+  },
+  {
+    "repo": "openclaw-config",
+    "branch": "feat/email-steward-header-heuristics",
+    "default": "main",
+    "ahead": 1,
+    "cherry_plus": 1,
+    "subjects": [
+      "cca7587 feat(email-steward): add header heuristics before sub-agent body reads"
+    ]
+  }
+]

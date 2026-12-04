@@ -35,8 +35,10 @@ hymn_remaker_backup/
 .pi-lens/metrics-history.json
 .pi-lens/turn-state.json
 .pi-lens/worklog.jsonl
-.pi-lens/sessions/
-.pi-lens/sessions/*.json
+# [Protocol #378] .pi-lens/sessions/ MUST stay tracked — sessions are critical history.
+# Previous ignore rules here caused session files to be silently dropped; removed.
+!.pi-lens/sessions/
+!.pi-lens/sessions/*.json
 # .jules/memory and .pi/sessions are NOT ignored — they contain critical development history
 # Browser session artifacts
 .suno_browser_session/

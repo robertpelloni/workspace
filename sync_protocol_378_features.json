@@ -1,0 +1,103 @@
+[
+  {
+    "repo": "bobfilez_fix",
+    "branch": "recovery/detached-work",
+    "current": "main",
+    "ahead": 730,
+    "behind": 293,
+    "cherry_plus": 605,
+    "subjects": [
+      "0f90520a5 chore: update ai-file-sorter submodule to HEAD cd9a0242",
+      "8feb674ad chore: workspace cleanup and remove deeply nested test artifacts",
+      "238877a8d chore: update btk to proxy-compatible commit 532b12f02 (juce fixed)",
+      "91679adce docs: update submodule dashboard [skip ci]",
+      "7561b34df fix: recover lost OpenSSL CMake fix, Delete Dupes server.js, core/test cleanup from reflog (6 commits)",
+      "7bc93a866 chore: sync uncommitted changes - test cleanup, core fileops/search fixes (recovered, submodule conflicts resolved ours)"
+    ]
+  },
+  {
+    "repo": "onetool-mcp",
+    "branch": "gh-pages",
+    "current": "main",
+    "ahead": 32,
+    "behind": 343,
+    "cherry_plus": 25,
+    "subjects": [
+      "df68d32 Deployed eac44ae with MkDocs version: 1.6.1",
+      "aefa0f1 Deployed 185160a with MkDocs version: 1.6.1",
+      "99bed32 Deployed 185160a with MkDocs version: 1.6.1",
+      "1180b90 Deployed 8fff23c with MkDocs version: 1.6.1",
+      "0d1b263 Deployed 54d8042 with MkDocs version: 1.6.1",
+      "5505755 Deployed f65159d with MkDocs version: 1.6.1"
+    ]
+  },
+  {
+    "repo": "HyperNexus",
+    "branch": "gh-pages-hypernexus",
+    "current": "main",
+    "ahead": 1,
+    "behind": 648,
+    "cherry_plus": 1,
+    "subjects": [
+      "fb61b29a34 Deploy HyperNexus site 9e70d5f05baf7b87dd6a95b683e7054d91326a10"
+    ]
+  },
+  {
+    "repo": "HyperNexus",
+    "branch": "gh-pages-tormentnexus",
+    "current": "main",
+    "ahead": 1,
+    "behind": 648,
+    "cherry_plus": 1,
+    "subjects": [
+      "fad3aaf3bc Deploy TormentNexus site 9e70d5f05baf7b87dd6a95b683e7054d91326a10"
+    ]
+  },
+  {
+    "repo": "bobmani/arrowvortex",
+    "branch": "jules-7500685366569110515-e7a3519c",
+    "current": "release",
+    "ahead": 3,
+    "behind": 21,
+    "cherry_plus": 0,
+    "subjects": [
+      "06efc00 Merge branch 'jules-7500685366569110515-e7a3519c'",
+      "73cb180 chore: auto checkpoint before sync",
+      "eba54f4 chore: auto checkpoint before sync"
+    ]
+  },
+  {
+    "repo": "projectm",
+    "branch": "main",
+    "current": "master",
+    "ahead": 2,
+    "behind": 39,
+    "cherry_plus": 0,
+    "subjects": [
+      "b6665d211 Merge commit '3be7393ebbd47e8c2642513e2f4cc2b5241be775'",
+      "f001a61b9 merge: origin/main-17361973617088245412 into main"
+    ]
+  },
+  {
+    "repo": "superdawmcp",
+    "branch": "dynamic-schemas-submodules-18067879313263238256",
+    "current": "main",
+    "ahead": 1,
+    "behind": 51,
+    "cherry_plus": 0,
+    "subjects": [
+      "f739378 merge: jules-5372408556252106821-172735fe back into dynamic-schemas-submodules-18067879313263238256 (Protocol #305 reverse)"
+    ]
+  },
+  {
+    "repo": "veilid_reddit_facebook",
+    "branch": "jules-scaffold-0.1.0-18345075036601368068",
+    "current": "main",
+    "ahead": 1,
+    "behind": 0,
+    "cherry_plus": 0,
+    "subjects": [
+      "80b06c2 merge: main into jules-scaffold-0.1.0-18345075036601368068 (Protocol #336 reverse)"
+    ]
+  }
+]

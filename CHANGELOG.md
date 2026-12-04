@@ -1,4 +1,60 @@
-## [v5.390.0] - 2026-12-03 - Protocol #341: Repository Sync & Intelligent Merge
+## [v5.391.0] - 2026-12-04 - Protocol #342: Repository Sync & Intelligent Merge (sync tooling sync_protocol_378_*)
+
+### Root cause fixed: sessions were being silently dropped (progress preservation)
+
+- `.gitignore` had `.pi-lens/sessions/` and `.pi-lens/sessions/*.json` ignore
+  rules that directly contradicted its own policy block ("Session/conversation
+  files … must be tracked"). Already-tracked files survived, but every **new**
+  session JSON was silently ignored and lost. Removed those rules and added
+  explicit negations (`!.pi-lens/sessions/`). Verified: new session files now
+  show as `??` (trackable) instead of vanishing.
+- Restored 4 already-deleted `.pi-lens/sessions/*.json` files from HEAD. This
+  is the concrete mechanism behind the "don't drop sessions/memory/db" rule.
+
+### Progress preserved (STEP 2)
+
+- `bobfilez_fix :: recovery/detached-work` = 605 unique commits of reflog-
+  salvaged recovery work, and local was **730 ahead / 309 behind** its remote
+  (diverged). Preserved the 730 at-risk local commits to a non-destructive
+  backup ref `recovery/detached-work-preserved-20261204` (verified on remote,
+  SHA 0f90520a5). Zero loss either direction. This is the documented
+  "730-commit trap" (see v5.390.0) — deliberately NOT blanket-merged; the
+  diverged-history reconciliation is a dedicated-session task.
+
+### Branch triage (STEP 2) — why "merge every feature branch" is mostly N/A
+
+- Fetched **135/140** submodules (NOT_INIT: hymnmania, hypercode; FAIL:
+  HyperNexus2old, tabby, hyperporn).
+- Local branches with unique commits: 8. Remote branches with unique patches:
+  113. **~90% are third-party upstream-fork branches that must NOT merge to
+  main**: CodeWhale-Extensions (95 upstream PR/issue refs `codex/0868-#39xx`),
+  mk64 (6 upstream decomp PRs `revert-#7xx`), hyper (Hyper-terminal fork),
+  plus browser-use/warp/muse/etc. Merging these would corrupt main — this is
+  the real source of the "tons of unmerged branches" impression.
+- `gh-pages` deploy branches (onetool-mcp, HyperNexus x2) correctly left.
+- `cherry+0` local branches (4): already fully contained in main (several
+  reverse-merged in #305/#336); nothing to merge.
+- Genuine AI-feature branches (multimousergy x11, bg/bg_fix jules, hyper
+  jules/tormentnexus, explorerexedecompiled jules, openclaw-config) are the
+  set ROADMAP logs as **"retained pending Robert's disposition"** and/or are
+  push-denied (openclaw-config, different owner). Left intact for Robert —
+  see TODO decision list. No `-X theirs` blind merges performed.
+
+### Version governance + structure (STEP 3)
+
+- v5.390.0 -> **v5.391.0**. Synced stale references: `build.bat` and
+  `start.bat` both carried `v5.346.0`.
+- Structural map `SUBMODULES.md` regenerated: 141 rows / 140 remote URLs.
+  State: 65 in sync, 54 ahead (local work unpinned = active-dev dirty state),
+  **19 unreachable pins** (dangling; prior run repaired only 2 — see TODO),
+  1 diverged.
+
+### Known gaps / needs Robert
+
+- `build.bat` step [1/4] targets `tormentnexus\go`, which no longer exists /
+  is not a submodule (self-skips). Harmless; flagged for review.
+- 4 retained conflict branches + bobfilez_fix recovery reconciliation +
+  19 unreachable submodule pins await disposition (unchanged from prior runs).
 
 ### Branch reconciliation (STEP 2)
 

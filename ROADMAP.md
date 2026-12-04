@@ -1,6 +1,10 @@
 # ROADMAP.md â€” HymnMania & Workspace
 
-## Current Status (v5.350.0)
+## Current Status (v5.391.0)
+
+**Protocol #342 (2026-12-04):** Session-loss root cause fixed (.gitignore silently dropped `.pi-lens/sessions/*.json` against its own policy; restored 4 deleted sessions). Preserved `bobfilez_fix recovery/detached-work` (605 unique reflog-salvaged commits, diverged 730/309 vs remote) to backup ref `recovery/detached-work-preserved-20261204` — NOT blanket-merged (the documented 730-commit trap). Fetched 135/140. Branch triage: 121 unique-patch branches but ~90% are third-party upstream-fork noise (CodeWhale-Extensions 95 `codex/0868-#39xx` PRs, mk64 6 decomp PRs, hyper = Hyper-terminal fork, browser-use/warp/muse) that must NOT merge to main; the genuine AI branches remain "retained pending Robert". v5.390.0 -> v5.391.0 (synced stale v5.346.0 in build.bat/start.bat). SUBMODULES.md regen: 141 rows, 19 unreachable pins (dangling/actionable), 54 ahead (active-dev dirty state). No `-X theirs` blind merges, no force-push, no force-clean of dirty submodules. Decision points in TODO.
+
+ (v5.391.0)
 
 **Protocol #340 (2026-11-26):** Protocol #340: triage 53 actionable; 1 fast-forward, 0 forward merges; phase2 12 actions; remaining unmerged 14 retained (mk64 revert-* deliberate, bobfilez_fix recovery, bg/bg_fix jules, multimousergy x11, 2 dependabot filtered); phase4 2 actions (electricsheep/neverball checkout-fail retained); 1 pointer staged (bobfilez_fix), pincheck 0 unpublished; STRUCTURAL_MAP 139/140. Dashboard: HyperNexus lane DONE - /dashboard/mcp consolidated to 9 labeled tabs (orphaned views mounted), sweep 155/155, tsc clean (2b51032026); tray verified in kernel binary (Open Dashboard :7779, API Index :7778, log window, autostart, confirm-gated Exit All; not clicked - would stop servers); :7779 rebuild Robert-gated. Lane cycles: MasterBeat v0.3.0 settings 12/12, HyperBeat v0.3.0 calibration 10/10, DANCE v0.2.1 8/8. HyperNexus 0/0 kernel v1.0.84 healthy. Build/deploy: build.bat verified after commit; do not clean binaries.. 4 conflict branches retained for Robert. Always-deploy is now the standing close-out rule.
 
