@@ -118,3 +118,43 @@ cdp-edge/
 cdp-edge-final/
 cdp-profile/
 cdp-profile2/
+
+# [Protocol #341] Separate standalone projects living in the workspace root.
+# Each is its own git repo; they are NOT part of HyperNexus and must not be
+# scanned on every git status (this was a large part of the 61s git status).
+# Non-destructive: nothing is deleted, just unscanned. Reversible by removing
+# these lines. Listed explicitly - no wildcards - so new projects stay visible.
+/CLIProxyAPIPlus
+/Cli-Proxy-API-Management-Center
+/OmniRoute
+/WebAI-to-API
+/__pycache__
+/antigravity-autopilot
+/antigravity-cli
+/antigravity-jules-orchestration
+/bin
+/bobdesk
+/bobsaver_light
+/cdp-edge
+/cdp-edge-final
+/cdp-profile
+/cdp-profile2
+/claude-mem
+/computer-use-preview
+/dupeguru
+/enterprise_sales_bot
+/frontend-sdl-cpp
+/jvm-cpp-runtime
+/linthesia
+/litellm
+/mcpenetes
+/metamcp
+/node_modules
+/openclaw-dashboard
+/opencode-autopilot
+/picard
+/pojushit
+/raindropioapp
+/shiftbeat
+/superdaw-smoke
+/superpowers
