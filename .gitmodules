@@ -521,3 +521,6 @@ branch = master
 [submodule "dance"]
 	path = dance
 	url = https://github.com/UnitedBeatsLLC/dance.git
+[submodule "basilisk-iii"]
+	path = basilisk-iii
+	url = https://github.com/robertpelloni/basilisk-iii
