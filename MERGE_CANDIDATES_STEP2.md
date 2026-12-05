@@ -308,3 +308,42 @@ progress" gets violated. It needs its own dedicated session.
 5. Verify with go build, go vet, and tsc --noEmit (currently 0 errors -
    do not regress that).
 6. Push to gh; gitlab quota is exhausted separately.
+
+## gh/main RECONCILIATION — DONE AND PUSHED
+
+    gh/main = 761c4fd24   (verified via git ls-remote gh main)
+
+Merged the 49 gh-only commits (22 feat / 7 fix / 13 docs) into the 444-commit
+line, diverged from a7e173f8 since 2026-11-14. 382 conflict files resolved.
+
+### CORRECTION (important)
+I earlier reported '.gitattributes:30' as pre-existing corruption on gh/main.
+That was WRONG. It was a conflict marker from THIS merge - git reads
+.gitattributes mid-merge, hit '>>>>>>> gh/main', and parsed 'gh/main' as an
+attribute name. Resolving the conflict cleared the error.
+
+### The lesson: union is wrong for CODE
+Union is right for docs, but when both sides carry ALTERNATIVE implementations
+it concatenates them into broken syntax. It left ~15 Go files invalid (a 'func'
+in the middle of a struct literal, redeclared identifiers, malformed composite
+literals). Fixed by restoring ours per file, iterated to a fixpoint.
+
+Rule: docs -> union; code -> inspect, and where both sides are variants of the
+same construct, pick one side. Do not bulk-union code.
+
+### Pre-existing defect found (left as found)
+go/foundation/repomap/repomap_test.go calls
+    Generate(context.Context, Options)
+but repomap.go declares
+    Generate(options Options)
+Both files came from HEAD unchanged - HEAD is internally inconsistent. Not
+caused by this merge; not fixed here.
+
+### Final verification
+  go build ./internal/... ./foundation/... ./tools/...   exit 0
+  go vet   clean except the pre-existing repomap_test signature
+  tsc --noEmit                                          0 errors
+
+### REMOTE STATE NOW
+  gh (github.com/HyperNexusLLC)  761c4fd24  <- reconciliation landed
+  origin (gitlab)                9811abcd   <- quota-blocked, cannot accept pushes
