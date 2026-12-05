@@ -8,21 +8,21 @@ set "OK=0"
 set "FAIL=0"
 set "SKIP=0"
 
-echo [1/4] Building tormentnexus (Go services + Node.js dashboard)...
-if not exist tormentnexus\go (
-    echo   SKIP tormentnexus\go not present - submodule not initialized
+echo [1/4] Building HyperNexus (Go services + Node.js dashboard)...
+if not exist HyperNexus\go (
+    echo   SKIP HyperNexus\go not present - submodule not initialized
     set /a SKIP+=1
 ) else (
     echo   --- Go microservices ---
-    cd tormentnexus\go
-    for %%b in (tormentnexus deployment_manager health_monitor repo_sync repository_healer) do (
+    cd HyperNexus\go
+    for %%b in (HyperNexus deployment_manager health_monitor repo_sync repository_healer) do (
         echo   Building %%b...
         go build -buildvcs=false -o ..\bin\%%b.exe -ldflags "-s -w" .\cmd\%%b\
         if errorlevel 1 ( echo   FAIL %%b & set /a FAIL+=1 ) else ( echo   OK %%b.exe & set /a OK+=1 )
     )
     cd ..\..
     echo   --- Node.js dashboard ---
-    cd tormentnexus
+    cd HyperNexus
     if exist package.json (
         echo   Installing Node.js dependencies...
         if exist pnpm-lock.yaml (
