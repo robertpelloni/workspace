@@ -174,3 +174,7 @@ _out.mp4
 # Credentials (never commit)
 .social_config/
 .tiktok_state.json
+
+# pi-lens generated caches
+.pi-lens/cache/
+**/.pi-lens/cache/
