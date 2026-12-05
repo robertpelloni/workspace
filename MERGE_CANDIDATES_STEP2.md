@@ -347,3 +347,49 @@ caused by this merge; not fixed here.
 ### REMOTE STATE NOW
   gh (github.com/HyperNexusLLC)  761c4fd24  <- reconciliation landed
   origin (gitlab)                9811abcd   <- quota-blocked, cannot accept pushes
+
+## GITLAB QUOTA — diagnosed (needs owner action)
+
+The quota blocker is not a transient error. ~10.7 GB of BLOBS live in the
+tracked history of HyperNexus. Breakdown by top-level path:
+
+    1586.0 MB  metamcp.db
+     926.2 MB  tormentnexus.db
+     896.7 MB  go/
+     792.8 MB  apps/web/
+     606.0 MB  archive/bin-legacy-20261113/   <- 50.5MB hypernexus.exe.bak.* x N
+     558.7 MB  agents/openchamber/
+     477.2 MB  bin/
+     447.1 MB  go/internal/
+     394.7 MB  go/submodules/
+     365.5 MB  .hypernexus/agent_memory/
+     333.7 MB  .memory/branches/
+     330.2 MB  data/
+
+By category:
+      6363.8 MB  other
+      3176.2 MB  databases   <- metamcp.db + tormentnexus.db + catalog.db etc
+       606.0 MB  archive/bin-legacy backups (redundant .exe.bak copies)
+       532.6 MB  binaries (.exe/.dll)
+         6.2 MB  node_modules
+
+### The three biggest wins
+1. **Databases (3.2 GB)** - .db files belong in LFS or outside git. The repo's
+   own .gitattributes already declares `*.db filter=lfs`, but these were
+   committed BEFORE that rule and are regular blobs in history. They need
+   history rewriting (git filter-repo) or LFS migration, not just a new commit.
+2. **archive/bin-legacy-20261113 (606 MB)** - multiple 50.5MB
+   hypernexus.exe.bak.* backups of the SAME binary. Pure redundancy.
+3. **.exe/.dll binaries (533 MB)** - build artifacts in history.
+
+### Why this keeps recurring
+A new .gitattributes rule only affects FUTURE commits. Objects already in
+history still count against the quota until history is rewritten. That is why
+the repo keeps hitting the wall no matter how careful new commits are.
+
+### NOT done here (needs the owner's decision)
+History rewriting is irreversible and destroys every clone's commit SHAs.
+It must be a deliberate, coordinated action across all clones and remotes:
+    git filter-repo --strip-blobs-bigger-than 10M   (or path-based removal)
+then force-push all remotes and have every collaborator re-clone.
+I will not run this unprompted.
