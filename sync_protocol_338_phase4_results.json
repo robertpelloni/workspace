@@ -1,0 +1,17 @@
+[
+  {
+    "repo": "electricsheep",
+    "action": "checkout-fail",
+    "detail": "error: pathspec 'master' did not match any file(s) known to git\n"
+  },
+  {
+    "repo": "neverball",
+    "action": "checkout-fail",
+    "detail": "error: pathspec 'master' did not match any file(s) known to git\n"
+  },
+  {
+    "repo": "bobfilez_fix",
+    "action": "pushed",
+    "ahead": 1
+  }
+]

@@ -1,0 +1,2 @@
+Get-CimInstance Win32_Process -Filter "ProcessId=37836 or ProcessId=17940 or ProcessId=25816 or ProcessId=8252" |
+  Select-Object ProcessId,ParentProcessId,Name,@{N='Cmd';E={if($_.CommandLine){$_.CommandLine.Substring(0,[Math]::Min(100,$_.CommandLine.Length))}}} | Format-Table -AutoSize | Out-String -Width 150

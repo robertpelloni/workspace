@@ -1,0 +1,37 @@
+[
+  {
+    "repo": "fwber",
+    "action": "pushed",
+    "ahead": 1
+  },
+  {
+    "repo": "JWildfire",
+    "action": "pushed",
+    "ahead": 6
+  },
+  {
+    "repo": "bobfilez",
+    "action": "pushed",
+    "ahead": 2
+  },
+  {
+    "repo": "electricsheep",
+    "action": "checkout-fail",
+    "detail": "error: pathspec 'master' did not match any file(s) known to git\n"
+  },
+  {
+    "repo": "neverball",
+    "action": "checkout-fail",
+    "detail": "error: pathspec 'master' did not match any file(s) known to git\n"
+  },
+  {
+    "repo": "bobmani/bobmania",
+    "action": "pushed",
+    "ahead": 11
+  },
+  {
+    "repo": "bobmani/hymnmania",
+    "action": "pushed",
+    "ahead": 1
+  }
+]

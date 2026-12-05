@@ -1,0 +1,23 @@
+G:/  total=232GB  used=193GB  FREE=39GB
+C:/  total=3725GB  used=3678GB  FREE=47GB
+M:/  total=465GB  used=433GB  FREE=32GB
+G:/hyperporn  total=232GB  used=193GB  FREE=39GB
+G:/hyperporn/pipeline/out  total=465GB  used=433GB  FREE=32GB
+--- biggest dirs under pipeline/out ---
+6GB  G:/hyperporn/pipeline/out\atoms
+0GB  G:/hyperporn/pipeline/out\beatgrid
+19GB  G:/hyperporn/pipeline/out\builds
+0GB  G:/hyperporn/pipeline/out\manifest
+0GB  G:/hyperporn/pipeline/out\masks
+24GB  G:/hyperporn/pipeline/out\retimed
+0GB  G:/hyperporn/pipeline/out\variant_cfgs
+0GB  G:/hyperporn/pipeline/out\_dipcheck
+0GB  G:/hyperporn/pipeline/out\_masks
+--- dist ---
+1766 MB G:/hyperporn/dist\build_2gb.mp4
+1855 MB G:/hyperporn/dist\ultramix_ep1_1080p60_2gb.mp4
+1851 MB G:/hyperporn/dist\ultramix_ep2_1080p60_2gb.mp4
+1630 MB G:/hyperporn/dist\ultramix_ep3_1080p60_2gb.mp4
+--- builds ---
+9 GB G:/hyperporn/pipeline/out/builds\1.15x_bpm140_w100\build.mp4
+9 GB G:/hyperporn/pipeline/out/builds\1.15x_bpm140_w50\build.mp4

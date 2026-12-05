@@ -1,0 +1,1222 @@
+[
+  {
+    "repo": "auto_dj_script",
+    "status": "OK",
+    "default": "main",
+    "ff": "local main: 0 ahead / 0 behind origin",
+    "features": []
+  },
+  {
+    "repo": "fwber",
+    "status": "OK",
+    "default": "main",
+    "ff": "local main: 0 ahead / 0 behind origin",
+    "features": [
+      {
+        "branch": "heads/upstream/dependabot/npm_and_yarn/js/Datejs-master/acorn-5.7.4",
+        "ahead": 1,
+        "behind": 3184,
+        "cherry_plus": 1,
+        "kind": "dependabot"
+      },
+      {
+        "branch": "heads/upstream/dependabot/npm_and_yarn/js/Datejs-master/copy-props-2.0.5",
+        "ahead": 1,
+        "behind": 3184,
+        "cherry_plus": 1,
+        "kind": "dependabot"
+      },
+      {
+        "branch": "heads/upstream/dependabot/npm_and_yarn/js/Datejs-master/decode-uri-component-0.2.2",
+        "ahead": 1,
+        "behind": 3184,
+        "cherry_plus": 1,
+        "kind": "dependabot"
+      },
+      {
+        "branch": "heads/upstream/dependabot/npm_and_yarn/js/Datejs-master/hosted-git-info-2.8.9",
+        "ahead": 1,
+        "behind": 3184,
+        "cherry_plus": 1,
+        "kind": "dependabot"
+      },
+      {
+        "branch": "heads/upstream/dependabot/npm_and_yarn/js/Datejs-master/ini-1.3.8",
+        "ahead": 1,
+        "behind": 3184,
+        "cherry_plus": 1,
+        "kind": "dependabot"
+      },
+      {
+        "branch": "heads/upstream/dependabot/npm_and_yarn/js/Datejs-master/y18n-3.2.2",
+        "ahead": 1,
+        "behind": 3184,
+        "cherry_plus": 1,
+        "kind": "dependabot"
+      }
+    ]
+  },
+  {
+    "repo": "hymnmania",
+    "status": "NOT_INIT",
+    "features": []
+  },
+  {
+    "repo": "hypercode",
+    "status": "NOT_INIT",
+    "features": []
+  },
+  {
+    "repo": "jules-autopilot",
+    "status": "OK",
+    "default": "main",
+    "ff": "local main: 0 ahead / 0 behind origin",
+    "features": []
+  },
+  {
+    "repo": "realestatecrm",
+    "status": "OK",
+    "default": "main",
+    "ff": "local main: 0 ahead / 0 behind origin",
+    "features": []
+  },
+  {
+    "repo": "skillzhub",
+    "status": "OK",
+    "default": "main",
+    "ff": "local main: 0 ahead / 0 behind origin",
+    "features": []
+  },
+  {
+    "repo": "multimousergy",
+    "status": "OK",
+    "default": "netmux-initial-architecture-10413382364036026152",
+    "ff": "local netmux-initial-architecture-10413382364036026152: 0 ahead / 0 behind origin",
+    "features": [
+      {
+        "branch": "origin/dependabot/npm_and_yarn/ui/npm_and_yarn-f5a5c7d1ef",
+        "ahead": 1,
+        "behind": 53,
+        "cherry_plus": 1,
+        "kind": "dependabot"
+      },
+      {
+        "branch": "origin/jules-implement-x11-frame-capture-7326937164353706536",
+        "ahead": 1,
+        "behind": 105,
+        "cherry_plus": 1,
+        "kind": "feature"
+      }
+    ]
+  },
+  {
+    "repo": "ArrowVortex",
+    "status": "OK",
+    "default": "release",
+    "ff": "local release: 0 ahead / 0 behind origin",
+    "features": []
+  },
+  {
+    "repo": "superdawmcp",
+    "status": "OK",
+    "default": "jules-5372408556252106821-172735fe",
+    "ff": "local jules-5372408556252106821-172735fe: 0 ahead / 0 behind origin",
+    "features": []
+  },
+  {
+    "repo": "GWEN",
+    "status": "OK",
+    "default": "main",
+    "ff": "local main: 0 ahead / 0 behind origin",
+    "features": []
+  },
+  {
+    "repo": "JWildfire",
+    "status": "OK",
+    "default": "master",
+    "ff": "local master: 0 ahead / 0 behind origin",
+    "features": []
+  },
+  {
+    "repo": "Maestro",
+    "status": "OK",
+    "default": "main",
+    "ff": "local main: 0 ahead / 0 behind origin",
+    "features": []
+  },
+  {
+    "repo": "MarbleBlast",
+    "status": "OK",
+    "default": "master",
+    "ff": "local master: 0 ahead / 0 behind origin",
+    "features": []
+  },
+  {
+    "repo": "MilkDrop3",
+    "status": "OK",
+    "default": "main",
+    "ff": "local main: 0 ahead / 0 behind origin",
+    "features": []
+  },
+  {
+    "repo": "OpenMBU",
+    "status": "OK",
+    "default": "main",
+    "ff": "local main: 0 ahead / 0 behind origin",
+    "features": []
+  },
+  {
+    "repo": "ableton_psytrance_hymn_creator",
+    "status": "OK",
+    "default": "main",
+    "ff": "local main: 0 ahead / 0 behind origin",
+    "features": []
+  },
+  {
+    "repo": "agentirc",
+    "status": "OK",
+    "default": "master",
+    "ff": "local master: 0 ahead / 0 behind origin",
+    "features": []
+  },
+  {
+    "repo": "ai_game_engine",
+    "status": "OK",
+    "default": "main",
+    "ff": "local main: 0 ahead / 0 behind origin",
+    "features": []
+  },
+  {
+    "repo": "apophysis-j",
+    "status": "OK",
+    "default": "main",
+    "ff": "local main: 0 ahead / 0 behind origin",
+    "features": []
+  },
+  {
+    "repo": "bg",
+    "status": "OK",
+    "default": "master",
+    "ff": "local master: 0 ahead / 0 behind origin",
+    "features": [
+      {
+        "branch": "origin/jules-1394303886104622315-aa648523",
+        "ahead": 183,
+        "behind": 172,
+        "cherry_plus": 176,
+        "kind": "feature"
+      }
+    ]
+  },
+  {
+    "repo": "bobbybookmarks",
+    "status": "OK",
+    "default": "main",
+    "ff": "local main: 0 ahead / 0 behind origin",
+    "features": []
+  },
+  {
+    "repo": "bobcoin",
+    "status": "OK",
+    "default": "main",
+    "ff": "local main: 0 ahead / 0 behind origin",
+    "features": []
+  },
+  {
+    "repo": "bobeditpro",
+    "status": "OK",
+    "default": "master",
+    "ff": "local master: 0 ahead / 0 behind origin",
+    "features": []
+  },
+  {
+    "repo": "bobfilez",
+    "status": "OK",
+    "default": "main",
+    "ff": "local main: 0 ahead / 1 behind origin",
+    "features": []
+  },
+  {
+    "repo": "bobium",
+    "status": "OK",
+    "default": "main",
+    "ff": "local main: 0 ahead / 0 behind origin",
+    "features": []
+  },
+  {
+    "repo": "bobsaver",
+    "status": "OK",
+    "default": "main",
+    "ff": "local main: 0 ahead / 0 behind origin",
+    "features": []
+  },
+  {
+    "repo": "bobsgameonlinejava",
+    "status": "OK",
+    "default": "main",
+    "ff": "local main: 0 ahead / 0 behind origin",
+    "features": []
+  },
+  {
+    "repo": "bobsgameweb",
+    "status": "OK",
+    "default": "main",
+    "ff": "local main: 0 ahead / 0 behind origin",
+    "features": []
+  },
+  {
+    "repo": "bobtorrent",
+    "status": "OK",
+    "default": "master",
+    "ff": "local master: 0 ahead / 0 behind origin",
+    "features": []
+  },
+  {
+    "repo": "bobtrader",
+    "status": "OK",
+    "default": "main",
+    "ff": "local main: 0 ahead / 0 behind origin",
+    "features": []
+  },
+  {
+    "repo": "bobtrax",
+    "status": "OK",
+    "default": "main",
+    "ff": "local main: 0 ahead / 0 behind origin",
+    "features": []
+  },
+  {
+    "repo": "bqt",
+    "status": "OK",
+    "default": "main",
+    "ff": "local main: 0 ahead / 0 behind origin",
+    "features": []
+  },
+  {
+    "repo": "bobzilla",
+    "status": "OK",
+    "default": "main",
+    "ff": "local main: 0 ahead / 0 behind origin",
+    "features": []
+  },
+  {
+    "repo": "bobzzite",
+    "status": "OK",
+    "default": "main",
+    "ff": "local main: 0 ahead / 0 behind origin",
+    "features": []
+  },
+  {
+    "repo": "bcs",
+    "status": "OK",
+    "default": "master",
+    "ff": "local master: 0 ahead / 0 behind origin",
+    "features": []
+  },
+  {
+    "repo": "crowdsourced_dance_club",
+    "status": "OK",
+    "default": "main",
+    "ff": "local main: 0 ahead / 0 behind origin",
+    "features": []
+  },
+  {
+    "repo": "dao",
+    "status": "OK",
+    "default": "main",
+    "ff": "local main: 0 ahead / 0 behind origin",
+    "features": [
+      {
+        "branch": "origin/dependabot/npm_and_yarn/npm_and_yarn-53e63645f2",
+        "ahead": 1,
+        "behind": 11,
+        "cherry_plus": 1,
+        "kind": "dependabot"
+      }
+    ]
+  },
+  {
+    "repo": "electricsheep",
+    "status": "OK",
+    "default": "master",
+    "ff": "",
+    "features": []
+  },
+  {
+    "repo": "marketing_agent",
+    "status": "OK",
+    "default": "main",
+    "ff": "local main: 0 ahead / 0 behind origin",
+    "features": []
+  },
+  {
+    "repo": "f-zerox",
+    "status": "OK",
+    "default": "main",
+    "ff": "local main: 0 ahead / 0 behind origin",
+    "features": []
+  },
+  {
+    "repo": "fcdm",
+    "status": "OK",
+    "default": "fitness-machine-foundation-15646876857894738390",
+    "ff": "local fitness-machine-foundation-15646876857894738390: 0 ahead / 0 behind origin",
+    "features": []
+  },
+  {
+    "repo": "aimoneymachine_site",
+    "status": "OK",
+    "default": "main",
+    "ff": "local main: 0 ahead / 0 behind origin",
+    "features": []
+  },
+  {
+    "repo": "geiss",
+    "status": "OK",
+    "default": "main",
+    "ff": "local main: 0 ahead / 0 behind origin",
+    "features": []
+  },
+  {
+    "repo": "hyperharness",
+    "status": "OK",
+    "default": "main",
+    "ff": "local main: 0 ahead / 0 behind origin",
+    "features": []
+  },
+  {
+    "repo": "freellm",
+    "status": "OK",
+    "default": "main",
+    "ff": "local main: 0 ahead / 0 behind origin",
+    "features": []
+  },
+  {
+    "repo": "mcp-superassistant",
+    "status": "OK",
+    "default": "main",
+    "ff": "local main: 0 ahead / 0 behind origin",
+    "features": []
+  },
+  {
+    "repo": "mk64",
+    "status": "OK",
+    "default": "master",
+    "ff": "local master: 0 ahead / 0 behind origin",
+    "features": [
+      {
+        "branch": "origin/MegaMech-patch-1",
+        "ahead": 632,
+        "behind": 214,
+        "cherry_plus": 627,
+        "kind": "feature"
+      },
+      {
+        "branch": "origin/dec",
+        "ahead": 475,
+        "behind": 214,
+        "cherry_plus": 470,
+        "kind": "feature"
+      },
+      {
+        "branch": "origin/revert-497-yml",
+        "ahead": 527,
+        "behind": 214,
+        "cherry_plus": 522,
+        "kind": "feature"
+      },
+      {
+        "branch": "origin/revert-638-collide",
+        "ahead": 569,
+        "behind": 214,
+        "cherry_plus": 564,
+        "kind": "feature"
+      },
+      {
+        "branch": "origin/revert-735-sound_effects",
+        "ahead": 651,
+        "behind": 214,
+        "cherry_plus": 645,
+        "kind": "feature"
+      },
+      {
+        "branch": "origin/revert-739-vtx",
+        "ahead": 653,
+        "behind": 214,
+        "cherry_plus": 647,
+        "kind": "feature"
+      }
+    ]
+  },
+  {
+    "repo": "native-fy",
+    "status": "OK",
+    "default": "main",
+    "ff": "local main: 0 ahead / 0 behind origin",
+    "features": []
+  },
+  {
+    "repo": "neverball",
+    "status": "OK",
+    "default": "master",
+    "ff": "",
+    "features": []
+  },
+  {
+    "repo": "odcnn",
+    "status": "OK",
+    "default": "master",
+    "ff": "local master: 0 ahead / 0 behind origin",
+    "features": []
+  },
+  {
+    "repo": "onetool-mcp",
+    "status": "OK",
+    "default": "main",
+    "ff": "local main: 0 ahead / 0 behind origin",
+    "features": []
+  },
+  {
+    "repo": "openclaw-config",
+    "status": "OK",
+    "default": "main",
+    "ff": "local main: 135 ahead / 0 behind origin",
+    "features": [
+      {
+        "branch": "add-claude-github-actions-1770011148518",
+        "ahead": 2,
+        "behind": 224,
+        "cherry_plus": 2,
+        "kind": "feature"
+      },
+      {
+        "branch": "agents-completion-hardening",
+        "ahead": 124,
+        "behind": 3,
+        "cherry_plus": 82,
+        "kind": "feature"
+      },
+      {
+        "branch": "branch_feat_budget-guard-from-paperclip",
+        "ahead": 1,
+        "behind": 50,
+        "cherry_plus": 1,
+        "kind": "feature"
+      },
+      {
+        "branch": "branch_feat_forward-motion-dcos",
+        "ahead": 4,
+        "behind": 92,
+        "cherry_plus": 4,
+        "kind": "feature"
+      },
+      {
+        "branch": "branch_feat_hubspot-skill",
+        "ahead": 4,
+        "behind": 63,
+        "cherry_plus": 4,
+        "kind": "feature"
+      },
+      {
+        "branch": "chore/agents-completion-hardening",
+        "ahead": 1,
+        "behind": 72,
+        "cherry_plus": 1,
+        "kind": "feature"
+      },
+      {
+        "branch": "docs/app-router-https-and-dashboard-build",
+        "ahead": 128,
+        "behind": 3,
+        "cherry_plus": 85,
+        "kind": "feature"
+      },
+      {
+        "branch": "docs/migration-analysis",
+        "ahead": 3,
+        "behind": 95,
+        "cherry_plus": 3,
+        "kind": "feature"
+      },
+      {
+        "branch": "eco/ecosystem-intel-fixes",
+        "ahead": 1,
+        "behind": 54,
+        "cherry_plus": 1,
+        "kind": "feature"
+      },
+      {
+        "branch": "feat/budget-guard-from-paperclip",
+        "ahead": 1,
+        "behind": 50,
+        "cherry_plus": 1,
+        "kind": "feature"
+      },
+      {
+        "branch": "feat/forward-motion-dcos",
+        "ahead": 4,
+        "behind": 92,
+        "cherry_plus": 4,
+        "kind": "feature"
+      },
+      {
+        "branch": "feat/hubspot-skill",
+        "ahead": 4,
+        "behind": 63,
+        "cherry_plus": 4,
+        "kind": "feature"
+      },
+      {
+        "branch": "feat/security-hardening",
+        "ahead": 2,
+        "behind": 155,
+        "cherry_plus": 2,
+        "kind": "feature"
+      },
+      {
+        "branch": "feature/agentmail-skill",
+        "ahead": 3,
+        "behind": 108,
+        "cherry_plus": 3,
+        "kind": "feature"
+      },
+      {
+        "branch": "feature/apple-mail-skill",
+        "ahead": 6,
+        "behind": 225,
+        "cherry_plus": 6,
+        "kind": "feature"
+      },
+      {
+        "branch": "feature/followupboss-skill",
+        "ahead": 6,
+        "behind": 209,
+        "cherry_plus": 6,
+        "kind": "feature"
+      },
+      {
+        "branch": "feature/learning-loop",
+        "ahead": 7,
+        "behind": 115,
+        "cherry_plus": 7,
+        "kind": "feature"
+      },
+      {
+        "branch": "feature/vapi-calls-and-naming-fix",
+        "ahead": 2,
+        "behind": 136,
+        "cherry_plus": 2,
+        "kind": "feature"
+      },
+      {
+        "branch": "fix/9router-health-review-sweep",
+        "ahead": 130,
+        "behind": 3,
+        "cherry_plus": 85,
+        "kind": "feature"
+      },
+      {
+        "branch": "fix/app-router-pm2-js-syntax",
+        "ahead": 132,
+        "behind": 3,
+        "cherry_plus": 85,
+        "kind": "feature"
+      },
+      {
+        "branch": "fix/contact-steward-identity-anchors",
+        "ahead": 2,
+        "behind": 82,
+        "cherry_plus": 2,
+        "kind": "feature"
+      },
+      {
+        "branch": "fix/cortex-schema-categories",
+        "ahead": 134,
+        "behind": 3,
+        "cherry_plus": 86,
+        "kind": "feature"
+      },
+      {
+        "branch": "fix/librarian-firstname-lastname",
+        "ahead": 2,
+        "behind": 135,
+        "cherry_plus": 2,
+        "kind": "feature"
+      },
+      {
+        "branch": "review-sweep/pr-61-fixes",
+        "ahead": 2,
+        "behind": 98,
+        "cherry_plus": 2,
+        "kind": "feature"
+      },
+      {
+        "branch": "scrub-pii-rename-docs",
+        "ahead": 2,
+        "behind": 117,
+        "cherry_plus": 2,
+        "kind": "feature"
+      },
+      {
+        "branch": "origin/feat/email-steward-header-heuristics",
+        "ahead": 1,
+        "behind": 3,
+        "cherry_plus": 1,
+        "kind": "feature"
+      }
+    ]
+  },
+  {
+    "repo": "openclaw-dashboard",
+    "status": "OK",
+    "default": "main",
+    "ff": "local main: 6 ahead / 8 behind origin",
+    "features": [
+      {
+        "branch": "add-dockerfile",
+        "ahead": 5,
+        "behind": 11,
+        "cherry_plus": 3,
+        "kind": "feature"
+      }
+    ]
+  },
+  {
+    "repo": "pi-mono",
+    "status": "OK",
+    "default": "main",
+    "ff": "local main: 0 ahead / 0 behind origin",
+    "features": []
+  },
+  {
+    "repo": "planet_fitness_stepmaniax_agent",
+    "status": "OK",
+    "default": "main",
+    "ff": "local main: 0 ahead / 0 behind origin",
+    "features": []
+  },
+  {
+    "repo": "projectm",
+    "status": "OK",
+    "default": "master",
+    "ff": "local master: 0 ahead / 0 behind origin",
+    "features": []
+  },
+  {
+    "repo": "psytrance_night_outreach_agent",
+    "status": "OK",
+    "default": "main",
+    "ff": "local main: 0 ahead / 0 behind origin",
+    "features": []
+  },
+  {
+    "repo": "slsk_discography_downloader_script",
+    "status": "OK",
+    "default": "main",
+    "ff": "local main: 0 ahead / 0 behind origin",
+    "features": []
+  },
+  {
+    "repo": "sm64coopdx",
+    "status": "OK",
+    "default": "main",
+    "ff": "local main: 0 ahead / 0 behind origin",
+    "features": []
+  },
+  {
+    "repo": "supersaber",
+    "status": "OK",
+    "default": "main",
+    "ff": "local main: 0 ahead / 0 behind origin",
+    "features": []
+  },
+  {
+    "repo": "HyperNexus",
+    "status": "OK",
+    "default": "main",
+    "ff": "local main: 0 ahead / 0 behind origin",
+    "features": [
+      {
+        "branch": "feature/cloud-dashboard-mcp-sse-389806464713532918",
+        "ahead": 67,
+        "behind": 610,
+        "cherry_plus": 66,
+        "kind": "feature"
+      },
+      {
+        "branch": "gh-pages-hypernexus",
+        "ahead": 1,
+        "behind": 610,
+        "cherry_plus": 1,
+        "kind": "feature"
+      },
+      {
+        "branch": "gh-pages-tormentnexus",
+        "ahead": 1,
+        "behind": 610,
+        "cherry_plus": 1,
+        "kind": "feature"
+      },
+      {
+        "branch": "origin/lane/muse-wonder-dashboard",
+        "ahead": 15,
+        "behind": 202,
+        "cherry_plus": 15,
+        "kind": "feature"
+      }
+    ]
+  },
+  {
+    "repo": "veilid_reddit_facebook",
+    "status": "OK",
+    "default": "main",
+    "ff": "local main: 0 ahead / 0 behind origin",
+    "features": []
+  },
+  {
+    "repo": "vst_monster",
+    "status": "OK",
+    "default": "jules-vst-monster-init-0.1.0-9631431859280147761",
+    "ff": "local jules-vst-monster-init-0.1.0-9631431859280147761: 0 ahead / 0 behind origin",
+    "features": []
+  },
+  {
+    "repo": "xrnet",
+    "status": "OK",
+    "default": "main",
+    "ff": "local main: 0 ahead / 0 behind origin",
+    "features": []
+  },
+  {
+    "repo": "bobmani",
+    "status": "OK",
+    "default": "main",
+    "ff": "local main: 0 ahead / 0 behind origin",
+    "features": []
+  },
+  {
+    "repo": "MilkDrop3_fix",
+    "status": "OK",
+    "default": "main",
+    "ff": "local main: 0 ahead / 0 behind origin",
+    "features": []
+  },
+  {
+    "repo": "bg_fix",
+    "status": "OK",
+    "default": "master",
+    "ff": "local master: 0 ahead / 0 behind origin",
+    "features": [
+      {
+        "branch": "origin/jules-1394303886104622315-aa648523",
+        "ahead": 183,
+        "behind": 173,
+        "cherry_plus": 176,
+        "kind": "feature"
+      }
+    ]
+  },
+  {
+    "repo": "bobfilez_fix",
+    "status": "OK",
+    "default": "main",
+    "ff": "local main: 0 ahead / 0 behind origin",
+    "features": [
+      {
+        "branch": "recovery/detached-work",
+        "ahead": 730,
+        "behind": 255,
+        "cherry_plus": 605,
+        "kind": "feature"
+      }
+    ]
+  },
+  {
+    "repo": "bobsaver_fix",
+    "status": "OK",
+    "default": "main",
+    "ff": "local main: 0 ahead / 0 behind origin",
+    "features": []
+  },
+  {
+    "repo": "bobsgameonlinejava_fix",
+    "status": "OK",
+    "default": "main",
+    "ff": "local main: 0 ahead / 0 behind origin",
+    "features": []
+  },
+  {
+    "repo": "bobmani/Simply-Love-SM5",
+    "status": "OK",
+    "default": "itgmania-release",
+    "ff": "local itgmania-release: 0 ahead / 0 behind origin",
+    "features": []
+  },
+  {
+    "repo": "bobmani/arrowvortex",
+    "status": "OK",
+    "default": "release",
+    "ff": "local release: 0 ahead / 0 behind origin",
+    "features": []
+  },
+  {
+    "repo": "bobmani/beatoraja",
+    "status": "OK",
+    "default": "master",
+    "ff": "local master: 0 ahead / 0 behind origin",
+    "features": []
+  },
+  {
+    "repo": "bobmani/bobmania",
+    "status": "OK",
+    "default": "master",
+    "ff": "local master: 0 ahead / 0 behind origin",
+    "features": []
+  },
+  {
+    "repo": "bobmani/ddc",
+    "status": "OK",
+    "default": "master",
+    "ff": "local master: 0 ahead / 0 behind origin",
+    "features": []
+  },
+  {
+    "repo": "bobmani/ddc_onset",
+    "status": "OK",
+    "default": "main",
+    "ff": "local main: 0 ahead / 0 behind origin",
+    "features": []
+  },
+  {
+    "repo": "bobmani/ffr-difficulty-model",
+    "status": "OK",
+    "default": "master",
+    "ff": "local master: 0 ahead / 0 behind origin",
+    "features": []
+  },
+  {
+    "repo": "bobmani/hymnmania",
+    "status": "OK",
+    "default": "main",
+    "ff": "local main: 0 ahead / 0 behind origin",
+    "features": []
+  },
+  {
+    "repo": "bobmani/itgmania",
+    "status": "OK",
+    "default": "release",
+    "ff": "local release: 0 ahead / 0 behind origin",
+    "features": []
+  },
+  {
+    "repo": "bobmani/ksm-v2",
+    "status": "OK",
+    "default": "master",
+    "ff": "local master: 0 ahead / 0 behind origin",
+    "features": []
+  },
+  {
+    "repo": "bobmani/leraine-studio",
+    "status": "OK",
+    "default": "master",
+    "ff": "local master: 0 ahead / 0 behind origin",
+    "features": []
+  },
+  {
+    "repo": "bobmani/linthesia",
+    "status": "OK",
+    "default": "main",
+    "ff": "local main: 0 ahead / 0 behind origin",
+    "features": []
+  },
+  {
+    "repo": "bobmani/pianogame",
+    "status": "OK",
+    "default": "master",
+    "ff": "local master: 0 ahead / 0 behind origin",
+    "features": []
+  },
+  {
+    "repo": "bobsgameonline",
+    "status": "OK",
+    "default": "main",
+    "ff": "local main: 0 ahead / 0 behind origin",
+    "features": []
+  },
+  {
+    "repo": "libjruntime",
+    "status": "OK",
+    "default": "main",
+    "ff": "local main: 0 ahead / 0 behind origin",
+    "features": []
+  },
+  {
+    "repo": "tokdiet",
+    "status": "OK",
+    "default": "main",
+    "ff": "local main: 0 ahead / 0 behind origin",
+    "features": []
+  },
+  {
+    "repo": "jvm-cpp-runtime",
+    "status": "OK",
+    "default": "main",
+    "ff": "local main: 0 ahead / 0 behind origin",
+    "features": []
+  },
+  {
+    "repo": "okgame",
+    "status": "OK",
+    "default": "main",
+    "ff": "local main: 0 ahead / 0 behind origin",
+    "features": []
+  },
+  {
+    "repo": "private_gemini_storage",
+    "status": "OK",
+    "default": "main",
+    "ff": "local main: 0 ahead / 0 behind origin",
+    "features": []
+  },
+  {
+    "repo": "TurntUpToddler",
+    "status": "OK",
+    "default": "main",
+    "ff": "local main: 0 ahead / 0 behind origin",
+    "features": []
+  },
+  {
+    "repo": "ksm-v2",
+    "status": "OK",
+    "default": "master",
+    "ff": "local master: 0 ahead / 0 behind origin",
+    "features": []
+  },
+  {
+    "repo": "HyperNexus2old",
+    "status": "OK",
+    "default": "main",
+    "ff": "local main: 3209 ahead / 600 behind origin",
+    "features": [
+      {
+        "branch": "origin/feature/cloud-dashboard-mcp-sse-389806464713532918",
+        "ahead": 2687,
+        "behind": 610,
+        "cherry_plus": 2561,
+        "kind": "feature"
+      },
+      {
+        "branch": "origin/lane/muse-wonder-dashboard",
+        "ahead": 15,
+        "behind": 202,
+        "cherry_plus": 15,
+        "kind": "feature"
+      }
+    ]
+  },
+  {
+    "repo": "hyperporn",
+    "status": "OK",
+    "default": "main",
+    "ff": "local main: 0 ahead / 0 behind origin",
+    "features": []
+  },
+  {
+    "repo": "foone_datetime_short",
+    "status": "OK",
+    "default": "main",
+    "ff": "local main: 0 ahead / 0 behind origin",
+    "features": []
+  },
+  {
+    "repo": "bob_and_lum_sitcom",
+    "status": "OK",
+    "default": "main",
+    "ff": "local main: 0 ahead / 0 behind origin",
+    "features": []
+  },
+  {
+    "repo": "gods-eye-view",
+    "status": "OK",
+    "default": "main",
+    "ff": "local main: 0 ahead / 0 behind origin",
+    "features": []
+  },
+  {
+    "repo": "ww3_game",
+    "status": "OK",
+    "default": "main",
+    "ff": "local main: 0 ahead / 0 behind origin",
+    "features": []
+  },
+  {
+    "repo": "succubus.red",
+    "status": "OK",
+    "default": "main",
+    "ff": "local main: 0 ahead / 0 behind origin",
+    "features": []
+  },
+  {
+    "repo": "bobble",
+    "status": "OK",
+    "default": "main",
+    "ff": "local main: 0 ahead / 0 behind origin",
+    "features": []
+  },
+  {
+    "repo": "newz",
+    "status": "OK",
+    "default": "main",
+    "ff": "local main: 0 ahead / 0 behind origin",
+    "features": [
+      {
+        "branch": "origin/dependabot/npm_and_yarn/frontend/npm_and_yarn-c9a801986b",
+        "ahead": 1,
+        "behind": 0,
+        "cherry_plus": 1,
+        "kind": "dependabot"
+      }
+    ]
+  },
+  {
+    "repo": "explorerexedecompiled",
+    "status": "OK",
+    "default": "main",
+    "ff": "local main: 0 ahead / 0 behind origin",
+    "features": []
+  },
+  {
+    "repo": "autositcom",
+    "status": "OK",
+    "default": "main",
+    "ff": "local main: 0 ahead / 0 behind origin",
+    "features": []
+  },
+  {
+    "repo": "webapp_factory",
+    "status": "OK",
+    "default": "main",
+    "ff": "local main: 0 ahead / 0 behind origin",
+    "features": []
+  },
+  {
+    "repo": "educational_video_pipeline",
+    "status": "OK",
+    "default": "main",
+    "ff": "local main: 0 ahead / 0 behind origin",
+    "features": []
+  },
+  {
+    "repo": "mparty",
+    "status": "OK",
+    "default": "main",
+    "ff": "local main: 0 ahead / 0 behind origin",
+    "features": [
+      {
+        "branch": "origin/dependabot/npm_and_yarn/web/npm_and_yarn-c9a801986b",
+        "ahead": 1,
+        "behind": 0,
+        "cherry_plus": 1,
+        "kind": "dependabot"
+      }
+    ]
+  },
+  {
+    "repo": "make_elon_laugh",
+    "status": "OK",
+    "default": "main",
+    "ff": "local main: 0 ahead / 0 behind origin",
+    "features": []
+  },
+  {
+    "repo": "unitedbeats_site",
+    "status": "OK",
+    "default": "main",
+    "ff": "local main: 0 ahead / 0 behind origin",
+    "features": []
+  },
+  {
+    "repo": "sales_bot",
+    "status": "OK",
+    "default": "main",
+    "ff": "local main: 0 ahead / 0 behind origin",
+    "features": []
+  },
+  {
+    "repo": "borg",
+    "status": "OK",
+    "default": "main",
+    "ff": "local main: 0 ahead / 0 behind origin",
+    "features": []
+  },
+  {
+    "repo": "Folderum3-The-Last-Attempt",
+    "status": "OK",
+    "default": "main",
+    "ff": "local main: 0 ahead / 0 behind origin",
+    "features": []
+  },
+  {
+    "repo": "DataStreamBrowser",
+    "status": "OK",
+    "default": "master",
+    "ff": "local master: 0 ahead / 0 behind origin",
+    "features": []
+  },
+  {
+    "repo": "ADSFileSystem",
+    "status": "OK",
+    "default": "master",
+    "ff": "local master: 0 ahead / 0 behind origin",
+    "features": []
+  },
+  {
+    "repo": "unitedbeats_hypernexus_gtm",
+    "status": "OK",
+    "default": "main",
+    "ff": "local main: 0 ahead / 0 behind origin",
+    "features": []
+  },
+  {
+    "repo": "ironbeat",
+    "status": "OK",
+    "default": "main",
+    "ff": "local main: 0 ahead / 0 behind origin",
+    "features": []
+  },
+  {
+    "repo": "unitedbeats",
+    "status": "OK",
+    "default": "main",
+    "ff": "local main: 0 ahead / 0 behind origin",
+    "features": []
+  },
+  {
+    "repo": "unitedcore",
+    "status": "OK",
+    "default": "main",
+    "ff": "local main: 0 ahead / 0 behind origin",
+    "features": []
+  },
+  {
+    "repo": "masterbeat",
+    "status": "OK",
+    "default": "main",
+    "ff": "local main: 0 ahead / 0 behind origin",
+    "features": []
+  },
+  {
+    "repo": "hyperbeat",
+    "status": "OK",
+    "default": "main",
+    "ff": "local main: 0 ahead / 0 behind origin",
+    "features": []
+  },
+  {
+    "repo": "dance",
+    "status": "OK",
+    "default": "main",
+    "ff": "local main: 0 ahead / 0 behind origin",
+    "features": []
+  }
+]

@@ -1,0 +1,73 @@
+[
+  {
+    "repo": "okgame",
+    "phase": "FF",
+    "action": "ff-ok",
+    "ff": "local main: 0 ahead / 2 behind origin"
+  },
+  {
+    "repo": "multimousergy",
+    "phase": "MERGE",
+    "branch": "origin/jules-implement-x11-frame-capture-7326937164353706536",
+    "action": "conflict-aborted",
+    "cherry_plus": 1,
+    "behind": 105
+  },
+  {
+    "repo": "bg",
+    "phase": "MERGE",
+    "branch": "origin/jules-1394303886104622315-aa648523",
+    "action": "defer-dirty"
+  },
+  {
+    "repo": "mk64",
+    "phase": "MERGE",
+    "branch": "origin/dec",
+    "action": "defer-dirty"
+  },
+  {
+    "repo": "mk64",
+    "phase": "MERGE",
+    "branch": "origin/revert-497-yml",
+    "action": "defer-dirty"
+  },
+  {
+    "repo": "mk64",
+    "phase": "MERGE",
+    "branch": "origin/revert-638-collide",
+    "action": "defer-dirty"
+  },
+  {
+    "repo": "mk64",
+    "phase": "MERGE",
+    "branch": "origin/MegaMech-patch-1",
+    "action": "defer-dirty"
+  },
+  {
+    "repo": "mk64",
+    "phase": "MERGE",
+    "branch": "origin/revert-735-sound_effects",
+    "action": "defer-dirty"
+  },
+  {
+    "repo": "mk64",
+    "phase": "MERGE",
+    "branch": "origin/revert-739-vtx",
+    "action": "defer-dirty"
+  },
+  {
+    "repo": "bg_fix",
+    "phase": "MERGE",
+    "branch": "origin/jules-1394303886104622315-aa648523",
+    "action": "defer-dirty"
+  },
+  {
+    "repo": "bobfilez_fix",
+    "phase": "MERGE",
+    "branch": "recovery/detached-work",
+    "action": "conflict-aborted",
+    "cherry_plus": 605,
+    "behind": 76,
+    "reverse": "reverse-conflict-aborted"
+  }
+]

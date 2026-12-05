@@ -167,3 +167,10 @@ hn-merge-backups-20261203/
 .pi-lens/change-log.jsonl.locks/
 .juggler/
 browser-tools/
+
+# Large artifacts that must NOT be tracked (would recreate the GitLab quota
+# disaster - see RECLAIM_GITLAB_QUOTA.md). Added 2026-12-05 during Protocol #378.
+HyperNexus2old-slim/
+backups/
+artifacts/
+*.tar.gz

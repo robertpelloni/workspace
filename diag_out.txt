@@ -1,0 +1,34 @@
+C:\Users\hyper\workspace\diag_full.py:3: SyntaxWarning: "\$" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\$"? A raw string is also an option.
+  "Get-CimInstance Win32_Process | Where-Object { \$_.Name -match 'python|ffmpeg|ffprobe|nohup' } | Select-Object ProcessId,ParentProcessId,Name,CommandLine | ConvertTo-Json"],
+--- render_variants.log tail ---
+w100e2
+12-04 01:43:00 === w100: dip={'floor': 0.188, 'position': 'center', 'width': 1.0, 'every': 1} -> 1.15x_bpm140_w100
+12-04 01:43:00     01:43:00 --- atoms: SKIP(done)
+12-04 01:43:00     01:43:00 --- assemble: SKIP(done)
+12-04 01:43:00     01:43:00 --- build_qc: SKIP(done)
+12-04 01:43:00     01:43:00 ALL STAGES DONE
+12-04 01:43:00 === w100: rc=0 (0 min)
+12-04 01:43:00 === w100e2: dip={'floor': 0.188, 'position': 'center', 'width': 1.0, 'every': 2} -> 1.15x_bpm140_w100e2
+12-04 01:43:08     seeded 1036/6140 dipped atoms from w100
+12-04 01:43:14     purged w100 atoms (seeded, build verified)
+
+--- render_variants.err.log tail ---
+ed(tag, share_from, label)
+               ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\hyperporn\pipeline\render_variants.py", line 125, in seed_dipped
+    shutil.copy2(a, b)
+    ~~~~~~~~~~~~^^^^^^
+  File "C:\Python315\Lib\shutil.py", line 514, in copy2
+    _winapi.CopyFile2(src_, dst_, flags)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+OSError: [WinError 112] There is not enough space on the disk
+
+--- dist dir ---
+1766 MB G:/hyperporn\dist\build_2gb.mp4
+1855 MB G:/hyperporn\dist\ultramix_ep1_1080p60_2gb.mp4
+1851 MB G:/hyperporn\dist\ultramix_ep2_1080p60_2gb.mp4
+1630 MB G:/hyperporn\dist\ultramix_ep3_1080p60_2gb.mp4
+--- atoms ---
+1.15x_bpm140_w100 0
+1.15x_bpm140_w100e2 4612
+1.15x_bpm140_w75 0

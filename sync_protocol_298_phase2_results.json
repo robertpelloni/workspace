@@ -1,0 +1,73 @@
+[
+  {
+    "repo": "bg_fix",
+    "phase": "FF2",
+    "action": "ff-ok"
+  },
+  {
+    "repo": "bobsaver_fix",
+    "phase": "FF2",
+    "action": "ff-ok"
+  },
+  {
+    "repo": "ArrowVortex",
+    "phase": "MERGE2",
+    "branch": "release",
+    "action": "merged+pushed"
+  },
+  {
+    "repo": "bobfilez",
+    "phase": "DIRTYCOMMIT",
+    "action": "committed",
+    "files": [
+      "TODO.md",
+      "VERSION.md",
+      "bobui_web/fo.db",
+      "core/include/fo/core/version.hpp",
+      "core/src/classifier_onnx.cpp",
+      "core/src/providers/register_all_providers.cpp"
+    ]
+  },
+  {
+    "repo": "bobfilez",
+    "phase": "MERGE2",
+    "branch": "origin/backup/wip-leader-sync-20261107",
+    "action": "conflict-aborted"
+  },
+  {
+    "repo": "freellm",
+    "phase": "MERGE2",
+    "branch": "temp-main",
+    "action": "conflict-aborted"
+  },
+  {
+    "repo": "veilid_reddit_facebook",
+    "phase": "MERGE2",
+    "branch": "jules-scaffold-0.1.0-18345075036601368068",
+    "action": "conflict-aborted"
+  },
+  {
+    "repo": "hyperporn",
+    "phase": "MERGE2",
+    "branch": "origin/backup/wip-leader-sync-20261107",
+    "action": "conflict-aborted"
+  },
+  {
+    "repo": "veilid_reddit_facebook",
+    "phase": "MERGE2X",
+    "branch": "jules-scaffold-0.1.0-18345075036601368068",
+    "action": "conflict-aborted-final"
+  },
+  {
+    "repo": "hyperporn",
+    "phase": "MERGE2X",
+    "branch": "origin/backup/wip-leader-sync-20261107",
+    "action": "conflict-aborted-final"
+  },
+  {
+    "repo": "freellm",
+    "phase": "MERGE2X",
+    "branch": "temp-main",
+    "action": "conflict-aborted-final"
+  }
+]

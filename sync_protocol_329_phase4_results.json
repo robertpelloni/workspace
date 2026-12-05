@@ -1,0 +1,41 @@
+[
+  {
+    "repo": "realestatecrm",
+    "action": "pushed",
+    "ahead": 1
+  },
+  {
+    "repo": "bobcoin",
+    "action": "dirty-commit-fail"
+  },
+  {
+    "repo": "bobfilez",
+    "action": "pushed",
+    "ahead": 1
+  },
+  {
+    "repo": "bobsaver",
+    "action": "pushed",
+    "ahead": 1
+  },
+  {
+    "repo": "electricsheep",
+    "action": "checkout-fail",
+    "detail": "error: pathspec 'master' did not match any file(s) known to git\n"
+  },
+  {
+    "repo": "neverball",
+    "action": "checkout-fail",
+    "detail": "error: pathspec 'master' did not match any file(s) known to git\n"
+  },
+  {
+    "repo": "bobmani",
+    "action": "pushed",
+    "ahead": 1
+  },
+  {
+    "repo": "bobfilez_fix",
+    "action": "push-fail",
+    "ahead": 1
+  }
+]

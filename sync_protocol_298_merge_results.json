@@ -1,0 +1,67 @@
+[
+  {
+    "repo": "bg_fix",
+    "phase": "FF",
+    "action": "defer-dirty",
+    "ff": "local master: 0 ahead / 2 behind origin"
+  },
+  {
+    "repo": "bobfilez_fix",
+    "phase": "FF",
+    "action": "ff-ok",
+    "ff": "local main: 0 ahead / 6 behind origin"
+  },
+  {
+    "repo": "bobsaver_fix",
+    "phase": "FF",
+    "action": "defer-dirty",
+    "ff": "local main: 0 ahead / 7 behind origin"
+  },
+  {
+    "repo": "okgame",
+    "phase": "FF",
+    "action": "ff-ok",
+    "ff": "local main: 0 ahead / 1 behind origin"
+  },
+  {
+    "repo": "ArrowVortex",
+    "phase": "MERGE",
+    "branch": "release",
+    "action": "defer-dirty"
+  },
+  {
+    "repo": "bobfilez",
+    "phase": "MERGE",
+    "branch": "origin/backup/wip-leader-sync-20261107",
+    "action": "defer-dirty"
+  },
+  {
+    "repo": "bcs",
+    "phase": "MERGE",
+    "branch": "main",
+    "action": "defer-dirty"
+  },
+  {
+    "repo": "freellm",
+    "phase": "MERGE",
+    "branch": "temp-main",
+    "action": "defer-dirty"
+  },
+  {
+    "repo": "veilid_reddit_facebook",
+    "phase": "MERGE",
+    "branch": "jules-scaffold-0.1.0-18345075036601368068",
+    "action": "conflict-aborted",
+    "cherry_plus": 17,
+    "behind": 111,
+    "reverse": "reverse-conflict-aborted"
+  },
+  {
+    "repo": "hyperporn",
+    "phase": "MERGE",
+    "branch": "origin/backup/wip-leader-sync-20261107",
+    "action": "conflict-aborted",
+    "cherry_plus": 1,
+    "behind": 2
+  }
+]

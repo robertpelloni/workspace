@@ -1,0 +1,19 @@
+w100e2 atoms t0: 4612
+w100e2 atoms t+75s: 4612 | delta: 0
+
+ProcessId ParentProcessId Name        Cmd                                                                                                           
+--------- --------------- ----        ---                                                                                                           
+     6764            8252 python.exe  "C:\gateway\venv\Scripts\python.exe"  "C:\gateway\venv\Scripts\litellm.exe" --config C:\gateway\config.yaml --
+     6900            6764 python.exe  "C:\gateway\venv\Scripts\python.exe"  "C:\gateway\venv\Scripts\litellm.exe" --config C:\gateway\config.yaml --
+      668           17940 python.exe  "C:\Python315\python.exe" G:\hyperporn\pipeline\render_variants.py                                            
+    29172             668 python.exe  C:\Python315\python.exe G:\hyperporn\pipeline\run_all.py                                                      
+    28692           29172 python.exe  C:\Python315\python.exe G:\hyperporn\pipeline\steps\s04_atoms.py                                              
+    40932           25816 python.exe  C:/Python315/python.exe  C:/Users/hyper/workspace/diag_alive.py                                               
+    19552           37836 python.exe  "C:\Python315\python.exe" G:\hyperporn\pipeline\dist_2gb.py G:\hyperporn\ultramix_ep3_1080p60.mp4             
+    25056           19552 ffprobe.exe G:\hyperporn\tools\ffmpeg-7.1.1-essentials_build\bin\ffprobe.exe -v error -count_frames -select_streams v:0 -s
+    36760           28692 ffprobe.exe                                                                                                               
+    29740           28692 ffprobe.exe                                                                                                               
+
+
+
+

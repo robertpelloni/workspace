@@ -1,0 +1,164 @@
+=== w50 build evidence ===
+0 MB G:/hyperporn/pipeline/out/builds/1.15x_bpm140_w50\build.atoms.json
+9988 MB G:/hyperporn/pipeline/out/builds/1.15x_bpm140_w50\build.mp4
+0 MB G:/hyperporn/pipeline/out/builds/1.15x_bpm140_w50\build.recipe.json
+0 MB G:/hyperporn/pipeline/out/builds/1.15x_bpm140_w50\concat.txt
+recipe: {"dip": {"floor": 0.188, "position": "center", "width": 0.5}, "bpm": 140.0, "fps": 60.0, "encoder": {"codec": "h264_nvenc", "preset": "p5", "cq": 18}}
+=== all builds dirs ===
+9 GB 1.15x_bpm140_w100
+9 GB 1.15x_bpm140_w100e2
+9 GB 1.15x_bpm140_w50
+=== queue status (upscale_max) ===
+6 KB G:/hyperporn\autodj_pip.log mtime 11-07 14:02
+4 KB G:/hyperporn\autodj_run.log mtime 11-07 18:29
+0 KB G:/hyperporn\beds_build.log mtime 10-25 16:42
+0 KB G:/hyperporn\bed_ajja.log mtime 10-25 17:10
+0 KB G:/hyperporn\bed_jumpstreet.log mtime 10-25 17:07
+0 KB G:/hyperporn\bed_spacetribe.log mtime 10-25 17:09
+0 KB G:/hyperporn\bed_v5.log mtime 10-20 16:01
+5 KB G:/hyperporn\build_episode3.log mtime 11-23 23:13
+0 KB G:/hyperporn\build_episode3_v2.log mtime 11-25 16:40
+3 KB G:/hyperporn\build_episode3_v2b.log mtime 11-25 17:52
+1 KB G:/hyperporn\build_episodes.log mtime 11-23 17:46
+2 KB G:/hyperporn\build_episodes2.log mtime 11-23 18:23
+1 KB G:/hyperporn\build_episodes3.log mtime 11-23 18:38
+3 KB G:/hyperporn\build_episodes4.log mtime 11-23 19:49
+4 KB G:/hyperporn\build_episodes5.log mtime 11-23 21:26
+0 KB G:/hyperporn\build_v8_full.log mtime 11-07 19:07
+0 KB G:/hyperporn\build_v8_resume.log mtime 11-08 18:14
+0 KB G:/hyperporn\build_v8_resume_chunk4.log mtime 11-08 14:11
+0 KB G:/hyperporn\build_v8_resume_chunk5.log mtime 11-08 16:57
+1 KB G:/hyperporn\build_v9_concat.log mtime 11-23 13:55
+4 KB G:/hyperporn\build_v9_extend.log mtime 11-23 13:48
+2 KB G:/hyperporn\combined_build.log mtime 10-25 18:40
+0 KB G:/hyperporn\compress_2gb.log mtime 10-14 16:46
+0 KB G:/hyperporn\compress_2gb_v6.err.log mtime 10-18 18:50
+0 KB G:/hyperporn\compress_2gb_v6.log mtime 10-18 23:22
+14 KB G:/hyperporn\dedupe_newsm.log mtime 11-23 16:58
+2 KB G:/hyperporn\detect_trims_newsm.log mtime 11-23 17:05
+1 KB G:/hyperporn\detect_trims_v2.log mtime 11-23 17:01
+0 KB G:/hyperporn\fades.log mtime 10-12 14:12
+3 KB G:/hyperporn\fade_clip.log mtime 10-09 09:58
+3 KB G:/hyperporn\fade_fixed.log mtime 10-10 11:55
+0 KB G:/hyperporn\fade_rest.log mtime 10-08 21:35
+0 KB G:/hyperporn\fade_strobe.log mtime 10-08 23:45
+0 KB G:/hyperporn\fade_strobe2.log mtime 10-09 12:49
+0 KB G:/hyperporn\finish_v4.log mtime 10-15 10:24
+0 KB G:/hyperporn\finish_v4b.log mtime 10-15 14:55
+0 KB G:/hyperporn\gop26.log mtime 10-08 06:27
+0 KB G:/hyperporn\gop26_rebuild.log mtime 10-09 14:51
+0 KB G:/hyperporn\hetzner_upload.log mtime 10-20 15:15
+0 KB G:/hyperporn\liveset60_14beats.log mtime 10-07 19:38
+0 KB G:/hyperporn\liveset60_14bpm.log mtime 10-08 01:16
+0 KB G:/hyperporn\liveset60_strobe.log mtime 10-08 03:41
+0 KB G:/hyperporn\mux_14beats.log mtime 10-07 23:22
+0 KB G:/hyperporn\mux_strobe.log mtime 10-08 11:23
+0 KB G:/hyperporn\pmv2_reencode.log mtime 10-20 15:13
+1 KB G:/hyperporn\rebuild_alt.log mtime 10-17 02:11
+0 KB G:/hyperporn\rebuild_alt2.log mtime 10-17 15:59
+0 KB G:/hyperporn\rebuild_final.log mtime 10-17 23:58
+0 KB G:/hyperporn\rebuild_fixed.log mtime 10-09 20:07
+1 KB G:/hyperporn\rebuild_rg.log mtime 10-18 12:07
+2 KB G:/hyperporn\rebuild_v2.log mtime 10-13 15:41
+2 KB G:/hyperporn\rebuild_v3.log mtime 10-13 21:52
+3 KB G:/hyperporn\rebuild_v4.log mtime 10-14 22:34
+2 KB G:/hyperporn\rebuild_v4b.log mtime 10-14 23:58
+3 KB G:/hyperporn\rebuild_v4c.log mtime 10-15 03:23
+0 KB G:/hyperporn\rebuild_v5.log mtime 10-15 22:19
+0 KB G:/hyperporn\rebuild_v6.err.log mtime 10-18 18:39
+2 KB G:/hyperporn\rebuild_v6.log mtime 10-18 18:39
+3 KB G:/hyperporn\regen.log mtime 10-12 02:28
+0 KB G:/hyperporn\remix_hyp.log mtime 10-14 13:50
+0 KB G:/hyperporn\remux_pmv.err.log mtime 10-19 17:49
+0 KB G:/hyperporn\remux_pmv.log mtime 10-19 17:49
+0 KB G:/hyperporn\remux_split.log mtime 10-20 16:33
+1 KB G:/hyperporn\strobe_fast.log mtime 10-08 11:33
+41 KB G:/hyperporn\topaz-extract.log mtime 11-06 03:22
+12 KB G:/hyperporn\topaz-install.log mtime 11-06 03:16
+39 KB G:/hyperporn\topaz_guard_any.log mtime 11-07 07:23
+25 KB G:/hyperporn\topaz_probe2.log mtime 11-06 04:58
+1 KB G:/hyperporn\topaz_probe2_out.log mtime 11-06 04:40
+1 KB G:/hyperporn\topaz_probe3_out.log mtime 11-06 04:58
+2 KB G:/hyperporn\topaz_probe_cpu_small.log mtime 11-06 04:23
+3 KB G:/hyperporn\topaz_probe_gpu.log mtime 11-06 04:05
+2 KB G:/hyperporn\topaz_probe_small.log mtime 11-06 04:15
+541 KB G:/hyperporn\topaz_real1s_A.log mtime 11-07 05:46
+310 KB G:/hyperporn\topaz_real1s_B.log mtime 11-07 06:20
+550 KB G:/hyperporn\topaz_real1s_B2.log mtime 11-07 07:20
+20 KB G:/hyperporn\topaz_real1s_babysit.log mtime 11-07 04:52
+1 KB G:/hyperporn\topaz_real1s_concat.log mtime 11-07 06:20
+1 KB G:/hyperporn\topaz_real1s_concat2.log mtime 11-07 07:20
+8 KB G:/hyperporn\topaz_real1s_guard.log mtime 11-07 04:50
+0 KB G:/hyperporn\topaz_small2_babysit.log mtime 11-07 03:15
+1 KB G:/hyperporn\topaz_small3_babysit.log mtime 11-07 03:28
+0 KB G:/hyperporn\topaz_small_babysit.log mtime 11-06 16:40
+0 KB G:/hyperporn\topaz_test_1s.log mtime 11-06 13:47
+0 KB G:/hyperporn\topaz_test_1s.out.log mtime 11-06 13:05
+10 KB G:/hyperporn\topaz_test_1s_cpu.log mtime 11-06 14:26
+783 KB G:/hyperporn\topaz_test_real1s.log mtime 11-07 04:47
+16 KB G:/hyperporn\topaz_test_small2.log mtime 11-07 03:15
+140 KB G:/hyperporn\topaz_test_small3.log mtime 11-07 03:28
+13 KB G:/hyperporn\topaz_test_small_min.log mtime 11-06 16:24
+1 KB G:/hyperporn\topaz_upscale_seg0.log mtime 11-06 05:03
+0 KB G:/hyperporn\topaz_upscale_seg0.out.log mtime 11-06 05:03
+31 KB G:/hyperporn\upscale1080_ai.log mtime 11-24 07:53
+39 KB G:/hyperporn\upscale1080_ai2.log mtime 11-24 20:31
+12 KB G:/hyperporn\upscale1080_ai3.log mtime 11-25 00:00
+0 KB G:/hyperporn\upscale1080_ext15.log mtime 11-23 23:27
+0 KB G:/hyperporn\upscale1080_ext15b.log mtime 11-23 23:39
+7 KB G:/hyperporn\upscale1080_pass.log mtime 11-23 17:53
+3 KB G:/hyperporn\upscale_max.log mtime 11-25 02:20
+2 KB G:/hyperporn\upscale_max2.log mtime 11-25 06:34
+2 KB G:/hyperporn\upscale_max3.log mtime 11-25 08:58
+15 KB G:/hyperporn\upscale_max4.log mtime 11-26 13:31
+0 KB G:/hyperporn\upscale_max_pilot.log mtime 11-25 00:11
+0 KB G:/hyperporn\upscale_max_resume2_20261130.err.log mtime 11-30 07:20
+2 KB G:/hyperporn\upscale_max_resume2_20261130.log mtime 11-30 11:25
+0 KB G:/hyperporn\upscale_max_resume3_20261130.err.log mtime 11-30 11:28
+1 KB G:/hyperporn\upscale_max_resume3_20261130.log mtime 11-30 14:23
+0 KB G:/hyperporn\upscale_max_resume4_20261130.err.log mtime 11-30 20:01
+7 KB G:/hyperporn\upscale_max_resume4_20261130.log mtime 12-03 22:42
+0 KB G:/hyperporn\upscale_max_resume_20261130.err.log mtime 11-30 04:45
+2 KB G:/hyperporn\upscale_max_resume_20261130.log mtime 11-30 04:49
+0 KB G:/hyperporn\upscale_max_smb1fix.log mtime 11-25 08:59
+3 KB G:/hyperporn\cut_for_upscale.py mtime 11-06 02:48
+2 KB G:/hyperporn\reassemble_upscaled.py mtime 11-06 03:08
+15 KB G:/hyperporn\TOPAZ_4K_UPSCALE.md mtime 11-07 09:14
+1 KB G:/hyperporn\topaz_upscale_seg0.log mtime 11-06 05:03
+0 KB G:/hyperporn\topaz_upscale_seg0.out.log mtime 11-06 05:03
+7 KB G:/hyperporn\upscale1080.py mtime 11-30 21:13
+31 KB G:/hyperporn\upscale1080_ai.log mtime 11-24 07:53
+39 KB G:/hyperporn\upscale1080_ai2.log mtime 11-24 20:31
+12 KB G:/hyperporn\upscale1080_ai3.log mtime 11-25 00:00
+0 KB G:/hyperporn\upscale1080_ext15.log mtime 11-23 23:27
+0 KB G:/hyperporn\upscale1080_ext15b.log mtime 11-23 23:39
+7 KB G:/hyperporn\upscale1080_pass.log mtime 11-23 17:53
+3 KB G:/hyperporn\UPSCALE_1080.md mtime 11-30 21:13
+3 KB G:/hyperporn\upscale_max.log mtime 11-25 02:20
+3 KB G:/hyperporn\UPSCALE_MAX.md mtime 11-30 21:13
+11 KB G:/hyperporn\upscale_max.py mtime 11-30 20:00
+2 KB G:/hyperporn\upscale_max2.log mtime 11-25 06:34
+2 KB G:/hyperporn\upscale_max3.log mtime 11-25 08:58
+15 KB G:/hyperporn\upscale_max4.log mtime 11-26 13:31
+0 KB G:/hyperporn\upscale_max_pilot.log mtime 11-25 00:11
+0 KB G:/hyperporn\upscale_max_resume2_20261130.err.log mtime 11-30 07:20
+2 KB G:/hyperporn\upscale_max_resume2_20261130.log mtime 11-30 11:25
+0 KB G:/hyperporn\upscale_max_resume3_20261130.err.log mtime 11-30 11:28
+1 KB G:/hyperporn\upscale_max_resume3_20261130.log mtime 11-30 14:23
+0 KB G:/hyperporn\upscale_max_resume4_20261130.err.log mtime 11-30 20:01
+7 KB G:/hyperporn\upscale_max_resume4_20261130.log mtime 12-03 22:42
+0 KB G:/hyperporn\upscale_max_resume_20261130.err.log mtime 11-30 04:45
+2 KB G:/hyperporn\upscale_max_resume_20261130.log mtime 11-30 04:49
+0 KB G:/hyperporn\upscale_max_smb1fix.log mtime 11-25 08:59
+0 KB G:/hyperporn\upscale_pilot mtime 11-08 13:14
+0 KB G:/hyperporn\upscale_pilot_4k mtime 11-07 13:13
+3 KB G:/hyperporn\upscale_topaz.py mtime 11-06 03:34
+=== dist_2gb parents (who relaunched?) ===
+
+ProcessId ParentProcessId Name        Cmd                                                                                              
+--------- --------------- ----        ---                                                                                              
+     8252            3956 litellm.exe "C:\gateway\venv\Scripts\litellm.exe" --config C:\gateway\config.yaml --host 0.0.0.0 --port 4000 
+
+
+
+

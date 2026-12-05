@@ -1,0 +1,32 @@
+[
+  {
+    "repo": "realestatecrm",
+    "action": "pushed",
+    "ahead": 1
+  },
+  {
+    "repo": "bobfilez",
+    "action": "pushed",
+    "ahead": 1
+  },
+  {
+    "repo": "electricsheep",
+    "action": "checkout-fail",
+    "detail": "error: pathspec 'master' did not match any file(s) known to git\n"
+  },
+  {
+    "repo": "aimoneymachine_site",
+    "action": "pushed",
+    "ahead": 4
+  },
+  {
+    "repo": "neverball",
+    "action": "checkout-fail",
+    "detail": "error: pathspec 'master' did not match any file(s) known to git\n"
+  },
+  {
+    "repo": "bobmani",
+    "action": "pushed",
+    "ahead": 2
+  }
+]

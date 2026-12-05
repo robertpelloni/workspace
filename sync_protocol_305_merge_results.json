@@ -1,0 +1,233 @@
+[
+  {
+    "repo": "multimousergy",
+    "phase": "MERGE",
+    "branch": "origin/jules-implement-x11-frame-capture-7326937164353706536",
+    "action": "conflict-aborted",
+    "cherry_plus": 1,
+    "behind": 55
+  },
+  {
+    "repo": "multimousergy",
+    "phase": "MERGE",
+    "branch": "origin/jules-14854883889989067132-dbf3fc2d",
+    "action": "merged+pushed",
+    "cherry_plus": 45,
+    "detail": ""
+  },
+  {
+    "repo": "multimousergy",
+    "phase": "MERGE",
+    "branch": "main",
+    "action": "merged+pushed",
+    "cherry_plus": 46,
+    "detail": ""
+  },
+  {
+    "repo": "superdawmcp",
+    "phase": "MERGE",
+    "branch": "origin/jules-5115124764836159209-8add44ab",
+    "action": "merged+pushed",
+    "cherry_plus": 1,
+    "detail": ""
+  },
+  {
+    "repo": "superdawmcp",
+    "phase": "MERGE",
+    "branch": "origin/v3.1.0-mobile-remote-ux-9c0de1a-849470058323253050",
+    "action": "conflict-aborted",
+    "cherry_plus": 11,
+    "behind": 16,
+    "reverse": "reverse-conflict-aborted"
+  },
+  {
+    "repo": "superdawmcp",
+    "phase": "MERGE",
+    "branch": "origin/dynamic-schemas-submodules-18067879313263238256",
+    "action": "conflict-aborted",
+    "cherry_plus": 19,
+    "behind": 4,
+    "reverse": "reverse-merged+pushed"
+  },
+  {
+    "repo": "superdawmcp",
+    "phase": "MERGE",
+    "branch": "main",
+    "action": "merged+pushed",
+    "cherry_plus": 21,
+    "detail": ""
+  },
+  {
+    "repo": "superdawmcp",
+    "phase": "MERGE",
+    "branch": "origin/feat-v3.2.0-master-console-vst-inspector-5698636016500097120",
+    "action": "conflict-aborted",
+    "cherry_plus": 29,
+    "behind": 1,
+    "reverse": "reverse-conflict-aborted"
+  },
+  {
+    "repo": "JWildfire",
+    "phase": "MERGE",
+    "branch": "origin/main",
+    "action": "conflict-aborted",
+    "cherry_plus": 3277,
+    "behind": 5,
+    "reverse": "reverse-conflict-aborted"
+  },
+  {
+    "repo": "JWildfire",
+    "phase": "MERGE",
+    "branch": "origin/jules-9169863700792038266-e794b8d0",
+    "action": "conflict-aborted",
+    "cherry_plus": 3279,
+    "behind": 5,
+    "reverse": "reverse-conflict-aborted"
+  },
+  {
+    "repo": "bg",
+    "phase": "MERGE",
+    "branch": "origin/jules-1394303886104622315-aa648523",
+    "action": "defer-dirty"
+  },
+  {
+    "repo": "bobeditpro",
+    "phase": "MERGE",
+    "branch": "origin/jules-11966674024476453759-9b1ff971",
+    "action": "conflict-aborted",
+    "cherry_plus": 7,
+    "behind": 6
+  },
+  {
+    "repo": "bobeditpro",
+    "phase": "MERGE",
+    "branch": "origin/jules-10212280450463525212-c8da9395",
+    "action": "conflict-aborted",
+    "cherry_plus": 21,
+    "behind": 138,
+    "reverse": "reverse-conflict-aborted"
+  },
+  {
+    "repo": "bobtorrent",
+    "phase": "MERGE",
+    "branch": "main",
+    "action": "merged+pushed",
+    "cherry_plus": 2,
+    "detail": ""
+  },
+  {
+    "repo": "mk64",
+    "phase": "MERGE",
+    "branch": "origin/clang-format",
+    "action": "defer-dirty"
+  },
+  {
+    "repo": "mk64",
+    "phase": "MERGE",
+    "branch": "origin/feature/phase-1-decompilation-renaming-841056627324931804",
+    "action": "defer-dirty"
+  },
+  {
+    "repo": "mk64",
+    "phase": "MERGE",
+    "branch": "origin/feat/modern-kart-mechanics-17511986947973153615",
+    "action": "defer-dirty"
+  },
+  {
+    "repo": "mk64",
+    "phase": "MERGE",
+    "branch": "origin/feature/mk64-enhancements-extras-16389544071396572957",
+    "action": "defer-dirty"
+  },
+  {
+    "repo": "mk64",
+    "phase": "MERGE",
+    "branch": "origin/jules-15071162120158548018-2ee317ab",
+    "action": "defer-dirty"
+  },
+  {
+    "repo": "mk64",
+    "phase": "MERGE",
+    "branch": "origin/dec",
+    "action": "defer-dirty"
+  },
+  {
+    "repo": "mk64",
+    "phase": "MERGE",
+    "branch": "origin/revert-497-yml",
+    "action": "defer-dirty"
+  },
+  {
+    "repo": "mk64",
+    "phase": "MERGE",
+    "branch": "origin/revert-638-collide",
+    "action": "defer-dirty"
+  },
+  {
+    "repo": "mk64",
+    "phase": "MERGE",
+    "branch": "origin/MegaMech-patch-1",
+    "action": "defer-dirty"
+  },
+  {
+    "repo": "mk64",
+    "phase": "MERGE",
+    "branch": "origin/revert-735-sound_effects",
+    "action": "defer-dirty"
+  },
+  {
+    "repo": "mk64",
+    "phase": "MERGE",
+    "branch": "origin/revert-739-vtx",
+    "action": "defer-dirty"
+  },
+  {
+    "repo": "vst_monster",
+    "phase": "MERGE",
+    "branch": "main",
+    "action": "merged+pushed",
+    "cherry_plus": 1,
+    "detail": ""
+  },
+  {
+    "repo": "bg_fix",
+    "phase": "MERGE",
+    "branch": "origin/jules-1394303886104622315-aa648523",
+    "action": "defer-dirty"
+  },
+  {
+    "repo": "bobfilez_fix",
+    "phase": "MERGE",
+    "branch": "origin/recovery/detached-work",
+    "action": "conflict-aborted",
+    "cherry_plus": 605,
+    "behind": 58,
+    "reverse": "reverse-conflict-aborted"
+  },
+  {
+    "repo": "libjruntime",
+    "phase": "MERGE",
+    "branch": "origin/jules-13934028862700831668-99db45e4",
+    "action": "conflict-aborted",
+    "cherry_plus": 82,
+    "behind": 6,
+    "reverse": "reverse-conflict-aborted"
+  },
+  {
+    "repo": "okgame",
+    "phase": "MERGE",
+    "branch": "origin/feat/java-port-init-2238710835247309020",
+    "action": "conflict-aborted",
+    "cherry_plus": 3,
+    "behind": 26
+  },
+  {
+    "repo": "okgame",
+    "phase": "MERGE",
+    "branch": "origin/refactor-memory-features-complete-3143883231752949580",
+    "action": "conflict-aborted",
+    "cherry_plus": 25,
+    "behind": 26,
+    "reverse": "reverse-conflict-aborted"
+  }
+]
