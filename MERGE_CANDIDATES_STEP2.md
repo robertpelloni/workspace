@@ -272,3 +272,39 @@ Windows path `C:/Users/hyper/AppData/Local/Temp/hn-merge` works fine.
 
 Neither is lost: everything is committed locally and verified (TS 0 errors,
 go clean, working trees clean).
+
+## gh/main RECONCILIATION — scoped, NOT attempted (too large for a safe pass)
+
+Tested the merge in the isolated worktree and aborted cleanly (0 changes,
+HEAD restored to 84b7bbe16).
+
+    divergence since a7e173f8 (2026-11-14) = 3 weeks of parallel work
+      mine: 444 commits (to 2026-12-05, v1.0.95+)
+      gh:    49 commits (to 2026-12-04, v1.0.70)
+      conflicts: 382 files
+
+Their 49 commits are real work (22 feat / 7 fix / 13 docs / 4 merge / 3
+chore), so this is a genuine two-way integration, not a stale branch.
+
+Also surfaced: `gh/main is not a valid attribute name: .gitattributes:30` -
+a CORRUPTED .gitattributes entry on that lineage. Must be fixed before or
+during the reconciliation.
+
+### Why I stopped
+382 conflicts across a 3-week divergence is a multi-hour, careful operation.
+Rushing it is exactly how the protocol's "prevent regressions / do not lose
+progress" gets violated. It needs its own dedicated session.
+
+### Recommended approach for whoever does it
+1. Fix .gitattributes first (it corrupts attribute parsing).
+2. Merge in an isolated worktree (proven pattern this session).
+3. Classify the 382 conflicts BEFORE editing:
+     - version/lock files  -> take higher / ours
+     - generated           -> ours
+     - docs (append-style) -> REBUILD from parents + dedupe on heading
+     - code                -> union additive features; inspect the rest
+4. Use a LINE-BASED conflict resolver (regex union corrupted files twice
+   this session).
+5. Verify with go build, go vet, and tsc --noEmit (currently 0 errors -
+   do not regress that).
+6. Push to gh; gitlab quota is exhausted separately.
