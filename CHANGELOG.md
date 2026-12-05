@@ -44,7 +44,7 @@
 4. Generated files (`Cargo.lock`) take ours; version fields take the higher.
 5. No-merge-base branches must be cherry-picked **by file**, never merged.
 
-## [v5.391.0] - 2026-12-04 - Protocol #342: Repository Sync & Intelligent Merge (sync tooling sync_protocol_378_*)
+## [v5.392.0] - 2026-12-04 - Protocol #342: Repository Sync & Intelligent Merge (sync tooling sync_protocol_378_*)
 
 ### Root cause fixed: sessions were being silently dropped (progress preservation)
 
@@ -88,7 +88,7 @@
 
 ### Version governance + structure (STEP 3)
 
-- v5.390.0 -> **v5.391.0**. Synced stale references: `build.bat` and
+- v5.390.0 -> **v5.392.0**. Synced stale references: `build.bat` and
   `start.bat` both carried `v5.346.0`.
 - Structural map `SUBMODULES.md` regenerated: 141 rows / 140 remote URLs.
   State: 65 in sync, 54 ahead (local work unpinned = active-dev dirty state),

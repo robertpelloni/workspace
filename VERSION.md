@@ -1,4 +1,4 @@
 # VERSION
 
-**Current:** v5.391.0
+**Current:** v5.392.0
 **Updated:** 2026-12-04

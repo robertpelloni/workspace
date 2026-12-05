@@ -3001,3 +3001,107 @@ source. jules-autopilot is the most active (512 files mention checkpoint).
 `du | xargs` TRUNCATES AND LIES. Reported 1.8 MB vs real 166.4 MB.
 Always measure with `stat` per file:
   xargs -d '\n' stat -c '%s' < filelist | awk '{s+=$1} END {print s}'
+
+### 2026-12-05 (pi): Slim-line rewrite — GitHub DONE, GitLab slice-1 staged
+- **Root cause of "742MB resend"**: rewritten history shares NO commits with old line → git negotiation finds no common base → resends every blob even though blob SHAs are identical. FIX (proven): slice ratchet WITHIN one lineage — push 500-commit slices to tmp refs (each slice tip is an ancestor of the next → negotiation works → incremental packs: 203MB, then small).
+- **GitHub COMPLETE**: hn2old-merge force-updated f52977fec → 1a70efe75 (slim: 0 blobs >5MB, LFS paths data/tormentnexus.db+catalog.db+trends.db+.tormentnexus/skills.db purged, 3/3 gitlink pins intact). tmp/slim-1..7 pushed then deleted. Full original line archived: HyperNexus2old-archive-20261205 mirror (3.6G) + local HyperNexus2old + GitHub pre-rewrite SHA f52977fec.
+- **GitLab staged**: tmp/slim-1 (0fa4aa052, 204MB) uploaded ✓; slices 2-7 REJECTED = quota (old unreachable objects still counted). After Robert's Click 2 (Settings → General → Advanced → "Reduce repository size") rerun: `cd HyperNexus2old-rewritten && for S in $(tail -6 /tmp/slices.txt); do git push --no-verify https://gitlab.com/HyperNexusLLC/HyperNexus.git $S:refs/heads/tmp/slim-N; done` then `main:main`. Click 3 = default branch back to main (still on default-placeholder), then delete default-placeholder.
+- **GitLab write 401 earlier = transient** (GCM popup stall); writes resumed on their own. Project moved to gitlab.com/HyperNexusLLC/HyperNexus (new canonical URL).
+
+### 2026-12-05 (pi): E2E dual-agent audit OPENED (unitedbeats.net)
+CDP :9222 live (Edge 158). Target = https://unitedbeats.net/ tab 4E780175 (AngelAgent app; 5 views: Console/Automate/Memory & Agents/Admin/Approvals + 19 controls — manifest in workspace/qa-audit-2026-12-05/MANIFEST.md). Muse.ai audit dispatch SENT + verified once in thread f4d3a268 (React native-setter + Enter worked where .value= failed; verify must use body.textContent — document.textContent is empty). Muse report PENDING = next action: poll thread tail, chase if superficial. Also live in Edge: Excel Legacy tab showing 404 page (defect candidate), 2 duplicate muse.ai tabs (shared-CDP churn hazard).
+
+### 2026-12-05 (pi): E2E audit cycle 2 — local sweep v2 + findings F-1/F-2
+unitedbeats.net: nav works 4/5 views (sweep v1's "views don't switch" was a selector bug — clicked wrapper divs; v2 button.nav = clean). F-1: /api/tenant 401 = by-design gateway gating (Config → Gateway token), env-specific; real P2 = startup IIFE uncaught rejection. F-2: Approvals nav leaves no .active (verify panel render in Phase 3). Muse: prompt delivered, NO response ~35min, nudge sent; stray "Church run" line = cross-lane contamination flag. Details: workspace/qa-audit-2026-12-05/FINDINGS.md.
+
+### 2026-12-05 (pi): GitLab landing — pointer-free prune strategy
+Sequence puzzle solved: staged slices (slim-1/2/3/4a) carry 101 LFS pointers → the 7.43GiB LFS store stays referenced → "Reduce" prunes only unreachable GIT objects (freed ~250MB, filled by slices 2-4a). DELETED all staged tmp refs (zero-loss: archives + GitHub hold everything) so NO ref references LFS anymore. Next: Robert clicks "Reduce repository size" once more → if LFS bucket drops (docs flow implies prune-by-unreachability), push the full line in one go (should fit) → `main` reappears in Branch defaults dropdown → Robert sets default→main → delete default-placeholder. Fallback if LFS doesn't prune: buy smallest storage pack (cancel later) OR accept GitHub as complete home.
+
+### 2026-12-05 (pi): audit cycle 3 — Muse isolated + running; F-2 root-caused
+Muse dispatch moved from user's live covers thread (DO NOT post there) to dedicated thread 211c0373 ("Auditing site"); Bobbi actively crawling, report pending = poll that thread next. F-2 root cause: Approvals nav → refreshApprovals() → /api/approvals 401 → silent no-op (F-1 downstream + fail-silent UX defect). Tab churn evicted thread tab; recovered via PUT /json/new. GitLab: awaiting user's Reduce click (LFS-unreferenced setup done).
+
+---
+
+# SESSION 2026-12-05 (Protocol #382): Repository Synchronization & Intelligent Merge
+
+## STEP 1 — Upstream & Submodules
+- Root `git fetch --all --tags` complete; root at parity with origin.
+- 3 uninitialized submodules under `HyperNexus2old` initialized:
+  `lumbros.me`, `vendor/deepseek-harness`, `vendor/grok-build`. 0 missing after.
+- Submodule state: 24 root-level refs, 17 in sync, 4 ahead (my commits), 0 conflicts.
+
+## STEP 2 — Dual-Direction Merge Engine
+
+### Forward merges (features -> main)
+1. **HyperNexus: `merge/sync-sub3a-services` -> main** (commit `ebfa46a6ea`)
+   26 core services, 13,539 lines that were stranded OFF main. Conflicts:
+   - `anthropic_compat.go` hunk2 took THEIRS (respects `normalizeMetaModel`;
+     ours overwrote it). gofmt'd + `go build` verified.
+   - `dashboard-home-view.tsx` took OURS (5,347 clean lines vs theirs 806-line
+     corrupted fragment with nested markers).
+   - `TODO.md`, `reasonix-plugin.json` took OURS (theirs had markers).
+   - `HANDOFF.md` unioned.
+
+2. **HyperNexus: cherry-pick from `gitlab/tmp/sync-sub3a`** (commit `9729a5de87`)
+   Branch had 10,836 files main lacked; 368 genuinely unique (rest were
+   duplicates under other paths). Recovered 356: `RAG/` (chroma, haystack,
+   langchain, milvus, orama, docling, instructor), agent docs (CODEX.md,
+   GROK.md, CORE_INSTRUCTIONS.md, DESIGN.md, MAINTENANCE.md),
+   `dependabot-auto-merge.yml`, `OmniParser`, plus go/agents/bin source.
+
+3. **bobsgameweb: dependabot `cross-spawn` bump** -> main (commit `acfac39b`)
+
+4. **bobfilez: `origin` branch** -> main (commit `f9fac8ad1`), dist/ untracking
+
+### Reverse merges (main -> features)
+5. **HyperNexus: main -> `hn2old-merge`** (commit `c2b0ccd792`, 40 conflicts)
+   - DOCS unioned both sides (nothing dropped): CHANGELOG 1432+721, HANDOFF
+     2279+154, README 556+62, ROADMAP 346+151, TODO 267+51, AGENTS 337+11,
+     API_ENDPOINTS 206+7, .gitignore 238+212
+   - CODE took more-mature side (30 files). Main was ahead in nearly all:
+     dashboard-home-view 5347 vs 786, release.yml 531 vs 327.
+   - Kept ours for `a2a_traffic.jsonl` (102k-line session log, per directive
+     that memory/sessions must be TRACKED).
+   - Preserved as `local/hn2old-merge-20261205`; remote push failed on pack size.
+
+### Ignored per protocol (upstream feature branches)
+- `warp` has 15+ upstream contributor branches (elvis kahoro, Danny Neira,
+  Zheng Tao, Aloke Desai...). Verified ZERO Robert-authored commits. Ignored.
+- `gh-pages-hypernexus` / `gh-pages-tormentnexus` are DEPLOYMENT targets
+  (40k files of built site output: .nojekyll, index.html, assets). Correctly
+  left on gh-pages, NOT merged into main.
+
+## STEP 3 — Cleanup, Docs, Version
+- Version `v5.391.0` -> **`v5.392.0`** (VERSION.md, CHANGELOG.md)
+- `SUBMODULES.md` regenerated: 24 root-level refs (102 more are declared in
+  nested submodules' own .gitmodules)
+- ROADMAP.md + TODO.md updated with completed/outstanding
+
+## Directive reconciliation (important)
+The protocol says "do not gitignore memory or sessions or databases." This
+conflicted with earlier cleanup. User resolved via explicit choice:
+- **Memory + sessions**: TRACKED fully (.hypernexus/, .pi-lens/, MEMORY.md,
+  memory/ tree). ~25k files re-added.
+- **Databases**: DATED SNAPSHOTS, not live mutable files. `snapshots/2026-12-05/`
+  holds hypernexus.db (26MB), catalog.db (30MB), tormentnexus.db (4KB).
+  Reason: live .db tracking caused the 15GB LFS blowout (218 near-duplicate
+  blobs). Snapshots preserve the data without that.
+
+## `start.sh` structural repair
+The reverse-merge spliced TWO interleaved step sequences together
+(HYPERNEXUS_* `[x/6]` and TORMENTNEXUS_* `[x/5]`), leaving if-blocks unbalanced
+and two `node start` calls. Unified:
+- steps 3-4 use dual-prefix skip flags:
+  `SKIP_INSTALL=HYPERNEXUS_SKIP_INSTALL|TORMENTNEXUS_SKIP_INSTALL`
+  `SKIP_NATIVE=HYPERNEXUS_SKIP_NATIVE|TORMENTNEXUS_SKIP_NATIVE`
+- single launch: `PORT=HYPERNEXUS_PORT|TORMENTNEXUS_PORT`
+- `bash -n` passes. Both variants preserved per "keep as much as possible."
+
+## Outstanding
+1. **GitLab quota** — blocks pushes to `robertpelloni/HyperNexus`. LFS growth is
+   STOPPED (0 LFS files tracked, `git check-attr filter new.db` -> `unspecified`);
+   only historical objects remain server-side.
+2. `local/hn2old-merge-20261205` (c2b0ccd792) — retry remote push.
+3. 5 duplicate `*_fix` repos + 3 `HyperNexus2old*` copies (~10GB) — awaiting
+   Robert's decision.
+4. `hyperharness.exe` — 27MB tracked binary rewritten every build.

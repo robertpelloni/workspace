@@ -304,3 +304,20 @@
 ## v5.345.0 — 2026-11-20
 Adopt the published project scope updates for BobFilez, BobSaver, and the Bob toolkit repositories. Treat Bob’s Game Web as the canonical Bob’s Game build and retain the Java repository as a port source. Track the BobMania packaging and documentation fixes and BobTorrent’s expanded Go CI coverage. KSM v2.0.0-alpha33 now carries the unified dashboard and mock ranking receiver on its default branch. Production rankings and the full GUI build remain open.
 ## Current Status (v5.344.0)
+
+## Protocol #382 — 2026-12-05
+
+### Completed
+- Forward-merged `sync-sub3a-services` into HyperNexus main (26 services, 13,539 lines)
+- Recovered 356 unique files from `gitlab/tmp/sync-sub3a` (RAG systems, agent docs, workflows)
+- Reverse-merged main into `hn2old-merge` (40 conflicts, all resolved)
+- Merged dependabot `cross-spawn` security bump (bobsgameweb)
+- Memory/sessions tracked per directive; databases stored as dated snapshots
+- `start.sh` unified: dual-prefix skip flags, single server launch
+- Version bumped to v5.392.0
+
+### Outstanding
+- GitLab quota blocks pushes to `robertpelloni/HyperNexus` — LFS objects must be
+  cleared server-side. Growth is stopped; only historical storage remains.
+- `local/hn2old-merge-20261205` (c2b0ccd792) preserved locally; push to remote
+  failed on pack size. Retry when convenient.
