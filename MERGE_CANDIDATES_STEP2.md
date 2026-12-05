@@ -106,3 +106,37 @@ during this session (other active sessions) - integrated rather than forced.
   4. CodeWhale-Extensions / origin/feature/v0.8.48-crate-consolidation (+18)
   5. small: bobeditpro (3), bobfilez_fix (2), bobbybookmarks (2), JWildfire (2),
      ArrowVortex (2), bobfilez, bob_and_lum_sitcom, bcs, agentirc
+
+## CANDIDATE #2 — REVIEWED, DELIBERATELY NOT MERGED (superseded)
+
+    HyperNexus / github/feature/cloud-dashboard-mcp-sse-389806464713532918
+    +67 commits, but `git merge-base` = **NO COMMON ANCESTOR** with main.
+
+This is a fully divergent root, not an ordinary feature branch. Merging it
+would be a large regression:
+
+    git diff --stat main <branch> = 27236 files, +252296 / -2189234
+    -> main is ~2.1 MILLION lines ahead of this branch.
+
+Its named features ALREADY reached main via more mature routes:
+    go/internal/gossip/gossip.go + gossip_test.go     <- P2P gossip (in main)
+    .hypernexus/l3_cold_archive.db                    <- L3 Cold Archive (main)
+    apps/web/.../cold-archive/page.tsx                <- L3 UI (in main)
+    Skill Evolution Engine, skill catalog indexing    <- 2-3 commits in main
+    0 branch-only go/internal directories
+
+The 7751 branch-only files are:
+    3549  ..go_backup_old/          old backups
+    1791  third_party/              vendored
+     778  go/  of which go/cmd/tormentnexus/* (PRE-RENAME naming) and
+                go/internal/mcpimpl/* (old one-file-per-server MCP monoliths
+                like aws_athena_mcp.go, callrail_mcp.go) that main replaced
+                with the assimilated registry architecture
+    ~4200 excluding backups
+
+DECISION: do not merge. Per the protocol's "prevent regressions, select the
+best and most mature implementation", main IS the more mature implementation.
+Branch retained untouched as a historical record (nothing deleted).
+
+The other ref, github/archive/cloud-dashboard-mcp-sse-775605d, is already
+marked as an archive and needs no action.
