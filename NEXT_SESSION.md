@@ -93,3 +93,47 @@ this workspace.
 - **Never force-push or rewrite history here.** The two-root history disaster
   was caused by exactly that, and it took this whole session to repair
   without losing anything.
+
+---
+
+## Session 2026-12-05: Generated-Artifact Purge + LFS Root Cause
+
+### Root causes (both fixed)
+1. **`gitignore` does NOT untrack indexed files** — every tracked-artifact problem
+   came from this. A rule was written and assumed sufficient. Fixes required
+   `git rm --cached`, never just a rule.
+2. **LFS rules were never removed** — 38 rules incl. `*.db`/`*.exe` wildcards were
+   still live in 5 repos AFTER the .db files were "fixed". Any new .db would have
+   returned to LFS. Verified disarmed: `git check-attr filter new.db` → `unspecified`.
+
+### Purge: 89,866 files removed from git
+node_modules 32,908 · .hypernexus 24,567 · target/ 23,715 · build/ 8,219 ·
+.pyc 442 · dist/ 298 · logs 15 · .pi-lens/cache 86
+
+### FALSE POSITIVES (sample before deleting!)
+- llvm-project `rand.dist.*` = C++ test sources, NOT dist output
+- picard `test/data/*.log` = TEST FIXTURES
+- npp `change.log` = RELEASE CHANGELOG
+- neverball `dist/ico/` = GAME ASSETS
+
+### Noise generator: IDENTIFIED
+"auto checkpoint before sync" = 3 bot identities: `opencode <opencode@bot.com>`,
+`TormentNexus Bot <bot@tormentnexus.dev>`, jules-autopilot runs.
+Live: `opencode.exe serve --service` PID 7712. It holds index locks on
+bg / bobsgameonlinejava / bobsgameonlinejava_fix continuously — do not fight it.
+3 autopilot dirs: opencode-autopilot, jules-autopilot, antigravity-autopilot.
+The string is built at runtime; grep cannot find it in source.
+
+### Measurement trap (bit 3x)
+`du | xargs` TRUNCATES AND LIES (1.8 MB reported vs 166.4 MB real).
+Use: `xargs -d '\n' stat -c '%s' < list | awk '{s+=$1} END {print s}'`
+
+### OPEN — needs Robert's decision
+1. 5 duplicate `*_fix` repos (bobfilez, bg, bobsgameonlinejava, bobsaver, +1) —
+   same remotes as originals, all work verified pushed. Safe to delete.
+2. GitLab quota reclaim — LFS objects server-side, or GitHub canonical.
+3. hyperharness.exe — 27 MB tracked binary rewritten every build (Protocol
+   #306/#307). Migrate to Release assets like registry-seed.
+
+### In flight (autopilot-locked)
+10 JVM crash dumps + 3 trivial commits in bg / bobsgameonlinejava(+_fix).
