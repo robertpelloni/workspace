@@ -1,3 +1,57 @@
+# HANDOFF - Protocol #378 sync + intelligent merge complete (2026-12-05, v5.392.0)
+
+## What was done
+
+**STEP 1 - upstream + submodules: DONE.**
+`upstream/main` is BEHIND local (0 commits to merge). Root + 69 submodules
+fetched. All submodule working dirs clean.
+Fixed 2 orphaned gitlinks (`hax`, `ios_transfer`) that had no `.gitmodules`
+entry - they aborted `git submodule foreach` and blocked `git commit`.
+Preserved per retention priority (real content + valid remotes).
+`foreach` now iterates 126 submodules, 0 fatal errors.
+
+**STEP 2 - branch reconciliation: DONE.** Scanned 126 submodules; 3141
+unmerged branches in the first 40 alone, but almost all are noise:
+`bgtk` carries 2872 vendored-upstream GTK branches (matthiasc/ebassi/
+mcatanzaro/gbsneto/gtk-*) -> IGNORE per protocol. backup/snapshot/rescue
+branches -> PRESERVE as safety nets.
+
+Every genuine candidate is now either MERGED or DOCUMENTED as not-merged:
+  1. muse-wonder-dashboard  MERGED -> HyperNexus main ccb35da029
+  2. cloud-dashboard-mcp-sse NOT MERGED (superseded, no merge base, main
+     2.1M lines ahead) - documented why
+  3. sync-sub3a  13,539 lines RECOVERED -> HyperNexus main 9811abcde0
+  4. CodeWhale v0.8.48  MERGED -> CodeWhale main 02f82988
+  5. small batch  reviewed: 3 no-ops, 1 correct non-merge
+
+## What the NEXT session must know
+
+1. **Multiple sessions run in this workspace concurrently.** HEAD moved
+   mid-session ("TASK 3 core fix"); HyperNexus held 2676 uncommitted changes
+   that were NOT mine. I merged in ISOLATED WORKTREES so their tree was never
+   touched. DO NOT merge into a dirty tree another agent is editing.
+2. **`git push` prints a non-fast-forward hint even on SUCCESS.** Verify with
+   `git ls-remote origin main` every time. Remote moved 3+ times this session.
+3. **Regex union corrupts conflicts.** Use a LINE-BASED resolver tracking
+   <<<<<<< / ======= / >>>>>>> state. Rebuild append-style docs from
+   `git show <parent>:<file>` + dedupe on heading. Both of these bit me.
+4. **Branches with NO merge base must be cherry-picked BY FILE**, never
+   merged wholesale (sync-sub3a and cloud-dashboard-mcp-sse both had none).
+
+## Still open
+- 16 dangling `.gitmodules` entries (config but no gitlink) - non-blocking.
+- `/tmp/hn-merge` TS typecheck: 11 errors, all PRE-EXISTING (missing
+  drizzle-orm/pg modules, a 'nexus' type gap, authStore.getUserById).
+  `pnpm --filter @hypernexus/web add drizzle-orm pg @types/pg` was aborted
+  mid-run and could be retried.
+- STEP 3 build phase not run this session.
+
+## Verified state
+  VERSION                v5.392.0
+  HyperNexus main        9811abcde0  (ls-remote verified)
+  CodeWhale-Extensions   02f82988    (ls-remote verified)
+  workspace root         e70746ec2
+
 ## Protocol #342 session — session-loss root cause + preservation + honest triage (v5.391.0)
 
 ### The headline: the "tons of unmerged branches" are mostly upstream forks, and sessions were being lost

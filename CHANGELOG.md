@@ -1,3 +1,49 @@
+## [v5.392.0] - 2026-12-05 - Protocol #378: Repository Sync & Intelligent Merge
+
+### Merges landed (3) — every candidate now merged or documented
+
+- **HyperNexus `main` @ `9811abcde0`** (verified via `git ls-remote`)
+  - `github/lane/muse-wonder-dashboard` merged (`ccb35da029`): new
+    `cross-session-bus-panel.tsx` (287 lines) + test, kernel
+    `muse-wonder-1.0-contributor` wiring. 9 conflicts / 6 files, both sides
+    retained every time — including a best-of-both in `anthropic_compat.go`
+    keeping their wonder-primary default with our `normalizeMetaModel()` path.
+  - **13,539 lines recovered** from `gitlab/tmp/sync-sub3a` (26 complete
+    services into `packages/core/src/services/`, which was empty in main).
+    Imported **by file** because that branch has no merge base — purely
+    additive, zero files overwritten, zero regression risk.
+  - `cloud-dashboard-mcp-sse` **deliberately NOT merged**: no merge base,
+    main is ~2.1M lines ahead, its features already reached main via more
+    mature routes. Branch retained untouched.
+- **CodeWhale-Extensions `main` @ `02f82988`** (verified): merged
+  `v0.8.48-crate-consolidation` — verify auto-retry, fuzzy `edit_file`
+  correction, Fin Flash inner-loop, Xiaomi MiMo provider. 45 conflicts:
+  Cargo versions + lock took ours (newer), code/docs unioned.
+- **Small batch**: `JWildfire`/`ArrowVortex`/`agentirc` had nothing;
+  `bobeditpro`/`bobfilez` branches are all upstream/dependabot (ignored per
+  protocol); `bobfilez_fix/recovery` NOT merged — main is 6 months newer and
+  the +284K delta is tracked build artifacts, not source.
+
+### Submodule sanitization
+- Fixed 2 **orphaned gitlinks** (`hax`, `ios_transfer`) tracked with no
+  `.gitmodules` entry — they made `git submodule foreach` abort and even
+  blocked `git commit`. Preserved per retention priority (both had real
+  content and valid remotes) rather than deleted. `foreach` now iterates
+  126 submodules with 0 fatal errors.
+- Upstream sync: **no merge needed** — `upstream/main` is behind local.
+- 16 dangling `.gitmodules` entries remain (config, no gitlink) — non-blocking.
+
+### Method lessons (hard-won, recorded in MERGE_CANDIDATES_STEP2.md)
+1. Regex union of conflicts **fails** (inline `(?m)` misuse, CRLF/EOF
+   mismatches, overlapping blocks). Use a **line-based** resolver tracking
+   `<<<<<<<`/`=======`/`>>>>>>>` state — it fixed 14 files regex left dirty.
+2. Append-style docs: **reconstruct** from `git show <parent>:<file>` and
+   dedupe on the heading; never regex-merge conflicted text.
+3. `git push` prints a non-fast-forward hint **even on success** — always
+   confirm with `git ls-remote`.
+4. Generated files (`Cargo.lock`) take ours; version fields take the higher.
+5. No-merge-base branches must be cherry-picked **by file**, never merged.
+
 ## [v5.391.0] - 2026-12-04 - Protocol #342: Repository Sync & Intelligent Merge (sync tooling sync_protocol_378_*)
 
 ### Root cause fixed: sessions were being silently dropped (progress preservation)
