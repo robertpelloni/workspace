@@ -246,3 +246,29 @@ The dependency additions (apps/web/package.json + pnpm-lock.yaml) are ON DISK
 and verified working, but could not be committed from that worktree. If the
 worktree is recreated, re-add them:
     pnpm --filter @hypernexus/web add drizzle-orm pg @types/pg
+
+## ADDENDUM: dependency fix committed + remote state
+
+The drizzle-orm/pg/@types/pg addition is now COMMITTED:
+    HyperNexus2old worktree @ 84b7bbe16  (tree clean, TS = 0 errors)
+
+Found the earlier "must be run in a work tree" error: it was an MSYS path
+mismatch. `cd /tmp/hn-merge` (MSYS) breaks git status/commit; the real
+Windows path `C:/Users/hyper/AppData/Local/Temp/hn-merge` works fine.
+
+### REMOTE STATE - two things need the owner's decision
+
+1. **GitLab storage quota is EXHAUSTED.**
+   `git push origin` to gitlab.com/robertpelloni/HyperNexus fails with
+   "would exceed the allocated storage for your project". origin/main sits
+   at 9811abcd (which HAS my muse-wonder merge + the 13,539 recovered
+   services). The dependency fix (84b7bbe16) is local-only until quota is
+   freed. This is the same recurring GitLab quota issue.
+
+2. **gh (github.com/HyperNexusLLC) has a DIVERGED lineage.**
+   444 mine-only vs 49 gh-only commits. gh/main = 2e7e104d (v1.0.70),
+   my line is v1.0.95+. Not a quick push - needs a deliberate reconciliation
+   of 49 commits from the other lineage. NOT attempted this session.
+
+Neither is lost: everything is committed locally and verified (TS 0 errors,
+go clean, working trees clean).
