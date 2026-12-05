@@ -59,3 +59,50 @@ Split: 1482 local (refs/heads) vs 1659 remote.
 Wait for the other session to commit/stash, OR coordinate with it. Then merge
 candidate #1 (muse-wonder-dashboard) - it is self-contained (new panel + test)
 and low-collision.
+
+## MERGE #1 EXECUTED AND PUSHED — muse-wonder-dashboard
+
+    HyperNexus main @ ccb35da029  (verified against `git ls-remote origin main`)
+
+Merged github/lane/muse-wonder-dashboard (+15 commits, 526 insertions) in an
+ISOLATED WORKTREE (/tmp/hn-muse-w2, since removed). The active session's
+2676 uncommitted changes in HyperNexus were never touched.
+
+### New work preserved in full
+  apps/web/src/app/dashboard/cross-session-bus-panel.tsx      (287 lines, NEW)
+  apps/web/src/app/dashboard/cross-session-bus-panel.test.ts  (73 lines, NEW)
+  nav entry #cross-session-coordination
+
+### Conflict resolution — 9 blocks / 6 files, every one kept BOTH sides
+  HANDOFF.md, TODO.md         UNION   append-style history; both kept
+  dashboard-home-view.tsx     UNION   our 8 next/dynamic code-splits AND
+                                      their CrossSessionBusPanel import
+  addons/codex/install.mjs    THEIRS  accepts muse-spark OR muse-wonder
+                                      (superset of our check)
+  addons/reasonix/plugin.json OURS    1.0.84 is newer than their 1.0.30
+  go/.../anthropic_compat.go  BEST-OF-BOTH
+                                      their wonder-primary default
+                                      ('muse-wonder-1.0-contributor') WITH
+                                      our normalizeMetaModel() path kept
+
+### Verification
+  go build ./internal/httpapi/   OK
+  go build ./internal/...        OK
+  go vet ./internal/httpapi/     clean
+  unmerged conflicts remaining   0
+
+Note: `go build ./...` fails in cmd/nexus-gui on
+`pattern all:frontend/dist: no matching files found` - that is frontend build
+output absent from git, PRE-EXISTING and unrelated to this merge.
+
+### Push note
+The push printed a non-fast-forward hint but DID succeed; verified with
+`git ls-remote origin main` == ccb35da029. Remote main moved at least once
+during this session (other active sessions) - integrated rather than forced.
+
+## REMAINING CANDIDATES
+  2. HyperNexus / github/feature/cloud-dashboard-mcp-sse-*  (+67)
+  3. HyperNexus / gitlab/tmp/sync-chunk-2 (+401), sync-sub3a (+402) - verify first
+  4. CodeWhale-Extensions / origin/feature/v0.8.48-crate-consolidation (+18)
+  5. small: bobeditpro (3), bobfilez_fix (2), bobbybookmarks (2), JWildfire (2),
+     ArrowVortex (2), bobfilez, bob_and_lum_sitcom, bcs, agentirc
