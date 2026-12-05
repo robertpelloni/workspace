@@ -140,3 +140,40 @@ Branch retained untouched as a historical record (nothing deleted).
 
 The other ref, github/archive/cloud-dashboard-mcp-sse-775605d, is already
 marked as an archive and needs no action.
+
+## MERGE #2 EXECUTED AND PUSHED — recovered 13,539 lines of services
+
+    HyperNexus main @ 9811abcde0   (verified via `git ls-remote origin main`)
+
+gitlab/tmp/sync-sub3a has NO merge base with main, so it cannot be merged
+wholesale. But `packages/core/src/services/` was EMPTY in main and held 26
+complete services in that branch. Imported them by FILE - purely additive,
+zero files overwritten, therefore zero regression risk.
+
+    AgentTemplateService, AuditService, BudgetService, CacheService,
+    CodeExecutorService, CodeReviewService, ConnectionPoolService,
+    DebateEngineService, DockerService, HealthService, IntegrationService,
+    MemoryCompactionService, MetricsService, NotificationService, PolicyService,
+    RateLimitService, RepoMapService, SavedScriptService, SystemDoctor,
+    TelemetryService, ToolAnalyticsService, ToolSearchService, TrafficObserver,
+    VectorStore, WorkflowService, index
+    = 26 files, 13,539 lines
+
+### Also reconciled two diverged lineages
+While multiple sessions worked in parallel, local main and remote main split:
+    remote ccb35da029  (muse-wonder-dashboard lane)
+    local  2f32afefa5  (memory-layer lessons, curated-over-echoes ranking,
+                        trpc-compat fixes)
+Merged them; both sides retained.
+
+### LESSON (important)
+HANDOFF.md regex-union left 6 MISALIGNED conflict markers (overlapping blocks
+break naive regex union). Fixed by rebuilding from the merge parents via
+`git show <parent>:HANDOFF.md` and deduping on the `# HANDOFF` heading.
+Rule: for append-style docs with overlapping blocks, RECONSTRUCT from parents,
+never regex-merge the conflicted text.
+
+### Push gotcha (repeat)
+`git push` prints a non-fast-forward hint even on SUCCESS. Always confirm with
+`git ls-remote origin main` rather than trusting the message. Remote moved at
+least 3x during this session from other active sessions.
