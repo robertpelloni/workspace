@@ -3105,3 +3105,6 @@ and two `node start` calls. Unified:
 3. 5 duplicate `*_fix` repos + 3 `HyperNexus2old*` copies (~10GB) — awaiting
    Robert's decision.
 4. `hyperharness.exe` — 27MB tracked binary rewritten every build.
+
+### 2026-12-05 (pi): audit Phase 5 COMPLETE — consolidated report delivered
+Dual-agent E2E done: Local CDP telemetry + Muse internal-browser run (thread 211c0373) merged into qa-audit-2026-12-05/AUDIT-REPORT.md. Result: P0 none; P1 = silent-failure surfacing (B2/B3), empty-tenant switch (B1), stuck loaders (B4); P2 = nav highlight (F-2), startup IIFE noise (F-1), dead link (B5), config editor (B6), CSS (B7), feedback (B8). Gate: valid gateway token needed for authenticated second pass (user holds it). Tooling lessons in FINDINGS.md.
