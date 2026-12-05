@@ -52,3 +52,30 @@ STEP 3 (scripts, version bump, docs, HANDOFF, push, build) not started.
 `pnpm --filter @hypernexus/web add drizzle-orm pg @types/pg` in
 /tmp/hn-merge was aborted mid-run. TS typecheck stands at 11 errors
 (all pre-existing) — see MERGE_STATE_HyperNexus2old.md.
+
+## RESOLVED: orphaned gitlinks (retention-first)
+
+Both orphans had real content and valid remotes, so per the protocol's
+retention priority I ADDED .gitmodules entries rather than deleting:
+
+    [submodule "hax"]
+        path = hax
+        url  = https://github.com/OleksandrChekhovskyi/hax.git
+    [submodule "ios_transfer"]
+        path = ios_transfer
+        url  = https://github.com/AlexBeesley/ios_transfer.git
+
+hax -> 927f3fa "Bump the website's manual on release"
+ios_transfer -> fa74920 "Update README.md"
+
+Result: orphans 2 -> 0. `git submodule foreach` now iterates 126
+submodules with 0 fatal errors (previously aborted at the first orphan).
+
+## STILL OPEN: 16 dangling .gitmodules entries
+These are config entries with NO gitlink in the index, so they fail cleanly
+rather than blocking (`git submodule status hymnmania` -> "pathspec did not
+match any file(s) known to git"). Harmless but untidy; likely nested-child
+paths that were flattened. Not blocking STEP 2.
+
+## NEXT: STEP 2 — feature-branch reconciliation across 126 submodules
+Now unblocked, since `git submodule foreach` completes.

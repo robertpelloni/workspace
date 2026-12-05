@@ -524,3 +524,10 @@ branch = master
 [submodule "basilisk-iii"]
 	path = basilisk-iii
 	url = https://github.com/robertpelloni/basilisk-iii
+
+[submodule "hax"]
+	path = hax
+	url = https://github.com/OleksandrChekhovskyi/hax.git
+[submodule "ios_transfer"]
+	path = ios_transfer
+	url = https://github.com/AlexBeesley/ios_transfer.git
