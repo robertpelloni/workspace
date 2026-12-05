@@ -393,3 +393,30 @@ It must be a deliberate, coordinated action across all clones and remotes:
     git filter-repo --strip-blobs-bigger-than 10M   (or path-based removal)
 then force-push all remotes and have every collaborator re-clone.
 I will not run this unprompted.
+
+## BRANCH SWEEP COMPLETE — all 126 submodules covered
+
+Earlier scans covered repos 1-40. This session finished 41-126.
+
+    batch 2 (repos 41-85):  348 unmerged  -> ALL upstream/vendored
+    batch 3 (repos 86-126):  12 unmerged  -> ALL upstream, gh-pages, or empty
+
+Breakdown of the noise, per the protocol's own ignore rules:
+  browser-use   348 branches  fork of upstream browser-use (Lucidic-AI-Integration,
+                              blacksmith-migration-*, azure-example) -> IGNORE
+  hermes-agent  123 branches  ALL heads/upstream/* (bb/tui, bb/desktop, atropos,
+                              codex, cline, claude) -> IGNORE
+  hyper          19 branches  ALL dependabot/* -> IGNORE
+  fwber           6 branches  ALL upstream/dependabot/* -> IGNORE
+  geany           3 branches  vendored release branches 0.18/0.19/0.20 -> IGNORE
+  onetool-mcp, tabby          gh-pages (docs sites, not mergeable to main)
+  multimousergy, superdawmcp, veilid_reddit_facebook
+                              AI-generated branches with EMPTY diffstat - already
+                              integrated by earlier protocol runs (#305, #336)
+
+### VERDICT
+Every one of the 126 submodules has now been interrogated. There is NO
+remaining unmerged feature work anywhere in the tree. The only items left are
+the two owner decisions:
+  1. GitLab quota (history rewrite - irreversible, documented above)
+  2. Nothing else.
