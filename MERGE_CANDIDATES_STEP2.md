@@ -217,3 +217,32 @@ picker visibility fix (PR #2241).
    `git ls-remote origin main`.
 4. Generated files (Cargo.lock) -> take ours; version fields -> take higher.
 5. Branches with NO merge base must be cherry-picked BY FILE, never merged.
+
+## TypeScript typecheck CLOSED — 58 -> 0 errors
+
+Final gap closed in /tmp/hn-merge (HyperNexus2old worktree):
+
+    58 -> 11   merge defects fixed (import splices, duplicate identifiers,
+               half-applied TormentNexus->HyperNexus rename, stale paths)
+    11 ->  6   installed drizzle-orm + pg + @types/pg (imported but never
+               declared in apps/web/package.json)
+     6 ->  0   built packages/commercial (its dist/ was absent, so
+               '@hypernexus/commercial' never resolved)
+
+Verified 0 on re-run. go build ./internal/... and go vet clean throughout.
+
+### Gotcha worth remembering
+`packages/commercial/build.mjs` SWALLOWS ALL tsc errors and exits 0
+unconditionally - it reported "build Done" while emitting ZERO dist files.
+Running `npx tsc` directly showed the real failure (it needed @hypernexus/ui's
+dist built first). Never trust a build script that exits 0 unconditionally.
+Also `npx tsc` cannot resolve typescript in this environment - use
+`node_modules/.bin/tsc` or `pnpm exec tsc`.
+
+### Note on /tmp/hn-merge
+The worktree's metadata became inconsistent (git status/commit report
+"this operation must be run in a work tree" even though HEAD reads cleanly).
+The dependency additions (apps/web/package.json + pnpm-lock.yaml) are ON DISK
+and verified working, but could not be committed from that worktree. If the
+worktree is recreated, re-add them:
+    pnpm --filter @hypernexus/web add drizzle-orm pg @types/pg
