@@ -165,3 +165,5 @@ cdp-profile2/
 .hn-merge-tmp/
 hn-merge-backups-20261203/
 .pi-lens/change-log.jsonl.locks/
+.juggler/
+browser-tools/
