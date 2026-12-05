@@ -2918,3 +2918,86 @@ Root cause (GIT_TRACE_PERFORMANCE, 8,846 timed ops): one `git status` spawned **
 
 ### 2026-12-05 (pi): GitLab storage verdict (docs-verified) + final menu
 Usage: project at 10 GiB Free-plan limit = LFS 7.43 GiB (74%) + repo 2.55 GiB + artifacts 30 MiB. GitLab docs (topics/git/lfs, fetched live): expunging LFS files = HISTORY REWRITE ("destructive and irreversible" per GitLab) + Reduce repository size — NO self-service LFS-delete exists. Menu: (a) buy storage packages, (b) rewrite with archive-first zero-loss execution (pi offered; content already in registry-seed addon pack + GitHub), (c) stay as-is = RECOMMENDED, GitHub hn2old-merge is home, GitLab partial. Robert leaning (c). Also: hellven project carries 2.6 GiB LFS (under limit); Robert's SSH key expired ~1mo ago (renew in user settings; HTTPS unaffected).
+
+---
+
+# Session 2026-12-05: Workspace Generated-Artifact Purge + LFS Root-Cause Fix
+
+## The single root cause
+**`gitignore` does NOT untrack files already in the index.** Files got added once,
+a gitignore rule was written later, and everyone assumed it was handled. The files
+stayed tracked across dozens of repos. This one misunderstanding produced:
+- the 15 GB LFS blowout
+- tracked `node_modules/`
+- tracked runtime databases
+- tracked build output
+
+Every fix required `git rm --cached` explicitly, not just a rule.
+
+## Root cause #2: LFS rules never removed
+`.db` files were untracked in `9ed112ea8`, but `.gitattributes` STILL carried LFS
+rules including wildcards `*.db`, `*.db-shm`, `*.db-wal`, `*.exe`. Any future `.db`
+or `.exe` would have gone straight back into LFS.
+
+Removed 38 rules across 5 repos: HyperNexus (17), marketing_agent (12),
+HyperNexus2old (3), HyperNexus2old-slim (3), HyperNexus2old-rewritten (3).
+
+Verified: `git check-attr filter new.db` now returns `unspecified` (was `lfs`).
+
+Legitimate LFS use LEFT ALONE: warp (ML models), browser-use (media), odcnn
+(training data).
+
+## Purge totals (verified by measurement, not assumption)
+```
+Generated files removed from git       89,866
+  node_modules/                        32,908  (okgame 22,377 alone)
+  .hypernexus/ runtime                 24,567
+  Rust target/                         23,715
+  CMake build/                          8,219
+  Python .pyc                             442
+  Packaging dist/                         298
+  Build logs + JVM crash dumps             15
+  .pi-lens caches                          86
+```
+
+## Four FALSE POSITIVES that would have destroyed real content
+Always sample before deleting on a pattern match:
+| Pattern | Looked like | Actually was |
+|---|---|---|
+| `rand.dist.*` in llvm-project | dist output | C++ numerics test sources |
+| `test/data/*.log` in picard | build logs | TEST FIXTURES |
+| `change.log` in npp | build log | RELEASE CHANGELOG |
+| `dist/ico/` in neverball | packaging output | GAME ASSETS |
+
+## The noise generator: IDENTIFIED
+"auto checkpoint before sync" commits come from three bot identities:
+- `opencode <opencode@bot.com>`
+- `TormentNexus Bot <bot@tormentnexus.dev>`
+- jules-autopilot runs (under the user's own identity)
+
+Live process confirmed: `opencode.exe serve --service` PID 7712 (since Dec 4 3:09 PM).
+It creates index locks and cycles repos continuously. Do NOT fight it — it holds
+locks on bg, bobsgameonlinejava, bobsgameonlinejava_fix.
+
+Three autopilot dirs live in workspace: opencode-autopilot, jules-autopilot,
+antigravity-autopilot. The string is built at runtime, so grep cannot find it in
+source. jules-autopilot is the most active (512 files mention checkpoint).
+
+## Also completed this session
+- bobfilez: separated REAL WORK from destructive parameter-name stripping.
+  The "1295-line destruction" was CRLF churn; with --ignore-all-space the real
+  diff was 80 ins / 68 del. Restored parameter names in 15 files (merge_volumes,
+  schedule_maintenance, download_file, try_zero_copy, apply_hierarchy, commit,
+  etc. all stripped to bare ', '). Kept crt_compat.hpp portability + static_cast fix.
+  Pushed 97b2925f8.
+- Stale index.lock (35h old) cleared after Win32_Process verification.
+
+## Still open (needs Robert's call)
+1. GitLab quota reclaim - LFS objects server-side, or make GitHub canonical.
+2. hyperharness.exe - 27 MB tracked binary rewritten every build (Protocol
+   #306/#307). Same shape as the LFS problem. Migrate to Release assets.
+
+## Measurement trap (bit 3 times this session)
+`du | xargs` TRUNCATES AND LIES. Reported 1.8 MB vs real 166.4 MB.
+Always measure with `stat` per file:
+  xargs -d '\n' stat -c '%s' < filelist | awk '{s+=$1} END {print s}'
