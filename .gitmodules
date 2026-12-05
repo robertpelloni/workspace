@@ -6,14 +6,6 @@ url = https://github.com/robertpelloni/auto_dj_script
 path = fwber
 url = https://github.com/robertpelloni/fwber.git
 
-[submodule "hymnmania"]
-path = hymnmania
-url = https://github.com/robertpelloni/hymnmania
-
-[submodule "hypercode"]
-path = hypercode
-url = https://github.com/robertpelloni/hypercode
-
 [submodule "jules-autopilot"]
 path = jules-autopilot
 url = https://github.com/robertpelloni/jules-autopilot
@@ -342,45 +334,7 @@ branch = master
 [submodule "browser-use"]
 	path = browser-use
 	url = https://github.com/robertpelloni/browser-use
-[submodule "bobmani/Simply-Love-SM5"]
-	path = bobmani/Simply-Love-SM5
-	url = https://github.com/robertpelloni/Simply-Love-SM5
-[submodule "bobmani/arrowvortex"]
-	path = bobmani/arrowvortex
-	url = https://github.com/robertpelloni/arrowvortex
-[submodule "bobmani/beatoraja"]
-	path = bobmani/beatoraja
-	url = https://github.com/robertpelloni/beatoraja
-[submodule "bobmani/bobmania"]
-	path = bobmani/bobmania
-	url = https://github.com/robertpelloni/bobmania
-[submodule "bobmani/ddc"]
-	path = bobmani/ddc
-	url = https://github.com/robertpelloni/ddc
-[submodule "bobmani/ddc_onset"]
-	path = bobmani/ddc_onset
-	url = https://github.com/robertpelloni/ddc_onset
-[submodule "bobmani/ffr-difficulty-model"]
-	path = bobmani/ffr-difficulty-model
-	url = https://github.com/robertpelloni/ffr-difficulty-model
-[submodule "bobmani/hymnmania"]
-	path = bobmani/hymnmania
-	url = https://github.com/robertpelloni/hymnmania
-[submodule "bobmani/itgmania"]
-	path = bobmani/itgmania
-	url = https://github.com/robertpelloni/itgmania
-[submodule "bobmani/ksm-v2"]
-	path = bobmani/ksm-v2
-	url = https://github.com/robertpelloni/ksm-v2
-[submodule "bobmani/leraine-studio"]
-	path = bobmani/leraine-studio
-	url = https://github.com/robertpelloni/leraine-studio
-[submodule "bobmani/linthesia"]
-	path = bobmani/linthesia
-	url = https://github.com/robertpelloni/linthesia
-[submodule "bobmani/pianogame"]
-	path = bobmani/pianogame
-	url = https://github.com/robertpelloni/pianogame
+
 [submodule "bdwgc"]
 	path = bdwgc
 	url = https://github.com/robertpelloni/bdwgc
@@ -399,9 +353,7 @@ branch = master
 [submodule "stepmania"]
 	path = stepmania
 	url = https://github.com/robertpelloni/stepmania
-[submodule "jvm-cpp-runtime"]
-	path = jvm-cpp-runtime
-	url = https://github.com/robertpelloni/jvm-cpp-runtime
+
 [submodule "okgame"]
 	path = okgame
 	url = https://github.com/robertpelloni/okgame
@@ -426,10 +378,6 @@ branch = master
 [submodule "TurntUpToddler"]
 	path = TurntUpToddler
 	url = https://github.com/Dimensionalplane/TurntUpToddler
-
-[submodule "ksm-v2"]
-	path = ksm-v2
-	url = https://github.com/robertpelloni/ksm-v2.git
 
 	branch = main
 
@@ -531,3 +479,6 @@ branch = master
 [submodule "ios_transfer"]
 	path = ios_transfer
 	url = https://github.com/AlexBeesley/ios_transfer.git
+[submodule "ksm-v2"]
+	path = ksm-v2
+	url = https://github.com/robertpelloni/ksm-v2
