@@ -160,3 +160,8 @@ cdp-profile2/
 /shiftbeat
 /superdaw-smoke
 /superpowers
+
+# TASK 3 step 1 (2026-12-04, pi): runtime/sidecar state out of git's view
+.hn-merge-tmp/
+hn-merge-backups-20261203/
+.pi-lens/change-log.jsonl.locks/
