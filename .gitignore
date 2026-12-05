@@ -174,3 +174,11 @@ HyperNexus2old-slim/
 backups/
 artifacts/
 *.tar.gz
+HyperNexus2old-archive*/
+*.pack
+*.idx
+tmp_pack_*
+
+# Git repo archives (contain .pack files ~100MB each)
+HyperNexus2old-archive*
+**/objects/pack/
