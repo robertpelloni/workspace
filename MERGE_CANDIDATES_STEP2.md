@@ -177,3 +177,43 @@ never regex-merge the conflicted text.
 `git push` prints a non-fast-forward hint even on SUCCESS. Always confirm with
 `git ls-remote origin main` rather than trusting the message. Remote moved at
 least 3x during this session from other active sessions.
+
+## MERGE #3 EXECUTED AND PUSHED — CodeWhale-Extensions
+
+    CodeWhale-Extensions main @ 02f82988   (verified via ls-remote)
+
+Merged origin/feature/v0.8.48-crate-consolidation (+18 commits, 64 files,
++1849/-5342). Real features: verify auto-retry, fuzzy edit_file correction
+(Option A), Fin Flash inner-loop (Option B), Xiaomi MiMo provider (PR #2240),
+picker visibility fix (PR #2241).
+
+45 conflicts resolved:
+  Cargo.toml + 3 crate tomls   OURS  (0.8.66 > 0.8.47)
+  Cargo.lock                   OURS  (generated)
+  23 .rs + 6 .md + examples    UNION (both sides add providers/models)
+
+## SMALL-CANDIDATE BATCH — reviewed, mostly no-ops
+
+    JWildfire, ArrowVortex, agentirc      0 unmerged -> nothing to do
+    bobeditpro, bobfilez, bobbybookmarks  all branches are upstream/*,
+                                          dependabot/* -> IGNORE per protocol
+    bob_and_lum_sitcom: origin (+2)       trivial
+
+### bobfilez_fix / recovery/detached-work (+730) — NOT merged, correctly
+    no merge base; main is 6 MONTHS NEWER (2026-12-01 v6.5.145 vs 2026-06-16)
+    The +284K delta is mostly TRACKED BUILD ARTIFACTS (build-msvc/.ninja_deps,
+    CMakeCache.txt, CMakeFiles/*) - not source.
+    Main already has the real work (treemap_engine.cpp, TreemapModel, etc).
+    Both recovery copies point at the same SHA 0f90520a5 (redundant backup).
+    DECISION: main is the mature implementation. Merging would regress.
+
+## METHOD LESSONS ACROSS THESE MERGES
+1. Regex union of conflicts FAILS: inline (?m) misuse, \\r\\n/EOF mismatches,
+   and overlapping blocks all break it. Use a LINE-BASED resolver tracking
+   <<<<<<< / ======= / >>>>>>> state. That fixed 14 files regex left dirty.
+2. For append-style docs, RECONSTRUCT from `git show <parent>:<file>` and
+   dedupe on the heading - do not regex-merge conflicted text.
+3. `git push` prints a non-fast-forward hint even on SUCCESS. Verify with
+   `git ls-remote origin main`.
+4. Generated files (Cargo.lock) -> take ours; version fields -> take higher.
+5. Branches with NO merge base must be cherry-picked BY FILE, never merged.
