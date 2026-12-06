@@ -155,3 +155,27 @@ create duplicate pointers, so per the protocol's own retention rule
 4. bobfilez_fix `recovery/detached-work` has 276 modified files awaiting
    per-file maturity review; the branch is preserved intact.
 5. Pushes are still gated on the GitLab quota decision.
+
+## Session summary — pi/lens lane, 2026-12-05/06 (executive protocol STEP 3.4 / Section 6)
+
+**Arc:** dual-agent E2E audit of unitedbeats.net (closed, all P2s fixed + verified) -> tenant-zero self-service rehearsal (legs 1-3 PASS) -> customer-path steering consensus -> estate governance (merge engine, submodule pins, docs truth-syncs) -> kernel write-wedge forensics -> memory-backend consensus artifact rescue.
+
+**Completed by this lane (all pushed):**
+- qa-audit-2026-12-05/ (report v3 + findings + manifest) — B2/B4/B5/B6 = stale-build/401-gating phantoms; B3 verified fixed via failure injection; B1/B7/F-2 fixed by v0.43.x lanes and verified working on live by CDP probes this session.
+- docs/tenant-zero/{REHEARSAL,ONBOARDING}.md — rehearsal legs 1-3 PASS (Summit Realty 7-layer seed: provision 201/362ms, export round-trips flow rules); gaps R-1..R-6 recorded.
+- MEMORY.md: 8 sharp edges; TODO truth-syncs (multiple); DEPLOY.md: TenantZero-Soak ritual documented; IDEAS.md: post-audit idea banks (both repos).
+- tools/cdp.mjs + tools/cdp-audit.cjs: Emulation.setFocusEmulationEnabled baked in (occluded-window throttling fix).
+- docs/MEMORY-BACKEND-CONSENSUS-2026-12-06.md: verbatim consensus evidence extracted from the muse thread via CDP DOM read (cross-linked with v0.43.7's curated decision doc).
+- Kernel wedge diagnosis + recovery tracking in this file (see entries above).
+- unitedcore: submodule pins synced (AngelAgent -> 5d5dcc8), route-vs-UI cross-check (47 routes), IDEAS.md additions.
+
+**Merge/conflict history:** the multi-lane shared tree bit twice — (1) untracked docs/tenant-zero was swept by another lane's housekeeping (rebuilt from session history; lesson: commit docs the moment they are written); (2) push raced a lane into a detached HEAD above the moved remote (rebase + ff main, left their in-flight deploy/soak-daily.sh edit untouched). Duplicate artifact capture (v0.43.7 + mine) resolved by cross-linking, not merging.
+
+**Non-obvious lessons (see AngelAgent MEMORY.md for the full set):** phantom-P1 class from stale builds + missing gateway token; CDP occluded-window throttling (sync evals work, fetch hangs — fix: Emulation.setFocusEmulationEnabled; bringToFront insufficient); fetch(body: object) -> [object Object]; Windows Node 24 `node --test <dir>` phantom failures; frontend route wiring via template literals defeats literal greps; L2 kernel write+FTS healthy but vector search gated on the flaky embed pipeline (vector timeout != data loss).
+
+**Open items (as of 2026-12-06 ~09:30 EST):**
+- **RULING PENDING (Robert):** memory-backend verdict (c) 2-1 — swap embedder not DB, binding conditions (build off-production, cutover only after soak closes 2026-12-10, feature-flagged, disk-margin gate). Evidence: docs/MEMORY-BACKEND-CONSENSUS*.md. This lane's recommendation: accept C as conditioned.
+- Vector search down (embed pipeline — HyperNexus convoy lane).
+- Tenant-zero soak: day 5 firing = 2026-12-07 09:00; window ends 2026-12-10.
+- Human legs: Kennedy send, $1 test pay (then: verify the exact webhook event shape), GitLab Prune+Housekeeping click (HyperNexus2old — infra chore).
+- Pre-customer-#2: R-1 self-serve signup/request-access, R-3 tenant teardown route, R-4 agent-key capture UI.
