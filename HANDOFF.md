@@ -3118,3 +3118,13 @@ Full evidence chain + fix recommendations in qa-audit-2026-12-05/FINDINGS.md. Ke
 ### 2026-12-05 (pi): consensus round dispatched + branch survey complete
 Multi-model debate (Gemini+ChatGPT+Bobbi) dispatched to muse thread 211c0373 ("Auditing site" side chat) on portfolio state/direction; poll that thread for the structured report (consensus/dissent/top-3 next steps/stop-doing).
 Branch merge engine: NOTHING to forward-merge (unitedcore + AngelAgent = no feature branches; HyperNexus = 4 dead snapshots +0/-818 fast-forwarded to main as hygiene; gh-pages-* intentionally untouched). PRESERVED untouched: hn2old-merge + local/hn2old-merge-20261205 (slim-line rewrite work awaiting GitLab Prune/Housekeeping click). GitLab probe: still rejected server-side; probe attempts capped.
+
+## Kernel write-wedge diagnosis for the HyperNexus convoy (2026-12-06, evidence-only, from pi/lens lane)
+
+Read path is FIXED (c5b11175 FTS routing — `memory_search` answers fast now). The WRITE path still wedges; `hypernexus_add_fact` timed out again at 05:44 EST. Observatory evidence (`hypernexus_observability_summary` + `memory_stats`):
+
+- `POST /api/memory/add`: **4,440 calls, 0 errors, p50 496ms, avg 452,490ms** — tail-of-death: most writes fine, a subset grinds ~minutes (matches "fact writes time out" reports since 2026-12-03).
+- `embedCache: {entries:0, modelLoaded:false}`, `vecCache: {loaded:false, rows:0}` — embedding model never loads / vector cache empty across 32,313 FTS-indexed memories. Hypothesis: the write path blocks on an embed call that never completes (cold model load? per-write model load that thrashes?), while reads skip vectors.
+- Also slow: `GET /api/mesh/status` p99 10.1s (6,714 polls — mesh poll loop may contend with writes), `GET /api/memory/cold-archive/count` 57 errors, p95 5.9s.
+
+Suggested triage order: (1) check whether /api/memory/add waits on embed-with-model-load synchronously; (2) the mesh poll loop (6.7k calls) holding a lock the write path needs; (3) cold-archive count errors as a separate symptom of the same IO stall.
