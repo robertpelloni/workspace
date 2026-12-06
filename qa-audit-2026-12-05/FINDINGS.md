@@ -41,3 +41,25 @@ Local Edge CDP sweep v2 (pi-ub-sweep2.mjs) — per-view telemetry, correct `butt
 - NEW bug from Muse: "Unexpected end of JSON input" on EMPTY input in Provision + Flow-rules JSON (validation gap) → P2.
 - Consolidated deliverable: qa-audit-2026-12-05/AUDIT-REPORT.md (coverage matrix, dedup console errors, network/API table, B1-B8 + F-1/F-2 defects, P0-none/P1/P2 fix plan).
 - BLOCKER for full authenticated audit: valid gateway token (Config → Gateway token). Bobbi offered second pass once supplied.
+
+## Ops investigation (2026-12-05 late): HyperNexus L2 memory latency convoy — ROOT CAUSE
+Symptom: hypernexus_add_fact/memory writes time out; system_status shows "L2 memory: ?".
+Kernel healthy (hypernexus-go v1.0.95, 5h+ uptime) but memory routes bimodal:
+- POST /api/memory/add: p50 47ms | p95 27.5s | max 51.4 MINUTES | avg 703s (2474 calls)
+- GET /api/memory/list: p50 477ms | p95 40s | max 32.5 MINUTES
+- GET /api/memory/status: max 188s; fts-search: 87 errors; cold-archive/count: 35 errors
+Mechanism (convoy): summed request time >> wall-clock -> requests queue behind one long-held lock.
+Code: agent_memory_local.go - `agentMemoryMu serializes in-process read-modify-write cycles on
+memories.json` (44MB+ per its own comment); store path = <WorkspaceRoot>/.hypernexus/agent_memory/.
+Live store FOUND: C:/Users/hyper/workspace/HyperNexus/.hypernexus/agent_memory/memories.json
+(10.6MB, 29,957 entries, rewritten under the mutex INSIDE the HyperNexus repo git tree).
+Contributors: git/pi-lens/AV scanning a hot 10MB JSON in an actively-committed repo; .gitignore
+contradiction in workspace repo (line 22 "intentionally tracked" vs lines 188-189 ignore rules,
+mid-edit by the sanitization lane).
+NOT the embedder: ONNX model missing (%LOCALAPPDATA%/HyperNexus/models/all-MiniLM-L6-v2) but that
+path fails fast to simpleEmbed/nil - no blocking. Side effect: vector search fully degraded (0 rows).
+Handoff to HyperNexus lane (already fixing memories.json spam per code comments):
+  1) move store out of the git tree (data dir), 2) shrink lock scope (append/journal instead of
+  full-rewrite), 3) optionally install the ONNX model to restore vector search.
+Restart not performed: launcher identity unknown (process opaque, no service wrapper), shared by
+33 harnesses; start.bat is restart-safe (health-checks first) when the lane chooses to.
