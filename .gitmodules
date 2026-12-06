@@ -486,3 +486,6 @@ branch = master
 [submodule "HyperNexus2old-rewritten"]
 	path = HyperNexus2old-rewritten
 	url = https://github.com/HyperNexusLLC/HyperNexus.git
+[submodule "coreconsole"]
+	path = coreconsole
+	url = https://github.com/UnitedBeatsLLC/coreconsole.git
