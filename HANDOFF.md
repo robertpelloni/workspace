@@ -3128,3 +3128,8 @@ Read path is FIXED (c5b11175 FTS routing — `memory_search` answers fast now). 
 - Also slow: `GET /api/mesh/status` p99 10.1s (6,714 polls — mesh poll loop may contend with writes), `GET /api/memory/cold-archive/count` 57 errors, p95 5.9s.
 
 Suggested triage order: (1) check whether /api/memory/add waits on embed-with-model-load synchronously; (2) the mesh poll loop (6.7k calls) holding a lock the write path needs; (3) cold-archive count errors as a separate symptom of the same IO stall.
+
+### Wedge status update (2026-12-06 ~06:50 EST, same lane): write path RECOVERED, vector search is the remaining casualty
+
+- `hypernexus_add_fact` now stores successfully (twice-failed write landed on retry) and `memory_search` (FTS) retrieves it — **full keyword round-trip verified**. The tail-of-death on `POST /api/memory/add` appears fixed or no longer blocking.
+- `memory_vector_search` still fails: "HTTP 0 — kernel busy or timed out" — consistent with `embedCache: modelLoaded:false, vecCache: rows:0`. Refined triage: the **embed pipeline alone** is now the broken piece; writes no longer wait on it (or it no longer gates writes). Fixing vector search = get the embedding model to actually load (or fall back gracefully to FTS-only with an honest capability flag instead of a timeout).
