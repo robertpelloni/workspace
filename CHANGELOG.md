@@ -1,3 +1,83 @@
+## [v5.394.0] - 2026-12-06 - Protocol #382: Repository Sync & Intelligent Merge
+
+### Step 1 — Upstream tracking & submodule sanitization
+
+- Fetch sweep across root + all submodules (recursive): **506 OK / 39 FAIL / 7 TIMEOUT**.
+  Failures are pre-existing corruption in third-party nested submodules
+  (JUCE, ultimatepp, defold, gdk-pixbuf) and archived `*_fix` copies — stale
+  commit-graphs, missing nested paths — not network faults.
+- **Upstream parent: none.** `upstream` and `origin` both resolve to
+  `github.com/robertpelloni/workspace.git`; this is the top-level repo.
+- Submodules aligned to recorded pins: **119/127 OK**. One stale entry fixed:
+  `HyperNexus2old-rewritten` was an orphaned gitlink (pinned to `f8b964be`, a
+  commit that exists in no local or remote repo) with no `.gitmodules` entry,
+  which hard-blocked `git submodule update`. Registered it and repointed to its
+  real HEAD `1a70efe7`. Four stale `index.lock` files cleared (11/24–12/04,
+  verified no live holder; the two live git processes were `fsmonitor--daemon`
+  and a wedged commit in a *different* workspace — neither touched).
+- `bobsaver_fix` left as-is: genuinely corrupt (invalid reflog, missing tree),
+  unrecoverable remotely. One of the `*_fix` duplicates awaiting owner decision.
+- 7 repos have local changes that would be clobbered by a checkout. **Not
+  clobbered** — retention outranks cleanliness. Notable: `realestatecrm`
+  uncommitted `CHANGELOG.md`, `llvm-project` 2 deleted tracked fixtures.
+
+### Security
+
+- **Removed a hardcoded GitHub OAuth token** embedded in a malformed remote
+  section in `HyperNexus2old-rewritten/.git/config` (a partial-clone promisor
+  entry whose *name* was the token-bearing URL). Value not recorded anywhere.
+  Full-tree scan for leaked credentials: clean. **That token should be revoked
+  at the source** — removing it from the config does not invalidate it.
+
+### Step 2 — Dual-direction intelligent merge
+
+Surveyed all `robertpelloni`-owned repos (68 with 2–60 branches). 37 branches
+had unique work across 11 repos; three external mirrors (`bgtk` 1502,
+`browser-use` 527, `hermes-agent` 153 branches) are third-party and out of
+scope per the stagnant-upstream rule.
+
+**Merged (3):**
+
+- **superdawmcp** `dynamic-schemas-submodules-*` (Jules) — ported the genuinely
+  additive work only: `enhance_arrangement.py` (new, 144 lines) + `.gitignore`
+  (+9, superset). The branch is otherwise a net *downgrade* (−8862/+1036,
+  dropping `ui.go`, `scanner.go` bulk, psytrance tooling), so main's fuller
+  implementation was preserved wholesale. Branch kept as alternate. (`998d778`)
+- **projectm** — `master` is the mature trunk (`origin/HEAD -> origin/master`,
+  41 unique commits incl. deliberate untracking of 149 CMake build files).
+  Reconciled `main` up to it; `main` was still tracking generated
+  `CMakeFiles/4.2.3/CompilerId*` artifacts. `main` and `master` now identical.
+- **bobfilez_fix** `recovery/detached-work` (730 commits, the most advanced
+  line) — cherry-picked **39 new test files, +6412 lines, 0 deletions**.
+  Deliberately excluded `temp_btk_probe/` (5.1M lines) and `build-*/CMakeFiles`
+  (~250k lines) of generated artifacts, `libs/` submodule pins, and live `.db`
+  files. Also **not** taken: 276 modified files — the branch is not uniformly
+  more mature (`cli/fo_cli.cpp` is 3901 lines on main vs 2123 on the branch),
+  so a wholesale port would have dropped established features. Branch preserved.
+  (`a00b59a9e`)
+
+**Correctly skipped (8):** HyperNexus `gh-pages-*` + onetool-mcp + tabby
+`gh-pages` (deployment artifacts); HyperNexus2old `rescue/*readme` (its README
+calls the repo "an empty placeholder" — factually stale against a 34k-file
+tree; main's 556-line README is the mature version); veilid `jules-scaffold-*`
+(zero content difference); fwber + hyper dependabot branches (2020–2022 and
+5–8 months stale upstream); geany `0.18/0.19/0.20` (upstream release tags).
+
+**Reverse merge:** every branch with unique work not yet in main was already
+handled above. The remaining feature branches (`ahead=0`) are fully contained
+in `main` — verified by content diff, not just commit count — so they need no
+action per the retention rule (fast-forwarding them would only create duplicate
+pointers).
+
+### Step 3 — Version governance
+
+- Canonical `VERSION` bumped **v5.392.0 → v5.394.0**.
+- `package.json` was out of sync at `5.52.0`; corrected to `5.394.0`.
+- `build.bat` submodule pathing verified against the current tree (all 4
+  referenced project dirs present).
+
+---
+
 ## [v5.392.0] - 2026-12-05 - Protocol #378: Repository Sync & Intelligent Merge
 
 ### Merges landed (3) — every candidate now merged or documented

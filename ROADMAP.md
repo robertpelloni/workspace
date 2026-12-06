@@ -321,3 +321,52 @@ Adopt the published project scope updates for BobFilez, BobSaver, and the Bob to
   cleared server-side. Growth is stopped; only historical storage remains.
 - `local/hn2old-merge-20261205` (c2b0ccd792) preserved locally; push to remote
   failed on pack size. Retry when convenient.
+
+
+### Protocol #382 (2026-12-06) — Repository Sync & Intelligent Merge (v5.394.0)
+
+**Step 1 — Upstream + submodules.** Fetch sweep across root + all submodules:
+506 OK / 39 FAIL / 7 TIMEOUT (failures = pre-existing corruption in third-party
+nested submodules: JUCE, ultimatepp, defold, gdk-pixbuf). No distinct upstream
+parent — `upstream` and `origin` are the same URL. Submodules aligned to
+recorded pins **119/127**. Fixed an orphaned gitlink (`HyperNexus2old-rewritten`
+pinned to a commit existing nowhere, no `.gitmodules` entry) that hard-blocked
+`git submodule update`; repointed to its real HEAD. Cleared 4 stale `index.lock`
+files (verified no live holder). `bobsaver_fix` corrupt and unrecoverable —
+left as-is. 7 repos with local changes deliberately NOT clobbered (notable:
+`realestatecrm` uncommitted CHANGELOG, `llvm-project` 2 deleted fixtures).
+
+**Security.** Removed a hardcoded GitHub OAuth token from a malformed remote
+section in `HyperNexus2old-rewritten/.git/config`. Tree-wide credential scan
+clean. **Token needs revocation at the source.**
+
+**Step 2 — Merges (3 landed).**
+- superdawmcp `dynamic-schemas-submodules-*` (Jules): additive-only port —
+  `enhance_arrangement.py` + `.gitignore`; main's fuller impl preserved
+  (branch was a net downgrade). `998d778`
+- projectm: `master` is the mature trunk (`origin/HEAD`); reconciled stale
+  `main` (was tracking 149 generated CMake files) up to it. Now identical.
+- bobfilez_fix `recovery/detached-work` (730 commits): cherry-picked 39 new
+  test files (+6412/-0). Excluded 5.35M lines of `temp_btk_probe`/`build-*`
+  artifacts, `libs/` pins, live `.db`. 276 modified files NOT taken — branch is
+  not uniformly more mature (`fo_cli.cpp` 3901 vs 2123). `a00b59a9e`
+
+**Skipped (8), each verified:** gh-pages deployment branches ×3; HyperNexus2old
+`rescue/*readme` (factually stale "empty placeholder" README vs 34k-file tree);
+veilid `jules-scaffold-*` (zero unique content); fwber + hyper dependabot
+(2020–2022 / 5–8 months stale upstream); geany release tags.
+
+**Reverse merge:** all branches with unique work already handled. Remaining
+feature branches are `ahead=0` and fully contained in `main` (verified by
+content diff, not just commit count) — redundant, no action per retention rule.
+
+**Step 3.** Canonical `VERSION` v5.392.0 -> v5.394.0; `package.json` resynced
+from a stale `5.52.0`. `build.bat` submodule pathing verified.
+
+### Outstanding (unchanged + new)
+- GitLab quota still blocks pushes to `robertpelloni/HyperNexus`.
+- **NEW: revoke the leaked GitHub OAuth token** found in `HyperNexus2old-rewritten`.
+- **NEW: `bobsaver_fix`** — corrupt clone (invalid reflog, missing tree). Owner
+  decision needed alongside the other `*_fix` duplicates.
+- **NEW: 7 submodules hold uncommitted local changes** not clobbered — audit
+  before any checkout (`realestatecrm` CHANGELOG, `llvm-project` fixtures).

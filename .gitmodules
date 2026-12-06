@@ -482,3 +482,7 @@ branch = master
 [submodule "ksm-v2"]
 	path = ksm-v2
 	url = https://github.com/robertpelloni/ksm-v2
+
+[submodule "HyperNexus2old-rewritten"]
+	path = HyperNexus2old-rewritten
+	url = https://github.com/HyperNexusLLC/HyperNexus.git
