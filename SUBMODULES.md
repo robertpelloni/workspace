@@ -841,7 +841,7 @@ Total submodule paths: 1145
 | bqt/submodules/juce | https://github.com/juce-framework/JUCE | `d60b7a780306` | `73ebd079c77f` | diverged +3/-629 |
 | bqt/submodules/ultimatepp | https://github.com/ultimatepp/ultimatepp | `1a56dd3a4a02` | `2bd4570430c3` | diverged +1/-210 |
 | browser-use | https://github.com/robertpelloni/browser-use | `cacead571470` | `cacead571470` | in sync |
-| coreconsole | https://github.com/UnitedBeatsLLC/coreconsole.git | `af9555aa59c3` | `c4302384f6ba` | ahead +6 |
+| coreconsole | https://github.com/UnitedBeatsLLC/coreconsole.git | `ff969d6c59e9` | `c4302384f6ba` | ahead +6 |
 | crowdsourced_dance_club | https://github.com/robertpelloni/crowdsourced_dance_club.git | `bfb0bde6fe8b` | `bfb0bde6fe8b` | in sync |
 | crowdsourced_dance_club/external/auto_dj_script | https://github.com/robertpelloni/crowdsourced_dance_club.git | `acd2f45cc329` | `bfb0bde6fe8b` | unreachable pin |
 | dance | https://github.com/UnitedBeatsLLC/dance.git | `f9eaba86d424` | `f9eaba86d424` | in sync |
@@ -860,7 +860,7 @@ Total submodule paths: 1145
 | fcdm/extern/bobcoin | https://github.com/robertpelloni/fcdm.git | `64575ee33e33` | `c105ce449b1a` | unreachable pin |
 | foone_datetime_short | https://github.com/robertpelloni/foone_datetime_short | `0979cbc34100` | `0979cbc34100` | in sync |
 | freellm | https://github.com/robertpelloni/freellm | `b6baca2266ab` | `b6baca2266ab` | in sync |
-| fwber | https://github.com/robertpelloni/fwber.git | `07444b60a280` | `72d774f8ceda` | ahead +47 |
+| fwber | https://github.com/robertpelloni/fwber.git | `2e1733378705` | `72d774f8ceda` | ahead +47 |
 | geany | https://github.com/robertpelloni/geany | `9bec4e3a8832` | `9bec4e3a8832` | in sync |
 | geany/subprojects/bobgui | https://github.com/robertpelloni/bobgui | `6e89d519042b` | `6e89d519042b` | in sync |
 | geany/subprojects/bobgui/submodules/juce | https://github.com/robertpelloni/bobgui | `d60b7a780306` | `6e89d519042b` | unreachable pin |
@@ -1125,7 +1125,7 @@ Total submodule paths: 1145
 | unitedbeats/websites/unitedbeats_site | https://github.com/UnitedBeatsLLC/unitedbeats_site.git | `777b3570b1c8` | `777b3570b1c8` | in sync |
 | unitedbeats_hypernexus_gtm | https://github.com/robertpelloni/unitedbeats_hypernexus_gtm.git | `e7109f6453a5` | `e7109f6453a5` | in sync |
 | unitedbeats_site | https://github.com/UnitedBeatsLLC/unitedbeats_site.git | `588084a49eac` | `588084a49eac` | in sync |
-| unitedcore | https://github.com/UnitedBeatsLLC/unitedcore.git | `a314e307622b` | `a314e307622b` | in sync |
+| unitedcore | https://github.com/UnitedBeatsLLC/unitedcore.git | `29d6281a5403` | `a314e307622b` | in sync |
 | unitedcore/AngelAgent | https://github.com/UnitedBeatsLLC/AngelAgent.git | `658bebbb0ffa` | `658bebbb0ffa` | in sync |
 | unitedcore/AngelAgent/HyperNexus | https://github.com/HyperNexusLLC/HyperNexus.git | `c5b1117578ee` | `HEAD` | unreachable pin |
 | unitedcore/coreconsole | https://github.com/UnitedBeatsLLC/coreconsole.git | `75e857e0eb5c` | `75e857e0eb5c` | in sync |
