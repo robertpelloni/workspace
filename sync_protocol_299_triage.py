@@ -16,6 +16,28 @@ SKIP_REPOS = {
 }
 
 def run(cmd, cwd, timeout=60):
+    # PUSH GUARD layer 2 (2026-12-07): refuse to push a merge whose RESULT tree
+    # shrank past half of its first parent. The source guard cannot see
+    # resolution-time deletions (ddc #277 wiped via 'local-wins' conflict
+    # resolution with a healthy-looking source). Only merge commits are checked
+    # - single-parent bulk cleanups must still push. See HANDOFF 2026-12-07.
+    if cmd.strip().startswith("git push"):
+        try:
+            _sp = __import__("subprocess")
+            def _pent(rev):
+                _o = _sp.run(f"git ls-tree {rev} --name-only", cwd=str(cwd),
+                             capture_output=True, text=True, shell=True).stdout.strip()
+                return len(_o.splitlines()) if _o else 0
+            _par = _sp.run("git rev-list --parents -n 1 HEAD", cwd=str(cwd),
+                           capture_output=True, text=True, shell=True).stdout.strip().split()
+            if len(_par) >= 3:  # HEAD is a merge commit
+                _rh, _rp = _pent("HEAD"), _pent(_par[1])
+                if _rp >= 4 and _rh * 2 < _rp:
+                    return 1, (f"PUSH-REFUSED by safety guard: merge result has {_rh} entries "
+                               f"vs pre-merge {_rp} - tree shrank past half at resolution; "
+                               f"investigate before pushing")
+        except Exception:
+            pass
     # SAFETY GUARD (2026-12-07): refuse merges from empty-tree or drastically
     # shrunk sources. Twice this family wiped a repo by forward-merging an
     # empty-tree marker branch over a full project (ddc #277, Simply-Love #336).

@@ -1,3 +1,97 @@
+# HANDOFF — Repository Sync & Intelligent Merge (2026-12-06, v5.395.0)
+
+## What this session did
+
+Ran the executive protocol as a **delta pass** on top of the prior `aicrm`→`coreconsole`
+restructuring. STEP 1-3 complete. This pass found and fixed a protocol contradiction in
+`.gitignore`, prevented a destructive branch merge, fixed a truncating map generator, and
+guarded a 3.8 GB staging hazard. Merged work across 7 submodule repos and pushed.
+
+## Step 1 — Upstream tracking & submodule sanitization
+
+- Fetch sweep: **125 OK / 4 FAIL**. The 4 failures are the known-corrupt/preserved
+  copies (`HyperNexus2old`, `HyperNexus2old-rewritten`, `basilisk-iii`, `tabby`).
+- **No distinct upstream parent** — `origin` and `upstream` both point at
+  `github.com/robertpelloni/workspace.git`.
+- **Pin drift on the two new submodules resolved.** `aicrm` and `coreconsole` were
+  pinned behind checkouts that sat at `origin/main`. Advanced both pins; `git
+  submodule status` now reports no `+`/`-` drift.
+
+## Step 2 — Dual-direction intelligent merge engine
+
+- **Ignored upstream branches entirely** per protocol: `bgtk` (this is GTK itself,
+  thousands of GNOME upstream branches), `browser-use`, `JWildfire`,
+  `hermes-agent upstream/*`, `fwber`/`hyper` `dependabot/*`, all `gh-pages`.
+- **`main` was a stale ancestor of `master` in 5 repos** (`master` is the remote
+  default there). Fast-forwarded `main`→`master` with zero content loss:
+  `bobeditpro`, `bobtorrent`, `agentirc`, `ksm-v2`, `JWildfire`.
+- **`bcs` needed a real merge.** `master` and `origin/main` had diverged on two
+  *different commits with byte-identical trees* (the same "freeze project" change
+  made twice). FF'd `main`→`origin/main`, merged `master`; `main` now contains
+  **both** parents, neither commit lost.
+- Merged `vst_monster/jules-vst-monster-init` (untracks 2,938 `node_modules`
+  files; verified 0 non-`node_modules` deletions) and FF'd
+  `veilid_reddit_facebook/jules-scaffold` (0-file diff).
+- **`multimousergy/netmux-initial-architecture` — NOT merged, deliberately.**
+  See "Notable decisions" below.
+- All 8 merged branches pushed and confirmed via `ls-remote`.
+
+## Notable decisions & non-obvious lessons
+
+1. **A destructive merge was caught before it happened.** `multimousergy`'s
+   `netmux` branch looks like a 5-commit feature branch that is fast-forward
+   ahead of `main`. Its actual delta is a `.gitignore` rule plus **10 deleted
+   `.hypernexus/handoffs/*.json`** files. The headline commit "feat: merge netmux
+   initial architecture" is a **merge commit with 0 files changed** — the
+   architecture was already in `main`. Merging it would have deleted
+   protocol-protected handoff records while adding no feature work. **Lesson:
+   "N commits ahead" is not "N commits of progress" — diff the net content, and
+   check whether the feature commit is an empty merge.**
+
+2. **`.gitignore` was contradicting itself.** It carried the comment "memory,
+   sessions, databases MUST stay tracked" and then ignored exactly those —
+   `.hypernexus/` was blanket-ignored while holding `agent_memory/`, `audit/`,
+   `handoffs/`, `imported_sessions/` (229 files). Narrowed to `.hypernexus/logs/`
+   only (the 4.4 MB `a2a_traffic.jsonl` traffic log). Un-ignored
+   `.hypernexus-session.json`, `.hypercode-session.json`, `hymnmania/metamcp.db`,
+   `vibe-session.log`. **Lesson: an ignore rule with a policy comment above it is
+   exactly where over-broad patterns hide.**
+
+3. **`git submodule status --recursive` silently truncates.** It aborts the whole
+   walk at the first uninitialized husk (missing `extern/IXWebSocket` mapping
+   under `itgmania`/`bobmani`/`MilkDrop3`), which is why the structural map kept
+   losing newly added submodules. Fixed `scripts/gen-submodule-map.sh` to
+   enumerate top-level reliably and recurse per-module with `|| true`, plus a
+   fast existence guard. **Map went 137 → 1136 rows.** (Run took ~36 min; the
+   existence guard is what made it finish at all.)
+
+4. **Never `git add .` in this workspace.** `.tmp-hypernexus-push/` holds
+   **3.8 GB across 40,236 files** and `scratch/` holds 53 MB of `.bak` binaries.
+   Now ignored. Staged 36 files deliberately, largest 356 KB. This repo has had
+   two multi-GB accidental-staging incidents already.
+
+5. **Concurrent session respected.** HyperNexus's tree was dirty with files
+   modified minutes earlier (mid version-bump `1.0.102`→`1.0.103`). Left strictly
+   alone per single-writer concurrency. Its gates verified green without touching
+   it: `getHyperNexusStatusSummary` 10 / `getTormentNexusStatusSummary` 0 /
+   `dashboard-home-view` 21 interface+type decls (not re-spliced to 38).
+
+## Open items for the next session
+
+1. **SECURITY — owner action required:** a live `ghp_` PAT is still in `catalog.db`
+   git history and the repo is public. Untracking does not un-leak it;
+   **revocation at GitHub is the only real fix.** Still outstanding from v5.394.0.
+2. **`catalog.db` disposition:** left tracked per "keep databases tracked", which
+   conflicts with the credential exposure above. Needs an owner ruling.
+3. `multimousergy/netmux-initial-architecture` preserved but unmerged — confirm
+   the ruling, then delete or leave as a documented dead branch.
+4. `bobfilez_fix/recovery/detached-work` (730 ahead) still preserved pending the
+   standing owner ruling.
+5. GitLab quota on `robertpelloni/HyperNexus` still blocks pushes; the
+   `git filter-repo` reclaim runbook awaits explicit authorization (irreversible).
+6. `SUBMODULES.md` pins reflect generation time; concurrent sessions are actively
+   committing in `coreconsole`/`aicrm`, so pins will drift again by design.
+
 # HANDOFF — Protocol #382 Repository Sync & Intelligent Merge (2026-12-06, v5.394.0)
 
 ## What this session did

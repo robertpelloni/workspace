@@ -1,3 +1,84 @@
+## [v5.395.0] - 2026-12-06 - Protocol: Repository Sync & Intelligent Merge
+
+### Step 1 — Upstream tracking & submodule sanitization
+
+- Fetch sweep across root + all submodules: **125 OK / 4 FAIL**. Failures are the
+  known-corrupt/preserved copies (`HyperNexus2old`, `HyperNexus2old-rewritten`,
+  `basilisk-iii`, `tabby`) — pre-existing, not network faults.
+- **Upstream parent: none.** `origin` and `upstream` both point at
+  `github.com/robertpelloni/workspace.git`; this is the top-level repo.
+- **Pin drift resolved** for the two new submodules: `aicrm` and `coreconsole`
+  were pinned behind their checkouts (which sat at `origin/main`). Advanced both
+  pins forward; `git submodule status` now shows no `+`/`-` drift.
+
+### Step 2 — Dual-direction intelligent merge engine
+
+- Branch sweep across all local/remote repos. Per protocol, **upstream feature
+  branches ignored entirely** (`bgtk` = GTK itself with thousands of GNOME
+  upstream branches, `browser-use`, `JWildfire`, `hermes-agent upstream/*`,
+  `fwber`/`hyper` `dependabot/*`, all `gh-pages` deploy branches).
+- **`main` was a stale ancestor of `master` in 5 repos** (`master` is the remote
+  default in each). Fast-forwarded `main` to `master`, 0 content loss:
+  `bobeditpro` `bc05bca`→`7811409`, `bobtorrent` `8ea1472`→`62eb720`,
+  `agentirc` `28ebfeb`→`fba2443`, `ksm-v2` `03c44b6`→`d4fc4d7`,
+  `JWildfire` `f796402`→`e253912`.
+- **`bcs` required a real merge** (`master` and `origin/main` had divergent
+  *identical-tree* commits — the same "freeze project" change committed twice).
+  Fast-forwarded `main`→`origin/main`, then merged `master`. Both commits
+  retained; `main` now contains both parents.
+- **`vst_monster`** `jules-vst-monster-init`: merged (untracks 2,938 `node_modules`
+  files — verified 0 non-`node_modules` deletions).
+- **`veilid_reddit_facebook`** `jules-scaffold`: fast-forwarded (0-file diff,
+  pure history retention).
+- **`multimousergy` `netmux-initial-architecture`: NOT merged — deliberate.**
+  Its entire delta vs `main` is a `.gitignore` rule plus **10 deleted
+  `.hypernexus/handoffs/*.json`** files. The "feat: merge netmux initial
+  architecture" commit is a **merge commit with 0 files changed**; the
+  architecture was already in `main`. So the branch carries no unique feature
+  work — only a destructive untrack of protocol-protected handoffs. Branch
+  preserved, not deleted. **This is a prevented regression, not a missed merge.**
+- `bobeditpro/jules-*` was already merged. `bobfilez_fix/recovery/detached-work`
+  (730 ahead) remains deliberately preserved per the standing owner ruling.
+
+### Step 3 — Workspace cleanup, documentation & build
+
+- **Fixed a protocol contradiction in `.gitignore`.** Line 21 stated the rule
+  ("memory, sessions, databases MUST stay tracked") while the lines below it
+  ignored exactly those. `.hypernexus/` was blanket-ignored despite holding
+  `agent_memory/`, `audit/`, `handoffs/` and `imported_sessions/` (229 files).
+  Narrowed to `.hypernexus/logs/` only (the 4.4 MB `a2a_traffic.jsonl` runtime
+  traffic log), and un-ignored `.hypernexus-session.json`,
+  `.hypercode-session.json`, `hymnmania/metamcp.db`, `vibe-session.log`.
+- **Guarded a 3.8 GB staging hazard.** `.tmp-hypernexus-push/` (40,236 files) and
+  `scratch/` are now ignored; `mcp-video-editor-plugins/` is a nested standalone
+  git repo with its own remote and is excluded from the parent index. Staged
+  **deliberately** (36 files, largest 356 KB) rather than via `git add .`, which
+  would have staged gigabytes into a public repo.
+- **Fixed `scripts/gen-submodule-map.sh`.** It used `git submodule status
+  --recursive`, which **aborts the entire walk** on the first uninitialized husk
+  (`extern/IXWebSocket` mapping missing under `itgmania`/`bobmani`/`MilkDrop3`),
+  silently truncating the map — this is why newly added submodules never appeared.
+  Now enumerates top-level reliably and recurses per-module with `|| true` so one
+  broken submodule cannot cost the whole map, plus a fast existence guard.
+  **Structural map regenerated: 137 → 1136 rows.**
+- `SUBMODULES.md` regenerated (STEP 3.3); `aicrm` and `coreconsole` now listed.
+- **Batch script validation: 0 scripts reference `aicrm`** — no rewrites needed
+  for the `aicrm`→`coreconsole` rename.
+- Version bumped `v5.394.0` → `v5.395.0` (VERSION + package.json).
+- **HyperNexus working tree left untouched**: a concurrent session was actively
+  committing there (files modified minutes earlier, `VERSION` 1.0.102→1.0.103
+  mid-bump). Per single-writer concurrency, not stomped. Its regression gates
+  verified green: `getHyperNexusStatusSummary` 10, `getTormentNexusStatusSummary`
+  0, `dashboard-home-view` 21 interface/type decls (not re-spliced to 38).
+
+### Security
+
+- **Still outstanding from v5.394.0:** a live `ghp_` PAT remains in `catalog.db`
+  git history and the repo is public. Untracking does not un-leak it;
+  **revocation at GitHub is the only real fix and is a user action.**
+- `catalog.db` left tracked per protocol's "keep databases tracked", but this
+  directly conflicts with the credential exposure above. Awaiting owner ruling.
+
 ## [v5.394.0] - 2026-12-06 - Protocol #382: Repository Sync & Intelligent Merge
 
 ### Step 1 — Upstream tracking & submodule sanitization
