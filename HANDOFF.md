@@ -1,3 +1,61 @@
+# HANDOFF — Repository Sync (2026-12-07, v5.396.0) — delta verification pass
+
+## What this session did
+
+Delta pass on top of v5.395.0. **No new merge work existed** — the branch inventory
+was byte-identical to the prior pass and every candidate already carried a ruling.
+The substantive work was **submodule pin hygiene**: drove pin drift from 20 to 2,
+fast-forwarded one stale checkout, and refreshed the structural map cheaply.
+
+## Results
+
+- Fetch sweep 125 OK / 4 FAIL (unchanged, same corrupt set).
+- **Pin drift 20 -> 2.** Advanced 18 pins where checkout was provably safe
+  (`unpushed=0` and `behind-origin=0`), and FF'd `bqt` (68 behind, clean tree,
+  strict ancestor of origin/main) to `origin/main`.
+- `SUBMODULES.md` refreshed via **targeted row update** (18 rows) rather than a
+  full regeneration — see lesson 3.
+- Re-confirmed all 8 prior merges intact and pushed; HyperNexus gates green
+  read-only.
+
+## Non-obvious lessons (new this pass)
+
+1. **Detached HEAD in a submodule is NOT drift.** A `local vs origin/main` diff
+   flagged 3 repos as "drifted", but their working dirs were simply checked out
+   at the **recorded pin** — which is exactly what `git submodule update` does,
+   and it detaches HEAD. The `main` branch was at `origin/main` in all three.
+   **Compare `main` vs `origin/main`, not `HEAD` vs `origin/main`, when judging a
+   submodule's merge state.** Measure before reporting a regression.
+
+2. **`git rev-parse --short` (10 chars) vs `cut -c1-9` produces false drift.**
+   My first drift check compared unequal-length SHAs and reported 8 repos as
+   drifted when 5 were fine. Always compare full SHAs.
+
+3. **A full structural-map regen is usually the wrong tool.** `gen-submodule-map.sh`
+   takes ~36 min for 1132 rows. When only pins moved, a targeted updater that
+   rewrites the changed rows takes seconds. Full regen is for structure changes
+   (new/removed submodules); pin refresh is for pin movement. Under concurrent
+   sessions a full regen is stale before it finishes.
+
+4. **Pinning unpushed work is a trap.** `HyperNexus` had `unpushed=11`. Advancing
+   its pin would have recorded commits that exist in no remote — a silent
+   data-loss risk if the local repo is lost. Skipped deliberately. Rule: only
+   advance a pin when `origin/main..HEAD` is empty.
+
+## Open items (carried forward, unchanged)
+
+1. **SECURITY — owner action required:** a live `ghp_` PAT remains in `catalog.db`
+   git history on a **public** repo. Untracking does not un-leak it; **revocation
+   at GitHub is the only real fix.** Outstanding since v5.394.0.
+2. `catalog.db` disposition — left tracked per "keep databases tracked", which
+   conflicts with the credential exposure. Needs owner ruling.
+3. `multimousergy/netmux-initial-architecture` preserved but unmerged (deletes 10
+   protected handoffs). Confirm ruling, then delete or leave documented.
+4. `bobfilez_fix/recovery/detached-work` (730 ahead) preserved pending owner ruling.
+5. GitLab quota on `robertpelloni/HyperNexus` blocks pushes; `git filter-repo`
+   runbook awaits explicit authorization (irreversible).
+6. Concurrent sessions are actively committing — pins will drift again by design.
+
 # HANDOFF — Repository Sync & Intelligent Merge (2026-12-06, v5.395.0)
 
 ## What this session did

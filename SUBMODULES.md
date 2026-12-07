@@ -28,7 +28,7 @@ Total submodule paths: 1145
 | Submodule | Remote | Pinned | Checked out | State |
 |---|---|---|---|---|
 | ADSFileSystem | https://github.com/robertpelloni/ADSFileSystem.git | `920b7b63d25d` | `920b7b63d25d` | in sync |
-| AngelAgent | https://github.com/UnitedBeatsLLC/AngelAgent.git | `9f067be5aefc` | `afaeed7fe248` | ahead +23 |
+| AngelAgent | https://github.com/UnitedBeatsLLC/AngelAgent.git | `ee8b069d7b9d` | `afaeed7fe248` | ahead +23 |
 | AngelAgent/HyperNexus | https://github.com/HyperNexusLLC/HyperNexus.git | `c5b1117578ee` | `c5b1117578ee` | in sync |
 | AngelAgent/HyperNexus/lumbros.me | https://github.com/candlestixxx/lumbros.me | `a6dae87ae08b` | `a6dae87ae08b` | in sync |
 | ArrowVortex | https://github.com/robertpelloni/ArrowVortex | `c7c8cc2ee12f` | `c7c8cc2ee12f` | in sync |
@@ -298,7 +298,7 @@ Total submodule paths: 1145
 | auto_dj_script | https://github.com/robertpelloni/auto_dj_script | `d6c1ffff08d6` | `d6c1ffff08d6` | in sync |
 | autositcom | https://github.com/robertpelloni/autositcom.git | `5857afdd640d` | `5857afdd640d` | in sync |
 | basilisk-iii | https://github.com/robertpelloni/basilisk-iii | `c201cbef7b77` | `c201cbef7b77` | in sync |
-| bcs | https://github.com/robertpelloni/bcs | `ab46093ef44b` | `1e11fb138cf5` | ahead +2 |
+| bcs | https://github.com/robertpelloni/bcs | `1e11fb138cf5` | `1e11fb138cf5` | in sync |
 | bcs/external/bqt-reference | https://github.com/robertpelloni/bqt | `d0b9a49f9b1f` | `94501ec824d3` | diverged +30/-144 |
 | bcs/external/bqt-reference/submodules/juce | https://github.com/juce-framework/JUCE | `25887d9b93e6` | `eccff05b50f5` | ahead +274 |
 | bcs/external/bqt-reference/submodules/ultimatepp | https://github.com/ultimatepp/ultimatepp | `e6bd8a31f60e` | `8d2a3e608cb4` | ahead +1 |
@@ -458,7 +458,7 @@ Total submodule paths: 1145
 | bobfilez/libs/bobui/submodules/ultimatepp | https://github.com/ultimatepp/ultimatepp | `a98bebb5ec24` | `a98bebb5ec24` | in sync |
 | bobfilez/libs/brotli | https://github.com/google/brotli | `4e6d8fbfa3d1` | `2e4b72e87548` | ahead +4 |
 | bobfilez/libs/btk | https://github.com/robertpelloni/bcs.git | `695ec7cc0725` | `d2c7d707125f` | diverged +1/-144 |
-| bobfilez_fix | https://github.com/robertpelloni/bobfilez.git | `241eeecd62ef` | `0d37cc7995ed` | ahead +26 |
+| bobfilez_fix | https://github.com/robertpelloni/bobfilez.git | `0d37cc7995ed` | `0d37cc7995ed` | in sync |
 | bobfilez_fix/VERT | https://github.com/robertpelloni/bobfilez.git | `e1c83ba4adf0` | `0d37cc7995ed` | unreachable pin |
 | bobfilez_fix/ai-file-sorter | https://github.com/robertpelloni/bobfilez.git | `4eaccb878b09` | `0d37cc7995ed` | unreachable pin |
 | bobfilez_fix/libs/7zip | https://github.com/robertpelloni/bobfilez.git | `fea94d384103` | `0d37cc7995ed` | unreachable pin |
@@ -837,11 +837,11 @@ Total submodule paths: 1145
 | bobzilla | https://github.com/robertpelloni/bobzilla | `c820e3df6eda` | `c820e3df6eda` | in sync |
 | bobzzite | https://github.com/robertpelloni/bobzzite | `04af492c2bac` | `04af492c2bac` | in sync |
 | borg | https://github.com/robertpelloni/borg.git | `0af9a54b0e49` | `0af9a54b0e49` | in sync |
-| bqt | https://github.com/robertpelloni/bqt | `1fb9530163e8` | `8f7372e1f384` | ahead +3 |
+| bqt | https://github.com/robertpelloni/bqt | `8b84034eab7b` | `8f7372e1f384` | ahead +3 |
 | bqt/submodules/juce | https://github.com/juce-framework/JUCE | `d60b7a780306` | `73ebd079c77f` | diverged +3/-629 |
 | bqt/submodules/ultimatepp | https://github.com/ultimatepp/ultimatepp | `1a56dd3a4a02` | `2bd4570430c3` | diverged +1/-210 |
 | browser-use | https://github.com/robertpelloni/browser-use | `cacead571470` | `cacead571470` | in sync |
-| coreconsole | https://github.com/UnitedBeatsLLC/coreconsole.git | `75e857e0eb5c` | `c4302384f6ba` | ahead +6 |
+| coreconsole | https://github.com/UnitedBeatsLLC/coreconsole.git | `d4e7dedf9ff8` | `c4302384f6ba` | ahead +6 |
 | crowdsourced_dance_club | https://github.com/robertpelloni/crowdsourced_dance_club.git | `bfb0bde6fe8b` | `bfb0bde6fe8b` | in sync |
 | crowdsourced_dance_club/external/auto_dj_script | https://github.com/robertpelloni/crowdsourced_dance_club.git | `acd2f45cc329` | `bfb0bde6fe8b` | unreachable pin |
 | dance | https://github.com/UnitedBeatsLLC/dance.git | `f9eaba86d424` | `f9eaba86d424` | in sync |
@@ -860,7 +860,7 @@ Total submodule paths: 1145
 | fcdm/extern/bobcoin | https://github.com/robertpelloni/fcdm.git | `64575ee33e33` | `c105ce449b1a` | unreachable pin |
 | foone_datetime_short | https://github.com/robertpelloni/foone_datetime_short | `0979cbc34100` | `0979cbc34100` | in sync |
 | freellm | https://github.com/robertpelloni/freellm | `b6baca2266ab` | `b6baca2266ab` | in sync |
-| fwber | https://github.com/robertpelloni/fwber.git | `de6c55d3efbb` | `72d774f8ceda` | ahead +47 |
+| fwber | https://github.com/robertpelloni/fwber.git | `07444b60a280` | `72d774f8ceda` | ahead +47 |
 | geany | https://github.com/robertpelloni/geany | `9bec4e3a8832` | `9bec4e3a8832` | in sync |
 | geany/subprojects/bobgui | https://github.com/robertpelloni/bobgui | `6e89d519042b` | `6e89d519042b` | in sync |
 | geany/subprojects/bobgui/submodules/juce | https://github.com/robertpelloni/bobgui | `d60b7a780306` | `6e89d519042b` | unreachable pin |
@@ -882,7 +882,7 @@ Total submodule paths: 1145
 | gods-eye-view | https://github.com/robertpelloni/gods-eye-view | `a6a6c4469f80` | `a6a6c4469f80` | in sync |
 | grammars-v4 | https://github.com/robertpelloni/grammars-v4 | `504c4d9d7fd6` | `504c4d9d7fd6` | in sync |
 | hax | https://github.com/OleksandrChekhovskyi/hax.git | `927f3fac9095` | `927f3fac9095` | in sync |
-| hermes-agent | https://github.com/robertpelloni/hermes-agent | `ccb236f9f2a0` | `927169bc3bc6` | ahead +1 |
+| hermes-agent | https://github.com/robertpelloni/hermes-agent | `927169bc3bc6` | `927169bc3bc6` | in sync |
 | hyper | https://github.com/robertpelloni/hyper.git | `848f3051afb5` | `848f3051afb5` | in sync |
 | hyperbeat | https://github.com/UnitedBeatsLLC/hyperbeat.git | `357c21f2bf8f` | `357c21f2bf8f` | in sync |
 | hyperharness | https://github.com/robertpelloni/hyperharness | `785ae2148ebf` | `785ae2148ebf` | in sync |
@@ -902,7 +902,7 @@ Total submodule paths: 1145
 | hyperharness/dolt | https://github.com/dolthub/dolt | `5bace43533ea` | `6dbd3b0fc51a` | diverged +7/-1311 |
 | hyperharness/factory-cli | https://github.com/Factory-AI/factory | `892925c655a9` | `d840e3460696` | diverged +6/-42 |
 | hyperharness/gemini-cli | https://github.com/google-gemini/gemini-cli | `3fd7d263466b` | `2d70d22c552a` | diverged +1976/-631 |
-| hyperporn | https://github.com/robertpelloni/hyperporn | `338cf10b2c45` | `aba2fab9aebb` | ahead +4 |
+| hyperporn | https://github.com/robertpelloni/hyperporn | `aba2fab9aebb` | `aba2fab9aebb` | in sync |
 | hyperporn/vendor/ComfyUI | https://github.com/Comfy-Org/ComfyUI.git | `c5de4955bb91` | `c5de4955bb91` | in sync |
 | hyperporn/vendor/sd-scripts | https://github.com/kohya-ss/sd-scripts.git | `cb70b9685847` | `cb70b9685847` | in sync |
 | hyperporn/vendor/topaz-ffmpeg | https://github.com/robertpelloni/FFmpeg.git | `eaa1762ca45b` | `eaa1762ca45b` | in sync |
@@ -917,9 +917,9 @@ Total submodule paths: 1145
 | libjruntime | https://github.com/robertpelloni/libjruntime | `08e5195e2c38` | `08e5195e2c38` | in sync |
 | libjruntime/bdwgc | https://github.com/robertpelloni/libjruntime | `1d38c6d905a8` | `08e5195e2c38` | unreachable pin |
 | libjruntime/grammars-v4 | https://github.com/robertpelloni/libjruntime | `5a9a89fa7274` | `08e5195e2c38` | unreachable pin |
-| llvm-project | https://github.com/robertpelloni/llvm-project | `d6d4921b71e6` | `92afbf151fb0` | ahead +2 |
+| llvm-project | https://github.com/robertpelloni/llvm-project | `92afbf151fb0` | `92afbf151fb0` | in sync |
 | make_elon_laugh | https://github.com/robertpelloni/make_elon_laugh.git | `8e6b0d612e4b` | `8e6b0d612e4b` | in sync |
-| marketing_agent | https://gitlab.com/robertpelloni/marketing_agent.git | `9d91dfc44833` | `88daaf9d678c` | ahead +7 |
+| marketing_agent | https://gitlab.com/robertpelloni/marketing_agent.git | `88daaf9d678c` | `88daaf9d678c` | in sync |
 | masterbeat | https://github.com/UnitedBeatsLLC/masterbeat.git | `3b6562e38b4d` | `3b6562e38b4d` | in sync |
 | mcp-superassistant | https://github.com/robertpelloni/mcp-superassistant | `5efe6d1771b0` | `5efe6d1771b0` | in sync |
 | mcp-superassistant/packages/byterover-cipher | https://github.com/campfirein/cipher.git | `4fc0d4038fa3` | `8de0287f4938` | behind -599 |
@@ -1049,10 +1049,10 @@ Total submodule paths: 1145
 | private_gemini_storage | https://github.com/robertpelloni/private_gemini_storage | `4e823c0b2a55` | `4e823c0b2a55` | in sync |
 | projectM-upstream | https://github.com/projectM-visualizer/projectM.git | `b238d09ec6b3` | `b238d09ec6b3` | in sync |
 | projectM-upstream/vendor/projectm-eval | https://github.com/projectM-visualizer/projectm-eval.git | `22fb0cfd8f2d` | `22fb0cfd8f2d` | in sync |
-| projectm | https://github.com/robertpelloni/projectm.git | `76098fdd8cb9` | `815fbd844c88` | ahead +5 |
+| projectm | https://github.com/robertpelloni/projectm.git | `815fbd844c88` | `815fbd844c88` | in sync |
 | projectm/vendor/projectm-eval | https://github.com/projectM-visualizer/projectm-eval.git | `2a1c1a93f9cf` | `2a1c1a93f9cf` | in sync |
 | psytrance_night_outreach_agent | https://github.com/robertpelloni/psytrance_night_outreach_agent.git | `9a8cc847840b` | `9a8cc847840b` | in sync |
-| realestatecrm | https://github.com/robertpelloni/realestatecrm.git | `b4869b5a4600` | `a9150601382e` | ahead +47 |
+| realestatecrm | https://github.com/robertpelloni/realestatecrm.git | `b4497e9624fa` | `a9150601382e` | ahead +47 |
 | realestatecrm/apps/aicrm | https://github.com/RealEstateCRMLLC/aicrm.git | `517b984e629d` | `517b984e629d` | in sync |
 | realestatecrm/apps/contentplanner | https://github.com/RealEstateCRMLLC/socialmediacontentplanner.git | `76e61bee56d2` | `76e61bee56d2` | in sync |
 | realestatecrm/apps/foreclosureworkflow | https://github.com/RealEstateCRMLLC/forclosureworkflow.git | `646ad345ee91` | `646ad345ee91` | in sync |
@@ -1071,7 +1071,7 @@ Total submodule paths: 1145
 | succubus.red | https://github.com/robertpelloni/succubus.red.git | `b69feba53d8c` | `b69feba53d8c` | in sync |
 | succubus.red/references/talkinghead | https://github.com/robertpelloni/succubus.red.git | `eed58d198076` | `b69feba53d8c` | unreachable pin |
 | succubus.red/references/webwaifu3 | https://github.com/robertpelloni/succubus.red.git | `830d7df5004e` | `b69feba53d8c` | unreachable pin |
-| superdawmcp | https://github.com/robertpelloni/superdawmcp | `783d72592173` | `f10d57b1a38e` | ahead +9 |
+| superdawmcp | https://github.com/robertpelloni/superdawmcp | `f10d57b1a38e` | `f10d57b1a38e` | in sync |
 | superdawmcp/third_party/ableton-js | https://github.com/robertpelloni/superdawmcp | `f711b999cd4e` | `f10d57b1a38e` | unreachable pin |
 | superdawmcp/third_party/ableton-link | https://github.com/robertpelloni/superdawmcp | `902aef95bf94` | `f10d57b1a38e` | unreachable pin |
 | superdawmcp/third_party/ableton-live-mcp-server | https://github.com/robertpelloni/superdawmcp | `97e7585e212d` | `f10d57b1a38e` | unreachable pin |
@@ -1107,7 +1107,7 @@ Total submodule paths: 1145
 | timidity | https://github.com/robertpelloni/timidity.git | `eff3cbe5e74a` | `eff3cbe5e74a` | in sync |
 | tokdiet | https://github.com/robertpelloni/tokdiet | `5c4f57e2615e` | `5c4f57e2615e` | in sync |
 | topaz-ffmpeg | https://github.com/robertpelloni/FFmpeg.git | `eaa1762ca45b` | `eaa1762ca45b` | in sync |
-| unitedbeats | https://github.com/UnitedBeatsLLC/unitedbeats.git | `f2a4f17e1938` | `1db328deaa62` | ahead +7 |
+| unitedbeats | https://github.com/UnitedBeatsLLC/unitedbeats.git | `d5c5bf8b8bb8` | `1db328deaa62` | ahead +7 |
 | unitedbeats/AngelAgent | https://github.com/UnitedBeatsLLC/AngelAgent.git | `5d5dcc831e2f` | `5d5dcc831e2f` | in sync |
 | unitedbeats/AngelAgent/HyperNexus | https://github.com/UnitedBeatsLLC/AngelAgent.git | `c5b1117578ee` | `5d5dcc831e2f` | unreachable pin |
 | unitedbeats/HyperNexus | https://github.com/HyperNexusLLC/HyperNexus.git | `c5b1117578ee` | `c5b1117578ee` | in sync |
@@ -1125,13 +1125,13 @@ Total submodule paths: 1145
 | unitedbeats/websites/unitedbeats_site | https://github.com/UnitedBeatsLLC/unitedbeats_site.git | `777b3570b1c8` | `777b3570b1c8` | in sync |
 | unitedbeats_hypernexus_gtm | https://github.com/robertpelloni/unitedbeats_hypernexus_gtm.git | `e7109f6453a5` | `e7109f6453a5` | in sync |
 | unitedbeats_site | https://github.com/UnitedBeatsLLC/unitedbeats_site.git | `588084a49eac` | `588084a49eac` | in sync |
-| unitedcore | https://github.com/UnitedBeatsLLC/unitedcore.git | `9c83800c252c` | `a314e307622b` | ahead +6 |
+| unitedcore | https://github.com/UnitedBeatsLLC/unitedcore.git | `a314e307622b` | `a314e307622b` | in sync |
 | unitedcore/AngelAgent | https://github.com/UnitedBeatsLLC/AngelAgent.git | `658bebbb0ffa` | `658bebbb0ffa` | in sync |
 | unitedcore/AngelAgent/HyperNexus | https://github.com/HyperNexusLLC/HyperNexus.git | `c5b1117578ee` | `HEAD` | unreachable pin |
 | unitedcore/coreconsole | https://github.com/UnitedBeatsLLC/coreconsole.git | `75e857e0eb5c` | `75e857e0eb5c` | in sync |
-| veilid_reddit_facebook | https://github.com/robertpelloni/veilid_reddit_facebook | `6419def772c3` | `80b06c2b5cee` | ahead +1 |
-| vst_monster | https://github.com/robertpelloni/vst_monster | `49207773ca73` | `76fd3a1f01de` | ahead +1 |
-| warp | https://github.com/robertpelloni/warp.git | `0b796c464109` | `c7aff3c095e6` | ahead +1 |
+| veilid_reddit_facebook | https://github.com/robertpelloni/veilid_reddit_facebook | `80b06c2b5cee` | `80b06c2b5cee` | in sync |
+| vst_monster | https://github.com/robertpelloni/vst_monster | `76fd3a1f01de` | `76fd3a1f01de` | in sync |
+| warp | https://github.com/robertpelloni/warp.git | `c7aff3c095e6` | `c7aff3c095e6` | in sync |
 | webapp_factory | https://github.com/robertpelloni/webapp_factory.git | `07ccab221156` | `07ccab221156` | in sync |
 | webapp_factory/submodules/platforms | https://github.com/robertpelloni/webapp_factory.git | `bd3cd5c26e5f` | `07ccab221156` | unreachable pin |
 | webapp_factory/submodules/scrapingant | https://github.com/robertpelloni/webapp_factory.git | `a0cff7e61bcd` | `07ccab221156` | unreachable pin |

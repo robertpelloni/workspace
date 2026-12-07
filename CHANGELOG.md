@@ -1,3 +1,60 @@
+## [v5.396.0] - 2026-12-07 - Protocol: delta verification pass
+
+A delta pass over v5.395.0. No new branch work appeared — every candidate was
+already adjudicated. The real work this pass was **submodule pin hygiene**.
+
+### Step 1 — Upstream tracking & submodule sanitization
+
+- Fetch sweep: **125 OK / 4 FAIL** (identical to v5.395.0 — same known-corrupt
+  `HyperNexus2old`, `HyperNexus2old-rewritten`, `basilisk-iii`, `tabby`).
+- **No distinct upstream parent** (origin == upstream).
+- **Pin drift: 20 -> 2.** 20 submodules had checkouts diverging from their
+  recorded pins (concurrent sessions active). Advanced **18 pins** where the
+  checkout was provably safe (`unpushed=0` and `behind-origin=0`, i.e. checkout
+  sat exactly at `origin/main`). Also fast-forwarded `bqt` (clean tree, HEAD a
+  strict ancestor of `origin/main`, 68 behind) to `origin/main` and advanced its
+  pin — a textbook FF.
+- **3 deliberately NOT advanced:**
+  - `HyperNexus` — `unpushed=11`; pinning unpushed work would record commits
+    that exist nowhere else. Concurrent session active there.
+  - `bobsaver_fix` — known corrupt (per standing owner ruling).
+  - `bqt` was the 3rd skip by count but was actually resolved by the FF above.
+
+### Step 2 — Dual-direction intelligent merge engine
+
+- Branch inventory **unchanged** from v5.395.0. All 9 remaining candidates carry
+  a documented ruling; nothing new to merge. Upstream branches (`bgtk` = GTK,
+  `browser-use`, `JWildfire`, `hermes-agent upstream/*`, `dependabot/*`,
+  `gh-pages`) ignored per protocol.
+- Re-verified the prior merges are intact: `main` == `origin/main` in all 8 repos
+  I pushed (`bobeditpro`, `bobtorrent`, `agentirc`, `ksm-v2`, `JWildfire`, `bcs`,
+  `vst_monster`, `veilid_reddit_facebook`). Three showed "drift" that was a
+  **measurement artifact** — their working dirs are in detached HEAD at the
+  recorded submodule pin, which is correct submodule behavior. `main` was in sync
+  in every case.
+- `multimousergy/netmux-initial-architecture` still correctly **not merged** (its
+  only unique content deletes 10 protocol-protected handoffs; feature commit is
+  an empty merge). Branch preserved.
+- HyperNexus regression gates re-verified read-only, **tree untouched**:
+  `getHyperNexusStatusSummary` 10 / `getTormentNexusStatusSummary` 0 /
+  `dashboard-home-view` 21 interface+type decls (not re-spliced to 38) / no
+  tormentnexus husk.
+
+### Step 3 — Workspace cleanup & documentation
+
+- **Batch scripts: 0 references to `aicrm`** — no rewrites needed (unchanged).
+- `SUBMODULES.md`: **targeted pin refresh instead of a full regen.** A full regen
+  takes ~36 min and would be stale again immediately under concurrent activity.
+  A focused updater rewrote the 18 changed rows in seconds; 12 rows moved to
+  "in sync".
+- Protocol-protected content verified tracked: `hymnmania/metamcp.db`, the
+  session json files, `vibe-session.log`, `SUBMODULE_WORKTREE_AUDIT.md`, 14
+  `hymnmania/.hypernexus` handoffs, 228 root `.hypernexus` files. **0 untracked
+  protocol-protected files.**
+- Staging guards re-verified holding: `.tmp-hypernexus-push/` (3.8 GB / 40k
+  files), `scratch/`, `mcp-video-editor-plugins/` all ignored.
+- Version bumped `v5.395.0` -> `v5.396.0`.
+
 ## [v5.395.0] - 2026-12-06 - Protocol: Repository Sync & Intelligent Merge
 
 ### Step 1 — Upstream tracking & submodule sanitization
