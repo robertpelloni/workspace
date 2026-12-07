@@ -16,11 +16,9 @@ hymn_remaker_backup/
 .gemini/
 .grok/
 .hypercode/
-.hypercode-session.json
 .hypercode_startup_marker
 # Protocol: memory, sessions, databases MUST stay tracked (not ignored)
-# .hypernexus/ intentionally tracked
-.hypernexus-session.json
+# .hypernexus/ intentionally tracked (only its logs/ subdir is runtime junk)
 .hypernexus_startup_marker
 .kilocode/
 .letta/
@@ -182,3 +180,36 @@ tmp_pack_*
 # Git repo archives (contain .pack files ~100MB each)
 HyperNexus2old-archive*
 **/objects/pack/
+
+# Generated artifacts (central prevention - Protocol #378)
+# gitignore does NOT untrack already-tracked files; these rules stop NEW additions.
+#
+# PROTOCOL OVERRIDE (retention outranks cleanliness):
+#   memory, sessions, databases, and non-sensitive documentation MUST stay tracked.
+#   .hypernexus/ is NOT plain runtime: it holds agent_memory/, audit/, handoffs/
+#   and imported_sessions/ (229 files). Only its runtime traffic log is junk.
+.hypernexus/logs/
+**/.hypernexus/logs/
+.pi-lens/cache/
+**/.pi-lens/cache/
+hs_err_pid*.log
+replay_pid*.log
+target/
+**/target/
+build/
+CMakeCache.txt
+CMakeFiles/
+
+# Session state must remain tracked per protocol.
+!.hypernexus-session.json
+!.hypercode-session.json
+!vibe-session.log
+
+# Temp push-staging + scratch. NOT protocol-protected (no memory/sessions/dbs).
+# .tmp-hypernexus-push/ is 3.8 GB / 40k files - a blanket `git add .` here would
+# stage gigabytes into a public repo. Ignore it and never blanket-add this tree.
+.tmp-hypernexus-push/
+scratch/
+# mcp-video-editor-plugins is a nested standalone git repo with its own remote,
+# not workspace content. Keep it out of the parent index.
+mcp-video-editor-plugins/

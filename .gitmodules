@@ -489,3 +489,6 @@ branch = master
 [submodule "coreconsole"]
 	path = coreconsole
 	url = https://github.com/UnitedBeatsLLC/coreconsole.git
+[submodule "aicrm"]
+	path = aicrm
+	url = https://github.com/UnitedBeatsLLC/aicrm.git

@@ -35,3 +35,9 @@ This project uses Brain for agent memory management.
 **Start here when orienting:** Read `.memory/main.md` for the project roadmap, key decisions, and open problems.
 Read `.memory/AGENTS.md` for the full Brain protocol reference.
 Tools: memory_commit, memory_branch (create/switch/merge)
+
+## Protocol Sync Guardrail (added 2026-12-07 after two repo wipes)
+The `sync_protocol_*` scripts forward-merged branch lists blindly; twice an empty-tree marker branch (or a broken "track" commit that reported file counts while committing nothing) was merged over a full project (ddc #277, Simply-Love-SM5 #336). Rules for ANY agent doing Protocol-style sync merges:
+1. **Never merge a branch whose tree is empty or below half of the target branch top-level entries.** `backup/*-docs-delete` style branches are deletion markers, not features.
+2. **After a merge, before pushing: tree-check the result.** If top-level entries dropped below half versus the merge first parent, abort the push and investigate (see `unitedbeats/tools/check-pins.mjs` treeHealth for the reference check).
+3. The `run()` in all `sync_protocol_*` scripts now enforces rule 1 automatically (patched 2026-12-07 by `patch_protocol_merge_guard.py`, 1,042 files). Copy the guard into any NEW sync tooling.

@@ -1,0 +1,127 @@
+OK       ADSFileSystem
+OK       AngelAgent
+OK       ArrowVortex
+OK       CodeWhale-Extensions
+OK       DataStreamBrowser
+OK       FFmpeg
+OK       Folderum3-The-Last-Attempt
+OK       GWEN
+OK       HyperNexus
+OK       HyperNexus2old
+FAIL     HyperNexus2old-rewritten :: fatal: unable to read tree (f8b964be3aafdc128740d7dbf53f8dc6f46c1bf6)
+OK       JWildfire
+OK       Maestro
+OK       MarbleBlast
+OK       MilkDrop3
+FAIL     MilkDrop3_fix :: fatal: Unable to create 'C:/Users/hyper/workspace/.git/modules/MilkDrop3_fix/index.lock': File exists.
+OK       OpenMBU
+OK       TurntUpToddler
+OK       ableton_psytrance_hymn_creator
+OK       agentirc
+OK       ai_game_engine
+OK       aimoneymachine_site
+OK       apophysis-j
+OK       auto_dj_script
+OK       autositcom
+OK       basilisk-iii
+OK       bcs
+OK       bdwgc
+FAIL     bg :: fatal: Unable to create 'C:/Users/hyper/workspace/.git/modules/bg/index.lock': File exists.
+OK       bg_fix
+OK       bgtk
+OK       bob_and_lum_sitcom
+OK       bobble
+OK       bobbybookmarks
+OK       bobcoin
+OK       bobeditpro
+OK       bobfilez
+OK       bobfilez_fix
+OK       bobium
+OK       bobmani
+OK       bobsaver
+FAIL     bobsaver_fix :: fatal: unable to read tree (07ce5a649b3d7310cca4f9c2503cbcdd80d53b67)
+OK       bobsgameonline
+FAIL     bobsgameonlinejava :: fatal: Unable to create 'C:/Users/hyper/workspace/bobsgameonlinejava/.git/index.lock': File exists.
+FAIL     bobsgameonlinejava_fix :: fatal: Unable to create 'C:/Users/hyper/workspace/bobsgameonlinejava_fix/.git/index.lock': File exists.
+OK       bobsgameweb
+OK       bobtorrent
+OK       bobtrader
+OK       bobtrax
+OK       bobzilla
+OK       bobzzite
+OK       borg
+FAIL     bqt :: error: The following untracked working tree files would be overwritten by checkout:
+OK       browser-use
+OK       crowdsourced_dance_club
+OK       dance
+OK       dao
+OK       educational_video_pipeline
+OK       electricsheep
+OK       element-web
+OK       explorerexedecompiled
+OK       f-zerox
+OK       fcdm
+OK       foone_datetime_short
+OK       freellm
+FAIL     fwber :: error: Your local changes to the following files would be overwritten by checkout:
+OK       geany
+OK       geiss
+OK       gods-eye-view
+OK       grammars-v4
+OK       hax
+OK       hermes-agent
+OK       hyper
+OK       hyperbeat
+OK       hyperharness
+FAIL     hyperporn :: error: The following untracked working tree files would be overwritten by checkout:
+OK       ios_transfer
+FAIL     jdk :: error: The following untracked working tree files would be overwritten by checkout:
+OK       jules-autopilot
+OK       ksm-v2
+OK       libjruntime
+FAIL     llvm-project :: error: The following untracked working tree files would be overwritten by checkout:
+OK       make_elon_laugh
+OK       marketing_agent
+OK       masterbeat
+OK       mcp-superassistant
+OK       mk64
+OK       mparty
+OK       multimousergy
+OK       muse
+OK       native-fy
+OK       neverball
+OK       newz
+OK       npp
+OK       odcnn
+OK       okgame
+OK       onetool-mcp
+OK       openclaw-config
+OK       pi-mono
+OK       planet_fitness_stepmaniax_agent
+OK       private_gemini_storage
+OK       projectM-upstream
+OK       projectm
+OK       psytrance_night_outreach_agent
+FAIL     realestatecrm :: error: Your local changes to the following files would be overwritten by checkout:
+OK       sales_bot
+OK       skillzhub
+OK       slsk_discography_downloader_script
+OK       sm64coopdx
+OK       stepmania
+OK       succubus.red
+OK       superdawmcp
+OK       supersaber
+OK       tabby
+OK       timidity
+OK       tokdiet
+OK       topaz-ffmpeg
+OK       unitedbeats
+OK       unitedbeats_hypernexus_gtm
+OK       unitedbeats_site
+OK       unitedcore
+OK       veilid_reddit_facebook
+OK       vst_monster
+FAIL     warp :: error: The following untracked working tree files would be overwritten by checkout:
+OK       webapp_factory
+OK       ww3_game
+OK       xrnet

@@ -1,137 +1,1174 @@
-# SUBMODULES — structural map
+# Submodule Map
 
-Generated 2026-12-06 · Protocol #382 · workspace v5.394.0
+Structural map of every submodule: location, remote source, pinned
+commit, and what is actually checked out.
 
-Root-level gitlinks in index: **127**. Root `.gitmodules` declarations: **127**.
-Each entry shows path, remote URL, and the currently pinned commit.
-Nested submodules declare their own `.gitmodules` and are not listed here.
+Regenerate with: `bash scripts/gen-submodule-map.sh`
 
-| Path | Remote | Pinned commit |
-|------|--------|---------------|
-| `ADSFileSystem` | https://github.com/robertpelloni/ADSFileSystem.git | `920b7b63d25d` |
-| `AngelAgent` | https://github.com/UnitedBeatsLLC/AngelAgent.git | `e2c12d87b512` |
-| `ArrowVortex` | https://github.com/robertpelloni/ArrowVortex | `d0e69c391dff` |
-| `CodeWhale-Extensions` | https://github.com/robertpelloni/CodeWhale-Extensions.git | `02f82988a765` |
-| `DataStreamBrowser` | https://github.com/robertpelloni/DataStreamBrowser.git | `8aeb4461e30b` |
-| `FFmpeg` | https://github.com/robertpelloni/FFmpeg | `4c2700257ce5` |
-| `Folderum3-The-Last-Attempt` | https://github.com/robertpelloni/Folderum3-The-Last-Attempt.git | `2541eb114b78` |
-| `GWEN` | https://github.com/robertpelloni/GWEN.git | `d4e2ebcc68a4` |
-| `HyperNexus` | https://gitlab.com/robertpelloni/HyperNexus.git | `c5b1117578ee` |
-| `HyperNexus2old` | https://gitlab.com/robertpelloni/HyperNexus.git | `f52977fecb26` |
-| `HyperNexus2old-rewritten` | https://github.com/HyperNexusLLC/HyperNexus.git | `1a70efe751a6` |
-| `JWildfire` | https://github.com/robertpelloni/JWildfire.git | `e2539122e24d` |
-| `Maestro` | https://github.com/robertpelloni/Maestro | `f492a7e02621` |
-| `MarbleBlast` | https://github.com/robertpelloni/MarbleBlast | `1836894b1369` |
-| `MilkDrop3` | https://github.com/robertpelloni/MilkDrop3.git | `254704aef2e0` |
-| `MilkDrop3_fix` | https://github.com/robertpelloni/MilkDrop3.git | `254704aef2e0` |
-| `OpenMBU` | https://github.com/robertpelloni/OpenMBU | `6846cd030d11` |
-| `TurntUpToddler` | https://github.com/Dimensionalplane/TurntUpToddler | `d269bb8d1537` |
-| `ableton_psytrance_hymn_creator` | https://github.com/robertpelloni/ableton_psytrance_hymn_creator.git | `a2022fa1b1d6` |
-| `agentirc` | https://github.com/robertpelloni/agentirc.git | `20f48a1f19a3` |
-| `ai_game_engine` | https://github.com/robertpelloni/ai_game_engine.git | `45ff892dffcf` |
-| `aimoneymachine_site` | https://github.com/robertpelloni/aimoneymachine_site.git | `b70654698759` |
-| `apophysis-j` | https://github.com/robertpelloni/apophysis-j.git | `a5b2c74f8dc6` |
-| `auto_dj_script` | https://github.com/robertpelloni/auto_dj_script | `d6c1ffff08d6` |
-| `autositcom` | https://github.com/robertpelloni/autositcom.git | `5857afdd640d` |
-| `basilisk-iii` | https://github.com/robertpelloni/basilisk-iii | `c201cbef7b77` |
-| `bcs` | https://github.com/robertpelloni/bcs | `ab46093ef44b` |
-| `bdwgc` | https://github.com/robertpelloni/bdwgc | `1d38c6d905a8` |
-| `bg` | https://github.com/robertpelloni/bg.git | `c4af53b5170c` |
-| `bg_fix` | https://github.com/robertpelloni/bg.git | `c4af53b5170c` |
-| `bgtk` | https://github.com/robertpelloni/bgtk | `657e1a1e8585` |
-| `bob_and_lum_sitcom` | https://github.com/robertpelloni/bob_and_lum_sitcom | `e745e746fa75` |
-| `bobble` | https://github.com/robertpelloni/bobble.git | `652904a9e732` |
-| `bobbybookmarks` | https://github.com/robertpelloni/bobbybookmarks | `9fc00275dfd7` |
-| `bobcoin` | https://github.com/robertpelloni/bobcoin | `724a671771c2` |
-| `bobeditpro` | https://github.com/robertpelloni/bobeditpro | `7811409f1029` |
-| `bobfilez` | https://github.com/robertpelloni/bobfilez | `58ee92068104` |
-| `bobfilez_fix` | https://github.com/robertpelloni/bobfilez.git | `241eeecd62ef` |
-| `bobium` | https://github.com/robertpelloni/bobium | `49cd37190b86` |
-| `bobmani` | https://github.com/robertpelloni/bobmani | `6d62fdf26f55` |
-| `bobsaver` | https://github.com/robertpelloni/bobsaver | `91fa68ac7d17` |
-| `bobsaver_fix` | https://github.com/robertpelloni/bobsaver.git | `91fa68ac7d17` |
-| `bobsgameonline` | https://github.com/robertpelloni/bobsgameonline | `d97b30ad39a4` |
-| `bobsgameonlinejava` | https://github.com/robertpelloni/bobsgameonlinejava.git | `e3fde1adb719` |
-| `bobsgameonlinejava_fix` | https://github.com/robertpelloni/bobsgameonlinejava.git | `e3fde1adb719` |
-| `bobsgameweb` | https://github.com/robertpelloni/bobsgameweb.git | `e241959a5cf5` |
-| `bobtorrent` | https://github.com/robertpelloni/bobtorrent | `5f9f9461c5e6` |
-| `bobtrader` | https://github.com/robertpelloni/bobtrader | `40cd07f4bb0a` |
-| `bobtrax` | https://github.com/robertpelloni/bobtrax | `32e04eb146c9` |
-| `bobzilla` | https://github.com/robertpelloni/bobzilla | `c820e3df6eda` |
-| `bobzzite` | https://github.com/robertpelloni/bobzzite | `04af492c2bac` |
-| `borg` | https://github.com/robertpelloni/borg.git | `0af9a54b0e49` |
-| `bqt` | https://github.com/robertpelloni/bqt | `1fb9530163e8` |
-| `browser-use` | https://github.com/robertpelloni/browser-use | `cacead571470` |
-| `crowdsourced_dance_club` | https://github.com/robertpelloni/crowdsourced_dance_club.git | `bfb0bde6fe8b` |
-| `dance` | https://github.com/UnitedBeatsLLC/dance.git | `f9eaba86d424` |
-| `dao` | https://github.com/robertpelloni/dao.git | `ffb2cf6695d7` |
-| `educational_video_pipeline` | https://github.com/robertpelloni/educational_video_pipeline.git | `9a692dea7524` |
-| `electricsheep` | https://github.com/robertpelloni/electricsheep.git | `5dd8b43773b9` |
-| `element-web` | https://github.com/robertpelloni/element-web.git | `9e7918b63c95` |
-| `explorerexedecompiled` | https://github.com/robertpelloni/explorerexedecompiled.git | `6896c2e8f3b7` |
-| `f-zerox` | https://github.com/robertpelloni/f-zerox | `4b3f564e2fbd` |
-| `fcdm` | https://github.com/robertpelloni/fcdm.git | `c105ce449b1a` |
-| `foone_datetime_short` | https://github.com/robertpelloni/foone_datetime_short | `0979cbc34100` |
-| `freellm` | https://github.com/robertpelloni/freellm | `b6baca2266ab` |
-| `fwber` | https://github.com/robertpelloni/fwber.git | `de6c55d3efbb` |
-| `geany` | https://github.com/robertpelloni/geany | `9bec4e3a8832` |
-| `geiss` | https://github.com/robertpelloni/geiss.git | `4aefe940c5fe` |
-| `gods-eye-view` | https://github.com/robertpelloni/gods-eye-view | `a6a6c4469f80` |
-| `grammars-v4` | https://github.com/robertpelloni/grammars-v4 | `504c4d9d7fd6` |
-| `hax` | https://github.com/OleksandrChekhovskyi/hax.git | `927f3fac9095` |
-| `hermes-agent` | https://github.com/robertpelloni/hermes-agent | `ccb236f9f2a0` |
-| `hyper` | https://github.com/robertpelloni/hyper.git | `848f3051afb5` |
-| `hyperbeat` | https://github.com/UnitedBeatsLLC/hyperbeat.git | `357c21f2bf8f` |
-| `hyperharness` | https://github.com/robertpelloni/hyperharness | `785ae2148ebf` |
-| `hyperporn` | https://github.com/robertpelloni/hyperporn | `338cf10b2c45` |
-| `ios_transfer` | https://github.com/AlexBeesley/ios_transfer.git | `fa74920d84be` |
-| `jdk` | https://github.com/robertpelloni/jdk | `2e179fec7b51` |
-| `jules-autopilot` | https://github.com/robertpelloni/jules-autopilot | `56d0101830e3` |
-| `ksm-v2` | https://github.com/robertpelloni/ksm-v2 | `8f8c6d22203b` |
-| `libjruntime` | https://github.com/robertpelloni/libjruntime | `08e5195e2c38` |
-| `llvm-project` | https://github.com/robertpelloni/llvm-project | `d6d4921b71e6` |
-| `make_elon_laugh` | https://github.com/robertpelloni/make_elon_laugh.git | `8e6b0d612e4b` |
-| `marketing_agent` | https://github.com/robertpelloni/marketing_agent.git | `9d91dfc44833` |
-| `masterbeat` | https://github.com/UnitedBeatsLLC/masterbeat.git | `3b6562e38b4d` |
-| `mcp-superassistant` | https://github.com/robertpelloni/mcp-superassistant | `5efe6d1771b0` |
-| `mk64` | https://github.com/robertpelloni/mk64 | `cba86d6cdc3d` |
-| `mparty` | https://github.com/robertpelloni/mparty.git | `6208e281fcec` |
-| `multimousergy` | https://github.com/robertpelloni/multimousergy.git | `3e6007c81c68` |
-| `muse` | https://github.com/robertpelloni/muse | `ad484ef28db4` |
-| `native-fy` | https://github.com/robertpelloni/native-fy | `f1b1b72ff704` |
-| `neverball` | https://github.com/robertpelloni/neverball | `6f928b160f7e` |
-| `newz` | https://github.com/robertpelloni/newz.git | `8ca290515bc9` |
-| `npp` | https://github.com/robertpelloni/npp | `c71c9e6fb1d0` |
-| `odcnn` | https://github.com/robertpelloni/odcnn.git | `6971c07139fd` |
-| `okgame` | https://github.com/robertpelloni/okgame | `da75d6d1cd0a` |
-| `onetool-mcp` | https://github.com/robertpelloni/onetool-mcp | `59d422d2eeaa` |
-| `openclaw-config` | https://github.com/TechNickAI/openclaw-config.git | `5ae3657477b5` |
-| `pi-mono` | https://github.com/robertpelloni/pi-mono | `51788f850f99` |
-| `planet_fitness_stepmaniax_agent` | https://github.com/robertpelloni/planet_fitness_stepmaniax_agent | `acab0d13406d` |
-| `private_gemini_storage` | https://github.com/robertpelloni/private_gemini_storage | `4e823c0b2a55` |
-| `projectM-upstream` | https://github.com/projectM-visualizer/projectM.git | `b238d09ec6b3` |
-| `projectm` | https://github.com/robertpelloni/projectm.git | `76098fdd8cb9` |
-| `psytrance_night_outreach_agent` | https://github.com/robertpelloni/psytrance_night_outreach_agent.git | `9a8cc847840b` |
-| `realestatecrm` | https://github.com/robertpelloni/realestatecrm.git | `b4869b5a4600` |
-| `sales_bot` | https://github.com/robertpelloni/sales_bot.git | `d1b494d3540a` |
-| `skillzhub` | https://github.com/robertpelloni/skillzhub | `c2b8aa26aa41` |
-| `slsk_discography_downloader_script` | https://github.com/robertpelloni/slsk_discography_downloader_script | `2c861044bce8` |
-| `sm64coopdx` | https://github.com/robertpelloni/sm64coopdx | `30ab27080eb9` |
-| `stepmania` | https://github.com/robertpelloni/stepmania | `6a05854b78b5` |
-| `succubus.red` | https://github.com/robertpelloni/succubus.red.git | `b69feba53d8c` |
-| `superdawmcp` | https://github.com/robertpelloni/superdawmcp | `783d72592173` |
-| `supersaber` | https://github.com/robertpelloni/supersaber | `04014d5ff8be` |
-| `tabby` | https://github.com/robertpelloni/tabby | `567b7a2db566` |
-| `timidity` | https://github.com/robertpelloni/timidity.git | `eff3cbe5e74a` |
-| `tokdiet` | https://github.com/robertpelloni/tokdiet | `5c4f57e2615e` |
-| `topaz-ffmpeg` | https://github.com/TopazLabs/ffmpeg | `eaa1762ca45b` |
-| `unitedbeats` | https://github.com/UnitedBeatsLLC/unitedbeats.git | `edfeb12fc3ee` |
-| `unitedbeats_hypernexus_gtm` | https://github.com/robertpelloni/unitedbeats_hypernexus_gtm.git | `e7109f6453a5` |
-| `unitedbeats_site` | https://github.com/UnitedBeatsLLC/unitedbeats_site.git | `588084a49eac` |
-| `unitedcore` | https://github.com/UnitedBeatsLLC/unitedcore.git | `9c83800c252c` |
-| `veilid_reddit_facebook` | https://github.com/robertpelloni/veilid_reddit_facebook | `6419def772c3` |
-| `vst_monster` | https://github.com/robertpelloni/vst_monster | `49207773ca73` |
-| `warp` | https://github.com/robertpelloni/warp.git | `0b796c464109` |
-| `webapp_factory` | https://github.com/robertpelloni/webapp_factory.git | `07ccab221156` |
-| `ww3_game` | https://github.com/robertpelloni/ww3_game.git | `dfc5ed0ab29f` |
-| `xrnet` | https://github.com/robertpelloni/xrnet | `6c537395b1b5` |
+Generated: 2026-12-07T04:34:50Z
+
+Total submodule paths: 1145
+
+## Legend
+
+- **pinned** - the commit the parent records (the gitlink)
+- **checked out** - what is on disk right now
+- **state**:
+  - `in sync` - pin matches the checkout
+  - `ahead +N` - local work the parent has not recorded
+  - `behind -N` - parent pin is newer than the checkout
+  - `diverged` - both directions
+  - `unreachable pin` - the pinned commit does not exist in the
+    submodule. A dangling pin, usually left by an earlier history
+    rewrite. Safe to advance once you confirm the checkout is pushed
+    and merged upstream (0 unpushed, HEAD an ancestor of origin/main).
+
+## Submodules
+
+| Submodule | Remote | Pinned | Checked out | State |
+|---|---|---|---|---|
+| ADSFileSystem | https://github.com/robertpelloni/ADSFileSystem.git | `920b7b63d25d` | `920b7b63d25d` | in sync |
+| AngelAgent | https://github.com/UnitedBeatsLLC/AngelAgent.git | `9f067be5aefc` | `afaeed7fe248` | ahead +23 |
+| AngelAgent/HyperNexus | https://github.com/HyperNexusLLC/HyperNexus.git | `c5b1117578ee` | `c5b1117578ee` | in sync |
+| AngelAgent/HyperNexus/lumbros.me | https://github.com/candlestixxx/lumbros.me | `a6dae87ae08b` | `a6dae87ae08b` | in sync |
+| ArrowVortex | https://github.com/robertpelloni/ArrowVortex | `c7c8cc2ee12f` | `c7c8cc2ee12f` | in sync |
+| ArrowVortex/ddc_onset | https://github.com/robertpelloni/ddc_onset | `f35cf13f8b79` | `f35cf13f8b79` | in sync |
+| ArrowVortex/ffr-difficulty-model | https://github.com/robertpelloni/ffr-difficulty-model.git | `0574a001c065` | `0574a001c065` | in sync |
+| ArrowVortex/lib/ddc | https://github.com/robertpelloni/ddc.git | `e4bcdc758c35` | `e4bcdc758c35` | in sync |
+| ArrowVortex/lib/ddc/ddc_onset | https://github.com/robertpelloni/ddc_onset | `5ff36228e06f` | `5ff36228e06f` | in sync |
+| ArrowVortex/lib/ddc/ffr-difficulty-model | https://github.com/robertpelloni/ffr-difficulty-model | `c637d41489b8` | `c637d41489b8` | in sync |
+| ArrowVortex/odcnn | https://github.com/robertpelloni/odcnn | `6971c07139fd` | `6971c07139fd` | in sync |
+| CodeWhale-Extensions | https://github.com/robertpelloni/CodeWhale-Extensions.git | `02f82988a765` | `02f82988a765` | in sync |
+| DataStreamBrowser | https://github.com/robertpelloni/DataStreamBrowser.git | `8aeb4461e30b` | `8aeb4461e30b` | in sync |
+| FFmpeg | https://github.com/robertpelloni/FFmpeg | `4c2700257ce5` | `4c2700257ce5` | in sync |
+| Folderum3-The-Last-Attempt | https://github.com/robertpelloni/Folderum3-The-Last-Attempt.git | `2541eb114b78` | `2541eb114b78` | in sync |
+| GWEN | https://github.com/robertpelloni/GWEN.git | `d4e2ebcc68a4` | `d4e2ebcc68a4` | in sync |
+| HyperNexus | https://gitlab.com/HyperNexusLLC/HyperNexus.git | `9729a5de8797` | `eb515efc8b94` | ahead +57 |
+| HyperNexus/lumbros.me | https://github.com/candlestixxx/lumbros.me | `a6dae87ae08b` | `a6dae87ae08b` | in sync |
+| HyperNexus2old | https://gitlab.com/HyperNexusLLC/HyperNexus.git | `f52977fecb26` | `f52977fecb26` | in sync |
+| HyperNexus2old-rewritten | https://gitlab.com/HyperNexusLLC/HyperNexus.git | `1a70efe751a6` | `1a70efe751a6` | in sync |
+| HyperNexus2old-rewritten/lumbros.me | https://gitlab.com/HyperNexusLLC/HyperNexus.git | `16261e00c12a` | `1a70efe751a6` | unreachable pin |
+| HyperNexus2old-rewritten/vendor/deepseek-harness | https://gitlab.com/HyperNexusLLC/HyperNexus.git | `e8f7b93a3449` | `1a70efe751a6` | unreachable pin |
+| HyperNexus2old-rewritten/vendor/grok-build | https://gitlab.com/HyperNexusLLC/HyperNexus.git | `2bdd1d6a6369` | `1a70efe751a6` | unreachable pin |
+| HyperNexus2old/lumbros.me | https://github.com/candlestixxx/lumbros.me | `16261e00c12a` | `16261e00c12a` | in sync |
+| HyperNexus2old/vendor/deepseek-harness | https://github.com/deepseek-ai/deepseek-harness.git | `e8f7b93a3449` | `e8f7b93a3449` | in sync |
+| HyperNexus2old/vendor/grok-build | https://github.com/xai-org/grok-build.git | `2bdd1d6a6369` | `2bdd1d6a6369` | in sync |
+| JWildfire | https://github.com/robertpelloni/JWildfire.git | `e2539122e24d` | `e2539122e24d` | in sync |
+| Maestro | https://github.com/robertpelloni/Maestro | `f492a7e02621` | `f492a7e02621` | in sync |
+| MarbleBlast | https://github.com/robertpelloni/MarbleBlast | `1836894b1369` | `1836894b1369` | in sync |
+| MilkDrop3 | https://github.com/robertpelloni/MilkDrop3.git | `254704aef2e0` | `254704aef2e0` | in sync |
+| MilkDrop3/bg | https://github.com/robertpelloni/bg.git | `8f5f25ac54cd` | `8f5f25ac54cd` | in sync |
+| MilkDrop3/bg/bobsgameonlinejava | https://github.com/robertpelloni/bobsgameonlinejava.git | `22c43ae9d1de` | `22c43ae9d1de` | in sync |
+| MilkDrop3/bg/bobsgameonlinejava/bobcoin | https://github.com/robertpelloni/bobcoin | `546d3cb2b12e` | `546d3cb2b12e` | in sync |
+| MilkDrop3/bg/bobsgameonlinejava/libs/aseprite-file | https://github.com/elgopher/aseprite-file | `06b6189291d3` | `06b6189291d3` | in sync |
+| MilkDrop3/bg/bobsgameonlinejava/libs/bobui | https://github.com/robertpelloni/bqt | `c7e1fc7059ab` | `c7e1fc7059ab` | in sync |
+| MilkDrop3/bg/bobsgameonlinejava/libs/bobui/submodules/juce | https://github.com/juce-framework/JUCE | `3ba67d4585e9` | `3ba67d4585e9` | in sync |
+| MilkDrop3/bg/bobsgameonlinejava/libs/bobui/submodules/ultimatepp | https://github.com/ultimatepp/ultimatepp | `5276c666b913` | `5276c666b913` | in sync |
+| MilkDrop3/bg/bobsgameonlinejava/libs/commons-lang | https://github.com/apache/commons-lang | `581ce79c4d39` | `581ce79c4d39` | in sync |
+| MilkDrop3/bg/bobsgameonlinejava/libs/jinput | https://github.com/jinput/jinput | `f79007c545a9` | `f79007c545a9` | in sync |
+| MilkDrop3/bg/bobsgameonlinejava/libs/lwjgl3 | https://github.com/LWJGL/lwjgl3 | `39df87f218b5` | `39df87f218b5` | in sync |
+| MilkDrop3/bg/bobsgameonlinejava/libs/lz4-java | https://github.com/lz4/lz4-java | `be9ce5759ec6` | `be9ce5759ec6` | in sync |
+| MilkDrop3/bg/bobsgameonlinejava/libs/micromod | https://github.com/martincameron/micromod | `83b5d9aebddb` | `83b5d9aebddb` | in sync |
+| MilkDrop3/bg/bobsgameonlinejava/libs/mysql-connector-j | https://github.com/mysql/mysql-connector-j | `1363d9bf5412` | `1363d9bf5412` | in sync |
+| MilkDrop3/bg/bobsgameonlinejava/libs/twl-lwjgl3 | https://github.com/ThemableWidgetLibrary/twl-lwjgl3 | `647ec3479a42` | `647ec3479a42` | in sync |
+| MilkDrop3/bg/bobsgameonlinejava/libs/xpp3 | https://github.com/codelibs/xpp3 | `68498e761ba5` | `68498e761ba5` | in sync |
+| MilkDrop3/bg/bobsgameonlinejava/libs/xz-java | https://github.com/tukaani-project/xz-java | `6925f81244a9` | `6925f81244a9` | in sync |
+| MilkDrop3/bg/bobsgameonlinejava/references/Cytopia | https://github.com/CytopiaTeam/Cytopia | `b67e255d3870` | `68161a281cc9` | ahead +1 |
+| MilkDrop3/bg/bobsgameonlinejava/references/DTile | https://github.com/MagnonGames/DTile | `22a977f4e3fd` | `caf111e9181a` | unreachable pin |
+| MilkDrop3/bg/bobsgameonlinejava/references/GrowTools | https://github.com/GuckTubeYT/GrowTools | `fe146b80d55f` | `0f9f8a28d2c8` | unreachable pin |
+| MilkDrop3/bg/bobsgameonlinejava/references/LibreSprite | https://github.com/LibreSprite/LibreSprite | `f06050a62274` | `670c406d0796` | unreachable pin |
+| MilkDrop3/bg/bobsgameonlinejava/references/OgmoEditor3-CE | https://github.com/Ogmo-Editor-3/OgmoEditor3-CE | `b2a52159ebbf` | `a8d4e4bf1549` | unreachable pin |
+| MilkDrop3/bg/bobsgameonlinejava/references/Pixelorama | https://github.com/Orama-Interactive/Pixelorama | `6bba90664e7b` | `e2a4f348579f` | unreachable pin |
+| MilkDrop3/bg/bobsgameonlinejava/references/PixiEditor | https://github.com/PixiEditor/PixiEditor | `d6d21b4aaf26` | `67c1e1e173e6` | ahead +11 |
+| MilkDrop3/bg/bobsgameonlinejava/references/PyxleOS | https://github.com/Dakkra/PyxleOS | `624359cff5b6` | `8b40e3149f2c` | unreachable pin |
+| MilkDrop3/bg/bobsgameonlinejava/references/Raylib-Examples | https://github.com/Pakz001/Raylib-Examples | `abe00d9bcccf` | `9d70bcac6b58` | unreachable pin |
+| MilkDrop3/bg/bobsgameonlinejava/references/Simple-Sprite-Tile-2D | https://github.com/wmltogether/Simple-Sprite-Tile-2D | `c5ba692d6874` | `4035efc0c70b` | unreachable pin |
+| MilkDrop3/bg/bobsgameonlinejava/references/SpeedEd | https://github.com/jval1972/SpeedEd | `0be20dca362a` | `dd8201c0ebba` | unreachable pin |
+| MilkDrop3/bg/bobsgameonlinejava/references/Tile-Studio | https://github.com/Wiering/Tile-Studio | `d0f5d2e09a07` | `f68854c901f4` | unreachable pin |
+| MilkDrop3/bg/bobsgameonlinejava/references/aseprite | https://github.com/aseprite/aseprite | `2ed0f145fbec` | `338b72cdc2b8` | ahead +7 |
+| MilkDrop3/bg/bobsgameonlinejava/references/aseprite-guide | https://github.com/PandaDevOfficial/aseprite-guide | `471c8ec9539f` | `0e1172832d37` | ahead +1 |
+| MilkDrop3/bg/bobsgameonlinejava/references/blockbench | https://github.com/JannisX11/blockbench | `8fe8d9d9568d` | `319fcbf433d9` | ahead +1 |
+| MilkDrop3/bg/bobsgameonlinejava/references/bottled-up-tilemap | https://github.com/Dark-Peace/bottled-up-tilemap | `7a9338631c26` | `4eff242721c5` | ahead +1 |
+| MilkDrop3/bg/bobsgameonlinejava/references/csprite | https://github.com/csprite/csprite | `11eca901493d` | `82e71b2c4173` | unreachable pin |
+| MilkDrop3/bg/bobsgameonlinejava/references/defold | https://github.com/defold/defold | `a17be93c6c9a` | `HEAD` | diverged +?/-? |
+| MilkDrop3/bg/bobsgameonlinejava/references/goxel | https://github.com/robertpelloni/bobsgameonlinejava.git | `c84ad6dc6dbf` | `22c43ae9d1de` | unreachable pin |
+| MilkDrop3/bg/bobsgameonlinejava/references/grafx2 | https://github.com/robertpelloni/bobsgameonlinejava.git | `94b1babf194a` | `22c43ae9d1de` | unreachable pin |
+| MilkDrop3/bg/bobsgameonlinejava/references/grafx2-dos | https://github.com/robertpelloni/bobsgameonlinejava.git | `4258bdd7dd52` | `22c43ae9d1de` | unreachable pin |
+| MilkDrop3/bg/bobsgameonlinejava/references/love2d | https://github.com/robertpelloni/bobsgameonlinejava.git | `061f96fab10c` | `22c43ae9d1de` | unreachable pin |
+| MilkDrop3/bg/bobsgameonlinejava/references/phaser | https://github.com/robertpelloni/bobsgameonlinejava.git | `1b8977a62fe2` | `22c43ae9d1de` | unreachable pin |
+| MilkDrop3/bg/bobsgameonlinejava/references/piskel | https://github.com/robertpelloni/bobsgameonlinejava.git | `a6b9c02daefc` | `22c43ae9d1de` | unreachable pin |
+| MilkDrop3/bg/bobsgameonlinejava/references/raster-master | https://github.com/robertpelloni/bobsgameonlinejava.git | `9679bafca5c5` | `22c43ae9d1de` | unreachable pin |
+| MilkDrop3/bg/bobsgameonlinejava/references/retro-game-editor | https://github.com/robertpelloni/bobsgameonlinejava.git | `2a93781210a5` | `22c43ae9d1de` | unreachable pin |
+| MilkDrop3/bg/bobsgameonlinejava/references/rx | https://github.com/robertpelloni/bobsgameonlinejava.git | `1bcbe90527ad` | `22c43ae9d1de` | unreachable pin |
+| MilkDrop3/bg/bobsgameonlinejava/references/sprite-studio-64 | https://github.com/robertpelloni/bobsgameonlinejava.git | `ecd1b733cd3e` | `22c43ae9d1de` | unreachable pin |
+| MilkDrop3/bg/bobsgameonlinejava/references/stipple-effect | https://github.com/robertpelloni/bobsgameonlinejava.git | `a47e8fa81de1` | `22c43ae9d1de` | unreachable pin |
+| MilkDrop3/bg/bobsgameonlinejava/references/tactile | https://github.com/robertpelloni/bobsgameonlinejava.git | `eb98a4c7c192` | `22c43ae9d1de` | unreachable pin |
+| MilkDrop3/bg/bobsgameonlinejava/references/tiled | https://github.com/robertpelloni/bobsgameonlinejava.git | `ad2c29df8ed3` | `22c43ae9d1de` | unreachable pin |
+| MilkDrop3/bg/bobsgameonlinejava/references/tilemap-editor | https://github.com/robertpelloni/bobsgameonlinejava.git | `758cdbb308e6` | `22c43ae9d1de` | unreachable pin |
+| MilkDrop3/bg/bobsgameonlinejava/references/tilemap-studio | https://github.com/robertpelloni/bobsgameonlinejava.git | `244378b5be0c` | `22c43ae9d1de` | unreachable pin |
+| MilkDrop3/bg/bobsgameonlinejava/references/voidsprite | https://github.com/robertpelloni/bobsgameonlinejava.git | `2abe4df07977` | `22c43ae9d1de` | unreachable pin |
+| MilkDrop3/bg/bobsgameweb | https://github.com/robertpelloni/bobsgameweb.git | `85ce10e97cef` | `85ce10e97cef` | in sync |
+| MilkDrop3/bg/bobsgameweb/submodules/bobui | https://github.com/robertpelloni/bqt.git | `9158674f9e11` | `9158674f9e11` | in sync |
+| MilkDrop3/bg/bobsgameweb/submodules/bobui/submodules/juce | https://github.com/juce-framework/JUCE | `3ba67d4585e9` | `3ba67d4585e9` | in sync |
+| MilkDrop3/bg/bobsgameweb/submodules/bobui/submodules/ultimatepp | https://github.com/ultimatepp/ultimatepp | `20c352c7c9d6` | `20c352c7c9d6` | in sync |
+| MilkDrop3/bg/references/ai/ControlNet | https://github.com/lllyasviel/ControlNet | `ed85cd1e25a5` | `7086bb2165cd` | ahead +1 |
+| MilkDrop3/bg/references/ai/diffusers | https://github.com/huggingface/diffusers | `2d0110f8182d` | `d9eb6c0b6088` | ahead +198 |
+| MilkDrop3/bg/references/ai/shap-e | https://github.com/openai/shap-e | `50131012ee11` | `432755466596` | ahead +1 |
+| MilkDrop3/bg/references/ai/stable-diffusion | https://github.com/CompVis/stable-diffusion | `21f890f9da3c` | `181c6e40c96f` | ahead +1 |
+| MilkDrop3/bg/references/editors/Cytopia | https://github.com/CytopiaTeam/Cytopia | `b67e255d3870` | `1792f2263387` | unreachable pin |
+| MilkDrop3/bg/references/editors/DTile | https://github.com/MagnonGames/DTile | `22a977f4e3fd` | `f2606e8634da` | unreachable pin |
+| MilkDrop3/bg/references/editors/GrowTools | https://github.com/GuckTubeYT/GrowTools | `fe146b80d55f` | `482206e60e1f` | ahead +1 |
+| MilkDrop3/bg/references/editors/LibreSprite | https://github.com/LibreSprite/LibreSprite | `f06050a62274` | `4a7991f835ff` | unreachable pin |
+| MilkDrop3/bg/references/editors/OgmoEditor3-CE | https://github.com/Ogmo-Editor-3/OgmoEditor3-CE | `b2a52159ebbf` | `0a00c7d3d732` | unreachable pin |
+| MilkDrop3/bg/references/editors/Pixelorama | https://github.com/Orama-Interactive/Pixelorama | `6bba90664e7b` | `e35247aa5019` | unreachable pin |
+| MilkDrop3/bg/references/editors/PixiEditor | https://github.com/PixiEditor/PixiEditor | `d6d21b4aaf26` | `f4fcdff44dfe` | ahead +11 |
+| MilkDrop3/bg/references/editors/PyxleOS | https://github.com/Dakkra/PyxleOS | `624359cff5b6` | `fc8e7c486775` | unreachable pin |
+| MilkDrop3/bg/references/editors/Raylib-Examples | https://github.com/Pakz001/Raylib-Examples | `abe00d9bcccf` | `2e3ba2e710e3` | unreachable pin |
+| MilkDrop3/bg/references/editors/Simple-Sprite-Tile-2D | https://github.com/wmltogether/Simple-Sprite-Tile-2D | `c5ba692d6874` | `97618ed8a413` | unreachable pin |
+| MilkDrop3/bg/references/editors/SpeedEd | https://github.com/jval1972/SpeedEd | `0be20dca362a` | `48f3bec6362c` | unreachable pin |
+| MilkDrop3/bg/references/editors/Tile-Studio | https://github.com/Wiering/Tile-Studio | `d0f5d2e09a07` | `d619aa0b9728` | unreachable pin |
+| MilkDrop3/bg/references/editors/aseprite | https://github.com/aseprite/aseprite | `2ed0f145fbec` | `e0684f421adc` | ahead +7 |
+| MilkDrop3/bg/references/editors/aseprite-guide | https://github.com/PandaDevOfficial/aseprite-guide | `471c8ec9539f` | `2f62ef64e4fc` | ahead +1 |
+| MilkDrop3/bg/references/editors/blockbench | https://github.com/JannisX11/blockbench | `8fe8d9d9568d` | `a97a2fa896bd` | ahead +1 |
+| MilkDrop3/bg/references/editors/bottled-up-tilemap | https://github.com/Dark-Peace/bottled-up-tilemap | `7a9338631c26` | `a3c6547d40da` | ahead +1 |
+| MilkDrop3/bg/references/editors/csprite | https://github.com/csprite/csprite | `11eca901493d` | `22165fb800b4` | unreachable pin |
+| MilkDrop3/bg/references/editors/goxel | https://github.com/guillaumechereau/goxel | `c84ad6dc6dbf` | `ce21e1ded84a` | ahead +1 |
+| MilkDrop3/bg/references/editors/grafx2 | https://github.com/miniupnp/grafx2 | `94b1babf194a` | `a4cc8d487a15` | unreachable pin |
+| MilkDrop3/bg/references/editors/grafx2-dos | https://github.com/deverac/grafx2-dos | `4258bdd7dd52` | `b95bc3c926e6` | unreachable pin |
+| MilkDrop3/bg/references/editors/piskel | https://github.com/piskelapp/piskel | `a6b9c02daefc` | `5f5cfa415e63` | ahead +1 |
+| MilkDrop3/bg/references/editors/raster-master | https://github.com/RetroNick2020/raster-master | `9679bafca5c5` | `4bafaaff07ed` | ahead +6 |
+| MilkDrop3/bg/references/editors/retro-game-editor | https://github.com/haroldo-ok/retro-game-editor | `2a93781210a5` | `f1152f1fd370` | unreachable pin |
+| MilkDrop3/bg/references/editors/rx | https://github.com/cloudhead/rx | `1bcbe90527ad` | `1787499a625e` | unreachable pin |
+| MilkDrop3/bg/references/editors/sprite-studio-64 | https://github.com/tstamborski/sprite-studio-64 | `ecd1b733cd3e` | `6c3dc468b235` | ahead +1 |
+| MilkDrop3/bg/references/editors/stipple-effect | https://github.com/stipple-effect/stipple-effect | `a47e8fa81de1` | `a9dcc2650ace` | ahead +1 |
+| MilkDrop3/bg/references/editors/tactile | https://github.com/albin-johansson/tactile | `eb98a4c7c192` | `5821f5ea11be` | ahead +1 |
+| MilkDrop3/bg/references/editors/tiled | https://github.com/mapeditor/tiled | `ad2c29df8ed3` | `725057972787` | ahead +12 |
+| MilkDrop3/bg/references/editors/tilemap-editor | https://github.com/blurymind/tilemap-editor | `758cdbb308e6` | `036252a41582` | unreachable pin |
+| MilkDrop3/bg/references/editors/tilemap-studio | https://github.com/Rangi42/tilemap-studio | `244378b5be0c` | `3604debdaaed` | ahead +1 |
+| MilkDrop3/bg/references/editors/voidsprite | https://github.com/counter185/voidsprite | `2abe4df07977` | `371b05bf77d1` | ahead +24 |
+| MilkDrop3/bobmani | https://github.com/robertpelloni/bobmani.git | `8a88f848db6f` | `8a88f848db6f` | in sync |
+| MilkDrop3/bobmani/Simply-Love-SM5 | git@github.com:robertpelloni/Simply-Love-SM5.git | `06a56f5f5881` | `06a56f5f5881` | in sync |
+| MilkDrop3/bobmani/arrowvortex | git@github.com:robertpelloni/arrowvortex.git | `ae6a17d2ab93` | `ae6a17d2ab93` | in sync |
+| MilkDrop3/bobmani/arrowvortex/lib/ddc | https://github.com/robertpelloni/ddc | `84bd10ea51da` | `84bd10ea51da` | in sync |
+| MilkDrop3/bobmani/arrowvortex/lib/ddc/ddc_onset | https://github.com/robertpelloni/ddc_onset | `5d7572a12b73` | `5d7572a12b73` | in sync |
+| MilkDrop3/bobmani/arrowvortex/lib/ddc/ffr-difficulty-model | https://github.com/robertpelloni/ffr-difficulty-model | `b13fe4f16ffd` | `b13fe4f16ffd` | in sync |
+| MilkDrop3/bobmani/arrowvortex/odcnn | https://github.com/robertpelloni/odcnn | `454f4c72ccd5` | `454f4c72ccd5` | in sync |
+| MilkDrop3/bobmani/beatoraja | git@github.com:robertpelloni/beatoraja.git | `2a0fdefce962` | `2a0fdefce962` | in sync |
+| MilkDrop3/bobmani/beatoraja/lr2oraja-endlessdream | https://github.com/seraxis/lr2oraja-endlessdream | `5233be081abe` | `5233be081abe` | in sync |
+| MilkDrop3/bobmani/beatoraja/lr2oraja-endlessdream/core/dependencies/jbms-parser | https://github.com/seraxis/jbms-parser | `52c5ddcb6bf9` | `52c5ddcb6bf9` | in sync |
+| MilkDrop3/bobmani/beatoraja/lr2oraja-endlessdream/core/dependencies/jbmstable-parser | https://github.com/seraxis/jbmstable-parser | `205a286d4218` | `205a286d4218` | in sync |
+| MilkDrop3/bobmani/bobmania | git@github.com:robertpelloni/bobmania.git | `12d83eef5c2d` | `12d83eef5c2d` | in sync |
+| MilkDrop3/bobmani/bobmania/Themes/Simply-Love-SM5 | https://github.com/robertpelloni/Simply-Love-SM5.git | `e9ac235bb9f8` | `e9ac235bb9f8` | in sync |
+| MilkDrop3/bobmani/ddc | git@github.com:robertpelloni/ddc.git | `84bd10ea51da` | `84bd10ea51da` | in sync |
+| MilkDrop3/bobmani/ddc_onset | git@github.com:robertpelloni/ddc_onset.git | `5d7572a12b73` | `5d7572a12b73` | in sync |
+| MilkDrop3/bobmani/ffr-difficulty-model | git@github.com:robertpelloni/ffr-difficulty-model.git | `b13fe4f16ffd` | `b13fe4f16ffd` | in sync |
+| MilkDrop3/bobmani/itgmania | git@github.com:robertpelloni/itgmania.git | `6224251ffacb` | `6224251ffacb` | in sync |
+| MilkDrop3_fix | https://github.com/robertpelloni/MilkDrop3.git | `254704aef2e0` | `254704aef2e0` | in sync |
+| MilkDrop3_fix/bg | https://github.com/robertpelloni/bg.git | `8f5f25ac54cd` | `8f5f25ac54cd` | in sync |
+| MilkDrop3_fix/bg/bobsgameonlinejava | https://github.com/robertpelloni/bobsgameonlinejava.git | `22c43ae9d1de` | `8584a915329f` | ahead +44 |
+| MilkDrop3_fix/bg/bobsgameonlinejava/bobcoin | https://github.com/robertpelloni/bobcoin | `a2f5eca95ad7` | `a2f5eca95ad7` | in sync |
+| MilkDrop3_fix/bg/bobsgameonlinejava/libs/aseprite-file | https://github.com/elgopher/aseprite-file | `ee50febd90ba` | `49d5b331f35b` | unreachable pin |
+| MilkDrop3_fix/bg/bobsgameonlinejava/libs/bobui | https://github.com/robertpelloni/bqt | `6b643dcddcb8` | `4b9a6e1739f9` | unreachable pin |
+| MilkDrop3_fix/bg/bobsgameonlinejava/libs/bobui/submodules/juce | https://github.com/juce-framework/JUCE | `465d3a9e3c31` | `8e39ecb2f932` | unreachable pin |
+| MilkDrop3_fix/bg/bobsgameonlinejava/libs/bobui/submodules/ultimatepp | https://github.com/ultimatepp/ultimatepp | `61fb30a076f3` | `3d0e0e786a4b` | unreachable pin |
+| MilkDrop3_fix/bg/bobsgameonlinejava/libs/commons-lang | https://github.com/apache/commons-lang | `1f9ff065e810` | `9cba483e852a` | unreachable pin |
+| MilkDrop3_fix/bg/bobsgameonlinejava/libs/jinput | https://github.com/jinput/jinput | `8499bad8a683` | `f79007c545a9` | unreachable pin |
+| MilkDrop3_fix/bg/bobsgameonlinejava/libs/lwjgl3 | https://github.com/LWJGL/lwjgl3 | `2e4de4476f2e` | `32593afe25e2` | unreachable pin |
+| MilkDrop3_fix/bg/bobsgameonlinejava/libs/lz4-java | https://github.com/lz4/lz4-java | `e5b2210b1aaf` | `be9ce5759ec6` | unreachable pin |
+| MilkDrop3_fix/bg/bobsgameonlinejava/libs/micromod | https://github.com/martincameron/micromod | `a397ced001aa` | `83b5d9aebddb` | unreachable pin |
+| MilkDrop3_fix/bg/bobsgameonlinejava/libs/mysql-connector-j | https://github.com/mysql/mysql-connector-j | `db67defdc52d` | `1363d9bf5412` | unreachable pin |
+| MilkDrop3_fix/bg/bobsgameonlinejava/libs/twl-lwjgl3 | https://github.com/ThemableWidgetLibrary/twl-lwjgl3 | `8f4dfbd20434` | `647ec3479a42` | unreachable pin |
+| MilkDrop3_fix/bg/bobsgameonlinejava/libs/xpp3 | https://github.com/codelibs/xpp3 | `5936c83c7db0` | `68498e761ba5` | unreachable pin |
+| MilkDrop3_fix/bg/bobsgameonlinejava/libs/xz-java | https://github.com/tukaani-project/xz-java | `e2a4aecc426c` | `6925f81244a9` | unreachable pin |
+| MilkDrop3_fix/bg/bobsgameonlinejava/references/Cytopia | https://github.com/robertpelloni/bobsgameonlinejava.git | `042b6c2d8d9a` | `8584a915329f` | unreachable pin |
+| MilkDrop3_fix/bg/bobsgameonlinejava/references/DTile | https://github.com/robertpelloni/bobsgameonlinejava.git | `9607aeeb2d5e` | `8584a915329f` | unreachable pin |
+| MilkDrop3_fix/bg/bobsgameonlinejava/references/GrowTools | https://github.com/robertpelloni/bobsgameonlinejava.git | `f53134748618` | `8584a915329f` | unreachable pin |
+| MilkDrop3_fix/bg/bobsgameonlinejava/references/LibreSprite | https://github.com/robertpelloni/bobsgameonlinejava.git | `250fd6537d2c` | `8584a915329f` | unreachable pin |
+| MilkDrop3_fix/bg/bobsgameonlinejava/references/OgmoEditor3-CE | https://github.com/robertpelloni/bobsgameonlinejava.git | `7af50e5270a6` | `8584a915329f` | unreachable pin |
+| MilkDrop3_fix/bg/bobsgameonlinejava/references/Pixelorama | https://github.com/robertpelloni/bobsgameonlinejava.git | `b6785a4177bb` | `8584a915329f` | unreachable pin |
+| MilkDrop3_fix/bg/bobsgameonlinejava/references/PixiEditor | https://github.com/robertpelloni/bobsgameonlinejava.git | `a1fbca2a111e` | `8584a915329f` | unreachable pin |
+| MilkDrop3_fix/bg/bobsgameonlinejava/references/PyxleOS | https://github.com/robertpelloni/bobsgameonlinejava.git | `66fc0529a27c` | `8584a915329f` | unreachable pin |
+| MilkDrop3_fix/bg/bobsgameonlinejava/references/Raylib-Examples | https://github.com/robertpelloni/bobsgameonlinejava.git | `8d0ee0442fe9` | `8584a915329f` | unreachable pin |
+| MilkDrop3_fix/bg/bobsgameonlinejava/references/Simple-Sprite-Tile-2D | https://github.com/robertpelloni/bobsgameonlinejava.git | `1f6dd89a0684` | `8584a915329f` | unreachable pin |
+| MilkDrop3_fix/bg/bobsgameonlinejava/references/SpeedEd | https://github.com/robertpelloni/bobsgameonlinejava.git | `8ece0036359b` | `8584a915329f` | unreachable pin |
+| MilkDrop3_fix/bg/bobsgameonlinejava/references/Tile-Studio | https://github.com/robertpelloni/bobsgameonlinejava.git | `f5ebefeaf316` | `8584a915329f` | unreachable pin |
+| MilkDrop3_fix/bg/bobsgameonlinejava/references/aseprite | https://github.com/robertpelloni/bobsgameonlinejava.git | `18fd7d4d6f82` | `8584a915329f` | unreachable pin |
+| MilkDrop3_fix/bg/bobsgameonlinejava/references/aseprite-guide | https://github.com/robertpelloni/bobsgameonlinejava.git | `afcf05a6bbc2` | `8584a915329f` | unreachable pin |
+| MilkDrop3_fix/bg/bobsgameonlinejava/references/blockbench | https://github.com/robertpelloni/bobsgameonlinejava.git | `1fa9166fdf7b` | `8584a915329f` | unreachable pin |
+| MilkDrop3_fix/bg/bobsgameonlinejava/references/bottled-up-tilemap | https://github.com/robertpelloni/bobsgameonlinejava.git | `b41ff2ee2ee0` | `8584a915329f` | unreachable pin |
+| MilkDrop3_fix/bg/bobsgameonlinejava/references/csprite | https://github.com/robertpelloni/bobsgameonlinejava.git | `1b373cdba23a` | `8584a915329f` | unreachable pin |
+| MilkDrop3_fix/bg/bobsgameonlinejava/references/defold | https://github.com/robertpelloni/bobsgameonlinejava.git | `1dfb82a46aaa` | `8584a915329f` | unreachable pin |
+| MilkDrop3_fix/bg/bobsgameonlinejava/references/goxel | https://github.com/robertpelloni/bobsgameonlinejava.git | `411bcd7f53c3` | `8584a915329f` | unreachable pin |
+| MilkDrop3_fix/bg/bobsgameonlinejava/references/grafx2 | https://github.com/robertpelloni/bobsgameonlinejava.git | `8e1f63acf7dc` | `8584a915329f` | unreachable pin |
+| MilkDrop3_fix/bg/bobsgameonlinejava/references/grafx2-dos | https://github.com/robertpelloni/bobsgameonlinejava.git | `a40ff0535856` | `8584a915329f` | unreachable pin |
+| MilkDrop3_fix/bg/bobsgameonlinejava/references/love2d | https://github.com/robertpelloni/bobsgameonlinejava.git | `170057011598` | `8584a915329f` | unreachable pin |
+| MilkDrop3_fix/bg/bobsgameonlinejava/references/phaser | https://github.com/robertpelloni/bobsgameonlinejava.git | `cbac24f55c12` | `8584a915329f` | unreachable pin |
+| MilkDrop3_fix/bg/bobsgameonlinejava/references/piskel | https://github.com/robertpelloni/bobsgameonlinejava.git | `24bf37ac3822` | `8584a915329f` | unreachable pin |
+| MilkDrop3_fix/bg/bobsgameonlinejava/references/raster-master | https://github.com/robertpelloni/bobsgameonlinejava.git | `524e23f75352` | `8584a915329f` | unreachable pin |
+| MilkDrop3_fix/bg/bobsgameonlinejava/references/retro-game-editor | https://github.com/robertpelloni/bobsgameonlinejava.git | `f5029917eb35` | `8584a915329f` | unreachable pin |
+| MilkDrop3_fix/bg/bobsgameonlinejava/references/rx | https://github.com/robertpelloni/bobsgameonlinejava.git | `c4cff5bb7037` | `8584a915329f` | unreachable pin |
+| MilkDrop3_fix/bg/bobsgameonlinejava/references/sprite-studio-64 | https://github.com/robertpelloni/bobsgameonlinejava.git | `ff841243ecb4` | `8584a915329f` | unreachable pin |
+| MilkDrop3_fix/bg/bobsgameonlinejava/references/stipple-effect | https://github.com/robertpelloni/bobsgameonlinejava.git | `3fa312f398bd` | `8584a915329f` | unreachable pin |
+| MilkDrop3_fix/bg/bobsgameonlinejava/references/tactile | https://github.com/robertpelloni/bobsgameonlinejava.git | `88d3d2cef92a` | `8584a915329f` | unreachable pin |
+| MilkDrop3_fix/bg/bobsgameonlinejava/references/tiled | https://github.com/robertpelloni/bobsgameonlinejava.git | `674e8227f40e` | `8584a915329f` | unreachable pin |
+| MilkDrop3_fix/bg/bobsgameonlinejava/references/tilemap-editor | https://github.com/robertpelloni/bobsgameonlinejava.git | `f27a4e0b7215` | `8584a915329f` | unreachable pin |
+| MilkDrop3_fix/bg/bobsgameonlinejava/references/tilemap-studio | https://github.com/robertpelloni/bobsgameonlinejava.git | `cdb3ecf7fc49` | `8584a915329f` | unreachable pin |
+| MilkDrop3_fix/bg/bobsgameonlinejava/references/voidsprite | https://github.com/robertpelloni/bobsgameonlinejava.git | `6724c42a51e5` | `8584a915329f` | unreachable pin |
+| MilkDrop3_fix/bg/bobsgameweb | https://github.com/robertpelloni/bobsgameweb.git | `85ce10e97cef` | `d7bd0396c4b3` | ahead +45 |
+| MilkDrop3_fix/bg/bobsgameweb/submodules/bobui | https://github.com/robertpelloni/bqt.git | `8701a57a2b7d` | `74864b4feacd` | diverged +65/-1 |
+| MilkDrop3_fix/bg/references/ai/ControlNet | https://github.com/robertpelloni/bg.git | `ed85cd1e25a5` | `8f5f25ac54cd` | unreachable pin |
+| MilkDrop3_fix/bg/references/ai/diffusers | https://github.com/robertpelloni/bg.git | `2d0110f8182d` | `8f5f25ac54cd` | unreachable pin |
+| MilkDrop3_fix/bg/references/ai/shap-e | https://github.com/robertpelloni/bg.git | `50131012ee11` | `8f5f25ac54cd` | unreachable pin |
+| MilkDrop3_fix/bg/references/ai/stable-diffusion | https://github.com/robertpelloni/bg.git | `21f890f9da3c` | `8f5f25ac54cd` | unreachable pin |
+| MilkDrop3_fix/bg/references/editors/Cytopia | https://github.com/robertpelloni/bg.git | `b67e255d3870` | `8f5f25ac54cd` | unreachable pin |
+| MilkDrop3_fix/bg/references/editors/DTile | https://github.com/robertpelloni/bg.git | `22a977f4e3fd` | `8f5f25ac54cd` | unreachable pin |
+| MilkDrop3_fix/bg/references/editors/GrowTools | https://github.com/robertpelloni/bg.git | `fe146b80d55f` | `8f5f25ac54cd` | unreachable pin |
+| MilkDrop3_fix/bg/references/editors/LibreSprite | https://github.com/robertpelloni/bg.git | `f06050a62274` | `8f5f25ac54cd` | unreachable pin |
+| MilkDrop3_fix/bg/references/editors/OgmoEditor3-CE | https://github.com/robertpelloni/bg.git | `b2a52159ebbf` | `8f5f25ac54cd` | unreachable pin |
+| MilkDrop3_fix/bg/references/editors/Pixelorama | https://github.com/robertpelloni/bg.git | `6bba90664e7b` | `8f5f25ac54cd` | unreachable pin |
+| MilkDrop3_fix/bg/references/editors/PixiEditor | https://github.com/robertpelloni/bg.git | `d6d21b4aaf26` | `8f5f25ac54cd` | unreachable pin |
+| MilkDrop3_fix/bg/references/editors/PyxleOS | https://github.com/robertpelloni/bg.git | `624359cff5b6` | `8f5f25ac54cd` | unreachable pin |
+| MilkDrop3_fix/bg/references/editors/Raylib-Examples | https://github.com/robertpelloni/bg.git | `abe00d9bcccf` | `8f5f25ac54cd` | unreachable pin |
+| MilkDrop3_fix/bg/references/editors/Simple-Sprite-Tile-2D | https://github.com/robertpelloni/bg.git | `c5ba692d6874` | `8f5f25ac54cd` | unreachable pin |
+| MilkDrop3_fix/bg/references/editors/SpeedEd | https://github.com/robertpelloni/bg.git | `0be20dca362a` | `8f5f25ac54cd` | unreachable pin |
+| MilkDrop3_fix/bg/references/editors/Tile-Studio | https://github.com/robertpelloni/bg.git | `d0f5d2e09a07` | `8f5f25ac54cd` | unreachable pin |
+| MilkDrop3_fix/bg/references/editors/aseprite | https://github.com/robertpelloni/bg.git | `2ed0f145fbec` | `8f5f25ac54cd` | unreachable pin |
+| MilkDrop3_fix/bg/references/editors/aseprite-guide | https://github.com/robertpelloni/bg.git | `471c8ec9539f` | `8f5f25ac54cd` | unreachable pin |
+| MilkDrop3_fix/bg/references/editors/blockbench | https://github.com/robertpelloni/bg.git | `8fe8d9d9568d` | `8f5f25ac54cd` | unreachable pin |
+| MilkDrop3_fix/bg/references/editors/bottled-up-tilemap | https://github.com/robertpelloni/bg.git | `7a9338631c26` | `8f5f25ac54cd` | unreachable pin |
+| MilkDrop3_fix/bg/references/editors/csprite | https://github.com/robertpelloni/bg.git | `11eca901493d` | `8f5f25ac54cd` | unreachable pin |
+| MilkDrop3_fix/bg/references/editors/goxel | https://github.com/robertpelloni/bg.git | `c84ad6dc6dbf` | `8f5f25ac54cd` | unreachable pin |
+| MilkDrop3_fix/bg/references/editors/grafx2 | https://github.com/robertpelloni/bg.git | `94b1babf194a` | `8f5f25ac54cd` | unreachable pin |
+| MilkDrop3_fix/bg/references/editors/grafx2-dos | https://github.com/robertpelloni/bg.git | `4258bdd7dd52` | `8f5f25ac54cd` | unreachable pin |
+| MilkDrop3_fix/bg/references/editors/piskel | https://github.com/robertpelloni/bg.git | `a6b9c02daefc` | `8f5f25ac54cd` | unreachable pin |
+| MilkDrop3_fix/bg/references/editors/raster-master | https://github.com/robertpelloni/bg.git | `9679bafca5c5` | `8f5f25ac54cd` | unreachable pin |
+| MilkDrop3_fix/bg/references/editors/retro-game-editor | https://github.com/robertpelloni/bg.git | `2a93781210a5` | `8f5f25ac54cd` | unreachable pin |
+| MilkDrop3_fix/bg/references/editors/rx | https://github.com/robertpelloni/bg.git | `1bcbe90527ad` | `8f5f25ac54cd` | unreachable pin |
+| MilkDrop3_fix/bg/references/editors/sprite-studio-64 | https://github.com/robertpelloni/bg.git | `ecd1b733cd3e` | `8f5f25ac54cd` | unreachable pin |
+| MilkDrop3_fix/bg/references/editors/stipple-effect | https://github.com/robertpelloni/bg.git | `a47e8fa81de1` | `8f5f25ac54cd` | unreachable pin |
+| MilkDrop3_fix/bg/references/editors/tactile | https://github.com/robertpelloni/bg.git | `eb98a4c7c192` | `8f5f25ac54cd` | unreachable pin |
+| MilkDrop3_fix/bg/references/editors/tiled | https://github.com/robertpelloni/bg.git | `ad2c29df8ed3` | `8f5f25ac54cd` | unreachable pin |
+| MilkDrop3_fix/bg/references/editors/tilemap-editor | https://github.com/robertpelloni/bg.git | `758cdbb308e6` | `8f5f25ac54cd` | unreachable pin |
+| MilkDrop3_fix/bg/references/editors/tilemap-studio | https://github.com/robertpelloni/bg.git | `244378b5be0c` | `8f5f25ac54cd` | unreachable pin |
+| MilkDrop3_fix/bg/references/editors/voidsprite | https://github.com/robertpelloni/bg.git | `2abe4df07977` | `8f5f25ac54cd` | unreachable pin |
+| MilkDrop3_fix/bobmani | https://github.com/robertpelloni/bobmani.git | `8a88f848db6f` | `8a88f848db6f` | in sync |
+| MilkDrop3_fix/bobmani/Simply-Love-SM5 | git@github.com:robertpelloni/Simply-Love-SM5.git | `06a56f5f5881` | `06a56f5f5881` | in sync |
+| MilkDrop3_fix/bobmani/arrowvortex | git@github.com:robertpelloni/arrowvortex.git | `ae6a17d2ab93` | `ae6a17d2ab93` | in sync |
+| MilkDrop3_fix/bobmani/arrowvortex/lib/ddc | https://github.com/robertpelloni/ddc | `84bd10ea51da` | `84bd10ea51da` | in sync |
+| MilkDrop3_fix/bobmani/arrowvortex/lib/ddc/ddc_onset | https://github.com/robertpelloni/ddc_onset | `5d7572a12b73` | `5d7572a12b73` | in sync |
+| MilkDrop3_fix/bobmani/arrowvortex/lib/ddc/ffr-difficulty-model | https://github.com/robertpelloni/ffr-difficulty-model | `b13fe4f16ffd` | `b13fe4f16ffd` | in sync |
+| MilkDrop3_fix/bobmani/arrowvortex/odcnn | https://github.com/robertpelloni/odcnn | `454f4c72ccd5` | `454f4c72ccd5` | in sync |
+| MilkDrop3_fix/bobmani/beatoraja | git@github.com:robertpelloni/beatoraja.git | `2a0fdefce962` | `5c66dc0cd01e` | ahead +49 |
+| MilkDrop3_fix/bobmani/beatoraja/lr2oraja-endlessdream | https://github.com/seraxis/lr2oraja-endlessdream | `47d3b7f5d618` | `5233be081abe` | unreachable pin |
+| MilkDrop3_fix/bobmani/beatoraja/lr2oraja-endlessdream/core/dependencies/jbms-parser | https://github.com/seraxis/jbms-parser | `52c5ddcb6bf9` | `cd980a4fa4ab` | unreachable pin |
+| MilkDrop3_fix/bobmani/beatoraja/lr2oraja-endlessdream/core/dependencies/jbmstable-parser | https://github.com/seraxis/jbmstable-parser | `205a286d4218` | `205a286d4218` | in sync |
+| MilkDrop3_fix/bobmani/bobmania | git@github.com:robertpelloni/bobmania.git | `12d83eef5c2d` | `51acab4f2985` | ahead +30 |
+| MilkDrop3_fix/bobmani/bobmania/Themes/Simply-Love-SM5 | https://github.com/robertpelloni/Simply-Love-SM5.git | `e9ac235bb9f8` | `e9ac235bb9f8` | in sync |
+| MilkDrop3_fix/bobmani/ddc | git@github.com:robertpelloni/ddc.git | `84bd10ea51da` | `84bd10ea51da` | in sync |
+| MilkDrop3_fix/bobmani/ddc/ddc_onset | https://github.com/robertpelloni/ddc_onset | `5d7572a12b73` | `5d7572a12b73` | in sync |
+| MilkDrop3_fix/bobmani/ddc/ffr-difficulty-model | https://github.com/robertpelloni/ffr-difficulty-model | `b13fe4f16ffd` | `b13fe4f16ffd` | in sync |
+| MilkDrop3_fix/bobmani/ddc_onset | git@github.com:robertpelloni/ddc_onset.git | `5d7572a12b73` | `5d7572a12b73` | in sync |
+| MilkDrop3_fix/bobmani/ffr-difficulty-model | git@github.com:robertpelloni/ffr-difficulty-model.git | `b13fe4f16ffd` | `b13fe4f16ffd` | in sync |
+| MilkDrop3_fix/bobmani/hymnmania | git@github.com:robertpelloni/hymnmania.git | `40764feb04e2` | `40764feb04e2` | in sync |
+| MilkDrop3_fix/bobmani/hymnmania/submodules/ableton_psytrance_hymn_creator | https://github.com/robertpelloni/ableton_psytrance_hymn_creator | `a28d92cf492c` | `29b925b0327a` | ahead +16 |
+| MilkDrop3_fix/bobmani/hymnmania/submodules/ableton_psytrance_hymn_creator/hymnmania_src | https://github.com/robertpelloni/hymnmania.git | `0e449b1e387d` | `2e2161f44426` | unreachable pin |
+| MilkDrop3_fix/bobmani/itgmania | git@github.com:robertpelloni/itgmania.git | `6224251ffacb` | `6224251ffacb` | in sync |
+| MilkDrop3_fix/bobmani/itgmania/Themes/Simply-Love-SM5 | https://github.com/robertpelloni/Simply-Love-SM5.git | `e9ac235bb9f8` | `e9ac235bb9f8` | in sync |
+| OpenMBU | https://github.com/robertpelloni/OpenMBU | `6846cd030d11` | `6846cd030d11` | in sync |
+| TurntUpToddler | https://github.com/Dimensionalplane/TurntUpToddler | `d269bb8d1537` | `d269bb8d1537` | in sync |
+| ableton_psytrance_hymn_creator | https://github.com/robertpelloni/ableton_psytrance_hymn_creator.git | `a2022fa1b1d6` | `a2022fa1b1d6` | in sync |
+| ableton_psytrance_hymn_creator/hymnmania_src | https://github.com/robertpelloni/hymnmania.git | `cc236980a4a9` | `1950d299d85c` | diverged +59/-140 |
+| ableton_psytrance_hymn_creator/hymnmania_src/submodules/ableton_psytrance_hymn_creator | https://github.com/robertpelloni/ableton_psytrance_hymn_creator | `29b925b0327a` | `29b925b0327a` | in sync |
+| ableton_psytrance_hymn_creator/hymnmania_src/submodules/ableton_psytrance_hymn_creator/hymnmania_src | https://github.com/robertpelloni/hymnmania.git | `0e449b1e387d` | `bb24d9808192` | unreachable pin |
+| ableton_psytrance_hymn_creator/hymnmania_src/submodules/ableton_psytrance_hymn_creator/hymnmania_src/submodules/ableton_psytrance_hymn_creator | https://github.com/robertpelloni/ableton_psytrance_hymn_creator | `29b925b0327a` | `29b925b0327a` | in sync |
+| ableton_psytrance_hymn_creator/hymnmania_src/submodules/ableton_psytrance_hymn_creator/hymnmania_src/submodules/ableton_psytrance_hymn_creator/hymnmania_src | https://github.com/robertpelloni/ableton_psytrance_hymn_creator | `0e449b1e387d` | `29b925b0327a` | unreachable pin |
+| agentirc | https://github.com/robertpelloni/agentirc.git | `20f48a1f19a3` | `20f48a1f19a3` | in sync |
+| ai_game_engine | https://github.com/robertpelloni/ai_game_engine.git | `45ff892dffcf` | `45ff892dffcf` | in sync |
+| ai_game_engine/third_party/godot-cpp | https://github.com/godotengine/godot-cpp.git | `738f7943cb63` | `738f7943cb63` | in sync |
+| aicrm/apps/aicrm | https://github.com/RealEstateCRMLLC/aicrm.git | `517b984e629d` | `517b984e629d` | in sync |
+| aicrm/apps/contentplanner | https://github.com/RealEstateCRMLLC/socialmediacontentplanner.git | `76e61bee56d2` | `76e61bee56d2` | in sync |
+| aicrm/apps/foreclosureworkflow | https://github.com/RealEstateCRMLLC/forclosureworkflow.git | `646ad345ee91` | `646ad345ee91` | in sync |
+| aicrm/apps/leadcaller | https://github.com/RealEstateCRMLLC/realestateleadcaller.git | `a4290a451001` | `a4290a451001` | in sync |
+| aicrm/apps/leadg | https://github.com/RealEstateCRMLLC/leadG.git | `29b3eff27d9d` | `29b3eff27d9d` | in sync |
+| aicrm/apps/legacyleads | https://github.com/RealEstateCRMLLC/LegacyLeads.git | `ca90ab6373d8` | `ca90ab6373d8` | in sync |
+| aicrm/apps/media-workflow | https://github.com/RealEstateCRMLLC/re-agent-workflow-media-1.git | `3e5603cd8b02` | `3e5603cd8b02` | in sync |
+| aicrm/apps/prototype | https://github.com/RealEstateCRMLLC/realestateprototype.git | `1e760fd2a941` | `1e760fd2a941` | in sync |
+| aimoneymachine_site | https://github.com/robertpelloni/aimoneymachine_site.git | `b70654698759` | `b70654698759` | in sync |
+| apophysis-j | https://github.com/robertpelloni/apophysis-j.git | `a5b2c74f8dc6` | `a5b2c74f8dc6` | in sync |
+| auto_dj_script | https://github.com/robertpelloni/auto_dj_script | `d6c1ffff08d6` | `d6c1ffff08d6` | in sync |
+| autositcom | https://github.com/robertpelloni/autositcom.git | `5857afdd640d` | `5857afdd640d` | in sync |
+| basilisk-iii | https://github.com/robertpelloni/basilisk-iii | `c201cbef7b77` | `c201cbef7b77` | in sync |
+| bcs | https://github.com/robertpelloni/bcs | `ab46093ef44b` | `1e11fb138cf5` | ahead +2 |
+| bcs/external/bqt-reference | https://github.com/robertpelloni/bqt | `d0b9a49f9b1f` | `94501ec824d3` | diverged +30/-144 |
+| bcs/external/bqt-reference/submodules/juce | https://github.com/juce-framework/JUCE | `25887d9b93e6` | `eccff05b50f5` | ahead +274 |
+| bcs/external/bqt-reference/submodules/ultimatepp | https://github.com/ultimatepp/ultimatepp | `e6bd8a31f60e` | `8d2a3e608cb4` | ahead +1 |
+| bcs/external/juce | https://github.com/juce-framework/JUCE | `d60b7a780306` | `abd9515a7a15` | unreachable pin |
+| bcs/external/ultimatepp | https://github.com/ultimatepp/ultimatepp | `603d90b0f8f0` | `b337b159fccf` | diverged +16291/-228 |
+| bdwgc | https://github.com/robertpelloni/bdwgc | `1d38c6d905a8` | `1d38c6d905a8` | in sync |
+| bg | https://github.com/robertpelloni/bg.git | `c4af53b5170c` | `c4af53b5170c` | in sync |
+| bg_fix | https://github.com/robertpelloni/bg.git | `c4af53b5170c` | `c4af53b5170c` | in sync |
+| bg_fix/bobsgameonlinejava | https://github.com/robertpelloni/bobsgameonlinejava.git | `61629d3d2cbc` | `d111f7f7c9a0` | diverged +1/-16 |
+| bg_fix/bobsgameonlinejava/bobcoin | https://github.com/robertpelloni/bobcoin | `a2f5eca95ad7` | `a2f5eca95ad7` | in sync |
+| bg_fix/bobsgameonlinejava/libs/aseprite-file | https://github.com/robertpelloni/bobsgameonlinejava.git | `ee50febd90ba` | `d111f7f7c9a0` | unreachable pin |
+| bg_fix/bobsgameonlinejava/libs/bobui | https://github.com/robertpelloni/bobsgameonlinejava.git | `6b643dcddcb8` | `d111f7f7c9a0` | unreachable pin |
+| bg_fix/bobsgameonlinejava/libs/commons-lang | https://github.com/robertpelloni/bobsgameonlinejava.git | `1f9ff065e810` | `d111f7f7c9a0` | unreachable pin |
+| bg_fix/bobsgameonlinejava/libs/jinput | https://github.com/robertpelloni/bobsgameonlinejava.git | `8499bad8a683` | `d111f7f7c9a0` | unreachable pin |
+| bg_fix/bobsgameonlinejava/libs/lwjgl3 | https://github.com/robertpelloni/bobsgameonlinejava.git | `2e4de4476f2e` | `d111f7f7c9a0` | unreachable pin |
+| bg_fix/bobsgameonlinejava/libs/lz4-java | https://github.com/robertpelloni/bobsgameonlinejava.git | `e5b2210b1aaf` | `d111f7f7c9a0` | unreachable pin |
+| bg_fix/bobsgameonlinejava/libs/micromod | https://github.com/robertpelloni/bobsgameonlinejava.git | `a397ced001aa` | `d111f7f7c9a0` | unreachable pin |
+| bg_fix/bobsgameonlinejava/libs/mysql-connector-j | https://github.com/robertpelloni/bobsgameonlinejava.git | `db67defdc52d` | `d111f7f7c9a0` | unreachable pin |
+| bg_fix/bobsgameonlinejava/libs/twl-lwjgl3 | https://github.com/robertpelloni/bobsgameonlinejava.git | `8f4dfbd20434` | `d111f7f7c9a0` | unreachable pin |
+| bg_fix/bobsgameonlinejava/libs/xpp3 | https://github.com/robertpelloni/bobsgameonlinejava.git | `5936c83c7db0` | `d111f7f7c9a0` | unreachable pin |
+| bg_fix/bobsgameonlinejava/libs/xz-java | https://github.com/robertpelloni/bobsgameonlinejava.git | `e2a4aecc426c` | `d111f7f7c9a0` | unreachable pin |
+| bg_fix/bobsgameonlinejava/references/Cytopia | https://github.com/robertpelloni/bobsgameonlinejava.git | `042b6c2d8d9a` | `d111f7f7c9a0` | unreachable pin |
+| bg_fix/bobsgameonlinejava/references/DTile | https://github.com/robertpelloni/bobsgameonlinejava.git | `9607aeeb2d5e` | `d111f7f7c9a0` | unreachable pin |
+| bg_fix/bobsgameonlinejava/references/GrowTools | https://github.com/robertpelloni/bobsgameonlinejava.git | `f53134748618` | `d111f7f7c9a0` | unreachable pin |
+| bg_fix/bobsgameonlinejava/references/LibreSprite | https://github.com/robertpelloni/bobsgameonlinejava.git | `250fd6537d2c` | `d111f7f7c9a0` | unreachable pin |
+| bg_fix/bobsgameonlinejava/references/OgmoEditor3-CE | https://github.com/robertpelloni/bobsgameonlinejava.git | `7af50e5270a6` | `d111f7f7c9a0` | unreachable pin |
+| bg_fix/bobsgameonlinejava/references/Pixelorama | https://github.com/robertpelloni/bobsgameonlinejava.git | `b6785a4177bb` | `d111f7f7c9a0` | unreachable pin |
+| bg_fix/bobsgameonlinejava/references/PixiEditor | https://github.com/robertpelloni/bobsgameonlinejava.git | `a1fbca2a111e` | `d111f7f7c9a0` | unreachable pin |
+| bg_fix/bobsgameonlinejava/references/PyxleOS | https://github.com/robertpelloni/bobsgameonlinejava.git | `66fc0529a27c` | `d111f7f7c9a0` | unreachable pin |
+| bg_fix/bobsgameonlinejava/references/Raylib-Examples | https://github.com/robertpelloni/bobsgameonlinejava.git | `8d0ee0442fe9` | `d111f7f7c9a0` | unreachable pin |
+| bg_fix/bobsgameonlinejava/references/Simple-Sprite-Tile-2D | https://github.com/robertpelloni/bobsgameonlinejava.git | `1f6dd89a0684` | `d111f7f7c9a0` | unreachable pin |
+| bg_fix/bobsgameonlinejava/references/SpeedEd | https://github.com/robertpelloni/bobsgameonlinejava.git | `8ece0036359b` | `d111f7f7c9a0` | unreachable pin |
+| bg_fix/bobsgameonlinejava/references/Tile-Studio | https://github.com/robertpelloni/bobsgameonlinejava.git | `f5ebefeaf316` | `d111f7f7c9a0` | unreachable pin |
+| bg_fix/bobsgameonlinejava/references/aseprite | https://github.com/robertpelloni/bobsgameonlinejava.git | `18fd7d4d6f82` | `d111f7f7c9a0` | unreachable pin |
+| bg_fix/bobsgameonlinejava/references/aseprite-guide | https://github.com/robertpelloni/bobsgameonlinejava.git | `afcf05a6bbc2` | `d111f7f7c9a0` | unreachable pin |
+| bg_fix/bobsgameonlinejava/references/blockbench | https://github.com/robertpelloni/bobsgameonlinejava.git | `1fa9166fdf7b` | `d111f7f7c9a0` | unreachable pin |
+| bg_fix/bobsgameonlinejava/references/bottled-up-tilemap | https://github.com/robertpelloni/bobsgameonlinejava.git | `b41ff2ee2ee0` | `d111f7f7c9a0` | unreachable pin |
+| bg_fix/bobsgameonlinejava/references/csprite | https://github.com/robertpelloni/bobsgameonlinejava.git | `1b373cdba23a` | `d111f7f7c9a0` | unreachable pin |
+| bg_fix/bobsgameonlinejava/references/defold | https://github.com/robertpelloni/bobsgameonlinejava.git | `1dfb82a46aaa` | `d111f7f7c9a0` | unreachable pin |
+| bg_fix/bobsgameonlinejava/references/goxel | https://github.com/robertpelloni/bobsgameonlinejava.git | `411bcd7f53c3` | `d111f7f7c9a0` | unreachable pin |
+| bg_fix/bobsgameonlinejava/references/grafx2 | https://github.com/robertpelloni/bobsgameonlinejava.git | `8e1f63acf7dc` | `d111f7f7c9a0` | unreachable pin |
+| bg_fix/bobsgameonlinejava/references/grafx2-dos | https://github.com/robertpelloni/bobsgameonlinejava.git | `a40ff0535856` | `d111f7f7c9a0` | unreachable pin |
+| bg_fix/bobsgameonlinejava/references/love2d | https://github.com/robertpelloni/bobsgameonlinejava.git | `170057011598` | `d111f7f7c9a0` | unreachable pin |
+| bg_fix/bobsgameonlinejava/references/phaser | https://github.com/robertpelloni/bobsgameonlinejava.git | `cbac24f55c12` | `d111f7f7c9a0` | unreachable pin |
+| bg_fix/bobsgameonlinejava/references/piskel | https://github.com/robertpelloni/bobsgameonlinejava.git | `24bf37ac3822` | `d111f7f7c9a0` | unreachable pin |
+| bg_fix/bobsgameonlinejava/references/raster-master | https://github.com/robertpelloni/bobsgameonlinejava.git | `524e23f75352` | `d111f7f7c9a0` | unreachable pin |
+| bg_fix/bobsgameonlinejava/references/retro-game-editor | https://github.com/robertpelloni/bobsgameonlinejava.git | `f5029917eb35` | `d111f7f7c9a0` | unreachable pin |
+| bg_fix/bobsgameonlinejava/references/rx | https://github.com/robertpelloni/bobsgameonlinejava.git | `c4cff5bb7037` | `d111f7f7c9a0` | unreachable pin |
+| bg_fix/bobsgameonlinejava/references/sprite-studio-64 | https://github.com/robertpelloni/bobsgameonlinejava.git | `ff841243ecb4` | `d111f7f7c9a0` | unreachable pin |
+| bg_fix/bobsgameonlinejava/references/stipple-effect | https://github.com/robertpelloni/bobsgameonlinejava.git | `3fa312f398bd` | `d111f7f7c9a0` | unreachable pin |
+| bg_fix/bobsgameonlinejava/references/tactile | https://github.com/robertpelloni/bobsgameonlinejava.git | `88d3d2cef92a` | `d111f7f7c9a0` | unreachable pin |
+| bg_fix/bobsgameonlinejava/references/tiled | https://github.com/robertpelloni/bobsgameonlinejava.git | `674e8227f40e` | `d111f7f7c9a0` | unreachable pin |
+| bg_fix/bobsgameonlinejava/references/tilemap-editor | https://github.com/robertpelloni/bobsgameonlinejava.git | `f27a4e0b7215` | `d111f7f7c9a0` | unreachable pin |
+| bg_fix/bobsgameonlinejava/references/tilemap-studio | https://github.com/robertpelloni/bobsgameonlinejava.git | `cdb3ecf7fc49` | `d111f7f7c9a0` | unreachable pin |
+| bg_fix/bobsgameonlinejava/references/voidsprite | https://github.com/robertpelloni/bobsgameonlinejava.git | `6724c42a51e5` | `d111f7f7c9a0` | unreachable pin |
+| bg_fix/bobsgameweb | https://github.com/robertpelloni/bobsgameweb.git | `af3259fd76bb` | `d7bd0396c4b3` | behind -36 |
+| bg_fix/bobsgameweb/submodules/bobui | https://github.com/robertpelloni/bobsgameweb.git | `8701a57a2b7d` | `d7bd0396c4b3` | unreachable pin |
+| bg_fix/okgame | https://github.com/robertpelloni/bg.git | `7b4102a207e7` | `c4af53b5170c` | unreachable pin |
+| bg_fix/references/ai/ControlNet | https://github.com/robertpelloni/bg.git | `ed85cd1e25a5` | `c4af53b5170c` | unreachable pin |
+| bg_fix/references/ai/diffusers | https://github.com/robertpelloni/bg.git | `2d0110f8182d` | `c4af53b5170c` | unreachable pin |
+| bg_fix/references/ai/shap-e | https://github.com/robertpelloni/bg.git | `50131012ee11` | `c4af53b5170c` | unreachable pin |
+| bg_fix/references/ai/stable-diffusion | https://github.com/robertpelloni/bg.git | `21f890f9da3c` | `c4af53b5170c` | unreachable pin |
+| bg_fix/references/editors/Cytopia | https://github.com/robertpelloni/bg.git | `b67e255d3870` | `c4af53b5170c` | unreachable pin |
+| bg_fix/references/editors/DTile | https://github.com/robertpelloni/bg.git | `22a977f4e3fd` | `c4af53b5170c` | unreachable pin |
+| bg_fix/references/editors/GrowTools | https://github.com/robertpelloni/bg.git | `fe146b80d55f` | `c4af53b5170c` | unreachable pin |
+| bg_fix/references/editors/LibreSprite | https://github.com/robertpelloni/bg.git | `f06050a62274` | `c4af53b5170c` | unreachable pin |
+| bg_fix/references/editors/OgmoEditor3-CE | https://github.com/robertpelloni/bg.git | `b2a52159ebbf` | `c4af53b5170c` | unreachable pin |
+| bg_fix/references/editors/Pixelorama | https://github.com/robertpelloni/bg.git | `3ba9bfc19c2b` | `c4af53b5170c` | unreachable pin |
+| bg_fix/references/editors/PixiEditor | https://github.com/robertpelloni/bg.git | `d6d21b4aaf26` | `c4af53b5170c` | unreachable pin |
+| bg_fix/references/editors/PyxleOS | https://github.com/robertpelloni/bg.git | `624359cff5b6` | `c4af53b5170c` | unreachable pin |
+| bg_fix/references/editors/Raylib-Examples | https://github.com/robertpelloni/bg.git | `abe00d9bcccf` | `c4af53b5170c` | unreachable pin |
+| bg_fix/references/editors/Simple-Sprite-Tile-2D | https://github.com/robertpelloni/bg.git | `c5ba692d6874` | `c4af53b5170c` | unreachable pin |
+| bg_fix/references/editors/SpeedEd | https://github.com/robertpelloni/bg.git | `0be20dca362a` | `c4af53b5170c` | unreachable pin |
+| bg_fix/references/editors/Tile-Studio | https://github.com/robertpelloni/bg.git | `d0f5d2e09a07` | `c4af53b5170c` | unreachable pin |
+| bg_fix/references/editors/aseprite | https://github.com/robertpelloni/bg.git | `2ed0f145fbec` | `c4af53b5170c` | unreachable pin |
+| bg_fix/references/editors/aseprite-guide | https://github.com/robertpelloni/bg.git | `471c8ec9539f` | `c4af53b5170c` | unreachable pin |
+| bg_fix/references/editors/blockbench | https://github.com/robertpelloni/bg.git | `8fe8d9d9568d` | `c4af53b5170c` | unreachable pin |
+| bg_fix/references/editors/bottled-up-tilemap | https://github.com/robertpelloni/bg.git | `7a9338631c26` | `c4af53b5170c` | unreachable pin |
+| bg_fix/references/editors/csprite | https://github.com/robertpelloni/bg.git | `11eca901493d` | `c4af53b5170c` | unreachable pin |
+| bg_fix/references/editors/goxel | https://github.com/robertpelloni/bg.git | `c84ad6dc6dbf` | `c4af53b5170c` | unreachable pin |
+| bg_fix/references/editors/grafx2 | https://github.com/robertpelloni/bg.git | `94b1babf194a` | `c4af53b5170c` | unreachable pin |
+| bg_fix/references/editors/grafx2-dos | https://github.com/robertpelloni/bg.git | `4258bdd7dd52` | `c4af53b5170c` | unreachable pin |
+| bg_fix/references/editors/piskel | https://github.com/robertpelloni/bg.git | `a6b9c02daefc` | `c4af53b5170c` | unreachable pin |
+| bg_fix/references/editors/raster-master | https://github.com/robertpelloni/bg.git | `9679bafca5c5` | `c4af53b5170c` | unreachable pin |
+| bg_fix/references/editors/retro-game-editor | https://github.com/robertpelloni/bg.git | `2a93781210a5` | `c4af53b5170c` | unreachable pin |
+| bg_fix/references/editors/rx | https://github.com/robertpelloni/bg.git | `1bcbe90527ad` | `c4af53b5170c` | unreachable pin |
+| bg_fix/references/editors/sprite-studio-64 | https://github.com/robertpelloni/bg.git | `ecd1b733cd3e` | `c4af53b5170c` | unreachable pin |
+| bg_fix/references/editors/stipple-effect | https://github.com/robertpelloni/bg.git | `a47e8fa81de1` | `c4af53b5170c` | unreachable pin |
+| bg_fix/references/editors/tactile | https://github.com/robertpelloni/bg.git | `eb98a4c7c192` | `c4af53b5170c` | unreachable pin |
+| bg_fix/references/editors/tiled | https://github.com/robertpelloni/bg.git | `ad2c29df8ed3` | `c4af53b5170c` | unreachable pin |
+| bg_fix/references/editors/tilemap-editor | https://github.com/robertpelloni/bg.git | `758cdbb308e6` | `c4af53b5170c` | unreachable pin |
+| bg_fix/references/editors/tilemap-studio | https://github.com/robertpelloni/bg.git | `244378b5be0c` | `c4af53b5170c` | unreachable pin |
+| bg_fix/references/editors/voidsprite | https://github.com/robertpelloni/bg.git | `2abe4df07977` | `c4af53b5170c` | unreachable pin |
+| bgtk | https://github.com/robertpelloni/bgtk | `657e1a1e8585` | `657e1a1e8585` | in sync |
+| bgtk/submodules/juce | https://github.com/juce-framework/JUCE | `d60b7a780306` | `25531a05964b` | diverged +4/-629 |
+| bob_and_lum_sitcom | https://github.com/robertpelloni/bob_and_lum_sitcom | `e745e746fa75` | `e745e746fa75` | in sync |
+| bobble | https://github.com/robertpelloni/bobble.git | `652904a9e732` | `652904a9e732` | in sync |
+| bobbybookmarks | https://github.com/robertpelloni/bobbybookmarks | `9fc00275dfd7` | `9fc00275dfd7` | in sync |
+| bobcoin | https://github.com/robertpelloni/bobcoin | `724a671771c2` | `724a671771c2` | in sync |
+| bobeditpro | https://github.com/robertpelloni/bobeditpro | `7811409f1029` | `7811409f1029` | in sync |
+| bobeditpro/bobui | https://github.com/robertpelloni/bobeditpro | `1c589f87cb10` | `7811409f1029` | unreachable pin |
+| bobeditpro/muse | https://github.com/robertpelloni/bobeditpro | `3e3d513e2161` | `7811409f1029` | unreachable pin |
+| bobfilez | https://github.com/robertpelloni/bobfilez | `58ee92068104` | `58ee92068104` | in sync |
+| bobfilez/VERT | https://github.com/VERT-sh/vert | `e1c83ba4adf0` | `e1c83ba4adf0` | in sync |
+| bobfilez/ai-file-sorter | https://github.com/hyperfield/ai-file-sorter | `4eaccb878b09` | `b3f5aad76656` | diverged +62/-161 |
+| bobfilez/ai-file-sorter/app/include/external/llama.cpp | https://github.com/ggerganov/llama.cpp.git | `510449cb9852` | `18b173753f77` | ahead +513 |
+| bobfilez/ai-file-sorter/external/Catch2 | https://github.com/catchorg/Catch2.git | `dbe24817bc80` | `b90515887c56` | ahead +12 |
+| bobfilez/libs/7zip | https://github.com/nicehash/NiceHashQuickMiner | `fea94d384103` | `924831a84b65` | ahead +1 |
+| bobfilez/libs/ADSFileSystem | https://github.com/robertpelloni/ADSFileSystem | `5ab73c6ff2c7` | `920b7b63d25d` | ahead +1 |
+| bobfilez/libs/ADSIdentifier | https://github.com/HannahVernon/ADSIdentifier | `099e808b0d9e` | `7ce734886ee8` | ahead +3 |
+| bobfilez/libs/ADSman | https://github.com/8gudbits/ADSman | `187e647309ac` | `3764c25698b4` | ahead +4 |
+| bobfilez/libs/AlternateDataStreams | https://github.com/narasimha14/AlternateDataStreams | `34cd1cb17f8c` | `f806cb957c74` | ahead +3 |
+| bobfilez/libs/BLAKE3 | https://github.com/BLAKE3-team/BLAKE3.git | `8aa5145039b9` | `8aa5145039b9` | in sync |
+| bobfilez/libs/Bringing-Old-Photos-Back-to-Life | https://github.com/microsoft/Bringing-Old-Photos-Back-to-Life | `33875eccf4eb` | `49c8ca55c137` | ahead +3 |
+| bobfilez/libs/C | https://github.com/TheAlgorithms/C | `e5dad3fa8def` | `38bbf87bbab0` | ahead +39 |
+| bobfilez/libs/DataStreamBrowser | https://github.com/robertpelloni/DataStreamBrowser | `70235cc7bda6` | `8aeb4461e30b` | ahead +1 |
+| bobfilez/libs/Dependencies | https://github.com/ImageMagick/Dependencies | `d0d107c213b6` | `2cc16a3fc4f2` | ahead +5 |
+| bobfilez/libs/FFmpeg | https://github.com/FFmpeg/FFmpeg | `93f653f95c37` | `d5a121dadbf6` | ahead +1492 |
+| bobfilez/libs/ImageMagick | https://github.com/ImageMagick/ImageMagick | `ed17fb27cbf8` | `3105066a1075` | ahead +28 |
+| bobfilez/libs/Imath | https://github.com/AcademySoftwareFoundation/Imath | `2c6b657a0451` | `11630277c164` | ahead +100 |
+| bobfilez/libs/JUCE | https://github.com/juce-framework/JUCE.git | `762a87fc3039` | `762a87fc3039` | in sync |
+| bobfilez/libs/LibRaw | https://github.com/LibRaw/LibRaw | `2751f9692d94` | `284871d86a50` | ahead +6 |
+| bobfilez/libs/Magick.NET | https://github.com/dlemstra/Magick.NET | `17487f563045` | `5acd87d834c5` | ahead +14 |
+| bobfilez/libs/MediaInfo | https://github.com/MediaArea/MediaInfo | `d327f8fe7620` | `948e91657970` | ahead +5 |
+| bobfilez/libs/MediaInfoLib | https://github.com/MediaArea/MediaInfoLib | `dd11d7971107` | `3c434659c1e2` | ahead +5 |
+| bobfilez/libs/OpenColorIO | https://github.com/AcademySoftwareFoundation/OpenColorIO | `5a808fb57a94` | `6cad7bf8777e` | ahead +146 |
+| bobfilez/libs/OpenCue | https://github.com/AcademySoftwareFoundation/OpenCue | `9551bc562531` | `3f46372ad988` | ahead +243 |
+| bobfilez/libs/OpenImageIO | https://github.com/AcademySoftwareFoundation/OpenImageIO | `93b909d13196` | `f28a67debf3e` | ahead +375 |
+| bobfilez/libs/OpenRV | https://github.com/AcademySoftwareFoundation/OpenRV | `27c479cbae09` | `e2f29e5acd85` | ahead +62 |
+| bobfilez/libs/OpenRV/src/lib/files/WFObj | https://github.com/shotgunsoftware/openrv-WFObj.git | `ef17b92b1c61` | `ef17b92b1c61` | in sync |
+| bobfilez/libs/OpenRV/src/lib/geometry/twkpaint-src | https://github.com/AcademySoftwareFoundation/OpenRV | `473f50e79130` | `e2f29e5acd85` | unreachable pin |
+| bobfilez/libs/OpenRV/src/pub | https://github.com/shotgunsoftware/openrv-pub.git | `44a8d2b377cf` | `44a8d2b377cf` | in sync |
+| bobfilez/libs/OpenTimelineIO | https://github.com/AcademySoftwareFoundation/OpenTimelineIO | `73803eff1dbf` | `9665dcaeb365` | ahead +91 |
+| bobfilez/libs/OpenTimelineIO/src/deps/Imath | https://github.com/AcademySoftwareFoundation/Imath | `90ffbfef969a` | `90ffbfef969a` | in sync |
+| bobfilez/libs/OpenTimelineIO/src/deps/pybind11 | https://github.com/pybind/pybind11.git | `53643cd1add7` | `53643cd1add7` | in sync |
+| bobfilez/libs/OpenTimelineIO/src/deps/rapidjson | https://github.com/Tencent/rapidjson.git | `645898644d1f` | `647811ed79b6` | ahead +1 |
+| bobfilez/libs/OpenTimelineIO/src/deps/rapidjson/thirdparty/gtest | https://github.com/google/googletest.git | `c0a92b309cdf` | `c0a92b309cdf` | in sync |
+| bobfilez/libs/Powershell-ADS | https://github.com/phlashko/Powershell-ADS | `5227a03cd5d9` | `780a069f92b7` | ahead +3 |
+| bobfilez/libs/RenStrm | https://github.com/hernandp/RenStrm | `3874e391b233` | `9c8bbe92824f` | ahead +3 |
+| bobfilez/libs/SharpADS | https://github.com/ricardojoserf/SharpADS | `ea6d0b9dc6c2` | `f5b8fdc4dfbe` | ahead +3 |
+| bobfilez/libs/ShazamAPI | https://github.com/Numenorean/ShazamAPI | `ff8f89d1af6d` | `a49d130b44b1` | ahead +6 |
+| bobfilez/libs/ShazamIO | https://github.com/shazamio/ShazamIO | `b5321b5c15d8` | `2eb12b2b6558` | ahead +10 |
+| bobfilez/libs/SysmonForLinux | https://github.com/microsoft/SysmonForLinux | `3689db550997` | `bfa131b9c256` | ahead +29 |
+| bobfilez/libs/SysmonForLinux/sysmonCommon | https://github.com/Microsoft/SysmonCommon.git | `84a5eee8d763` | `84a5eee8d763` | in sync |
+| bobfilez/libs/TinyEXIF | https://github.com/cdcseacave/TinyEXIF | `b6ea1b7bbe4e` | `434bd4cf7b4f` | ahead +5 |
+| bobfilez/libs/Windows | https://github.com/robertpelloni/bobfilez | `00ddd4dfc905` | `58ee92068104` | unreachable pin |
+| bobfilez/libs/WizardsToolkit | https://github.com/ImageMagick/WizardsToolkit | `8360ff177b95` | `3fa1d2bcaf4d` | ahead +5 |
+| bobfilez/libs/ads | https://github.com/katahiromz/ads | `87fc3aac11c7` | `6dbac6891939` | ahead +4 |
+| bobfilez/libs/argon2 | https://github.com/winlibs/argon2 | `fb53ef37be21` | `96fd458c58bd` | ahead +4 |
+| bobfilez/libs/audio-recognizer | https://github.com/wsieroci/audio-recognizer | `3028b6147dcd` | `291d1fc7dc6e` | ahead +3 |
+| bobfilez/libs/audiocraft | https://github.com/facebookresearch/audiocraft | `896ec7c47f5e` | `eb623ab42038` | ahead +72 |
+| bobfilez/libs/bobgui | https://github.com/robertpelloni/bgtk | `341db5f713b7` | `955b67e812f3` | diverged +13/-28 |
+| bobfilez/libs/bobgui/submodules/juce | https://github.com/juce-framework/JUCE | `28671569ac78` | `2b3f5b9e457d` | diverged +3/-204 |
+| bobfilez/libs/bobgui/submodules/ultimatepp | https://github.com/ultimatepp/ultimatepp | `512c29a4a85e` | `512c29a4a85e` | in sync |
+| bobfilez/libs/bobui | https://github.com/robertpelloni/bqt.git | `d0b9a49f9b1f` | `861c53858de9` | diverged +5/-86 |
+| bobfilez/libs/bobui/submodules/juce | https://github.com/juce-framework/JUCE | `a272789e97b8` | `a272789e97b8` | in sync |
+| bobfilez/libs/bobui/submodules/ultimatepp | https://github.com/ultimatepp/ultimatepp | `a98bebb5ec24` | `a98bebb5ec24` | in sync |
+| bobfilez/libs/brotli | https://github.com/google/brotli | `4e6d8fbfa3d1` | `2e4b72e87548` | ahead +4 |
+| bobfilez/libs/btk | https://github.com/robertpelloni/bcs.git | `695ec7cc0725` | `d2c7d707125f` | diverged +1/-144 |
+| bobfilez_fix | https://github.com/robertpelloni/bobfilez.git | `241eeecd62ef` | `0d37cc7995ed` | ahead +26 |
+| bobfilez_fix/VERT | https://github.com/robertpelloni/bobfilez.git | `e1c83ba4adf0` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/ai-file-sorter | https://github.com/robertpelloni/bobfilez.git | `4eaccb878b09` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/7zip | https://github.com/robertpelloni/bobfilez.git | `fea94d384103` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/ADSFileSystem | https://github.com/robertpelloni/bobfilez.git | `5ab73c6ff2c7` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/ADSIdentifier | https://github.com/robertpelloni/bobfilez.git | `099e808b0d9e` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/ADSman | https://github.com/8gudbits/ADSman | `187e647309ac` | `187e647309ac` | in sync |
+| bobfilez_fix/libs/AlternateDataStreams | https://github.com/robertpelloni/bobfilez.git | `34cd1cb17f8c` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/BLAKE3 | https://github.com/robertpelloni/bobfilez.git | `8aa5145039b9` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/Bringing-Old-Photos-Back-to-Life | https://github.com/robertpelloni/bobfilez.git | `33875eccf4eb` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/C | https://github.com/robertpelloni/bobfilez.git | `e5dad3fa8def` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/DataStreamBrowser | https://github.com/robertpelloni/bobfilez.git | `70235cc7bda6` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/Dependencies | https://github.com/robertpelloni/bobfilez.git | `d0d107c213b6` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/FFmpeg | https://github.com/robertpelloni/bobfilez.git | `93f653f95c37` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/ImageMagick | https://github.com/robertpelloni/bobfilez.git | `ed17fb27cbf8` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/Imath | https://github.com/robertpelloni/bobfilez.git | `2c6b657a0451` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/JUCE | https://github.com/robertpelloni/bobfilez.git | `762a87fc3039` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/LibRaw | https://github.com/robertpelloni/bobfilez.git | `2751f9692d94` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/Magick.NET | https://github.com/robertpelloni/bobfilez.git | `17487f563045` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/MediaInfo | https://github.com/robertpelloni/bobfilez.git | `d327f8fe7620` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/MediaInfoLib | https://github.com/robertpelloni/bobfilez.git | `dd11d7971107` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/OpenColorIO | https://github.com/robertpelloni/bobfilez.git | `5a808fb57a94` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/OpenCue | https://github.com/robertpelloni/bobfilez.git | `9551bc562531` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/OpenImageIO | https://github.com/robertpelloni/bobfilez.git | `93b909d13196` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/OpenRV | https://github.com/robertpelloni/bobfilez.git | `27c479cbae09` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/OpenTimelineIO | https://github.com/robertpelloni/bobfilez.git | `73803eff1dbf` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/Powershell-ADS | https://github.com/robertpelloni/bobfilez.git | `5227a03cd5d9` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/RenStrm | https://github.com/robertpelloni/bobfilez.git | `3874e391b233` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/SharpADS | https://github.com/robertpelloni/bobfilez.git | `ea6d0b9dc6c2` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/ShazamAPI | https://github.com/robertpelloni/bobfilez.git | `ff8f89d1af6d` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/ShazamIO | https://github.com/robertpelloni/bobfilez.git | `b5321b5c15d8` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/SysmonForLinux | https://github.com/robertpelloni/bobfilez.git | `3689db550997` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/TinyEXIF | https://github.com/robertpelloni/bobfilez.git | `b6ea1b7bbe4e` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/Windows | https://github.com/robertpelloni/bobfilez.git | `00ddd4dfc905` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/WizardsToolkit | https://github.com/robertpelloni/bobfilez.git | `8360ff177b95` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/ads | https://github.com/robertpelloni/bobfilez.git | `87fc3aac11c7` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/argon2 | https://github.com/robertpelloni/bobfilez.git | `fb53ef37be21` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/audio-recognizer | https://github.com/robertpelloni/bobfilez.git | `3028b6147dcd` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/audiocraft | https://github.com/robertpelloni/bobfilez.git | `896ec7c47f5e` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/bobgui | https://github.com/robertpelloni/bobfilez.git | `341db5f713b7` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/bobui | https://github.com/robertpelloni/bobfilez.git | `d0b9a49f9b1f` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/brotli | https://github.com/robertpelloni/bobfilez.git | `4e6d8fbfa3d1` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/btk | https://github.com/robertpelloni/bobfilez.git | `695ec7cc0725` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/c-ares | https://github.com/robertpelloni/bobfilez.git | `6c783a942d2b` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/cURL | https://github.com/robertpelloni/bobfilez.git | `b49adb2e4efd` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/calibre | https://github.com/robertpelloni/bobfilez.git | `0ef5c660d392` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/ckmame | https://github.com/robertpelloni/bobfilez.git | `eee4d3aca141` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/cmark | https://github.com/robertpelloni/bobfilez.git | `956220463845` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/cyrus-sasl | https://github.com/robertpelloni/bobfilez.git | `63a75ce92932` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/dirent | https://github.com/robertpelloni/bobfilez.git | `f7d48413d5e8` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/dokany | https://github.com/robertpelloni/bobfilez.git | `c7a59fc68ddc` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/dragonffi | https://github.com/robertpelloni/bobfilez.git | `90c66b3db9dd` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/dtl-diff | https://github.com/robertpelloni/bobfilez.git | `32567bb9ec70` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/dunst | https://github.com/robertpelloni/bobfilez.git | `2a0bc387adef` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/enchant | https://github.com/robertpelloni/bobfilez.git | `306f758741ab` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/fast-lzma2 | https://github.com/robertpelloni/bobfilez.git | `a793db99fade` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/freetype | https://github.com/robertpelloni/bobfilez.git | `3d8e776a1f18` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/fribidi | https://github.com/robertpelloni/bobfilez.git | `cbcc997561d8` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/fstlib | https://github.com/robertpelloni/bobfilez.git | `4d61c19a874a` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/fuse_xattrs | https://github.com/robertpelloni/bobfilez.git | `d1e304659a23` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/gdk-pixbuf | https://github.com/robertpelloni/bobfilez.git | `57b955e47bfa` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/getopt-win | https://github.com/robertpelloni/bobfilez.git | `36e55dd0f1b4` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/getopt-win32 | https://github.com/robertpelloni/bobfilez.git | `b3de5c292836` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/gettext | https://github.com/robertpelloni/bobfilez.git | `cd6fcaeffc49` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/ghostpdl | https://github.com/robertpelloni/bobfilez.git | `94b98f43eb65` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/glad | https://github.com/robertpelloni/bobfilez.git | `e3c14f906127` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/glib | https://github.com/robertpelloni/bobfilez.git | `a7c0f6cae04c` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/hash-library | https://github.com/robertpelloni/bobfilez.git | `d389d18112bc` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/hashcat | https://github.com/robertpelloni/bobfilez.git | `2d71af3718ef` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/hashingImage | https://github.com/robertpelloni/bobfilez.git | `f00adc99355a` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/heif | https://github.com/robertpelloni/bobfilez.git | `363cf942bd45` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/highlightjs | https://github.com/robertpelloni/bobfilez.git | `d46239982132` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/httpd | https://github.com/robertpelloni/bobfilez.git | `52e6887eced2` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/icu4c | https://github.com/robertpelloni/bobfilez.git | `25b56cd344f4` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/image-hash | https://github.com/robertpelloni/bobfilez.git | `a9dc7a96b2f2` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/image_info | https://github.com/robertpelloni/bobfilez.git | `1b6222dd953f` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/imagehash | https://github.com/robertpelloni/bobfilez.git | `1a775c30f440` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/imageinfo | https://github.com/robertpelloni/bobfilez.git | `fcdb6e8fd810` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/imap | https://github.com/robertpelloni/bobfilez.git | `4f5969e9dd67` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/imghash-viewer | https://github.com/robertpelloni/bobfilez.git | `8b72a9f3c654` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/jhead | https://github.com/robertpelloni/bobfilez.git | `5007491cdc8c` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/json-c | https://github.com/robertpelloni/bobfilez.git | `aab792578b4f` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/libarchive | https://github.com/robertpelloni/bobfilez.git | `5d25dac1a7af` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/libavif | https://github.com/robertpelloni/bobfilez.git | `14976153789c` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/libbzip2 | https://github.com/robertpelloni/bobfilez.git | `99d3c4812e2b` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/libde265 | https://github.com/robertpelloni/bobfilez.git | `4d45a6b36767` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/libevent | https://github.com/robertpelloni/bobfilez.git | `1b7cc9b58d6a` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/libexif | https://github.com/robertpelloni/bobfilez.git | `0917cf4bdfe7` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/libffi | https://github.com/robertpelloni/bobfilez.git | `c5abbdad2f93` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/libgit2 | https://github.com/robertpelloni/bobfilez.git | `e490b18b70e3` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/libheif | https://github.com/robertpelloni/bobfilez.git | `12a259a5882d` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/libiconv | https://github.com/robertpelloni/bobfilez.git | `accac417318a` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/libimghash | https://github.com/robertpelloni/bobfilez.git | `ec97409b2274` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/libjpeg | https://github.com/robertpelloni/bobfilez.git | `ca1aee45c747` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/libjpeg-turbo | https://github.com/robertpelloni/bobfilez.git | `afad69dafa61` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/libmcrypt | https://github.com/robertpelloni/bobfilez.git | `1e93cbe97a46` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/libpng | https://github.com/robertpelloni/bobfilez.git | `5d1b8aa0f6a0` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/librsync | https://github.com/robertpelloni/bobfilez.git | `271744de428c` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/libsodium | https://github.com/robertpelloni/bobfilez.git | `1777bbc853d2` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/libssh2 | https://github.com/robertpelloni/bobfilez.git | `b47abdf27c93` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/libtidy | https://github.com/robertpelloni/bobfilez.git | `cfff694452b7` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/libunistd | https://github.com/robertpelloni/bobfilez.git | `3f269dfc4924` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/libvbucket | https://github.com/robertpelloni/bobfilez.git | `5590fff683f5` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/libvips | https://github.com/robertpelloni/bobfilez.git | `38a4c4fec965` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/libvpx | https://github.com/robertpelloni/bobfilez.git | `5e76714446d7` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/libwebp | https://github.com/robertpelloni/bobfilez.git | `1b7801dd9a59` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/libxml2 | https://github.com/robertpelloni/bobfilez.git | `c8eaf2236ff1` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/libxmlplusplus | https://github.com/robertpelloni/bobfilez.git | `187a53f6036f` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/libxpm | https://github.com/robertpelloni/bobfilez.git | `90f573b4ae2a` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/libxslt | https://github.com/robertpelloni/bobfilez.git | `c0076eaa6e0d` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/libzip | https://github.com/robertpelloni/bobfilez.git | `fdb951209129` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/lmdb | https://github.com/robertpelloni/bobfilez.git | `337459047d55` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/lsads | https://github.com/robertpelloni/bobfilez.git | `e2d15992822c` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/lvgl | https://github.com/robertpelloni/bobfilez.git | `b1e19ac6a8de` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/lz4 | https://github.com/robertpelloni/bobfilez.git | `0774d05537f9` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/md4c | https://github.com/robertpelloni/bobfilez.git | `65c6c9d72ceb` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/metastore | https://github.com/robertpelloni/bobfilez.git | `8f0dd4c8788a` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/mm_file | https://github.com/robertpelloni/bobfilez.git | `5b5291360488` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/mpir | https://github.com/robertpelloni/bobfilez.git | `796ed2cee089` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/mpv | https://github.com/robertpelloni/bobfilez.git | `e5486b96d7d0` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/net-snmp | https://github.com/robertpelloni/bobfilez.git | `c243d83ad718` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/nghttp2 | https://github.com/robertpelloni/bobfilez.git | `2a9c99ffa829` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/nihtest | https://github.com/robertpelloni/bobfilez.git | `01d2588dbec9` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/nihtest-cpp | https://github.com/robertpelloni/bobfilez.git | `8eafcb2216bd` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/oniguruma | https://github.com/robertpelloni/bobfilez.git | `fceeeffdb609` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/openapv | https://github.com/robertpelloni/bobfilez.git | `0c7d6f1f75fd` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/opencv | https://github.com/robertpelloni/bobfilez.git | `837f715eec60` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/openexr | https://github.com/robertpelloni/bobfilez.git | `a3ea48ac99cc` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/openfx | https://github.com/robertpelloni/bobfilez.git | `c22465ca9dc3` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/openh264 | https://github.com/robertpelloni/bobfilez.git | `e3f5b10438e2` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/openjpeg | https://github.com/robertpelloni/bobfilez.git | `21b70b0d6280` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/openldap | https://github.com/robertpelloni/bobfilez.git | `006411230eaf` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/openssl | https://github.com/robertpelloni/bobfilez.git | `8729d6d5b24d` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/p7zip | https://github.com/robertpelloni/bobfilez.git | `6819e2dc1917` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/pHash | https://github.com/robertpelloni/bobfilez.git | `e98831e34240` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/pHash.c | https://github.com/robertpelloni/bobfilez.git | `1d7c056b9808` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/pandoc | https://github.com/robertpelloni/bobfilez.git | `780e605c9531` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/pcre2 | https://github.com/robertpelloni/bobfilez.git | `ff92e0b9cea5` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/perceptual-dct-hash | https://github.com/robertpelloni/bobfilez.git | `9646476294a0` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/pngquant | https://github.com/robertpelloni/bobfilez.git | `5b4e91f5dd6a` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/poppler | https://github.com/robertpelloni/bobfilez.git | `046362e1ff80` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/postgresql | https://github.com/robertpelloni/bobfilez.git | `fb89b158e2e2` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/pslib | https://github.com/robertpelloni/bobfilez.git | `4c6b93bd12d5` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/pthreads | https://github.com/robertpelloni/bobfilez.git | `648488da5ce4` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/pxz | https://github.com/robertpelloni/bobfilez.git | `824de5dd22df` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/qdbm | https://github.com/robertpelloni/bobfilez.git | `586aa477ff42` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/radare2 | https://github.com/robertpelloni/bobfilez.git | `9fdf3fc4f564` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/rapidjson | https://github.com/robertpelloni/bobfilez.git | `24b5e7a8b27f` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/raylib | https://github.com/robertpelloni/bobfilez.git | `f00317bead66` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/re2 | https://github.com/robertpelloni/bobfilez.git | `972a15cedd00` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/rename-utils | https://github.com/robertpelloni/bobfilez.git | `eee4d3aca141` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/ripgrep | https://github.com/robertpelloni/bobfilez.git | `d5b85d44057f` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/securecopy | https://github.com/robertpelloni/bobfilez.git | `a82171b39890` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/seek-tune | https://github.com/robertpelloni/bobfilez.git | `a6507e8f1e4a` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/sigil | https://github.com/robertpelloni/bobfilez.git | `cb51d1a5f13e` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/sqlite | https://github.com/robertpelloni/bobfilez.git | `b48ca02d640e` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/sqlite3 | https://github.com/robertpelloni/bobfilez.git | `1317473784d6` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/ssdeep | https://github.com/robertpelloni/bobfilez.git | `a326864d8cd7` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/sumatrapdf | https://github.com/robertpelloni/bobfilez.git | `2854c78d63bf` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/the_silver_searcher | https://github.com/robertpelloni/bobfilez.git | `a61f1780b642` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/tinyphash | https://github.com/robertpelloni/bobfilez.git | `7c7c503d331c` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/tinyxml2 | https://github.com/robertpelloni/bobfilez.git | `8224e427b655` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/ultimatepp | https://github.com/robertpelloni/bobfilez.git | `325e1c2a5c41` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/util-linux | https://github.com/robertpelloni/bobfilez.git | `9a6d1e94551a` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/vlc | https://github.com/robertpelloni/bobfilez.git | `b6bc8a93a8de` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/wineditline | https://github.com/robertpelloni/bobfilez.git | `60eb709bb4bb` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/wkhtmltopdf | https://github.com/robertpelloni/bobfilez.git | `024b2b2bb459` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/xattrlib | https://github.com/robertpelloni/bobfilez.git | `286d38bdd76b` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/xattrs | https://github.com/robertpelloni/bobfilez.git | `9fd00c6eaaaf` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/xxHash | https://github.com/robertpelloni/bobfilez.git | `ee252bc560a0` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/ziptools | https://github.com/robertpelloni/bobfilez.git | `24ccea5f6779` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/zlib | https://github.com/robertpelloni/bobfilez.git | `0089522e62e6` | `0d37cc7995ed` | unreachable pin |
+| bobfilez_fix/libs/zstd | https://github.com/robertpelloni/bobfilez.git | `5c7b7bad2680` | `0d37cc7995ed` | unreachable pin |
+| bobium | https://github.com/robertpelloni/bobium | `49cd37190b86` | `49cd37190b86` | in sync |
+| bobmani | https://github.com/robertpelloni/bobmani | `6d62fdf26f55` | `6d62fdf26f55` | in sync |
+| bobmani/Simply-Love-SM5 | git@github.com:robertpelloni/Simply-Love-SM5.git | `06a56f5f5881` | `06a56f5f5881` | in sync |
+| bobmani/arrowvortex | git@github.com:robertpelloni/arrowvortex.git | `d0e69c391dff` | `d0e69c391dff` | in sync |
+| bobmani/arrowvortex/ddc_onset | https://github.com/robertpelloni/ddc_onset | `f35cf13f8b79` | `5d7572a12b73` | diverged +?/-? |
+| bobmani/arrowvortex/ffr-difficulty-model | https://github.com/robertpelloni/ffr-difficulty-model.git | `0574a001c065` | `b13fe4f16ffd` | diverged +?/-? |
+| bobmani/arrowvortex/lib/ddc | git@github.com:robertpelloni/arrowvortex.git | `b9f6b51bc39e` | `d0e69c391dff` | unreachable pin |
+| bobmani/arrowvortex/odcnn | https://github.com/robertpelloni/odcnn | `6971c07139fd` | `6971c07139fd` | in sync |
+| bobmani/beatoraja | git@github.com:robertpelloni/beatoraja.git | `759fe2770376` | `759fe2770376` | in sync |
+| bobmani/beatoraja/lr2oraja-endlessdream | https://github.com/seraxis/lr2oraja-endlessdream | `d4995153b0a7` | `f6d2f0699108` | diverged +34/-4 |
+| bobsaver | https://github.com/robertpelloni/bobsaver | `91fa68ac7d17` | `91fa68ac7d17` | in sync |
+| bobsaver/JWildfire | https://github.com/robertpelloni/JWildfire | `e2539122e24d` | `e2539122e24d` | in sync |
+| bobsaver/MilkDrop3 | https://github.com/robertpelloni/MilkDrop3.git | `254704aef2e0` | `254704aef2e0` | in sync |
+| bobsaver/MilkDrop3/bg | https://github.com/robertpelloni/bg.git | `8f5f25ac54cd` | `HEAD` | diverged +?/-? |
+| bobsaver/MilkDrop3/bobmani | https://github.com/robertpelloni/MilkDrop3.git | `8a88f848db6f` | `254704aef2e0` | unreachable pin |
+| bobsaver/MilkDrop3/fwber | https://github.com/robertpelloni/MilkDrop3.git | `e4ea9fbe05c5` | `254704aef2e0` | unreachable pin |
+| bobsaver/apophysis-j | https://github.com/robertpelloni/apophysis-j | `a5b2c74f8dc6` | `a5b2c74f8dc6` | in sync |
+| bobsaver/electricsheep | https://github.com/robertpelloni/electricsheep | `5dd8b43773b9` | `5dd8b43773b9` | in sync |
+| bobsaver/geiss | https://github.com/robertpelloni/geiss | `4aefe940c5fe` | `4aefe940c5fe` | in sync |
+| bobsaver/geiss/aios | https://github.com/robertpelloni/aios.git | `ad9de6c0b355` | `ad9de6c0b355` | in sync |
+| bobsaver/geiss/aios/bobbybookmarks | https://github.com/robertpelloni/aios.git | `c50f1551863b` | `ad9de6c0b355` | unreachable pin |
+| bobsaver/geiss/aios/enterprise_sales_bot | https://github.com/robertpelloni/aios.git | `d63fbc22a7c7` | `ad9de6c0b355` | unreachable pin |
+| bobsaver/geiss/bobmani | https://github.com/robertpelloni/bobmani.git | `0a3aa3196516` | `0a3aa3196516` | in sync |
+| bobsaver/geiss/bobmani/Simply-Love-SM5 | https://github.com/robertpelloni/bobmani.git | `06a56f5f5881` | `0a3aa3196516` | unreachable pin |
+| bobsaver/geiss/bobmani/arrowvortex | https://github.com/robertpelloni/bobmani.git | `c4e1f3a438e3` | `0a3aa3196516` | unreachable pin |
+| bobsaver/geiss/bobmani/beatoraja | https://github.com/robertpelloni/bobmani.git | `bf9f352ac331` | `0a3aa3196516` | unreachable pin |
+| bobsaver/geiss/bobmani/bobmania | https://github.com/robertpelloni/bobmani.git | `702e35e9e5f6` | `0a3aa3196516` | unreachable pin |
+| bobsaver/geiss/bobmani/ddc | https://github.com/robertpelloni/bobmani.git | `88ec337f1ec4` | `0a3aa3196516` | unreachable pin |
+| bobsaver/geiss/bobmani/ddc_onset | https://github.com/robertpelloni/bobmani.git | `f35cf13f8b79` | `0a3aa3196516` | unreachable pin |
+| bobsaver/geiss/bobmani/ffr-difficulty-model | https://github.com/robertpelloni/bobmani.git | `0574a001c065` | `0a3aa3196516` | unreachable pin |
+| bobsaver/geiss/bobmani/hymnmania | https://github.com/robertpelloni/bobmani.git | `021950296ed4` | `0a3aa3196516` | unreachable pin |
+| bobsaver/geiss/bobmani/itgmania | https://github.com/robertpelloni/bobmani.git | `e98f7c13f140` | `0a3aa3196516` | unreachable pin |
+| bobsaver/geiss/bobmani/ksm-v2 | https://github.com/robertpelloni/bobmani.git | `22872ad81b5e` | `0a3aa3196516` | unreachable pin |
+| bobsaver/geiss/bobmani/leraine-studio | https://github.com/robertpelloni/bobmani.git | `2467de464afb` | `0a3aa3196516` | unreachable pin |
+| bobsaver/geiss/bobmani/linthesia | https://github.com/robertpelloni/bobmani.git | `3deeb9c84c2d` | `0a3aa3196516` | unreachable pin |
+| bobsaver/geiss/bobmani/pianogame | https://github.com/robertpelloni/bobmani.git | `d491bab878ac` | `0a3aa3196516` | unreachable pin |
+| bobsaver/geiss/borg | https://github.com/robertpelloni/borg.git | `0af9a54b0e49` | `0af9a54b0e49` | in sync |
+| bobsaver/geiss/fwber | https://github.com/robertpelloni/fwber.git | `55130b326504` | `55130b326504` | in sync |
+| bobsaver/projectm | https://github.com/robertpelloni/projectm | `c06ea109e8ef` | `c06ea109e8ef` | in sync |
+| bobsaver/projectm/vendor/projectm-eval | https://github.com/projectM-visualizer/projectm-eval.git | `2a1c1a93f9cf` | `2a1c1a93f9cf` | in sync |
+| bobsaver_fix | https://github.com/robertpelloni/bobsaver.git | `91fa68ac7d17` | `aa1ce351b8aa` | ahead +1 |
+| bobsaver_fix/JWildfire | https://github.com/robertpelloni/bobsaver.git | `e2539122e24d` | `aa1ce351b8aa` | unreachable pin |
+| bobsaver_fix/MilkDrop3 | https://github.com/robertpelloni/MilkDrop3.git | `254704aef2e0` | `254704aef2e0` | in sync |
+| bobsaver_fix/MilkDrop3/bg | https://github.com/robertpelloni/MilkDrop3.git | `8f5f25ac54cd` | `254704aef2e0` | unreachable pin |
+| bobsaver_fix/MilkDrop3/bobmani | https://github.com/robertpelloni/MilkDrop3.git | `8a88f848db6f` | `254704aef2e0` | unreachable pin |
+| bobsaver_fix/MilkDrop3/fwber | https://github.com/robertpelloni/MilkDrop3.git | `e4ea9fbe05c5` | `254704aef2e0` | unreachable pin |
+| bobsaver_fix/apophysis-j | https://github.com/robertpelloni/bobsaver.git | `a5b2c74f8dc6` | `aa1ce351b8aa` | unreachable pin |
+| bobsaver_fix/electricsheep | https://github.com/robertpelloni/bobsaver.git | `5dd8b43773b9` | `aa1ce351b8aa` | unreachable pin |
+| bobsaver_fix/geiss | https://github.com/robertpelloni/bobsaver.git | `4aefe940c5fe` | `aa1ce351b8aa` | unreachable pin |
+| bobsaver_fix/projectm | https://github.com/robertpelloni/bobsaver.git | `c06ea109e8ef` | `aa1ce351b8aa` | unreachable pin |
+| bobsgameonline | https://github.com/robertpelloni/bobsgameonline | `d97b30ad39a4` | `d97b30ad39a4` | in sync |
+| bobsgameonlinejava | https://github.com/robertpelloni/bobsgameonlinejava.git | `e3fde1adb719` | `e3fde1adb719` | in sync |
+| bobsgameonlinejava/bobcoin | https://github.com/robertpelloni/bobcoin | `a2f5eca95ad7` | `a2f5eca95ad7` | in sync |
+| bobsgameonlinejava/libs/aseprite-file | https://github.com/elgopher/aseprite-file | `06b6189291d3` | `c5dfb7ffe7b1` | ahead +6 |
+| bobsgameonlinejava/libs/bobui | https://github.com/robertpelloni/bqt | `d0b9a49f9b1f` | `6b643dcddcb8` | diverged +1/-77925 |
+| bobsgameonlinejava/libs/bobui/submodules/juce | https://github.com/robertpelloni/bqt | `2cdfca8feb30` | `6b643dcddcb8` | unreachable pin |
+| bobsgameonlinejava/libs/bobui/submodules/ultimatepp | https://github.com/robertpelloni/bqt | `fb2a4bc30d55` | `6b643dcddcb8` | unreachable pin |
+| bobsgameonlinejava/libs/commons-lang | https://github.com/apache/commons-lang | `d58c7ed8d4d3` | `33e00222e43b` | diverged +1/-515 |
+| bobsgameonlinejava/libs/jinput | https://github.com/jinput/jinput | `85b8f1bb589a` | `8499bad8a683` | diverged +1/-2 |
+| bobsgameonlinejava/libs/lwjgl3 | https://github.com/LWJGL/lwjgl3 | `8adda2367a10` | `89d242c28d7b` | diverged +1/-46 |
+| bobsgameonlinejava/libs/lz4-java | https://github.com/lz4/lz4-java | `be9ce5759ec6` | `41447b4392ad` | ahead +1 |
+| bobsgameonlinejava/libs/micromod | https://github.com/martincameron/micromod | `83b5d9aebddb` | `a397ced001aa` | ahead +1 |
+| bobsgameonlinejava/libs/mysql-connector-j | https://github.com/mysql/mysql-connector-j | `fac9201148eb` | `1363d9bf5412` | diverged +1/-3254 |
+| bobsgameonlinejava/libs/twl-lwjgl3 | https://github.com/ThemableWidgetLibrary/twl-lwjgl3 | `647ec3479a42` | `8f4dfbd20434` | ahead +1 |
+| bobsgameonlinejava/libs/xpp3 | https://github.com/codelibs/xpp3 | `a591a4efe53d` | `5936c83c7db0` | diverged +1/-1 |
+| bobsgameonlinejava/libs/xz-java | https://github.com/tukaani-project/xz-java | `f14a60392423` | `700ed773a8f6` | diverged +1/-10 |
+| bobsgameonlinejava/references/Cytopia | https://github.com/CytopiaTeam/Cytopia | `042b6c2d8d9a` | `efc3d1d2aaaf` | behind -41 |
+| bobsgameonlinejava/references/DTile | https://github.com/MagnonGames/DTile | `9607aeeb2d5e` | `9607aeeb2d5e` | in sync |
+| bobsgameonlinejava/references/GrowTools | https://github.com/GuckTubeYT/GrowTools | `f53134748618` | `f53134748618` | in sync |
+| bobsgameonlinejava/references/LibreSprite | https://github.com/LibreSprite/LibreSprite | `250fd6537d2c` | `250fd6537d2c` | in sync |
+| bobsgameonlinejava/references/OgmoEditor3-CE | https://github.com/Ogmo-Editor-3/OgmoEditor3-CE | `7af50e5270a6` | `be6e60506f7b` | diverged +2/-90 |
+| bobsgameonlinejava/references/Pixelorama | https://github.com/Orama-Interactive/Pixelorama | `b6785a4177bb` | `cb0cf0d67717` | diverged +140/-136 |
+| bobsgameonlinejava/references/PixiEditor | https://github.com/PixiEditor/PixiEditor | `a1fbca2a111e` | `4c0dfd409671` | diverged +17/-7383 |
+| bobsgameonlinejava/references/PyxleOS | https://github.com/Dakkra/PyxleOS | `66fc0529a27c` | `66fc0529a27c` | in sync |
+| bobsgameonlinejava/references/Raylib-Examples | https://github.com/Pakz001/Raylib-Examples | `8d0ee0442fe9` | `8d0ee0442fe9` | in sync |
+| bobsgameonlinejava/references/Simple-Sprite-Tile-2D | https://github.com/wmltogether/Simple-Sprite-Tile-2D | `1f6dd89a0684` | `1f6dd89a0684` | in sync |
+| bobsgameonlinejava/references/SpeedEd | https://github.com/jval1972/SpeedEd | `8ece0036359b` | `8ece0036359b` | in sync |
+| bobsgameonlinejava/references/Tile-Studio | https://github.com/Wiering/Tile-Studio | `f5ebefeaf316` | `14e10657da68` | behind -3 |
+| bobsgameonlinejava/references/aseprite | https://github.com/aseprite/aseprite | `18fd7d4d6f82` | `b2fe3e0da5cd` | diverged +3/-1 |
+| bobsgameonlinejava/references/aseprite-guide | https://github.com/PandaDevOfficial/aseprite-guide | `afcf05a6bbc2` | `afcf05a6bbc2` | in sync |
+| bobsgameonlinejava/references/blockbench | https://github.com/JannisX11/blockbench | `1fa9166fdf7b` | `9b8af389f429` | behind -187 |
+| bobsgameonlinejava/references/bottled-up-tilemap | https://github.com/Dark-Peace/bottled-up-tilemap | `b41ff2ee2ee0` | `4023ce4e3580` | diverged +6/-79 |
+| bobsgameonlinejava/references/csprite | https://github.com/csprite/csprite | `1b373cdba23a` | `1b373cdba23a` | in sync |
+| bobsgameonlinejava/references/defold | https://github.com/defold/defold | `1dfb82a46aaa` | `689c7709748f` | behind -194 |
+| bobsgameonlinejava/references/goxel | https://github.com/guillaumechereau/goxel | `411bcd7f53c3` | `e26ef863aca6` | behind -62 |
+| bobsgameonlinejava/references/grafx2 | https://github.com/miniupnp/grafx2 | `8e1f63acf7dc` | `98683c7e5f39` | diverged +1/-60 |
+| bobsgameonlinejava/references/grafx2-dos | https://github.com/deverac/grafx2-dos | `a40ff0535856` | `a40ff0535856` | in sync |
+| bobsgameonlinejava/references/grafx2/tests/pic-samples | https://github.com/miniupnp/grafx2 | `2f997386efc5` | `98683c7e5f39` | unreachable pin |
+| bobsgameonlinejava/references/grafx2/tools/8x8fonts/font8x8 | https://github.com/miniupnp/grafx2 | `8e279d2d864e` | `98683c7e5f39` | unreachable pin |
+| bobsgameonlinejava/references/love2d | https://github.com/love2d/love | `170057011598` | `0180f5528b0a` | diverged +9/-4 |
+| bobsgameonlinejava/references/phaser | https://github.com/phaserjs/phaser | `cbac24f55c12` | `41be1e462bc6` | behind -2 |
+| bobsgameonlinejava/references/piskel | https://github.com/piskelapp/piskel | `24bf37ac3822` | `109050f21d84` | behind -59 |
+| bobsgameonlinejava/references/raster-master | https://github.com/RetroNick2020/raster-master | `524e23f75352` | `51579024c64c` | diverged +4/-1 |
+| bobsgameonlinejava/references/retro-game-editor | https://github.com/haroldo-ok/retro-game-editor | `f5029917eb35` | `f5029917eb35` | in sync |
+| bobsgameonlinejava/references/rx | https://github.com/cloudhead/rx | `c4cff5bb7037` | `a6ce36207261` | diverged +2/-19 |
+| bobsgameonlinejava/references/sprite-studio-64 | https://github.com/tstamborski/sprite-studio-64 | `ff841243ecb4` | `ff841243ecb4` | in sync |
+| bobsgameonlinejava/references/stipple-effect | https://github.com/stipple-effect/stipple-effect | `3fa312f398bd` | `75fb740984c8` | behind -30 |
+| bobsgameonlinejava/references/tactile | https://github.com/albin-johansson/tactile | `88d3d2cef92a` | `88d3d2cef92a` | in sync |
+| bobsgameonlinejava/references/tiled | https://github.com/mapeditor/tiled | `674e8227f40e` | `674e8227f40e` | in sync |
+| bobsgameonlinejava/references/tilemap-editor | https://github.com/blurymind/tilemap-editor | `f27a4e0b7215` | `f27a4e0b7215` | in sync |
+| bobsgameonlinejava/references/tilemap-studio | https://github.com/Rangi42/tilemap-studio | `cdb3ecf7fc49` | `cdb3ecf7fc49` | in sync |
+| bobsgameonlinejava/references/voidsprite | https://github.com/counter185/voidsprite | `6724c42a51e5` | `e26b1b3ba76e` | diverged +9/-14 |
+| bobsgameonlinejava_fix | https://github.com/robertpelloni/bobsgameonlinejava.git | `e3fde1adb719` | `e3fde1adb719` | in sync |
+| bobsgameonlinejava_fix/bobcoin | https://github.com/robertpelloni/bobsgameonlinejava.git | `a2f5eca95ad7` | `e3fde1adb719` | unreachable pin |
+| bobsgameonlinejava_fix/libs/aseprite-file | https://github.com/robertpelloni/bobsgameonlinejava.git | `06b6189291d3` | `e3fde1adb719` | unreachable pin |
+| bobsgameonlinejava_fix/libs/bobui | https://github.com/robertpelloni/bobsgameonlinejava.git | `d0b9a49f9b1f` | `e3fde1adb719` | unreachable pin |
+| bobsgameonlinejava_fix/libs/commons-lang | https://github.com/apache/commons-lang | `d58c7ed8d4d3` | `97b66aeae74d` | diverged +1/-515 |
+| bobsgameonlinejava_fix/libs/jinput | https://github.com/robertpelloni/bobsgameonlinejava.git | `85b8f1bb589a` | `e3fde1adb719` | unreachable pin |
+| bobsgameonlinejava_fix/libs/lwjgl3 | https://github.com/LWJGL/lwjgl3 | `8adda2367a10` | `ed97ce6188d6` | diverged +1/-46 |
+| bobsgameonlinejava_fix/libs/lz4-java | https://github.com/lz4/lz4-java | `be9ce5759ec6` | `e5b2210b1aaf` | ahead +1 |
+| bobsgameonlinejava_fix/libs/lz4-java/src/lz4 | https://github.com/lz4/lz4-java | `5ff839680134` | `e5b2210b1aaf` | unreachable pin |
+| bobsgameonlinejava_fix/libs/micromod | https://github.com/robertpelloni/bobsgameonlinejava.git | `83b5d9aebddb` | `e3fde1adb719` | unreachable pin |
+| bobsgameonlinejava_fix/libs/mysql-connector-j | https://github.com/mysql/mysql-connector-j | `fac9201148eb` | `db67defdc52d` | diverged +2/-3254 |
+| bobsgameonlinejava_fix/libs/twl-lwjgl3 | https://github.com/robertpelloni/bobsgameonlinejava.git | `647ec3479a42` | `e3fde1adb719` | unreachable pin |
+| bobsgameonlinejava_fix/libs/xpp3 | https://github.com/robertpelloni/bobsgameonlinejava.git | `a591a4efe53d` | `e3fde1adb719` | unreachable pin |
+| bobsgameonlinejava_fix/libs/xz-java | https://github.com/tukaani-project/xz-java | `f14a60392423` | `e2a4aecc426c` | diverged +1/-10 |
+| bobsgameonlinejava_fix/references/Cytopia | https://github.com/robertpelloni/bobsgameonlinejava.git | `042b6c2d8d9a` | `e3fde1adb719` | unreachable pin |
+| bobsgameonlinejava_fix/references/DTile | https://github.com/robertpelloni/bobsgameonlinejava.git | `9607aeeb2d5e` | `e3fde1adb719` | unreachable pin |
+| bobsgameonlinejava_fix/references/GrowTools | https://github.com/robertpelloni/bobsgameonlinejava.git | `f53134748618` | `e3fde1adb719` | unreachable pin |
+| bobsgameonlinejava_fix/references/LibreSprite | https://github.com/robertpelloni/bobsgameonlinejava.git | `250fd6537d2c` | `e3fde1adb719` | unreachable pin |
+| bobsgameonlinejava_fix/references/OgmoEditor3-CE | https://github.com/robertpelloni/bobsgameonlinejava.git | `7af50e5270a6` | `e3fde1adb719` | unreachable pin |
+| bobsgameonlinejava_fix/references/Pixelorama | https://github.com/robertpelloni/bobsgameonlinejava.git | `b6785a4177bb` | `e3fde1adb719` | unreachable pin |
+| bobsgameonlinejava_fix/references/PixiEditor | https://github.com/robertpelloni/bobsgameonlinejava.git | `a1fbca2a111e` | `e3fde1adb719` | unreachable pin |
+| bobsgameonlinejava_fix/references/PyxleOS | https://github.com/robertpelloni/bobsgameonlinejava.git | `66fc0529a27c` | `e3fde1adb719` | unreachable pin |
+| bobsgameonlinejava_fix/references/Raylib-Examples | https://github.com/robertpelloni/bobsgameonlinejava.git | `8d0ee0442fe9` | `e3fde1adb719` | unreachable pin |
+| bobsgameonlinejava_fix/references/Simple-Sprite-Tile-2D | https://github.com/robertpelloni/bobsgameonlinejava.git | `1f6dd89a0684` | `e3fde1adb719` | unreachable pin |
+| bobsgameonlinejava_fix/references/SpeedEd | https://github.com/robertpelloni/bobsgameonlinejava.git | `8ece0036359b` | `e3fde1adb719` | unreachable pin |
+| bobsgameonlinejava_fix/references/Tile-Studio | https://github.com/robertpelloni/bobsgameonlinejava.git | `f5ebefeaf316` | `e3fde1adb719` | unreachable pin |
+| bobsgameonlinejava_fix/references/aseprite | https://github.com/robertpelloni/bobsgameonlinejava.git | `18fd7d4d6f82` | `e3fde1adb719` | unreachable pin |
+| bobsgameonlinejava_fix/references/aseprite-guide | https://github.com/robertpelloni/bobsgameonlinejava.git | `afcf05a6bbc2` | `e3fde1adb719` | unreachable pin |
+| bobsgameonlinejava_fix/references/blockbench | https://github.com/robertpelloni/bobsgameonlinejava.git | `1fa9166fdf7b` | `e3fde1adb719` | unreachable pin |
+| bobsgameonlinejava_fix/references/bottled-up-tilemap | https://github.com/robertpelloni/bobsgameonlinejava.git | `b41ff2ee2ee0` | `e3fde1adb719` | unreachable pin |
+| bobsgameonlinejava_fix/references/csprite | https://github.com/robertpelloni/bobsgameonlinejava.git | `1b373cdba23a` | `e3fde1adb719` | unreachable pin |
+| bobsgameonlinejava_fix/references/defold | https://github.com/robertpelloni/bobsgameonlinejava.git | `1dfb82a46aaa` | `e3fde1adb719` | unreachable pin |
+| bobsgameonlinejava_fix/references/goxel | https://github.com/robertpelloni/bobsgameonlinejava.git | `411bcd7f53c3` | `e3fde1adb719` | unreachable pin |
+| bobsgameonlinejava_fix/references/grafx2 | https://github.com/robertpelloni/bobsgameonlinejava.git | `8e1f63acf7dc` | `e3fde1adb719` | unreachable pin |
+| bobsgameonlinejava_fix/references/grafx2-dos | https://github.com/robertpelloni/bobsgameonlinejava.git | `a40ff0535856` | `e3fde1adb719` | unreachable pin |
+| bobsgameonlinejava_fix/references/love2d | https://github.com/robertpelloni/bobsgameonlinejava.git | `170057011598` | `e3fde1adb719` | unreachable pin |
+| bobsgameonlinejava_fix/references/phaser | https://github.com/robertpelloni/bobsgameonlinejava.git | `cbac24f55c12` | `e3fde1adb719` | unreachable pin |
+| bobsgameonlinejava_fix/references/piskel | https://github.com/robertpelloni/bobsgameonlinejava.git | `24bf37ac3822` | `e3fde1adb719` | unreachable pin |
+| bobsgameonlinejava_fix/references/raster-master | https://github.com/robertpelloni/bobsgameonlinejava.git | `524e23f75352` | `e3fde1adb719` | unreachable pin |
+| bobsgameonlinejava_fix/references/retro-game-editor | https://github.com/robertpelloni/bobsgameonlinejava.git | `f5029917eb35` | `e3fde1adb719` | unreachable pin |
+| bobsgameonlinejava_fix/references/rx | https://github.com/robertpelloni/bobsgameonlinejava.git | `c4cff5bb7037` | `e3fde1adb719` | unreachable pin |
+| bobsgameonlinejava_fix/references/sprite-studio-64 | https://github.com/robertpelloni/bobsgameonlinejava.git | `ff841243ecb4` | `e3fde1adb719` | unreachable pin |
+| bobsgameonlinejava_fix/references/stipple-effect | https://github.com/robertpelloni/bobsgameonlinejava.git | `3fa312f398bd` | `e3fde1adb719` | unreachable pin |
+| bobsgameonlinejava_fix/references/tactile | https://github.com/robertpelloni/bobsgameonlinejava.git | `88d3d2cef92a` | `e3fde1adb719` | unreachable pin |
+| bobsgameonlinejava_fix/references/tiled | https://github.com/robertpelloni/bobsgameonlinejava.git | `674e8227f40e` | `e3fde1adb719` | unreachable pin |
+| bobsgameonlinejava_fix/references/tilemap-editor | https://github.com/robertpelloni/bobsgameonlinejava.git | `f27a4e0b7215` | `e3fde1adb719` | unreachable pin |
+| bobsgameonlinejava_fix/references/tilemap-studio | https://github.com/robertpelloni/bobsgameonlinejava.git | `cdb3ecf7fc49` | `e3fde1adb719` | unreachable pin |
+| bobsgameonlinejava_fix/references/voidsprite | https://github.com/robertpelloni/bobsgameonlinejava.git | `6724c42a51e5` | `e3fde1adb719` | unreachable pin |
+| bobsgameweb | https://github.com/robertpelloni/bobsgameweb.git | `e241959a5cf5` | `e241959a5cf5` | in sync |
+| bobsgameweb/submodules/bobui | https://github.com/robertpelloni/bqt.git | `92bb40654b68` | `8b84034eab7b` | ahead +8 |
+| bobsgameweb/submodules/bobui/submodules/juce | https://github.com/juce-framework/JUCE | `d60b7a780306` | `2cdfca8feb30` | behind -629 |
+| bobsgameweb/submodules/bobui/submodules/ultimatepp | https://github.com/ultimatepp/ultimatepp | `3d0e0e786a4b` | `3d0e0e786a4b` | in sync |
+| bobtorrent | https://github.com/robertpelloni/bobtorrent | `5f9f9461c5e6` | `5f9f9461c5e6` | in sync |
+| bobtorrent/bobcoin | https://github.com/robertpelloni/bobcoin | `eb8e46a58a88` | `eb8e46a58a88` | in sync |
+| bobtorrent/element-web | https://github.com/robertpelloni/element-web | `9e7918b63c95` | `9e7918b63c95` | in sync |
+| bobtrader | https://github.com/robertpelloni/bobtrader | `40cd07f4bb0a` | `40cd07f4bb0a` | in sync |
+| bobtrader/submodules/page-02/Bohr1005__xcrypto | https://github.com/Bohr1005/xcrypto.git | `3d9fb4d153f4` | `ecff37c90db9` | ahead +1 |
+| bobtrader/submodules/page-02/JulyIghor__QtBitcoinTrader | https://github.com/JulyIghor/QtBitcoinTrader.git | `79415373d91c` | `dbcb0bd69c3f` | ahead +1 |
+| bobtrader/submodules/page-02/Roibal__Cryptocurrency-Trading-Bots-Python-Beginner-Advance | https://github.com/Roibal/Cryptocurrency-Trading-Bots-Python-Beginner-Advance.git | `6cd9f639ac7f` | `7d5495112a85` | ahead +1 |
+| bobtrader/submodules/page-02/TraderAlice__OpenAlice | https://github.com/TraderAlice/OpenAlice.git | `03284431c68d` | `fbb5958042cf` | diverged +1/-2825 |
+| bobtrader/submodules/page-02/ctubio__Krypto-trading-bot | https://github.com/ctubio/Krypto-trading-bot.git | `f592cc3cf9b3` | `06d40815fadf` | ahead +1 |
+| bobtrader/submodules/page-02/jammy928__CoinExchange_CryptoExchange_Java | https://github.com/jammy928/CoinExchange_CryptoExchange_Java.git | `8adf508b9960` | `f29e2c37068e` | ahead +1 |
+| bobtrader/submodules/page-02/pirate__crypto-trader | https://github.com/pirate/crypto-trader.git | `ec5d7094685a` | `d5c4f7eb3375` | ahead +1 |
+| bobtrader/submodules/page-02/scrtlabs__catalyst | https://github.com/scrtlabs/catalyst.git | `2e8029780f23` | `3d31fa8ca1e9` | ahead +1 |
+| bobtrader/submodules/page-02/taniman__profit-trailer | https://github.com/taniman/profit-trailer.git | `04d8f20b17cd` | `65ab70e8d8b5` | ahead +1 |
+| bobtrader/submodules/page-02/warp-id__solana-trading-bot | https://github.com/warp-id/solana-trading-bot.git | `4c9304ace338` | `71d418d6f582` | ahead +1 |
+| bobtrader/submodules/page-03/AdeelMufti__CryptoBot | https://github.com/AdeelMufti/CryptoBot.git | `6cbdfea43af9` | `9b093e02fe64` | ahead +1 |
+| bobtrader/submodules/page-03/Ekliptor__WolfBot | https://github.com/Ekliptor/WolfBot.git | `0f45aae69971` | `248f76cfc9eb` | ahead +1 |
+| bobtrader/submodules/page-03/kelvinau__crypto-arbitrage | https://github.com/kelvinau/crypto-arbitrage.git | `44a3469fe3a6` | `2566403642be` | ahead +1 |
+| bobtrader/submodules/page-03/markusaksli__TradeBot | https://github.com/markusaksli/TradeBot.git | `2296fe6c1836` | `77734a8cff78` | ahead +1 |
+| bobtrader/submodules/page-03/saniales__golang-crypto-trading-bot | https://github.com/saniales/golang-crypto-trading-bot.git | `02695e5d0901` | `863ecb91f4eb` | ahead +1 |
+| bobtrader/submodules/page-03/steeply__gbot-trader | https://github.com/steeply/gbot-trader.git | `c8240aae4d89` | `8725364afafd` | ahead +1 |
+| bobtrader/submodules/page-04/ArsenAbazian__CryptoTradingFramework | https://github.com/ArsenAbazian/CryptoTradingFramework.git | `196207865c8c` | `079d72aad6a8` | ahead +1 |
+| bobtrader/submodules/page-04/bitisanop__CryptoExchange_TradingPlatform_CoinExchange | https://github.com/bitisanop/CryptoExchange_TradingPlatform_CoinExchange.git | `9ad7651e72d9` | `8eb01907e7bc` | ahead +1 |
+| bobtrader/submodules/page-04/blockplusim__crypto_trading_service_for_tradingview | https://github.com/blockplusim/crypto_trading_service_for_tradingview.git | `2265e6edbe44` | `29facfc845e7` | ahead +1 |
+| bobtrader/submodules/page-04/c9s__bbgo | https://github.com/c9s/bbgo.git | `8fe99f2ebc3d` | `9adba146469a` | diverged +1/-519 |
+| bobtrader/submodules/page-04/ccxt__ccxt | https://github.com/ccxt/ccxt.git | `91f29389c13c` | `908af5046ff5` | diverged +1/-4410 |
+| bobtrader/submodules/page-04/hackingthemarkets__binance-tutorials | https://github.com/hackingthemarkets/binance-tutorials.git | `791930d64198` | `0ccd1286d3b4` | ahead +1 |
+| bobtrader/submodules/page-04/paulcpk__freqtrade-strategies-that-work | https://github.com/paulcpk/freqtrade-strategies-that-work.git | `1e154a2f6b9a` | `87eb610ce789` | ahead +1 |
+| bobtrader/submodules/page-05/6551Team__opennews-mcp | https://github.com/6551Team/opennews-mcp.git | `e329f36187e4` | `528b9016623d` | diverged +1/-6 |
+| bobtrader/submodules/page-05/AI4Finance-Foundation__FinRL_Crypto | https://github.com/AI4Finance-Foundation/FinRL_Crypto.git | `495a4286e293` | `7595e9492b00` | ahead +1 |
+| bobtrader/submodules/page-05/CyberPunkMetalHead__gateio-crypto-trading-bot-binance-announcements-new-coins | https://github.com/CyberPunkMetalHead/gateio-crypto-trading-bot-binance-announcements-new-coins.git | `180763fa167e` | `ee263265f05d` | ahead +1 |
+| bobtrader/submodules/page-05/JPStrydom__Crypto-Trading-Bot | https://github.com/JPStrydom/Crypto-Trading-Bot.git | `94b5aab261a3` | `5c402d823697` | ahead +1 |
+| bobtrader/submodules/page-05/Mathieu2301__TradingView-API | https://github.com/Mathieu2301/TradingView-API.git | `eb17f570e4c7` | `69952e9b7c55` | diverged +1/-45 |
+| bobtrader/submodules/page-05/asavinov__intelligent-trading-bot | https://github.com/asavinov/intelligent-trading-bot.git | `db0d6a049d80` | `2337a9b3fa11` | diverged +1/-9 |
+| bobtrader/submodules/page-05/ned0flanders__Cryptocoinopoly | https://github.com/ned0flanders/Cryptocoinopoly.git | `ec6969fbb54b` | `00ca2e04cfc6` | ahead +1 |
+| bobtrader/submodules/page-05/nicolasbonnici__cryptobot | https://github.com/nicolasbonnici/cryptobot.git | `78bdf1e31916` | `b47fb55c0c6a` | ahead +1 |
+| bobtrader/submodules/page-06/MohammedRashad__Crypto-Copy-Trader | https://github.com/MohammedRashad/Crypto-Copy-Trader.git | `26016c5d8d99` | `161232541a0f` | ahead +1 |
+| bobtrader/submodules/page-06/andresilvasantos__bitprophet | https://github.com/andresilvasantos/bitprophet.git | `693765a9b966` | `daf6dbda6bdb` | ahead +1 |
+| bobtrader/submodules/page-06/fabston__TradingView-Webhook-Bot | https://github.com/fabston/TradingView-Webhook-Bot.git | `7eff8f9e9e13` | `7a18b683ef2e` | ahead +1 |
+| bobtrader/submodules/page-06/johndpope__CryptoCurrencyTrader | https://github.com/johndpope/CryptoCurrencyTrader.git | `d0dd8178431a` | `77f163e1acd6` | ahead +1 |
+| bobtrader/submodules/page-06/nicknochnack__LLMAgentCrypto | https://github.com/nicknochnack/LLMAgentCrypto.git | `cddada6555c1` | `626382d097c0` | ahead +1 |
+| bobtrader/submodules/page-06/unterstein__binance-trader | https://github.com/unterstein/binance-trader.git | `8c3d471a566f` | `102e744cf413` | ahead +1 |
+| bobtrader/submodules/page-06/wangzhe3224__awesome-systematic-trading | https://github.com/wangzhe3224/awesome-systematic-trading.git | `db1ef1869662` | `b10e2a1b3f15` | diverged +1/-39 |
+| bobtrader/submodules/page-06/whittlem__pycryptobot | https://github.com/whittlem/pycryptobot.git | `1fa9aaef1417` | `a7250891a7a4` | ahead +1 |
+| bobtrax | https://github.com/robertpelloni/bobtrax | `32e04eb146c9` | `32e04eb146c9` | in sync |
+| bobtrax/ardour | https://github.com/robertpelloni/bobtrax | `80151197730d` | `32e04eb146c9` | unreachable pin |
+| bobtrax/bobui | https://github.com/robertpelloni/bobtrax | `5e8ea5784a35` | `32e04eb146c9` | unreachable pin |
+| bobtrax/lmms | https://github.com/robertpelloni/bobtrax | `e215cd0c3120` | `32e04eb146c9` | unreachable pin |
+| bobtrax/muse | https://github.com/robertpelloni/bobtrax | `fe5e92edca92` | `32e04eb146c9` | unreachable pin |
+| bobtrax/zrythm | https://github.com/robertpelloni/bobtrax | `4967fd053471` | `32e04eb146c9` | unreachable pin |
+| bobzilla | https://github.com/robertpelloni/bobzilla | `c820e3df6eda` | `c820e3df6eda` | in sync |
+| bobzzite | https://github.com/robertpelloni/bobzzite | `04af492c2bac` | `04af492c2bac` | in sync |
+| borg | https://github.com/robertpelloni/borg.git | `0af9a54b0e49` | `0af9a54b0e49` | in sync |
+| bqt | https://github.com/robertpelloni/bqt | `1fb9530163e8` | `8f7372e1f384` | ahead +3 |
+| bqt/submodules/juce | https://github.com/juce-framework/JUCE | `d60b7a780306` | `73ebd079c77f` | diverged +3/-629 |
+| bqt/submodules/ultimatepp | https://github.com/ultimatepp/ultimatepp | `1a56dd3a4a02` | `2bd4570430c3` | diverged +1/-210 |
+| browser-use | https://github.com/robertpelloni/browser-use | `cacead571470` | `cacead571470` | in sync |
+| coreconsole | https://github.com/UnitedBeatsLLC/coreconsole.git | `75e857e0eb5c` | `c4302384f6ba` | ahead +6 |
+| crowdsourced_dance_club | https://github.com/robertpelloni/crowdsourced_dance_club.git | `bfb0bde6fe8b` | `bfb0bde6fe8b` | in sync |
+| crowdsourced_dance_club/external/auto_dj_script | https://github.com/robertpelloni/crowdsourced_dance_club.git | `acd2f45cc329` | `bfb0bde6fe8b` | unreachable pin |
+| dance | https://github.com/UnitedBeatsLLC/dance.git | `f9eaba86d424` | `f9eaba86d424` | in sync |
+| dao | https://github.com/robertpelloni/dao.git | `ffb2cf6695d7` | `ffb2cf6695d7` | in sync |
+| educational_video_pipeline | https://github.com/robertpelloni/educational_video_pipeline.git | `9a692dea7524` | `9a692dea7524` | in sync |
+| electricsheep | https://github.com/robertpelloni/electricsheep.git | `5dd8b43773b9` | `5dd8b43773b9` | in sync |
+| element-web | https://github.com/robertpelloni/element-web.git | `9e7918b63c95` | `9e7918b63c95` | in sync |
+| explorerexedecompiled | https://github.com/robertpelloni/explorerexedecompiled.git | `6896c2e8f3b7` | `6896c2e8f3b7` | in sync |
+| f-zerox | https://github.com/robertpelloni/f-zerox | `4b3f564e2fbd` | `4b3f564e2fbd` | in sync |
+| f-zerox/bobcoin | https://github.com/robertpelloni/bobcoin | `507cc7666b01` | `8f6ce37bf737` | diverged +1/-9 |
+| f-zerox/tools/asm-differ | https://github.com/simonlindholm/asm-differ | `0dd09af8f800` | `2bf661ca52a9` | diverged +2/-5 |
+| f-zerox/tools/asm-processor | https://github.com/simonlindholm/asm-processor | `f3b2f85a5bc7` | `94a7b664f69d` | diverged +11/-1 |
+| f-zerox/tools/ido5.3_cc | https://github.com/n64decomp/ido5.3_cc | `faa773c7e70f` | `f5d61bfef869` | ahead +1 |
+| f-zerox/tools/splat | https://github.com/ethteck/splat/ | `7548b9771e6f` | `c91489b5a890` | diverged +4/-5 |
+| fcdm | https://github.com/robertpelloni/fcdm.git | `c105ce449b1a` | `c105ce449b1a` | in sync |
+| fcdm/extern/bobcoin | https://github.com/robertpelloni/fcdm.git | `64575ee33e33` | `c105ce449b1a` | unreachable pin |
+| foone_datetime_short | https://github.com/robertpelloni/foone_datetime_short | `0979cbc34100` | `0979cbc34100` | in sync |
+| freellm | https://github.com/robertpelloni/freellm | `b6baca2266ab` | `b6baca2266ab` | in sync |
+| fwber | https://github.com/robertpelloni/fwber.git | `de6c55d3efbb` | `72d774f8ceda` | ahead +47 |
+| geany | https://github.com/robertpelloni/geany | `9bec4e3a8832` | `9bec4e3a8832` | in sync |
+| geany/subprojects/bobgui | https://github.com/robertpelloni/bobgui | `6e89d519042b` | `6e89d519042b` | in sync |
+| geany/subprojects/bobgui/submodules/juce | https://github.com/robertpelloni/bobgui | `d60b7a780306` | `6e89d519042b` | unreachable pin |
+| geany/subprojects/bobui | https://github.com/robertpelloni/bobui | `d0b9a49f9b1f` | `5144fa64febe` | diverged +3/-186 |
+| geany/subprojects/bobui/submodules/juce | https://github.com/robertpelloni/bobui | `cd07af40fcdd` | `5144fa64febe` | unreachable pin |
+| geany/subprojects/bobui/submodules/ultimatepp | https://github.com/robertpelloni/bobui | `ad982a38ffc7` | `5144fa64febe` | unreachable pin |
+| geany/subprojects/btk | https://github.com/robertpelloni/btk | `695ec7cc0725` | `504f73ee9ef5` | diverged +2/-202 |
+| geany/subprojects/btk/external/bobui-reference | https://github.com/robertpelloni/bobui | `b0cae8c0b95e` | `0cff6290f14b` | diverged +119/-4 |
+| geany/subprojects/btk/external/bobui-reference/submodules/juce | https://github.com/robertpelloni/bobui | `2cdfca8feb30` | `0cff6290f14b` | unreachable pin |
+| geany/subprojects/btk/external/bobui-reference/submodules/ultimatepp | https://github.com/robertpelloni/bobui | `fb2a4bc30d55` | `0cff6290f14b` | unreachable pin |
+| geany/subprojects/btk/external/juce | https://github.com/juce-framework/JUCE | `84d40e57a52e` | `84d40e57a52e` | in sync |
+| geany/subprojects/btk/external/ultimatepp | https://github.com/ultimatepp/ultimatepp | `621556bcf935` | `3d0e0e786a4b` | unreachable pin |
+| geany/variants/geany-bobgui/subprojects/libffi | https://github.com/libffi/libffi | `d02afc25e8ea` | `33f8b1afe735` | diverged +2/-114 |
+| geiss | https://github.com/robertpelloni/geiss.git | `4aefe940c5fe` | `4aefe940c5fe` | in sync |
+| geiss/aios | https://github.com/robertpelloni/geiss.git | `ad9de6c0b355` | `4aefe940c5fe` | unreachable pin |
+| geiss/bobmani | https://github.com/robertpelloni/geiss.git | `0a3aa3196516` | `4aefe940c5fe` | unreachable pin |
+| geiss/borg | https://github.com/robertpelloni/geiss.git | `0af9a54b0e49` | `4aefe940c5fe` | unreachable pin |
+| geiss/fwber | https://github.com/robertpelloni/geiss.git | `55130b326504` | `4aefe940c5fe` | unreachable pin |
+| gods-eye-view | https://github.com/robertpelloni/gods-eye-view | `a6a6c4469f80` | `a6a6c4469f80` | in sync |
+| grammars-v4 | https://github.com/robertpelloni/grammars-v4 | `504c4d9d7fd6` | `504c4d9d7fd6` | in sync |
+| hax | https://github.com/OleksandrChekhovskyi/hax.git | `927f3fac9095` | `927f3fac9095` | in sync |
+| hermes-agent | https://github.com/robertpelloni/hermes-agent | `ccb236f9f2a0` | `927169bc3bc6` | ahead +1 |
+| hyper | https://github.com/robertpelloni/hyper.git | `848f3051afb5` | `848f3051afb5` | in sync |
+| hyperbeat | https://github.com/UnitedBeatsLLC/hyperbeat.git | `357c21f2bf8f` | `357c21f2bf8f` | in sync |
+| hyperharness | https://github.com/robertpelloni/hyperharness | `785ae2148ebf` | `785ae2148ebf` | in sync |
+| hyperharness/adrenaline | https://github.com/shobrook/adrenaline | `7520e9cc96d9` | `c341e2700509` | ahead +6 |
+| hyperharness/aider | https://github.com/paul-gauthier/aider | `5dc9490bb35f` | `a753a3fadc32` | ahead +1 |
+| hyperharness/amazon-q-developer-cli | https://github.com/aws/amazon-q-developer-cli | `15cc8f3cd18c` | `d1469ffd71b6` | ahead +1 |
+| hyperharness/auggie | https://github.com/augmentcode/auggie | `96479b7a2900` | `96479b7a2900` | in sync |
+| hyperharness/azure-ai-cli | https://github.com/Azure/azure-ai-cli | `8d3b8e4a9d3e` | `6b6bd914e918` | ahead +45 |
+| hyperharness/bito-cli | https://github.com/gitbito/CLI | `cb3a77903b48` | `70c9a0d6c914` | ahead +1 |
+| hyperharness/byterover-cli | https://github.com/campfirein/byterover-cli | `1052ac1a5dd0` | `9aaf4302a6fd` | ahead +71 |
+| hyperharness/byterover-cli/packages/byterover-packages | https://github.com/campfirein/byterover-cli | `2dec813d8dcb` | `9aaf4302a6fd` | unreachable pin |
+| hyperharness/claude-code | https://github.com/yasasbanukaofficial/claude-code | `a371abbe75ff` | `5feda3a8cc4b` | ahead +1 |
+| hyperharness/claude-code-templates | https://github.com/davila7/claude-code-templates | `77b087e2153e` | `f32ba4ed93d2` | diverged +13/-647 |
+| hyperharness/code-cli | https://github.com/just-every/code | `dd8a84a21b04` | `5097ea7b130a` | diverged +16/-3780 |
+| hyperharness/copilot-cli | https://github.com/github/copilot-cli | `841e7a57ba6e` | `93e0d2657151` | diverged +14/-50 |
+| hyperharness/crush | https://github.com/charmbracelet/crush | `c98fc5459982` | `1ee00758c694` | diverged +10/-813 |
+| hyperharness/dolt | https://github.com/dolthub/dolt | `5bace43533ea` | `6dbd3b0fc51a` | diverged +7/-1311 |
+| hyperharness/factory-cli | https://github.com/Factory-AI/factory | `892925c655a9` | `d840e3460696` | diverged +6/-42 |
+| hyperharness/gemini-cli | https://github.com/google-gemini/gemini-cli | `3fd7d263466b` | `2d70d22c552a` | diverged +1976/-631 |
+| hyperporn | https://github.com/robertpelloni/hyperporn | `338cf10b2c45` | `aba2fab9aebb` | ahead +4 |
+| hyperporn/vendor/ComfyUI | https://github.com/Comfy-Org/ComfyUI.git | `c5de4955bb91` | `c5de4955bb91` | in sync |
+| hyperporn/vendor/sd-scripts | https://github.com/kohya-ss/sd-scripts.git | `cb70b9685847` | `cb70b9685847` | in sync |
+| hyperporn/vendor/topaz-ffmpeg | https://github.com/robertpelloni/FFmpeg.git | `eaa1762ca45b` | `eaa1762ca45b` | in sync |
+| ios_transfer | https://github.com/AlexBeesley/ios_transfer.git | `fa74920d84be` | `fa74920d84be` | in sync |
+| jdk | https://github.com/robertpelloni/jdk | `d912683f3815` | `d912683f3815` | in sync |
+| jules-autopilot | https://github.com/robertpelloni/jules-autopilot | `56d0101830e3` | `56d0101830e3` | in sync |
+| ksm-v2 | https://github.com/robertpelloni/ksm-v2.git | `8f8c6d22203b` | `8f8c6d22203b` | in sync |
+| ksm-v2/kshootmania/ThirdParty/CoTaskLib | https://github.com/robertpelloni/ksm-v2.git | `de940f0951c9` | `8f8c6d22203b` | unreachable pin |
+| ksm-v2/kshootmania/ThirdParty/NocoUI | https://github.com/robertpelloni/ksm-v2.git | `4b91ce08f15d` | `8f8c6d22203b` | unreachable pin |
+| ksm-v2/kshootmania/ThirdParty/SQLiteCpp | https://github.com/robertpelloni/ksm-v2.git | `7302cd30b853` | `8f8c6d22203b` | unreachable pin |
+| ksm-v2/ksmaxis | https://github.com/robertpelloni/ksm-v2.git | `301bfbe4fd1f` | `8f8c6d22203b` | unreachable pin |
+| libjruntime | https://github.com/robertpelloni/libjruntime | `08e5195e2c38` | `08e5195e2c38` | in sync |
+| libjruntime/bdwgc | https://github.com/robertpelloni/libjruntime | `1d38c6d905a8` | `08e5195e2c38` | unreachable pin |
+| libjruntime/grammars-v4 | https://github.com/robertpelloni/libjruntime | `5a9a89fa7274` | `08e5195e2c38` | unreachable pin |
+| llvm-project | https://github.com/robertpelloni/llvm-project | `d6d4921b71e6` | `92afbf151fb0` | ahead +2 |
+| make_elon_laugh | https://github.com/robertpelloni/make_elon_laugh.git | `8e6b0d612e4b` | `8e6b0d612e4b` | in sync |
+| marketing_agent | https://gitlab.com/robertpelloni/marketing_agent.git | `9d91dfc44833` | `88daaf9d678c` | ahead +7 |
+| masterbeat | https://github.com/UnitedBeatsLLC/masterbeat.git | `3b6562e38b4d` | `3b6562e38b4d` | in sync |
+| mcp-superassistant | https://github.com/robertpelloni/mcp-superassistant | `5efe6d1771b0` | `5efe6d1771b0` | in sync |
+| mcp-superassistant/packages/byterover-cipher | https://github.com/campfirein/cipher.git | `4fc0d4038fa3` | `8de0287f4938` | behind -599 |
+| mcp-superassistant/packages/byterover-cipher/packages/byterover-packages | https://github.com/campfirein/cipher.git | `2dec813d8dcb` | `8de0287f4938` | unreachable pin |
+| mk64 | https://github.com/robertpelloni/mk64 | `cba86d6cdc3d` | `cba86d6cdc3d` | in sync |
+| mk64/doxygen-awesome-css | https://github.com/jothepro/doxygen-awesome-css.git | `46483f1e5a70` | `daff3ce0f5ab` | diverged +3/-19 |
+| mk64/tools/asm-differ | https://github.com/simonlindholm/asm-differ | `0dd09af8f800` | `5b1b3ed626ac` | diverged +4/-5 |
+| mk64/tools/blender/fast64 | https://github.com/Fast-64/fast64.git | `b13010949567` | `e173035cf1d5` | diverged +3/-21 |
+| mk64/tools/decomp-permuter | https://github.com/simonlindholm/decomp-permuter | `8556c81d80d1` | `bbff2ab5f465` | diverged +2/-13 |
+| mk64/tools/torch | https://github.com/HarbourMasters/torch | `7f5d55f9de53` | `44129c58ece4` | diverged +109/-43 |
+| mparty | https://github.com/robertpelloni/mparty.git | `6208e281fcec` | `6208e281fcec` | in sync |
+| multimousergy | https://github.com/robertpelloni/multimousergy.git | `3e6007c81c68` | `3e6007c81c68` | in sync |
+| muse | https://github.com/robertpelloni/muse | `ad484ef28db4` | `ad484ef28db4` | in sync |
+| native-fy | https://github.com/robertpelloni/native-fy | `f1b1b72ff704` | `f1b1b72ff704` | in sync |
+| neverball | https://github.com/robertpelloni/neverball | `6f928b160f7e` | `6f928b160f7e` | in sync |
+| newz | https://github.com/robertpelloni/newz.git | `8ca290515bc9` | `8ca290515bc9` | in sync |
+| npp | https://github.com/robertpelloni/npp | `c71c9e6fb1d0` | `c71c9e6fb1d0` | in sync |
+| npp/bcs | https://github.com/robertpelloni/bcs.git | `598f233520dc` | `598f233520dc` | in sync |
+| npp/bcs/external/bqt-reference | https://github.com/robertpelloni/bcs.git | `d0b9a49f9b1f` | `598f233520dc` | unreachable pin |
+| npp/bcs/external/juce | https://github.com/juce-framework/JUCE | `d60b7a780306` | `2cdfca8feb30` | behind -629 |
+| npp/bcs/external/ultimatepp | https://github.com/ultimatepp/ultimatepp | `603d90b0f8f0` | `3d0e0e786a4b` | behind -199 |
+| npp/bgtk | https://github.com/robertpelloni/bgtk.git | `657e1a1e8585` | `657e1a1e8585` | in sync |
+| npp/bgtk/submodules/juce | https://github.com/robertpelloni/bgtk.git | `d60b7a780306` | `657e1a1e8585` | unreachable pin |
+| npp/bqt | https://github.com/robertpelloni/bqt.git | `92bb40654b68` | `92bb40654b68` | in sync |
+| npp/bqt/submodules/juce | https://github.com/robertpelloni/bqt.git | `d60b7a780306` | `92bb40654b68` | unreachable pin |
+| npp/bqt/submodules/ultimatepp | https://github.com/robertpelloni/bqt.git | `1a56dd3a4a02` | `92bb40654b68` | unreachable pin |
+| npp/textfx | https://github.com/rainman74/NPPTextFX2.git | `71ec1ead277e` | `aed80bf336fe` | ahead +1 |
+| odcnn | https://github.com/robertpelloni/odcnn.git | `6971c07139fd` | `6971c07139fd` | in sync |
+| okgame | https://github.com/robertpelloni/okgame | `da75d6d1cd0a` | `da75d6d1cd0a` | in sync |
+| okgame/lib/CTPL | https://github.com/robertpelloni/okgame | `437e135dbd94` | `da75d6d1cd0a` | unreachable pin |
+| okgame/lib/Craft | https://github.com/robertpelloni/okgame | `d6888a6e1e54` | `da75d6d1cd0a` | unreachable pin |
+| okgame/lib/FBNeo | https://github.com/robertpelloni/okgame | `bd23644d7cc2` | `da75d6d1cd0a` | unreachable pin |
+| okgame/lib/GWEN | https://github.com/robertpelloni/okgame | `5a4fab42ae8a` | `da75d6d1cd0a` | unreachable pin |
+| okgame/lib/Genesis-Plus-GX | https://github.com/robertpelloni/okgame | `c7ecd07f0a08` | `da75d6d1cd0a` | unreachable pin |
+| okgame/lib/MODPlay | https://github.com/robertpelloni/okgame | `112110382fd9` | `da75d6d1cd0a` | unreachable pin |
+| okgame/lib/Maelstrom | https://github.com/robertpelloni/okgame | `a677dea04a41` | `da75d6d1cd0a` | unreachable pin |
+| okgame/lib/MicroPather | https://github.com/robertpelloni/okgame | `33a3b8403f1b` | `da75d6d1cd0a` | unreachable pin |
+| okgame/lib/MilkDrop3 | https://github.com/robertpelloni/okgame | `218af5825c41` | `da75d6d1cd0a` | unreachable pin |
+| okgame/lib/Nuklear | https://github.com/robertpelloni/okgame | `8c9b37637617` | `da75d6d1cd0a` | unreachable pin |
+| okgame/lib/RetroArch | https://github.com/robertpelloni/okgame | `b32f4ca7ca37` | `da75d6d1cd0a` | unreachable pin |
+| okgame/lib/SDL | https://github.com/robertpelloni/okgame | `03ceaca19c06` | `da75d6d1cd0a` | unreachable pin |
+| okgame/lib/SDL2_gfx | https://github.com/robertpelloni/okgame | `d985671e7ff7` | `da75d6d1cd0a` | unreachable pin |
+| okgame/lib/SDL_gesture | https://github.com/robertpelloni/okgame | `dfd3001d3bf0` | `da75d6d1cd0a` | unreachable pin |
+| okgame/lib/SDL_image | https://github.com/robertpelloni/okgame | `0b5fd67f1559` | `da75d6d1cd0a` | unreachable pin |
+| okgame/lib/SDL_mixer | https://github.com/robertpelloni/okgame | `a2d867c1830e` | `da75d6d1cd0a` | unreachable pin |
+| okgame/lib/SDL_native_midi | https://github.com/robertpelloni/okgame | `64236646bc50` | `da75d6d1cd0a` | unreachable pin |
+| okgame/lib/SDL_net | https://github.com/robertpelloni/okgame | `5af3b068ea13` | `da75d6d1cd0a` | unreachable pin |
+| okgame/lib/SDL_rtf | https://github.com/robertpelloni/okgame | `0bdba67b48e6` | `da75d6d1cd0a` | unreachable pin |
+| okgame/lib/SDL_ttf | https://github.com/robertpelloni/okgame | `e544547773d3` | `da75d6d1cd0a` | unreachable pin |
+| okgame/lib/Snippets | https://github.com/robertpelloni/okgame | `7bad19703feb` | `da75d6d1cd0a` | unreachable pin |
+| okgame/lib/UACME | https://github.com/robertpelloni/okgame | `6daa8d486250` | `da75d6d1cd0a` | unreachable pin |
+| okgame/lib/WavPack | https://github.com/robertpelloni/okgame | `bb4071629cdb` | `da75d6d1cd0a` | unreachable pin |
+| okgame/lib/aom | https://github.com/robertpelloni/okgame | `79401f294694` | `da75d6d1cd0a` | unreachable pin |
+| okgame/lib/bobsgameonlinejava | https://github.com/robertpelloni/okgame | `73cc979497fe` | `da75d6d1cd0a` | unreachable pin |
+| okgame/lib/boost | https://github.com/robertpelloni/okgame | `1a80576db6b7` | `da75d6d1cd0a` | unreachable pin |
+| okgame/lib/cppcodec | https://github.com/robertpelloni/okgame | `8019b8b580f8` | `da75d6d1cd0a` | unreachable pin |
+| okgame/lib/dav1d | https://github.com/robertpelloni/okgame | `c5726277ffa8` | `da75d6d1cd0a` | unreachable pin |
+| okgame/lib/defold-astar | https://github.com/robertpelloni/okgame | `3d8d117c2750` | `da75d6d1cd0a` | unreachable pin |
+| okgame/lib/flac | https://github.com/robertpelloni/okgame | `343f34815622` | `da75d6d1cd0a` | unreachable pin |
+| okgame/lib/freetype | https://github.com/robertpelloni/okgame | `a6d486002dc6` | `da75d6d1cd0a` | unreachable pin |
+| okgame/lib/gambatte-libretro | https://github.com/robertpelloni/okgame | `155bdda78996` | `da75d6d1cd0a` | unreachable pin |
+| okgame/lib/game-music-emu | https://github.com/robertpelloni/okgame | `1815b97e01e6` | `da75d6d1cd0a` | unreachable pin |
+| okgame/lib/glad | https://github.com/robertpelloni/okgame | `cef3f890c450` | `da75d6d1cd0a` | unreachable pin |
+| okgame/lib/glew | https://github.com/robertpelloni/okgame | `79cd72e8ec9a` | `da75d6d1cd0a` | unreachable pin |
+| okgame/lib/glfw | https://github.com/robertpelloni/okgame | `b00e6a8a88ad` | `da75d6d1cd0a` | unreachable pin |
+| okgame/lib/gpsp | https://github.com/robertpelloni/okgame | `eca3bee1e2d2` | `da75d6d1cd0a` | unreachable pin |
+| okgame/lib/harfbuzz | https://github.com/robertpelloni/okgame | `9fc44028fe28` | `da75d6d1cd0a` | unreachable pin |
+| okgame/lib/highway | https://github.com/robertpelloni/okgame | `c34a36fb145d` | `da75d6d1cd0a` | unreachable pin |
+| okgame/lib/imgui | https://github.com/robertpelloni/okgame | `d7b40ab9a979` | `da75d6d1cd0a` | unreachable pin |
+| okgame/lib/jpeg | https://github.com/robertpelloni/okgame | `5eaedb78e0e7` | `da75d6d1cd0a` | unreachable pin |
+| okgame/lib/libavif | https://github.com/robertpelloni/okgame | `b357f083ea5a` | `da75d6d1cd0a` | unreachable pin |
+| okgame/lib/libjxl | https://github.com/robertpelloni/okgame | `6553831b39a5` | `da75d6d1cd0a` | unreachable pin |
+| okgame/lib/libmodplug | https://github.com/robertpelloni/okgame | `d1b97ed0020b` | `da75d6d1cd0a` | unreachable pin |
+| okgame/lib/libpng | https://github.com/robertpelloni/okgame | `3061454d980d` | `da75d6d1cd0a` | unreachable pin |
+| okgame/lib/libretro-common | https://github.com/robertpelloni/okgame | `d45d9f60ed76` | `da75d6d1cd0a` | unreachable pin |
+| okgame/lib/libretro-fceumm | https://github.com/robertpelloni/okgame | `448a23161818` | `da75d6d1cd0a` | unreachable pin |
+| okgame/lib/libretro-lutro | https://github.com/robertpelloni/okgame | `6d724ad3d52b` | `da75d6d1cd0a` | unreachable pin |
+| okgame/lib/libretro-samples | https://github.com/robertpelloni/okgame | `bce193bc1b8c` | `da75d6d1cd0a` | unreachable pin |
+| okgame/lib/libretro-super | https://github.com/robertpelloni/okgame | `de9b276a4dc4` | `da75d6d1cd0a` | unreachable pin |
+| okgame/lib/libtiff | https://github.com/robertpelloni/okgame | `f66239cb1f46` | `da75d6d1cd0a` | unreachable pin |
+| okgame/lib/libtimidity | https://github.com/robertpelloni/okgame | `46561e4361c9` | `da75d6d1cd0a` | unreachable pin |
+| okgame/lib/libusb | https://github.com/robertpelloni/okgame | `ccc1c53a1e7f` | `da75d6d1cd0a` | unreachable pin |
+| okgame/lib/libwebp | https://github.com/robertpelloni/okgame | `5003e5609eed` | `da75d6d1cd0a` | unreachable pin |
+| okgame/lib/libxmp | https://github.com/robertpelloni/okgame | `301a9c0ae9dc` | `da75d6d1cd0a` | unreachable pin |
+| okgame/lib/lz4-java | https://github.com/robertpelloni/okgame | `be9ce5759ec6` | `da75d6d1cd0a` | unreachable pin |
+| okgame/lib/md5-c | https://github.com/robertpelloni/okgame | `f3529b666b7a` | `da75d6d1cd0a` | unreachable pin |
+| okgame/lib/melonDS | https://github.com/robertpelloni/okgame | `42e09ba54980` | `da75d6d1cd0a` | unreachable pin |
+| okgame/lib/mgba | https://github.com/robertpelloni/okgame | `6dce57eef127` | `da75d6d1cd0a` | unreachable pin |
+| okgame/lib/miniz | https://github.com/robertpelloni/okgame | `5cf1e56a9c96` | `da75d6d1cd0a` | unreachable pin |
+| okgame/lib/mpg123 | https://github.com/robertpelloni/okgame | `2eb4320e1612` | `da75d6d1cd0a` | unreachable pin |
+| okgame/lib/mpv | https://github.com/robertpelloni/okgame | `5921fe50bb84` | `da75d6d1cd0a` | unreachable pin |
+| okgame/lib/nanogui | https://github.com/robertpelloni/okgame | `e9ec8a1a9861` | `da75d6d1cd0a` | unreachable pin |
+| okgame/lib/nanogui-sdl | https://github.com/robertpelloni/okgame | `3d0ed0efc4f0` | `da75d6d1cd0a` | unreachable pin |
+| okgame/lib/nestopia | https://github.com/robertpelloni/okgame | `b0fd87dd07e3` | `da75d6d1cd0a` | unreachable pin |
+| okgame/lib/nngui | https://github.com/robertpelloni/okgame | `c2b6c2b63816` | `da75d6d1cd0a` | unreachable pin |
+| okgame/lib/ogg | https://github.com/robertpelloni/okgame | `06a5e0262cdc` | `da75d6d1cd0a` | unreachable pin |
+| okgame/lib/opus | https://github.com/robertpelloni/okgame | `788cc89ce4f2` | `da75d6d1cd0a` | unreachable pin |
+| okgame/lib/opusfile | https://github.com/robertpelloni/okgame | `6dfd29e7adb8` | `da75d6d1cd0a` | unreachable pin |
+| okgame/lib/paulxstretch | https://github.com/robertpelloni/okgame | `b6175e904a44` | `da75d6d1cd0a` | unreachable pin |
+| okgame/lib/picodrive | https://github.com/robertpelloni/okgame | `f0d4a0118a97` | `da75d6d1cd0a` | unreachable pin |
+| okgame/lib/plutosvg | https://github.com/robertpelloni/okgame | `cc385fd83ebf` | `da75d6d1cd0a` | unreachable pin |
+| okgame/lib/plutovg | https://github.com/robertpelloni/okgame | `dabf47cff0ec` | `da75d6d1cd0a` | unreachable pin |
+| okgame/lib/poco | https://github.com/robertpelloni/okgame | `62a0fcc0731c` | `da75d6d1cd0a` | unreachable pin |
+| okgame/lib/projectm | https://github.com/robertpelloni/okgame | `f063da657933` | `da75d6d1cd0a` | unreachable pin |
+| okgame/lib/raylib | https://github.com/robertpelloni/okgame | `019cc889fc80` | `da75d6d1cd0a` | unreachable pin |
+| okgame/lib/retroarch-assets | https://github.com/robertpelloni/okgame | `cd17f64cff4e` | `da75d6d1cd0a` | unreachable pin |
+| okgame/lib/retroarch-joypad-autoconfig | https://github.com/robertpelloni/okgame | `794a2f18cdb7` | `da75d6d1cd0a` | unreachable pin |
+| okgame/lib/sdl2-compat | https://github.com/robertpelloni/okgame | `91d36b8d9d06` | `da75d6d1cd0a` | unreachable pin |
+| okgame/lib/sigar | https://github.com/robertpelloni/okgame | `ad47dc3b494e` | `da75d6d1cd0a` | unreachable pin |
+| okgame/lib/snes9x | https://github.com/robertpelloni/okgame | `e755ae51b61f` | `da75d6d1cd0a` | unreachable pin |
+| okgame/lib/snes9x2010 | https://github.com/robertpelloni/okgame | `a7a4bfaed4c6` | `da75d6d1cd0a` | unreachable pin |
+| okgame/lib/soundtouch | https://github.com/robertpelloni/okgame | `f738b1132ec1` | `da75d6d1cd0a` | unreachable pin |
+| okgame/lib/stb | https://github.com/robertpelloni/okgame | `31c1ad374564` | `da75d6d1cd0a` | unreachable pin |
+| okgame/lib/timidity | https://github.com/robertpelloni/okgame | `f726f8f75b02` | `da75d6d1cd0a` | unreachable pin |
+| okgame/lib/tremor | https://github.com/robertpelloni/okgame | `18a673fc97d9` | `da75d6d1cd0a` | unreachable pin |
+| okgame/lib/vba-next | https://github.com/robertpelloni/okgame | `d0ec7f3e209a` | `da75d6d1cd0a` | unreachable pin |
+| okgame/lib/vbam-libretro | https://github.com/robertpelloni/okgame | `e8b2875d6cad` | `da75d6d1cd0a` | unreachable pin |
+| okgame/lib/vorbis | https://github.com/robertpelloni/okgame | `68a7fc2246e7` | `da75d6d1cd0a` | unreachable pin |
+| okgame/lib/zlib | https://github.com/robertpelloni/okgame | `da607da739fa` | `da75d6d1cd0a` | unreachable pin |
+| onetool-mcp | https://github.com/robertpelloni/onetool-mcp | `59d422d2eeaa` | `59d422d2eeaa` | in sync |
+| openclaw-config | https://github.com/TechNickAI/openclaw-config.git | `5ae3657477b5` | `5ae3657477b5` | in sync |
+| pi-mono | https://github.com/robertpelloni/pi-mono | `51788f850f99` | `51788f850f99` | in sync |
+| planet_fitness_stepmaniax_agent | https://github.com/robertpelloni/planet_fitness_stepmaniax_agent | `acab0d13406d` | `acab0d13406d` | in sync |
+| planet_fitness_stepmaniax_agent/fcdm | https://github.com/robertpelloni/fcdm.git | `c105ce449b1a` | `c105ce449b1a` | in sync |
+| planet_fitness_stepmaniax_agent/fcdm/extern/bobcoin | https://github.com/robertpelloni/fcdm.git | `64575ee33e33` | `c105ce449b1a` | unreachable pin |
+| planet_fitness_stepmaniax_agent/fitness_center_dance_machine | https://github.com/robertpelloni/fcdm.git | `c105ce449b1a` | `c105ce449b1a` | in sync |
+| private_gemini_storage | https://github.com/robertpelloni/private_gemini_storage | `4e823c0b2a55` | `4e823c0b2a55` | in sync |
+| projectM-upstream | https://github.com/projectM-visualizer/projectM.git | `b238d09ec6b3` | `b238d09ec6b3` | in sync |
+| projectM-upstream/vendor/projectm-eval | https://github.com/projectM-visualizer/projectm-eval.git | `22fb0cfd8f2d` | `22fb0cfd8f2d` | in sync |
+| projectm | https://github.com/robertpelloni/projectm.git | `76098fdd8cb9` | `815fbd844c88` | ahead +5 |
+| projectm/vendor/projectm-eval | https://github.com/projectM-visualizer/projectm-eval.git | `2a1c1a93f9cf` | `2a1c1a93f9cf` | in sync |
+| psytrance_night_outreach_agent | https://github.com/robertpelloni/psytrance_night_outreach_agent.git | `9a8cc847840b` | `9a8cc847840b` | in sync |
+| realestatecrm | https://github.com/robertpelloni/realestatecrm.git | `b4869b5a4600` | `a9150601382e` | ahead +47 |
+| realestatecrm/apps/aicrm | https://github.com/RealEstateCRMLLC/aicrm.git | `517b984e629d` | `517b984e629d` | in sync |
+| realestatecrm/apps/contentplanner | https://github.com/RealEstateCRMLLC/socialmediacontentplanner.git | `76e61bee56d2` | `76e61bee56d2` | in sync |
+| realestatecrm/apps/foreclosureworkflow | https://github.com/RealEstateCRMLLC/forclosureworkflow.git | `646ad345ee91` | `646ad345ee91` | in sync |
+| realestatecrm/apps/leadcaller | https://github.com/RealEstateCRMLLC/realestateleadcaller.git | `a4290a451001` | `a4290a451001` | in sync |
+| realestatecrm/apps/leadg | https://github.com/RealEstateCRMLLC/leadG.git | `29b3eff27d9d` | `29b3eff27d9d` | in sync |
+| realestatecrm/apps/legacyleads | https://github.com/RealEstateCRMLLC/LegacyLeads.git | `fc6c6a519b00` | `fc6c6a519b00` | in sync |
+| realestatecrm/apps/media-workflow | https://github.com/RealEstateCRMLLC/re-agent-workflow-media-1.git | `3e5603cd8b02` | `3e5603cd8b02` | in sync |
+| realestatecrm/apps/prototype | https://github.com/RealEstateCRMLLC/realestateprototype.git | `1e760fd2a941` | `1e760fd2a941` | in sync |
+| sales_bot | https://github.com/robertpelloni/sales_bot.git | `d1b494d3540a` | `d1b494d3540a` | in sync |
+| sales_bot/vendor/piper | https://github.com/robertpelloni/sales_bot.git | `73c04d81d559` | `d1b494d3540a` | unreachable pin |
+| sales_bot/vendor/yolov11-edge | https://github.com/robertpelloni/sales_bot.git | `974dda2fcf2a` | `d1b494d3540a` | unreachable pin |
+| skillzhub | https://github.com/robertpelloni/skillzhub | `c2b8aa26aa41` | `c2b8aa26aa41` | in sync |
+| slsk_discography_downloader_script | https://github.com/robertpelloni/slsk_discography_downloader_script | `2c861044bce8` | `2c861044bce8` | in sync |
+| sm64coopdx | https://github.com/robertpelloni/sm64coopdx | `30ab27080eb9` | `30ab27080eb9` | in sync |
+| stepmania | https://github.com/robertpelloni/stepmania | `6a05854b78b5` | `6a05854b78b5` | in sync |
+| succubus.red | https://github.com/robertpelloni/succubus.red.git | `b69feba53d8c` | `b69feba53d8c` | in sync |
+| succubus.red/references/talkinghead | https://github.com/robertpelloni/succubus.red.git | `eed58d198076` | `b69feba53d8c` | unreachable pin |
+| succubus.red/references/webwaifu3 | https://github.com/robertpelloni/succubus.red.git | `830d7df5004e` | `b69feba53d8c` | unreachable pin |
+| superdawmcp | https://github.com/robertpelloni/superdawmcp | `783d72592173` | `f10d57b1a38e` | ahead +9 |
+| superdawmcp/third_party/ableton-js | https://github.com/robertpelloni/superdawmcp | `f711b999cd4e` | `f10d57b1a38e` | unreachable pin |
+| superdawmcp/third_party/ableton-link | https://github.com/robertpelloni/superdawmcp | `902aef95bf94` | `f10d57b1a38e` | unreachable pin |
+| superdawmcp/third_party/ableton-live-mcp-server | https://github.com/robertpelloni/superdawmcp | `97e7585e212d` | `f10d57b1a38e` | unreachable pin |
+| superdawmcp/third_party/ableton-live-tools | https://github.com/robertpelloni/superdawmcp | `9d13c39e4fb8` | `f10d57b1a38e` | unreachable pin |
+| superdawmcp/third_party/ableton-mcp-ahujasid | https://github.com/robertpelloni/superdawmcp | `5e9ffbd246ba` | `f10d57b1a38e` | unreachable pin |
+| superdawmcp/third_party/ableton-mcp-extended | https://github.com/robertpelloni/superdawmcp | `11164498a31e` | `f10d57b1a38e` | unreachable pin |
+| superdawmcp/third_party/ableton-mcp-josefigueredo | https://github.com/robertpelloni/superdawmcp | `9cc46d7f2b3d` | `f10d57b1a38e` | unreachable pin |
+| superdawmcp/third_party/ableton-mcp-jpoindexter | https://github.com/robertpelloni/superdawmcp | `fa4f9ec40dcf` | `f10d57b1a38e` | unreachable pin |
+| superdawmcp/third_party/ableton-osc | https://github.com/robertpelloni/superdawmcp | `0ca68214bd62` | `f10d57b1a38e` | unreachable pin |
+| superdawmcp/third_party/ableton-proj-mcp | https://github.com/robertpelloni/superdawmcp | `a6104d6ddd84` | `f10d57b1a38e` | unreachable pin |
+| superdawmcp/third_party/ableton-rufoa | https://github.com/robertpelloni/superdawmcp | `3e9060c9ab86` | `f10d57b1a38e` | unreachable pin |
+| superdawmcp/third_party/advanced-reason-mcp | https://github.com/robertpelloni/superdawmcp | `c8d72e6aab71` | `f10d57b1a38e` | unreachable pin |
+| superdawmcp/third_party/ardour-mcp | https://github.com/robertpelloni/superdawmcp | `2f6bc8044783` | `f10d57b1a38e` | unreachable pin |
+| superdawmcp/third_party/code-reasoning | https://github.com/robertpelloni/superdawmcp | `689ab67415ff` | `f10d57b1a38e` | unreachable pin |
+| superdawmcp/third_party/daw-mcp-ptaczek | https://github.com/robertpelloni/superdawmcp | `a30cbf62f874` | `f10d57b1a38e` | unreachable pin |
+| superdawmcp/third_party/daw-mcp-ruud0 | https://github.com/robertpelloni/superdawmcp | `9da360d79b70` | `f10d57b1a38e` | unreachable pin |
+| superdawmcp/third_party/daw-midi-generator-mcp | https://github.com/robertpelloni/superdawmcp | `40238d423cae` | `f10d57b1a38e` | unreachable pin |
+| superdawmcp/third_party/launchpad95 | https://github.com/robertpelloni/superdawmcp | `adb4a55731a8` | `f10d57b1a38e` | unreachable pin |
+| superdawmcp/third_party/livepilot | https://github.com/robertpelloni/superdawmcp | `81c346066f92` | `f10d57b1a38e` | unreachable pin |
+| superdawmcp/third_party/opendaw-mcp | https://github.com/robertpelloni/superdawmcp | `6047976828a9` | `f10d57b1a38e` | unreachable pin |
+| superdawmcp/third_party/phantom | https://github.com/robertpelloni/superdawmcp | `d81d7524e872` | `f10d57b1a38e` | unreachable pin |
+| superdawmcp/third_party/pylive | https://github.com/robertpelloni/superdawmcp | `3b1d84f0b93e` | `f10d57b1a38e` | unreachable pin |
+| superdawmcp/third_party/reaper-daw-mcp-server | https://github.com/robertpelloni/superdawmcp | `6a592d556a30` | `f10d57b1a38e` | unreachable pin |
+| superdawmcp/third_party/reaper-mcp-server | https://github.com/robertpelloni/superdawmcp | `0403762dcd9f` | `f10d57b1a38e` | unreachable pin |
+| superdawmcp/third_party/reaper-mcp-skills-example | https://github.com/robertpelloni/superdawmcp | `afa830b8ec8f` | `f10d57b1a38e` | unreachable pin |
+| superdawmcp/third_party/reaper-mcp-xdarkzx | https://github.com/robertpelloni/superdawmcp | `a14297d0447e` | `f10d57b1a38e` | unreachable pin |
+| superdawmcp/third_party/reaper-reapy-mcp | https://github.com/robertpelloni/superdawmcp | `5cfb2fe05393` | `f10d57b1a38e` | unreachable pin |
+| superdawmcp/third_party/scribbletune | https://github.com/robertpelloni/superdawmcp | `fbc9a4bd975b` | `f10d57b1a38e` | unreachable pin |
+| superdawmcp/third_party/spleeter4max | https://github.com/robertpelloni/superdawmcp | `85dce7bd4b0f` | `f10d57b1a38e` | unreachable pin |
+| superdawmcp/third_party/total-reaper-mcp | https://github.com/robertpelloni/superdawmcp | `71b82bfc6e96` | `f10d57b1a38e` | unreachable pin |
+| supersaber | https://github.com/robertpelloni/supersaber | `04014d5ff8be` | `04014d5ff8be` | in sync |
+| tabby | https://github.com/robertpelloni/tabby | `567b7a2db566` | `567b7a2db566` | in sync |
+| timidity | https://github.com/robertpelloni/timidity.git | `eff3cbe5e74a` | `eff3cbe5e74a` | in sync |
+| tokdiet | https://github.com/robertpelloni/tokdiet | `5c4f57e2615e` | `5c4f57e2615e` | in sync |
+| topaz-ffmpeg | https://github.com/robertpelloni/FFmpeg.git | `eaa1762ca45b` | `eaa1762ca45b` | in sync |
+| unitedbeats | https://github.com/UnitedBeatsLLC/unitedbeats.git | `f2a4f17e1938` | `1db328deaa62` | ahead +7 |
+| unitedbeats/AngelAgent | https://github.com/UnitedBeatsLLC/AngelAgent.git | `5d5dcc831e2f` | `5d5dcc831e2f` | in sync |
+| unitedbeats/AngelAgent/HyperNexus | https://github.com/UnitedBeatsLLC/AngelAgent.git | `c5b1117578ee` | `5d5dcc831e2f` | unreachable pin |
+| unitedbeats/HyperNexus | https://github.com/HyperNexusLLC/HyperNexus.git | `c5b1117578ee` | `c5b1117578ee` | in sync |
+| unitedbeats/HyperNexus/lumbros.me | https://github.com/HyperNexusLLC/HyperNexus.git | `a6dae87ae08b` | `c5b1117578ee` | unreachable pin |
+| unitedbeats/dance | https://github.com/UnitedBeatsLLC/dance.git | `f9eaba86d424` | `f9eaba86d424` | in sync |
+| unitedbeats/hyperbeat | https://github.com/UnitedBeatsLLC/hyperbeat.git | `357c21f2bf8f` | `357c21f2bf8f` | in sync |
+| unitedbeats/masterbeat | https://github.com/UnitedBeatsLLC/masterbeat.git | `3b6562e38b4d` | `3b6562e38b4d` | in sync |
+| unitedbeats/unitedbeats_hypernexus_gtm | https://github.com/robertpelloni/unitedbeats_hypernexus_gtm.git | `e7109f6453a5` | `e7109f6453a5` | in sync |
+| unitedbeats/unitedcore | https://github.com/UnitedBeatsLLC/unitedcore.git | `9c83800c252c` | `9c83800c252c` | in sync |
+| unitedbeats/unitedcore/AngelAgent | https://github.com/UnitedBeatsLLC/unitedcore.git | `5d5dcc831e2f` | `9c83800c252c` | unreachable pin |
+| unitedbeats/websites/aimoneymachine_site | https://github.com/robertpelloni/aimoneymachine_site.git | `b70654698759` | `b70654698759` | in sync |
+| unitedbeats/websites/bobsgameweb | https://github.com/robertpelloni/bobsgameweb.git | `e241959a5cf5` | `e241959a5cf5` | in sync |
+| unitedbeats/websites/bobsgameweb/submodules/bobui | https://github.com/robertpelloni/bobsgameweb.git | `92bb40654b68` | `e241959a5cf5` | unreachable pin |
+| unitedbeats/websites/fwber | https://github.com/robertpelloni/fwber.git | `3b3b642bfe06` | `3b3b642bfe06` | in sync |
+| unitedbeats/websites/unitedbeats_site | https://github.com/UnitedBeatsLLC/unitedbeats_site.git | `777b3570b1c8` | `777b3570b1c8` | in sync |
+| unitedbeats_hypernexus_gtm | https://github.com/robertpelloni/unitedbeats_hypernexus_gtm.git | `e7109f6453a5` | `e7109f6453a5` | in sync |
+| unitedbeats_site | https://github.com/UnitedBeatsLLC/unitedbeats_site.git | `588084a49eac` | `588084a49eac` | in sync |
+| unitedcore | https://github.com/UnitedBeatsLLC/unitedcore.git | `9c83800c252c` | `a314e307622b` | ahead +6 |
+| unitedcore/AngelAgent | https://github.com/UnitedBeatsLLC/AngelAgent.git | `658bebbb0ffa` | `658bebbb0ffa` | in sync |
+| unitedcore/AngelAgent/HyperNexus | https://github.com/HyperNexusLLC/HyperNexus.git | `c5b1117578ee` | `HEAD` | unreachable pin |
+| unitedcore/coreconsole | https://github.com/UnitedBeatsLLC/coreconsole.git | `75e857e0eb5c` | `75e857e0eb5c` | in sync |
+| veilid_reddit_facebook | https://github.com/robertpelloni/veilid_reddit_facebook | `6419def772c3` | `80b06c2b5cee` | ahead +1 |
+| vst_monster | https://github.com/robertpelloni/vst_monster | `49207773ca73` | `76fd3a1f01de` | ahead +1 |
+| warp | https://github.com/robertpelloni/warp.git | `0b796c464109` | `c7aff3c095e6` | ahead +1 |
+| webapp_factory | https://github.com/robertpelloni/webapp_factory.git | `07ccab221156` | `07ccab221156` | in sync |
+| webapp_factory/submodules/platforms | https://github.com/robertpelloni/webapp_factory.git | `bd3cd5c26e5f` | `07ccab221156` | unreachable pin |
+| webapp_factory/submodules/scrapingant | https://github.com/robertpelloni/webapp_factory.git | `a0cff7e61bcd` | `07ccab221156` | unreachable pin |
+| webapp_factory/submodules/shadcn-ui | https://github.com/robertpelloni/webapp_factory.git | `35983528c233` | `07ccab221156` | unreachable pin |
+| ww3_game | https://github.com/robertpelloni/ww3_game.git | `dfc5ed0ab29f` | `dfc5ed0ab29f` | in sync |
+| ww3_game/mcp-servers/godot/Coding-Solo.godot-mcp | https://github.com/robertpelloni/ww3_game.git | `1209744fad78` | `dfc5ed0ab29f` | unreachable pin |
+| ww3_game/mcp-servers/godot/IvanMurzak.Godot-MCP | https://github.com/robertpelloni/ww3_game.git | `7da5311e4cb9` | `dfc5ed0ab29f` | unreachable pin |
+| ww3_game/mcp-servers/godot/ee0pdt.Godot-MCP | https://github.com/robertpelloni/ww3_game.git | `b7d08eb43ac9` | `dfc5ed0ab29f` | unreachable pin |
+| ww3_game/mcp-servers/godot/hi-godot.godot-ai | https://github.com/robertpelloni/ww3_game.git | `a799acfa49cd` | `dfc5ed0ab29f` | unreachable pin |
+| ww3_game/mcp-servers/godot/tomyud1.godot-mcp | https://github.com/robertpelloni/ww3_game.git | `2c1f30088437` | `dfc5ed0ab29f` | unreachable pin |
+| ww3_game/mcp-servers/godot/tugcantopaloglu.godot-mcp | https://github.com/robertpelloni/ww3_game.git | `88f0fbc69a08` | `dfc5ed0ab29f` | unreachable pin |
+| ww3_game/mcp-servers/godot/yurineko73.Godot-MCP-Native | https://github.com/robertpelloni/ww3_game.git | `eef4807190e7` | `dfc5ed0ab29f` | unreachable pin |
+| ww3_game/mcp-servers/unity/AnkleBreaker.unity-mcp-plugin | https://github.com/robertpelloni/ww3_game.git | `3b28d4cea591` | `dfc5ed0ab29f` | unreachable pin |
+| ww3_game/mcp-servers/unity/AnkleBreaker.unity-mcp-server | https://github.com/robertpelloni/ww3_game.git | `a669788cd367` | `dfc5ed0ab29f` | unreachable pin |
+| ww3_game/mcp-servers/unity/CoderGamester.mcp-unity | https://github.com/robertpelloni/ww3_game.git | `d572dc88f1b9` | `dfc5ed0ab29f` | unreachable pin |
+| ww3_game/mcp-servers/unity/CoplayDev.unity-mcp | https://github.com/robertpelloni/ww3_game.git | `ed4e205d31a5` | `dfc5ed0ab29f` | unreachable pin |
+| ww3_game/mcp-servers/unity/FunplayAI.funplay-unity-mcp | https://github.com/robertpelloni/ww3_game.git | `b7ed08f0345f` | `dfc5ed0ab29f` | unreachable pin |
+| ww3_game/mcp-servers/unity/Glade-tool.glade-mcp | https://github.com/robertpelloni/ww3_game.git | `a27155a07ba7` | `dfc5ed0ab29f` | unreachable pin |
+| ww3_game/mcp-servers/unity/IvanMurzak.Unity-MCP | https://github.com/robertpelloni/ww3_game.git | `bd88296546d3` | `dfc5ed0ab29f` | unreachable pin |
+| ww3_game/mcp-servers/unity/isuzu-shiranui.UnityMCP | https://github.com/robertpelloni/ww3_game.git | `7647bcab0ef8` | `dfc5ed0ab29f` | unreachable pin |
+| ww3_game/mcp-servers/unity/jackwrichards.UnityMCP | https://github.com/robertpelloni/ww3_game.git | `91d84c1239cc` | `dfc5ed0ab29f` | unreachable pin |
+| ww3_game/mcp-servers/unreal/ChiR24.Unreal_mcp | https://github.com/robertpelloni/ww3_game.git | `5e8313978eef` | `dfc5ed0ab29f` | unreachable pin |
+| ww3_game/mcp-servers/unreal/GenOrca.unreal-mcp | https://github.com/robertpelloni/ww3_game.git | `f7986db23951` | `dfc5ed0ab29f` | unreachable pin |
+| ww3_game/mcp-servers/unreal/IvanMurzak.Unreal-MCP | https://github.com/robertpelloni/ww3_game.git | `de1d37a4054b` | `dfc5ed0ab29f` | unreachable pin |
+| ww3_game/mcp-servers/unreal/appleweed.UnrealMCPBridge | https://github.com/robertpelloni/ww3_game.git | `58eb1fa02a8f` | `dfc5ed0ab29f` | unreachable pin |
+| ww3_game/mcp-servers/unreal/chongdashu.unreal-mcp | https://github.com/robertpelloni/ww3_game.git | `4e5f00da5073` | `dfc5ed0ab29f` | unreachable pin |
+| ww3_game/mcp-servers/unreal/kvick-games.UnrealMCP | https://github.com/robertpelloni/ww3_game.git | `f989d0e77a4b` | `dfc5ed0ab29f` | unreachable pin |
+| ww3_game/mcp-servers/unreal/runreal.unreal-mcp | https://github.com/robertpelloni/ww3_game.git | `90fb0177b34b` | `dfc5ed0ab29f` | unreachable pin |
+| ww3_game/mcp-servers/unreal/sam-david.unreal-mcp | https://github.com/robertpelloni/ww3_game.git | `8b88ec3a79f7` | `dfc5ed0ab29f` | unreachable pin |
+| xrnet | https://github.com/robertpelloni/xrnet | `6c537395b1b5` | `6c537395b1b5` | in sync |
+
+## Notes
+
+- Vendored mirrors under `libs/` inside bobfilez point at OFFICIAL
+  upstreams we do not own (FFmpeg/FFmpeg, ImageMagick/ImageMagick,
+  nicehash/NiceHashQuickMiner). Their commits cannot be pushed.
+  Do not attempt it.
+- `unreachable pin` rows are the actionable ones. Two such pins were
+  repaired in Protocol #341 (bobbybookmarks, bobfilez_fix) after
+  verifying 0 unpushed and HEAD == ancestor of origin/main.

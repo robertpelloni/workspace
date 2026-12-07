@@ -26,8 +26,26 @@ cd ~/workspace || exit 1
 OUT=SUBMODULES.md
 LIST=/tmp/submod_names.txt
 
-git submodule status --recursive 2>/dev/null | awk '{print $2}' > "$LIST"
-TOTAL=$(grep -c . "$LIST")
+# Enumerate submodule paths robustly.
+#
+# WHY NOT `git submodule status --recursive`:
+#   that single call aborts the ENTIRE walk the moment it meets an
+#   uninitialized husk (e.g. itgmania / bobmani / MilkDrop3, whose upstream
+#   trees declare `extern/IXWebSocket` with no matching .gitmodules mapping).
+#   A truncated walk silently omits modules, and the map lost newly added
+#   submodules that way. One broken submodule must not cost us the whole map.
+#
+# So: take the top-level set from the non-recursive call (which is reliable and
+# complete), then add each module's own nested set individually with `|| true`
+# so a failure only skips that one module's children.
+: > "$LIST"
+git submodule status 2>/dev/null | awk '{print $2}' >> "$LIST" || true
+for top in $(git submodule status 2>/dev/null | awk '{print $2}'); do
+  [ -e "$(pwd)/$top/.git" ] || continue
+  git -C "$top" submodule status --recursive 2>/dev/null | awk -v p="$top" '{print p"/"$2}' >> "$LIST" || true
+done
+sort -u "$LIST" -o "$LIST"
+TOTAL=$(grep -c . "$LIST" || true)
 
 {
   echo "# Submodule Map"
@@ -63,6 +81,11 @@ TOTAL=$(grep -c . "$LIST")
 
 while read -r name; do
   [ -n "$name" ] || continue
+
+  # Fast bail for husks: a declared path whose directory does not exist cannot
+  # have a checkout, and spawning git on it is the main cost of this loop
+  # (1100+ paths x 3 git processes each, ~200ms per spawn on Windows).
+  [ -e "$name" ] || continue
 
   # Parent is the immediate container; for a top-level module that is the
   # workspace root, which is where we already are.

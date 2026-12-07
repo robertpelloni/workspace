@@ -68,8 +68,10 @@ suno_error.png
 suno_fail.png
 suno_stealth_*.png
 suno_payload_capture.json
-# AI tool artifacts — ONLY ignore specific non-project DBs, NOT project databases
-metamcp.db
+# AI tool artifacts — project databases MUST stay tracked per protocol.
+# metamcp.db is tracked at repo root; do not ignore the hymnmania copy either.
+# (Do NOT add *.db here: hymnmania/borg.db, classicalmania.db, tormentnexus.db
+#  and classical_midis.db are all protocol-protected project databases.)
 # Security: auth tokens and decryption artifacts
 *.bin
 __hssrc.bin
