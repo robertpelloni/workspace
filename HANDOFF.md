@@ -1,3 +1,49 @@
+# HANDOFF — Repository Sync (2026-12-07, v5.397.0) — no-op merge pass
+
+## What this session did
+
+Third consecutive delta pass. **Branch inventory byte-identical to the prior two
+passes** — nothing left to merge; every candidate already has a documented ruling.
+The pass advanced one safe pin and, more usefully, **verified the pin-safety rule
+works by having it refuse a pin.**
+
+## The one substantive finding
+
+`aicrm` had **1 unpushed commit**. The rule from v5.396.0 ("advance a pin only
+when `origin/main..HEAD` == 0") refused it. Had I pinned it naively, the recorded
+pin would point at a commit in **no remote** — unrecoverable if the local clone is
+lost. `coreconsole` was safe (0 unpushed) and was advanced.
+
+**Rule stays: never advance a submodule pin past unpushed work.**
+
+## State summary
+
+- Root at `5ff6c6493` -> `v5.397.0`, pushed + verified via `ls-remote`.
+- Fetch 125 OK / 4 FAIL (same corrupt set every pass: `HyperNexus2old`,
+  `HyperNexus2old-rewritten`, `basilisk-iii`, `tabby`).
+- Pin drift: 3 remaining, **all intentional** — `HyperNexus` (unpushed=11),
+  `bobsaver_fix` (corrupt), `aicrm` (unpushed=1).
+- 0 stale `aicrm` references in root batch scripts.
+
+## Open items (unchanged across three passes — these need YOU)
+
+1. **SECURITY — owner action:** live `ghp_` PAT in `catalog.db` git history on a
+   **public** repo. Untracking does not un-leak it. **Revocation at GitHub is the
+   only fix and only you can do it.** Outstanding since v5.394.0.
+2. **`catalog.db` disposition** — "keep databases tracked" conflicts directly
+   with the credential exposure. Needs a ruling.
+3. `multimousergy/netmux` dead branch — confirm, then delete or leave documented.
+4. `bobfilez_fix/recovery/detached-work` (730 ahead) — pending ruling.
+5. GitLab quota on `robertpelloni/HyperNexus` — `git filter-repo` runbook awaits
+   authorization (irreversible).
+
+## Note on repeated protocol runs
+
+This protocol has now been dispatched three times with an identical branch
+inventory. If the intent is a full re-adjudication each time, that is happening —
+but the outcome is stable. If something specific is expected to change, it would
+help to know what.
+
 # HANDOFF — Repository Sync (2026-12-07, v5.396.0) — delta verification pass
 
 ## What this session did

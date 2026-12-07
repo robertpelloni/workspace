@@ -841,7 +841,7 @@ Total submodule paths: 1145
 | bqt/submodules/juce | https://github.com/juce-framework/JUCE | `d60b7a780306` | `73ebd079c77f` | diverged +3/-629 |
 | bqt/submodules/ultimatepp | https://github.com/ultimatepp/ultimatepp | `1a56dd3a4a02` | `2bd4570430c3` | diverged +1/-210 |
 | browser-use | https://github.com/robertpelloni/browser-use | `cacead571470` | `cacead571470` | in sync |
-| coreconsole | https://github.com/UnitedBeatsLLC/coreconsole.git | `d4e7dedf9ff8` | `c4302384f6ba` | ahead +6 |
+| coreconsole | https://github.com/UnitedBeatsLLC/coreconsole.git | `af9555aa59c3` | `c4302384f6ba` | ahead +6 |
 | crowdsourced_dance_club | https://github.com/robertpelloni/crowdsourced_dance_club.git | `bfb0bde6fe8b` | `bfb0bde6fe8b` | in sync |
 | crowdsourced_dance_club/external/auto_dj_script | https://github.com/robertpelloni/crowdsourced_dance_club.git | `acd2f45cc329` | `bfb0bde6fe8b` | unreachable pin |
 | dance | https://github.com/UnitedBeatsLLC/dance.git | `f9eaba86d424` | `f9eaba86d424` | in sync |

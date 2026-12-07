@@ -1,3 +1,38 @@
+## [v5.397.0] - 2026-12-07 - Protocol: delta pass (no-op merge, 1 safe pin)
+
+Delta pass over v5.396.0. **Branch inventory identical for the third pass running**
+— all 9 candidates already adjudicated, nothing new to merge. Value this pass was
+in applying the pin-safety rule where it caught a real risk.
+
+### Step 1 — Pin hygiene (rule catching a real risk)
+
+- Fetch sweep **125 OK / 4 FAIL** (unchanged, same corrupt set). No upstream parent.
+- 4 submodules drifted since v5.396.0. Applying the rule *"advance a pin only when
+  `origin/main..HEAD` == 0"*:
+  - **`coreconsole` — advanced** (`af9555aa59c3`, unpushed=0, behind=0).
+  - **`aicrm` — SKIP, correctly.** It has **1 unpushed commit**. Pinning it would
+    have recorded a commit that exists in no remote — silent data loss if the
+    local repo is lost. This is the rule earning its keep.
+  - `HyperNexus` — SKIP (unpushed=11, concurrent session active).
+  - `bobsaver_fix` — SKIP (known corrupt; checkout 2 behind origin).
+
+### Step 2 — Merge engine: no new work
+
+- Non-upstream branch inventory **unchanged** from v5.395.0 and v5.396.0. All 9
+  candidates carry a documented ruling. Upstream branches (`bgtk` = GTK itself,
+  `browser-use`, `JWildfire`, `hermes-agent upstream/*`, `dependabot/*`,
+  `gh-pages`) ignored per protocol.
+- `multimousergy/netmux-initial-architecture` remains **deliberately unmerged**
+  (its only unique content deletes 10 protocol-protected handoffs; the feature
+  commit is an empty merge). Branch preserved, not deleted.
+
+### Step 3 — Cleanup & documentation
+
+- **Batch scripts: 0 stale references** — neither `aicrm` nor
+  `RealEstateCRMLLC/aicrm` appear in any root script. No rewrites needed.
+- `SUBMODULES.md` targeted pin refresh (1 row), not a full regen.
+- Version bumped `v5.396.0` -> `v5.397.0`.
+
 ## [v5.396.0] - 2026-12-07 - Protocol: delta verification pass
 
 A delta pass over v5.395.0. No new branch work appeared — every candidate was
