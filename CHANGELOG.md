@@ -1,4 +1,22 @@
 
+## [v5.399.1] - 2026-02-07 - Protocol #387: retention sweep #2 (warp scaffold + AngelAgent source)
+
+- **warp** — committed the entire untracked project scaffold: **667 files /
+  140,498 lines**, including `Cargo.toml` (the Rust build manifest), the
+  `.agents/skills` and `.claude` tooling sets, and the full agent-doc suite
+  (`AGENTS.md`/`CLAUDE.md`/`GEMINI.md`/`GPT.md`/`MEMORY.md`/`HANDOFF.md`).
+  Security-scanned before push: **no credential patterns**. Pushed to `origin/main`.
+  Note: picks up a 18.1 MB `rustyrain.gif` example asset and two `.sqlite`
+  test fixtures — single legit assets, not the old duplicate-mutable-DB bloat
+  pattern. No history rewrite performed (standing rule).
+- **AngelAgent** — committed uncommitted source (`embedder.js`, `server.js`,
+  `store.js`; 61+/5-). Remote had advanced one commit (`08fb1cd`), so merged
+  then pushed clean.
+- **hyperharness / aimoneymachine_site** — `.pi/tasks/*.json` tool state, left
+  alone as noise.
+
+HyperNexus still held: 12 unpushed, concurrent session active.
+
 ## [v5.399.0] - 2026-02-07 - Protocol #386: retention sweep of uncommitted source work
 
 Audited all 64 dirty submodules and separated **real uncommitted source work**
