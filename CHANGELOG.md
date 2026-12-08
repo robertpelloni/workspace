@@ -1,3 +1,47 @@
+
+
+## [v5.398.0] - 2026-02-07 - Protocol #384: dual-direction intelligent merge
+
+Real merge work this pass (first non-trivial one in several passes).
+
+### Merged (forward)
+- **ArrowVortex** `release` -> `master` (3 commits: ddc submodule pointer advance,
+  origin/master sync, Protocol #300 submodule advances). Resolved a `lib/ddc`
+  submodule-pin conflict to **ours** (`e4bcdc75`) after proving `theirs`
+  (`f0b3eef`) is a strict ancestor with zero unique commits. `release` + all 5
+  feature branches now fully merged.
+- **superdawmcp** — 3 of 4 AI-generated branches (`jules-*`, `feat-v3.2.0-*`,
+  `v3.1.0-*`) confirmed already fully merged (ahead=0).
+
+### Merged (reverse)
+- **superdawmcp** `dynamic-schemas-submodules-18067879313263238256` caught up with
+  `main` (was 68 behind). Preserved its unique reverse-merge commit and recovered 4
+  lost files (`superdaw-mcp`, `surge_patches.py`, `tests/integration/build_helper.go`,
+  `third_party/dawpilot-mcp/README.md`). **Averted a 29,571-line regression** — forward
+  -merging this stale branch would have deleted that much from main.
+
+### Adjudicated (retained, no action)
+- **HyperNexus** `clean-main` / `feat/mimo-plugin-max-surface` /
+  `fix/functionality-hardening` / `fix/test-local-embed` — verified **fully
+  redundant** with `main`: their apparent 9,527-file delta is 9,414 `.hypernexus/`
+  runtime-state files (deliberately untracked), and their real doc content
+  (pricing/TODO/roadmap) is **already present in `main`**. Retained per
+  retention-first; nothing to merge.
+
+### Scope decisions (owner-confirmed)
+- `.hypernexus/` runtime state stays **untracked** — preserves the de-bloat fix that
+  resolved the 15 GB LFS blowout. Memory/sessions/DBs remain preserved via the
+  registry-seed pack + dated snapshots.
+- Vendored upstream forks (`bgtk`/GTK, `hermes-agent`, `browser-use`) excluded
+  from the merge engine — their ~hundreds of branches are upstream contributor work
+  (`ebassi/*`, `cursor/*`, `cherry-pick-*`), which the protocol says to ignore.
+
+### Measurement notes
+- `git submodule status` and naive per-repo branch counters silently under-report;
+  the authoritative scan filters `gh-pages`/`upstream`/`dependabot`/`cherry-pick`
+  noise and scopes to ecosystem repos only.
+- `origin` and `upstream` in the root repo are the **same URL** — upstream sync is
+  an identity operation, not a real fetch from a parent.
 ## [v5.397.0] - 2026-12-07 - Protocol: delta pass (no-op merge, 1 safe pin)
 
 Delta pass over v5.396.0. **Branch inventory identical for the third pass running**
@@ -4269,3 +4313,5 @@ All memory files, session logs, databases (catalog.db, hypernexus.db), AGENTS.md
 
 - **jules-autopilot**: backup branch merged to main (watchdog consecutive-failure + BelowNormal + runtime untrack), origin Protocol 281 churn merged keeping untracked; pushed clean
 - **realestatecrm**: origin v0.63.0 TSF bundle merged with local Command Center rail; coord scripts + .opencode tracked; pushed
+
+## [v5.397.0] - 2026-12-07 - Protocol: delta pass (no-op merge, 1 safe pin)
