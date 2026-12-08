@@ -1,4 +1,30 @@
 
+## [v5.399.2] - 2026-02-07 - Protocol #388: retention sweep #3 (11 repos)
+
+Largest retention harvest so far. Committed and pushed uncommitted source across
+**11 repositories** — every one was work present in no remote.
+
+### Preserved
+- **coreconsole** — social-callback route, `middleware.ts`, `base-path.ts`
+- **dao** — `OraclePanel.tsx`, `bridge.ts`, `ledger.ts`, `ledger.test.ts` + release docs
+- **freellm** — `oauth_tokens.go` + tests, `LANDSCAPE_2026.md` (security-scanned first:
+  token handling reads from env/files, no hardcoded credentials)
+- **bobcoin** — `fhe-service/main.go`
+- **projectm** — `RenderItem.cpp` (merged remote README first, then pushed)
+- **auto_dj_script** — `autodj/batch.py`
+- **AngelAgent** — `deploy-hetzner.sh`, `MEMORY_CUTOVER_RUNBOOK.md`, release docs
+- **realestatecrm / element-web / aimoneymachine_site / newz** — docs + scripts
+
+### Process fix: detached HEAD
+`freellm`, `auto_dj_script`, `element-web` all had commits land on **detached
+HEAD** (3rd occurrence this session). Pattern: a repo checked out at a detached
+SHA gets commits that never reach `main` and never push. Fixed each by force-
+updating `main` to HEAD, merging `origin/main`, pushing. **Future passes must
+check `git rev-parse --abbrev-ref HEAD` == `main` before committing.**
+
+Fetch 123 OK / 7 failed (unchanged). HyperNexus held: 14 unpushed, concurrent
+session active. `SUBMODULES.md` verified current (1,137 rows / 130 submodules).
+
 ## [v5.399.1] - 2026-02-07 - Protocol #387: retention sweep #2 (warp scaffold + AngelAgent source)
 
 - **warp** â€” committed the entire untracked project scaffold: **667 files /
