@@ -492,3 +492,6 @@ branch = master
 [submodule "aicrm"]
 	path = aicrm
 	url = https://github.com/UnitedBeatsLLC/aicrm.git
+[submodule "bifrost"]
+	path = bifrost
+	url = https://github.com/maximhq/bifrost
