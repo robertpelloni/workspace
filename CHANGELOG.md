@@ -1,19 +1,48 @@
 
+## [v5.400.0] - 2026-02-07 - Protocol #389: retention + detached-HEAD guard
+
+### Retention
+- **coreconsole** â€” `src/lib/auth/jwt.ts`
+- **aicrm** â€” `src/lib/actions/email.ts`
+- **realestatecrm** â€” `src/app/api/canva/route.ts` + docs
+- **bobcoin** â€” `go-fhe/wasm/main.go`
+- **fwber** â€” `NotificationBell.tsx` + `tsconfig.json`
+
+### SECURITY FINDING (needs owner review)
+`coreconsole/src/lib/auth/jwt.ts` falls back to a **hardcoded dev secret** when
+`JWT_SECRET` is unset:
+`process.env.JWT_SECRET || 'local-dev-jwt-secret-at-least-32-chars!!'`
+Not a leaked credential â€” an obvious placeholder â€” but if production ever runs
+without `JWT_SECRET` set, a publicly-known signing key is used. Recommend
+failing fast instead of falling back. Not changed unilaterally since it alters
+auth behavior.
+
+### Durable fix: detached-HEAD pre-commit guard
+A survey found **89 of 129 submodules sitting on detached HEAD**. A commit made
+there never reaches a branch and never pushes â€” this silently swallowed commits
+in 5 repos earlier this session. Installed a `pre-commit` hook (27 repos with
+standard `.git` dirs) that **blocks** such commits and prints the fix
+(`git checkout -B main`). Functionally verified: the guard blocked a real
+detached commit and restored cleanly. Note the 103 skipped repos use
+submodule-style `.git` files whose hooks live in the parent git dir.
+
+Fetch 123 OK / 7 failed (unchanged). HyperNexus held: concurrent session active.
+
 ## [v5.399.2] - 2026-02-07 - Protocol #388: retention sweep #3 (11 repos)
 
 Largest retention harvest so far. Committed and pushed uncommitted source across
-**11 repositories** — every one was work present in no remote.
+**11 repositories** ï¿½ every one was work present in no remote.
 
 ### Preserved
-- **coreconsole** — social-callback route, `middleware.ts`, `base-path.ts`
-- **dao** — `OraclePanel.tsx`, `bridge.ts`, `ledger.ts`, `ledger.test.ts` + release docs
-- **freellm** — `oauth_tokens.go` + tests, `LANDSCAPE_2026.md` (security-scanned first:
+- **coreconsole** ï¿½ social-callback route, `middleware.ts`, `base-path.ts`
+- **dao** ï¿½ `OraclePanel.tsx`, `bridge.ts`, `ledger.ts`, `ledger.test.ts` + release docs
+- **freellm** ï¿½ `oauth_tokens.go` + tests, `LANDSCAPE_2026.md` (security-scanned first:
   token handling reads from env/files, no hardcoded credentials)
-- **bobcoin** — `fhe-service/main.go`
-- **projectm** — `RenderItem.cpp` (merged remote README first, then pushed)
-- **auto_dj_script** — `autodj/batch.py`
-- **AngelAgent** — `deploy-hetzner.sh`, `MEMORY_CUTOVER_RUNBOOK.md`, release docs
-- **realestatecrm / element-web / aimoneymachine_site / newz** — docs + scripts
+- **bobcoin** ï¿½ `fhe-service/main.go`
+- **projectm** ï¿½ `RenderItem.cpp` (merged remote README first, then pushed)
+- **auto_dj_script** ï¿½ `autodj/batch.py`
+- **AngelAgent** ï¿½ `deploy-hetzner.sh`, `MEMORY_CUTOVER_RUNBOOK.md`, release docs
+- **realestatecrm / element-web / aimoneymachine_site / newz** ï¿½ docs + scripts
 
 ### Process fix: detached HEAD
 `freellm`, `auto_dj_script`, `element-web` all had commits land on **detached
