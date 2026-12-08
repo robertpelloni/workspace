@@ -1,4 +1,23 @@
 
+## [v5.400.1] - 2026-02-07 - Protocol #390: detached-HEAD guard full coverage
+
+Completed the guard rollout begun in v5.400.0. Coverage went from **27 repos to
+all 130**.
+
+**Root cause of the gap (my own bug):** the 103 skipped repos are git submodules
+whose git-dir is already an absolute path
+(`C:/Users/hyper/workspace/.git/modules/<name>`). The install script was
+`Join-Path`-ing that onto the repo path, producing a non-existent location and
+silently skipping. Switched to `git rev-parse --absolute-git-dir` and used it
+directly. **Lesson: `git rev-parse --git-dir` returns an absolute path for
+submodules — never re-root it onto the worktree.**
+
+Functionally verified on a submodule-style repo (`fwber`): the guard blocked a
+real detached-HEAD commit and printed the fix. Integrity re-checked afterward —
+prior commits intact, `unpushed=0`, test artifacts removed.
+
+Fetch 123 OK / 7 failed (unchanged). HyperNexus held (concurrent session active).
+
 ## [v5.400.0] - 2026-02-07 - Protocol #389: retention + detached-HEAD guard
 
 ### Retention
