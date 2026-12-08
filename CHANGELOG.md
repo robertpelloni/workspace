@@ -1,4 +1,32 @@
 
+## [v5.401.0] - 2026-02-07 - Protocol #391: branch adjudication (bobfilez_fix recovery branch)
+
+### Adjudicated: `bobfilez_fix` `recovery/detached-work` — RETAIN, DO NOT MERGE
+A 730-commit recovery branch with **no merge base** (unrelated lineage). Raw
+numbers looked alarming (15,614 files, 5.9M lines) but the delta was misleading:
+
+- **14,890 of 15,614 files are `temp_btk_probe`** — build/probe noise. A further
+  300 are `build-*`/`build_output`/`dist` artifacts.
+- **Zero unique source files.** Everything the branch adds outside noise is
+  already in `main`, in **more complete** form: `main` has 182 `core/` files
+  vs the branch's 179, and 7 "Delete Dupes" files vs 6. The branch's own history
+  ("recover from reflog") shows it as an *earlier* recovery snapshot that `main`
+  has since surpassed.
+
+Merging would have regressed `main` while injecting 15k junk files. Branch is
+**retained** (retention-first; it is redundant, not empty) but nothing is merged.
+This also stays clear of the pending owner decision on `bobfilez` `core/`
+damage (33 files with stripped parameter names).
+
+Also verified: `bobtorrent` `master` was a **false positive** in the branch
+scan — `HEAD` already equals `master`, nothing to merge.
+
+### Retention
+- **realestatecrm** — `myplusleads` cron route + docs
+- **bob_and_lum_sitcom** — release docs
+
+HyperNexus down to 2 unpushed (concurrent session is clearing). Lockfile issue open.
+
 ## [v5.400.1] - 2026-02-07 - Protocol #390: detached-HEAD guard full coverage
 
 Completed the guard rollout begun in v5.400.0. Coverage went from **27 repos to
