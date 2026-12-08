@@ -1,5 +1,48 @@
 # HANDOFF — Protocol #384: Repository Sync & Intelligent Merge
 
+## Session 2026-12-08 — Protocol #393: build repair + branch adjudication (v5.402.0)
+
+### What was done
+
+**1. HyperNexus nexus-extension build: 8/10 -> 10/12 tasks.** Four independent root causes stacked, each masked by the one above it. Peeled one layer at a time:
+
+| # | Root cause | Fix |
+|---|---|---|
+| 1 | Stale `pnpm-lock.yaml` (esbuild/vite skew) broke `--frozen-lockfile` in `build_all.mjs` L326/L337 — the retry used the same flag so it could never succeed | Regenerated lockfile |
+| 2 | `turbo.json` `extends: ["//"]` rejected by turbo 2.9.16 as unknown key | Removed (all tasks defined locally) |
+| 3 | `sucrase` missing `ts-interface-checker` transitive link | `pnpm install --force` |
+| 4 | `manifest.ts` duplicate keys (TS1117) from incomplete TormentNexus->HyperNexus rebrand that inserted keys instead of replacing | Removed stale block |
+
+Commits: `94bed4c52d` (lockfile), `d8047b36e4` (turbo + manifest).
+
+**Remaining blocker — owner decision pending:** `vite-plugin-lib-assets` wants compiled `.js` (`src/mcpclient/core/McpClient.js`, `packages/shared/lib/logger/Logger.js`) but `chrome-extension/pre-build.tsconfig.json` has `include: ["manifest.ts"]`, so `tsc` never emits them. Two candidate fixes (expand `include` vs point the plugin at `.ts`). Do not guess.
+
+**2. Branch adjudication.** 1802 candidates across 130 submodules; 1790 are vendored upstream forks (bgtk `wip/*`, browser-use `cursor/*`, FFmpeg, projectM-upstream, geany) — skipped per standing rule. The 12 real ones:
+
+- `HyperNexus/clean-main` — 0 unique source, redundant. Retained.
+- `HyperNexus/feat/mimo-plugin-max-surface` + `fix/functionality-hardening` — identical trees; their 1 differing file is a **rebrand regression** (goes HyperNexus->TormentNexus, i.e. backwards). Discarded the delta, retained the branches.
+- `HyperNexus/fix/test-local-embed` — **74 files of real work**: 17 Go files (+221/-118) schema hardening (`NOT NULL` constraints, proper column types in `httpapi/server.go`), `addons/freebuff` (20), `.agents/skills` + `.agents/hooks` (20), CI + docs. **NOT YET MERGED** — see below.
+- `bobfilez_fix/recovery/detached-work` — already adjudicated #391 (retain, no merge).
+- `fwber` `heads/upstream/dependabot/*` x6 — third-party Datejs bumps, ignore.
+
+### CRITICAL: HyperNexus has a concurrent session committing right now
+
+During this pass HEAD moved THREE times (`1fad2f7bcf` -> `a178ffe511` -> `a0e9950c3c` -> `5e142a8c1f`) and six git processes were live. An index.lock collision aborted my merge attempt. Per standing discipline ("all merges in isolated worktrees to protect a concurrently active session") I backed off and left HyperNexus untouched.
+
+**Next agent: merge `fix/test-local-embed` into HyperNexus main during a quiet window, in a worktree.** Cherry-pick the Go/agent work; EXCLUDE `bin/hypernexus` (54.9 MB binary) and `data/provider_metrics.db.local-backup` (26.9 MB) if they resurface — commit `a178ffe511` already removed both from HEAD.
+
+### Tooling fixes
+
+- `scripts/gen-submodule-map.sh` hardcoded `cd ~/workspace` (Linux-only) and failed on Windows. Now uses `cd "$(dirname "$0")/.."`. The generator walks 1145 nested submodule paths with per-path git calls and is far too slow inline on Windows (~600ms git startup each) — runs in background.
+
+### Standing state
+
+- Guard live in 130/130 repos. Fetch 125/130 (up from 123/129: `HyperNexus` and `marketing_agent` now fetch OK).
+  Persistent fetch failures: `tabby`, `bobsaver_fix`, `HyperNexus2old`, `basilisk-iii`, `HyperNexus2old-rewritten`.
+- Root `upstream` remote is a self-copy of origin — STEP 1.2 upstream sync is a no-op for this repo.
+- Owner-gated unchanged: `ghp_` PAT revocation, `catalog.db`, GitLab quota, bobfilez `core/` damage (33 files stripped param names).
+- `GCM_CREDENTIAL_STORE=manager` in the standing push env is INVALID for this GCM version (valid: wincredman/dpapi/plaintext/none) — threw `fatal` on the GitLab remote. Use `wincredman`.
+
 **Date:** 2026-02-07  ·  **Version:** v5.398.0  ·  **Root:** `~/workspace` (129 submodules)
 
 ---

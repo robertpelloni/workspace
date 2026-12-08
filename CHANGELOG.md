@@ -1,3 +1,52 @@
+## [v5.402.0] - 2026-12-08 - Protocol #393: build repair + branch adjudication
+
+### HyperNexus nexus-extension build: 8/10 -> 10/12 tasks
+
+Four independent root causes were stacked, each masked by the one above it.
+Diagnosed by peeling one layer at a time:
+
+| # | Root cause | Fix |
+|---|---|---|
+| 1 | Stale `apps/nexus-extension/pnpm-lock.yaml` (esbuild/vite skew) broke `--frozen-lockfile` in `scripts/build_all.mjs` (L326/L337) — and the retry used the same flag, so it could never succeed | Regenerated the lockfile |
+| 2 | `turbo.json` `extends: ["//"]` is rejected by turbo 2.9.16 as an unknown key | Removed it — every task is defined locally, so it was redundant |
+| 3 | `sucrase` was missing its transitive `ts-interface-checker` link (lockfile entry had no dep links) | `pnpm install --force` re-linked it |
+| 4 | `chrome-extension/manifest.ts` had duplicate object keys (TS1117) from an incomplete TormentNexus->HyperNexus rebrand that *inserted* new keys instead of replacing them | Removed the stale block |
+
+Commits: `94bed4c52d` (lockfile), `d8047b36e4` (turbo + manifest).
+
+**Remaining blocker (owner decision pending):** `vite-plugin-lib-assets` wants
+compiled `.js` (`src/mcpclient/core/McpClient.js`, `packages/shared/lib/logger/Logger.js`)
+but `chrome-extension/pre-build.tsconfig.json` has `include: ["manifest.ts"]`, so
+`tsc` never emits them. Two candidate fixes (expand `include` vs point the plugin
+at `.ts`). Not guessed.
+
+### Branch adjudication
+
+1802 candidate branches across 130 submodules; 1790 are vendored upstream forks
+(bgtk `wip/*`, browser-use `cursor/*`, FFmpeg, projectM-upstream, geany) and were
+skipped per the standing rule. Of the 12 real candidates:
+
+- `HyperNexus/clean-main` — 0 unique source files, fully redundant. Retained, no merge.
+- `HyperNexus/feat/mimo-plugin-max-surface` + `fix/functionality-hardening` —
+  identical trees; their one differing file is a **rebrand regression**
+  (`getHyperNexusStatusSummary` -> `getTormentNexusStatusSummary`, i.e. backwards).
+  Discarded the delta, retained both branches.
+- `HyperNexus/fix/test-local-embed` — **74 files of genuine work**: 17 Go files
+  (+221/-118) schema hardening (`NOT NULL` constraints, proper column types in
+  `httpapi/server.go`), `addons/freebuff` (20), `.agents/skills` + `.agents/hooks`
+  (20), CI + docs. **Not yet merged** — a concurrent session is actively committing
+  to HyperNexus (HEAD moved three times during this pass) and an index.lock
+  collision aborted the merge. Deferred to a quiet window.
+- `bobfilez_fix/recovery/detached-work` — already adjudicated in #391 (retain, no merge).
+- `fwber` `heads/upstream/dependabot/*` x6 — third-party Datejs bumps, ignored.
+
+### Retention / hygiene
+
+- Confirmed the 54.9 MB `bin/hypernexus` and 26.9 MB `data/provider_metrics.db.local-backup`
+  blobs were removed from HyperNexus HEAD by commit `a178ffe511`.
+- `scripts/gen-submodule-map.sh` hardcoded `cd ~/workspace` (Linux-only) and failed
+  on Windows. Now resolves the workspace root from the script's own location.
+
 
 ## [v5.401.1] - 2026-02-07 - Protocol #392: delta pass
 

@@ -22,7 +22,9 @@
 # does not own, which would abort the walk.
 set -u
 
-cd ~/workspace || exit 1
+# Resolve the workspace root from this script's own location — portable
+# across Linux (/home/hyper/workspace) and Windows (C:/Users/hyper/workspace).
+cd "$(dirname "$0")/.." || exit 1
 OUT=SUBMODULES.md
 LIST=/tmp/submod_names.txt
 
