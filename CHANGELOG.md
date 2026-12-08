@@ -1,4 +1,15 @@
+## [v5.398.1] - 2026-02-07 - Protocol #385: delta pass (no new merges)
 
+Fetch 123 OK / 7 failed (`marketing_agent`, `HyperNexus` newly failing — likely
+lock contention with concurrent sessions; the 4 known-unfetchable remain). **No new
+branch work** since v5.398.0: HyperNexus's 4 branches remain the already-adjudicated
+redundant set, superdawmcp is caught up, ArrowVortex clean. 7 pins advanced-safe,
+`bobtorrent` correctly blocked (18 unpushed).
+
+**Tooling lesson (3rd occurrence):** `[bool](git show-ref --verify --quiet ...)`
+is *always* False in PowerShell because the cmdlet captures no stdout. Trunk
+detection built on it silently skipped every repo. Use `0` or
+`git rev-parse --verify` output instead.
 
 ## [v5.398.0] - 2026-02-07 - Protocol #384: dual-direction intelligent merge
 
