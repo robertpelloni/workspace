@@ -1,3 +1,32 @@
+
+## [v5.399.0] - 2026-02-07 - Protocol #386: retention sweep of uncommitted source work
+
+Audited all 64 dirty submodules and separated **real uncommitted source work**
+(16 submodules) from runtime/build noise (44). Committed the work that existed in
+no remote — the highest-value action of the protocol, since it is progress that
+would otherwise be silently lost.
+
+### Retention commits (were untracked/uncommitted)
+- **warp** — 6 files / 266 lines: `AGENTS.md`, `CHANGELOG.md`,
+  `AGENT_CACHE_PROPOSAL.md`, `.mcp.json`, `.clippy.toml`, `.rustfmt.toml`.
+  Pushed to `origin/main`.
+- **fwber** — `merchant/dashboard/page.tsx` (191/157). Pushed to `origin/main`.
+- **ios_transfer** — `src/copyall.ts`, `src/deletecopied.ts`,
+  `src/verifycopy.ts` (518 lines). Committed to local `main` (`3a10bba`).
+  **Cannot push:** its remote is `AlexBeesley/ios_transfer`, not a
+  `robertpelloni` repo — 403 is correct and the repo is out of protocol scope.
+  Work is preserved locally.
+
+### Left alone deliberately
+- `freellm` (28 hits) — all `.pi-lens/cache` tool-cache noise + a vendored
+  third-party script.
+- `HyperNexus` (`next-env.d.ts`/`tsconfig.json`) — build-generated types;
+  11 unpushed commits and a concurrent session active.
+- `realestatecrm` — 2 unpushed commits, concurrent work.
+
+Fetch 123 OK / 7 failed (unchanged). No new branch merges — the ecosystem branch
+set is fully reconciled from v5.398.0.
+
 ## [v5.398.1] - 2026-02-07 - Protocol #385: delta pass (no new merges)
 
 Fetch 123 OK / 7 failed (`marketing_agent`, `HyperNexus` newly failing — likely
