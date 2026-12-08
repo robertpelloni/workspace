@@ -1,4 +1,24 @@
 
+## [v5.401.1] - 2026-02-07 - Protocol #392: delta pass
+
+Quiet pass. Fetch 123 OK / 7 failed (unchanged). No new branch work to merge —
+the ecosystem set remains fully reconciled.
+
+### Retention
+- **multimousergy** — tracked `MEMORY.md` (protocol keeps memory files tracked).
+
+### HyperNexus STILL BLOCKED
+The concurrent session is mid-stream — its last commit landed **22 seconds**
+before this check (`fix(brand): mcp/page + context display copy through
+productBrand (wave 3)`). Unpushed count fluctuates (3 at check time). The stale
+`pnpm-lock.yaml` in `apps/nexus-extension` (`esbuild`/`vite` skew) remains
+unfixed **deliberately** — editing that repo mid-refactor risks colliding with
+in-flight work. Will take it once the session goes quiet.
+
+Recurring noise left alone: `freellm` (`.pi-lens`/`third_party`),
+`openclaw-config`/`hax` (`AGENTS.md`/`CLAUDE.md` churn),
+`HyperNexus2old` (unfetchable archive), `aicrm` (audit result JSONs).
+
 ## [v5.401.0] - 2026-02-07 - Protocol #391: branch adjudication (bobfilez_fix recovery branch)
 
 ### Adjudicated: `bobfilez_fix` `recovery/detached-work` — RETAIN, DO NOT MERGE
