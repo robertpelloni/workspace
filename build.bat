@@ -15,11 +15,17 @@ if not exist HyperNexus\go (
 ) else (
     echo   --- Go microservices ---
     cd HyperNexus\go
-    for %%b in (HyperNexus deployment_manager health_monitor repo_sync repository_healer) do (
+    for %%b in (deployment_manager health_monitor repo_sync repository_healer) do (
         echo   Building %%b...
         go build -buildvcs=false -o ..\bin\%%b.exe -ldflags "-s -w" .\cmd\%%b\
         if errorlevel 1 ( echo   FAIL %%b & set /a FAIL+=1 ) else ( echo   OK %%b.exe & set /a OK+=1 )
     )
+    rem The kernel's source dir (go\cmd\nexus) and its binary (bin\hypernexus.exe,
+    rem which HyperNexus\start.bat launches) have different names, so it cannot
+    rem share the loop variable above.
+    echo   Building hypernexus...
+    go build -buildvcs=false -o ..\bin\hypernexus.exe -ldflags "-s -w" .\cmd\nexus\
+    if errorlevel 1 ( echo   FAIL hypernexus & set /a FAIL+=1 ) else ( echo   OK hypernexus.exe & set /a OK+=1 )
     cd ..\..
     echo   --- Node.js dashboard ---
     cd HyperNexus
