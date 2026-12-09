@@ -1,3 +1,23 @@
+## [v5.410.0] - 2026-12-09 - Protocol #401: 4-repo retention rescue, parity P2 lands in newz
+
+Zero new branch work across 130 submodules. Four real rescues:
+
+| Repo | Commit | What |
+|---|---|---|
+| `newz` | `ca83e7d` | **Parity Program P2** — layout + theme switcher for the topic grid (5 files, +287) |
+| `dao` | `3335fc0` | notifications wiring + test, `Store.ts` +44 |
+| `AngelAgent` | `4464eb7` | `MEMORY.md` +10 (memory stays tracked per protocol) |
+| `HyperNexus` | `8fc84beaa4` | MCP catalog view refinements |
+
+The `newz` work is a proper parity surface: Feedly, Inoreader and Reeder all ship a
+List / Magazine / Cards view switcher plus themes as first-class toolbar controls,
+so it is parity, not an advanced toggle. Follows the `displayMode.ts` contract
+(static catalog + one hook owning persistence), and persistence **fails closed** to
+magazine/dark on a corrupt value so a bad string can never blank the grid.
+
+Also landed from concurrent lanes this pass: `394e693ca feat(parity-layer): v1.0.0
+- parity-first presentation layer, dashboard consolidation, CDP audit tool`.
+
 ## [v5.409.0] - 2026-12-09 - Protocol #400: bobble Ed25519 identity rescued
 
 Zero new branch work across 130 submodules. One substantial rescue:

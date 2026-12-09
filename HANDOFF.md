@@ -1,5 +1,28 @@
 # HANDOFF — Protocol #384: Repository Sync & Intelligent Merge
 
+## Session 2026-12-09 — Protocol #401 (v5.410.0)
+
+Zero new branch work. Four rescues: `newz` parity P2 layout/theme switcher, `dao`
+notifications + test, `AngelAgent` MEMORY.md, `HyperNexus` MCP catalog view.
+
+### The parity program is now visibly moving on three fronts
+- `parity-layer/` v1.0.0 presentation layer (concurrent lane, `394e693ca`)
+- `hyperharness/internal/uiparity` measurement layer (v5.407.0)
+- `newz` P2 layout/theme switcher (this pass) — explicitly parity surface because
+  Feedly/Inoreader/Reeder all treat view switching as a first-class toolbar control
+
+The `newz` work is a good pattern to copy elsewhere: static catalog (id/label/why)
+plus one hook owning persistence, leaf components, and **fail-closed defaults** so a
+corrupt localStorage value degrades rather than blanking the UI.
+
+### Still open
+1. **Rotate the leaked GitLab PAT** in `/opt/tormentnexus`'s remote URL on Hetzner. Eighth pass.
+2. Hetzner disk reclaim (~4–5 G) — planned, awaiting approval.
+3. Muse.ai — login needed.
+4. Parity competitor pairings — await sign-off.
+5. CDP tab list mangled URLs — site-router bug.
+6. Find what schedules `opencode@bot.com` commits.
+
 ## Session 2026-12-09 — Protocol #400 addendum (v5.409.0)
 
 ### Unblocked the shared build
