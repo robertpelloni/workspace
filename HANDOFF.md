@@ -1,5 +1,33 @@
 # HANDOFF — Protocol #384: Repository Sync & Intelligent Merge
 
+## Session 2026-12-09 — Protocol #400 (v5.409.0)
+
+Zero new branch work. Retention sweep rescued `bobble`'s Ed25519 identity work
+(10 files, +301): the card signature went from an unkeyed toy hash (forgeable by
+anyone who saw a card) to a self-certifying RFC 8032 keypair whose fingerprint IS
+the public key. Entropy fails closed, seed persisted in SQLCipher for a stable
+fingerprint across restarts. Good work from another lane — worth reading
+`omnicore-engine/src/identity.rs` for the reasoning.
+
+### Bot identity sighting
+Root commit `c66ab713a chore: sync multimousergy fee3b15+` is authored by
+**`opencode@bot.com`**. That is one of the identities behind the "auto checkpoint"
+noise we've been trying to attribute. Worth chasing: `opencode` is a real agent
+harness, so something is running it on a schedule and committing.
+
+### Pattern confirmed (4 passes now)
+The branch reconciliation is fully converged. The value each pass is in the
+**retention sweep** of uncommitted working state. Do not skip it when the branch
+scan is empty.
+
+### Owner queue
+1. **Rotate the leaked GitLab PAT** in `/opt/tormentnexus`'s remote URL on Hetzner. Seventh pass.
+2. Hetzner disk reclaim (~4–5 G) — planned, awaiting approval.
+3. Muse.ai — login needed before coordination.
+4. Parity competitor pairings — await sign-off.
+5. CDP tab list shows mangled URLs — site-router bug, unrelated to the script fix in v5.408.0.
+6. **NEW:** find what is scheduling `opencode@bot.com` commits.
+
 ## Session 2026-12-09 — Protocol #399 (v5.408.0)
 
 Quiet pass: 130 submodules, zero new branch work, retention sweep clean. Spent the

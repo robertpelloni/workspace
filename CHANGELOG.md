@@ -1,3 +1,25 @@
+## [v5.409.0] - 2026-12-09 - Protocol #400: bobble Ed25519 identity rescued
+
+Zero new branch work across 130 submodules. One substantial rescue:
+
+### `bobble` `6c98b11` — real Ed25519 identity (10 files, +301)
+The v1.20.x card "signature" was an unkeyed toy hash: anyone who saw a card could
+mint a valid-looking one for any name. Now **self-certifying** — the fingerprint
+*is* the Ed25519 public key and the signature proves possession of the matching
+seed (RFC 8032).
+
+- `IdentityKeypair::generate()` takes entropy from the OS CSPRNG and **fails
+  closed** rather than degrading to time-based entropy
+- `from_seed()` re-derives a stable identity from the persisted 32-byte seed
+  (SQLCipher key_store) so the fingerprint survives restarts — otherwise it would
+  be useless for out-of-band verification
+- wired through `server.rs`, `omnicore-ui/main.rs`, mobile `SettingsScreen`, and
+  `reality-audit.mjs`
+
+Also noted: root gained `c66ab713a chore: sync multimousergy fee3b15+` authored by
+**`opencode@bot.com`** — one of the bot identities behind the "auto checkpoint"
+noise.
+
 ## [v5.408.0] - 2026-12-09 - Protocol #399: quiet pass + CDP route-audit bug fixed
 
 Zero new branch work across 130 submodules; the retention sweep found only noise.
