@@ -1,5 +1,43 @@
 # HANDOFF — Protocol #384: Repository Sync & Intelligent Merge
 
+## Session 2026-12-08 — Hetzner disk curation (interrupted: user powered off)
+
+### ⚠️ SECURITY — DO FIRST WHEN YOU RETURN
+`/opt/tormentnexus`'s git `origin` remote has a **GitLab Personal Access Token (`glpat-…`) embedded in plaintext** in the URL. It shows up in `git remote -v` and in any copy of `.git/config`. **Rotate it.** The value is in the transcript via tool output; do not echo it forward.
+
+### Hetzner disk: 90% full, 7.7 GB free (alert threshold is 85%)
+
+**Duplicate trees — verdict reached:**
+| Path | Size | Status |
+|---|---|---|
+| `/opt/tormentnexus` | 6.2 G | **LIVE** — `hypernexus-kernel.service` + `hypernexus-cloud.service` run its binaries. Modified Dec 9 13:55. Do not delete. |
+| `/opt/tormentnexus-demo` | 4.4 M | Not a superseding install. No `.git`, untouched since 2026-07-14. |
+| `/opt/hypernexus` | 52 K | Only holds `watchdog.py` (used by `hypernexus-watchdog.service`). |
+
+The rebrand did **not** leave a competing full install — `/opt/tormentnexus` is the one that runs, despite the old name. Nginx serves `/var/www/*` and `/srv/www/*`; the `/opt` tree is backend only.
+
+### `/opt/backups` review (2.4 G) — reviewed, nothing deleted
+- `archive/0.61.6` **1.4 G** = 1.1 G `node_modules` + 277 M `.next`. These are build artifacts, not backup content — rebuildable.
+- `tmp-archive/legacyleads-stage-20261206` **605 M** (staged app copy) + `deploy-v3.tar.gz` **93 M**.
+- Whole tree is 33k `.js` / 12.9k `.map` / 11.3k `.ts` files — it is backing up `node_modules` and build output.
+- Oldest entries 2026-07-15.
+
+### Reclaim plan (~4-5 G), awaiting approval
+1. Strip `node_modules` + `.next` from inside backup trees — **~1.4 G**, keeps the actual backup data.
+2. `git gc --aggressive --prune=now` on `/var/www/fwber/repo/.git` — 2.3 G, likely reclaims >1 G.
+3. `journalctl --vacuum-size=100M` — ~150 M.
+4. `containerd` image prune — ~1.4 G (verify no running containers first).
+5. `node_modules` in non-active `/var/www` dirs — up to 2.6 G, rebuildable.
+
+Real data untouched: `/var/lib/mysql` (4.0 G), `/opt/shared-models` (2.9 G), `archive/` source backups.
+
+### Open threads
+- **Muse coordination** — user opted to log into muse.ai themselves via CDP 9222 first. Was still on the Meta "Muse" login landing page; no agent session existed, so no consensus could be reached yet.
+- **CDP 9222 leak** — 26 tabs open, `unitedbeats.net` ×6 and `excellegacyrealtygroup` ×11 duplicated, plus one corrupted URL (`…sitec/Program%20Files/Git/…`, a Git path-mangling artifact).
+- **Competitive-parity program** — new request this session: customer-facing surfaces (web UI, web client, mobile app, whitelabel pages) should hit visual/functional parity with competitors by default, with our superior/unique features hidden behind a toggle. Needs the competitor set named before it can be scoped. Not started.
+
+### Protocol note
+The sync protocol text arrived ~15× in one turn. One delta pass, as documented in the v5.403.0 handoff.
 ## Session 2026-12-08 — Protocol #394: quiet delta pass (v5.403.0)
 
 Protocol text arrived **four times in one turn**; ran a single delta pass instead of four identical ones.
