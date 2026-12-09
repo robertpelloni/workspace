@@ -1,3 +1,23 @@
+## [v5.411.0] - 2026-12-09 - Protocol #402: first new branch in many passes + 4 rescues
+
+**New branch found:** `aicrm/deploy-v0.67.163` — a release branch, 1 commit ahead of
+main with only CHANGELOG/VERSION/package.json delta. Its real work (keyboard kanban
+fallback for card moves, lead quick-filter chips) was already in main. Forward-
+merged for the version bump (`b7a66dc`, now v0.67.163); branch kept per retention
+priority.
+
+Four rescues from the retention sweep:
+
+| Repo | Commit | What |
+|---|---|---|
+| `bobble` | `718f7d3` | **causal ordering for multipath routing** — `CausalRelation` (Equal/HappenedBefore/HappenedAfter/Concurrent), `federation.rs` +207 |
+| `newz` | `aef0d23` | `useReadState.ts` feed read-state hook, +148 |
+| `HyperNexus` | `79622bffab` | dashboard home view + button refinements |
+| `dao` | `9ca9dda` | notifications test extension |
+
+The bobble work is the substantial one: a message delivered twice over different
+protocol paths now resolves deterministically by causal order instead of racing.
+
 ## [v5.410.0] - 2026-12-09 - Protocol #401: 4-repo retention rescue, parity P2 lands in newz
 
 Zero new branch work across 130 submodules. Four real rescues:

@@ -1,5 +1,29 @@
 # HANDOFF — Protocol #384: Repository Sync & Intelligent Merge
 
+## Session 2026-12-09 — Protocol #402 (v5.411.0)
+
+**First new branch in many passes:** `aicrm/deploy-v0.67.163` — release branch,
+forward-merged for its version bump, branch kept. Its features were already on main.
+
+Four rescues. Best of them: `bobble`'s causal federation —
+`CausalRelation::{Equal, HappenedBefore, HappenedAfter, Concurrent}` driving
+multipath reconciliation so a message arriving twice over different protocol paths
+resolves deterministically rather than racing. Builds directly on the Ed25519
+identity work from v5.409.0.
+
+### Correction to an earlier HANDOFF entry
+I flagged `opencode@bot.com` as a mystery bot identity to chase. It is **this
+harness's own git author identity** — my release commits appear under it (1,822
+commits total). The `chore: sync multimousergy` commits are a sibling agent sharing
+the same identity. Nothing to chase; item closed.
+
+### Still open (owner)
+1. **Rotate the leaked GitLab PAT** in `/opt/tormentnexus`'s remote URL on Hetzner. Ninth pass.
+2. Hetzner disk reclaim (~4–5 G) — planned, awaiting approval.
+3. Muse.ai — login needed before coordination.
+4. Parity competitor pairings — await sign-off.
+5. CDP tab list mangled URLs — site-router bug (separate from the v5.408.0 script fix).
+
 ## Session 2026-12-09 — Protocol #401 (v5.410.0)
 
 Zero new branch work. Four rescues: `newz` parity P2 layout/theme switcher, `dao`
