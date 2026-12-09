@@ -1,0 +1,8 @@
+{
+  "base": "http://127.0.0.1:7779",
+  "routes_crawled": 5,
+  "total_findings": 0,
+  "console_errors_during_interaction": [],
+  "summary": {},
+  "findings": []
+}

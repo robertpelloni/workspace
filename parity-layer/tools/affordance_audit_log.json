@@ -1,0 +1,2301 @@
+{
+  "base": "http://127.0.0.1:7779",
+  "routes_crawled": 103,
+  "total_findings": 451,
+  "console_errors_during_interaction": [],
+  "summary": {
+    "stub_noop": 33,
+    "unlabelled_icon": 33,
+    "disabled_no_reason": 385
+  },
+  "findings": [
+    {
+      "route": "/dashboard/mcp/registry",
+      "kind": "stub_noop",
+      "tag": "BUTTON",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/mcp/registry",
+      "kind": "unlabelled_icon",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/mcp/registry",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/mcp/registry",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/mcp/registry",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/mcp/registry",
+      "kind": "disabled_no_reason",
+      "html": "<button disabled=\"\" class=\"rounded bg-cyan-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-cyan-500 transition disabled:opacity-50\">Save configuration</button>"
+    },
+    {
+      "route": "/dashboard/mcp/registry",
+      "kind": "disabled_no_reason",
+      "html": "<button disabled=\"\" class=\"w-full text-left p-2.5 rounded text-xs transition-colors flex items-center justify-between border border-slate-800 bg-zinc-950/60 text-slate-500 opacity-60 cursor-not-allowed\"><span>No workflow"
+    },
+    {
+      "route": "/dashboard/mcp/registry",
+      "kind": "disabled_no_reason",
+      "html": "<button disabled=\"\" class=\"bg-cyan-600 hover:bg-cyan-500 text-white font-semibold text-xs px-3.5 py-1 rounded transition-colors disabled:opacity-50\">Run Active Workflow</button>"
+    },
+    {
+      "route": "/dashboard/mcp/registry",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:n"
+    },
+    {
+      "route": "/dashboard/mcp/registry",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/mcp/registry",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/mcp/scripts",
+      "kind": "stub_noop",
+      "tag": "BUTTON",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/mcp/scripts",
+      "kind": "unlabelled_icon",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/mcp/scripts",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/mcp/scripts",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/mcp/scripts",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/mcp/scripts",
+      "kind": "disabled_no_reason",
+      "html": "<button disabled=\"\" class=\"rounded bg-cyan-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-cyan-500 transition disabled:opacity-50\">Save configuration</button>"
+    },
+    {
+      "route": "/dashboard/mcp/scripts",
+      "kind": "disabled_no_reason",
+      "html": "<button disabled=\"\" class=\"w-full text-left p-2.5 rounded text-xs transition-colors flex items-center justify-between border border-slate-800 bg-zinc-950/60 text-slate-500 opacity-60 cursor-not-allowed\"><span>No workflow"
+    },
+    {
+      "route": "/dashboard/mcp/scripts",
+      "kind": "disabled_no_reason",
+      "html": "<button disabled=\"\" class=\"bg-cyan-600 hover:bg-cyan-500 text-white font-semibold text-xs px-3.5 py-1 rounded transition-colors disabled:opacity-50\">Run Active Workflow</button>"
+    },
+    {
+      "route": "/dashboard/mcp/scripts",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:n"
+    },
+    {
+      "route": "/dashboard/mcp/scripts",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/mcp/scripts",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/mcp/search",
+      "kind": "stub_noop",
+      "tag": "BUTTON",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/mcp/search",
+      "kind": "unlabelled_icon",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/mcp/search",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/mcp/search",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/mcp/search",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/mcp/search",
+      "kind": "disabled_no_reason",
+      "html": "<button disabled=\"\" class=\"rounded bg-cyan-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-cyan-500 transition disabled:opacity-50\">Save configuration</button>"
+    },
+    {
+      "route": "/dashboard/mcp/search",
+      "kind": "disabled_no_reason",
+      "html": "<button disabled=\"\" class=\"w-full text-left p-2.5 rounded text-xs transition-colors flex items-center justify-between border border-slate-800 bg-zinc-950/60 text-slate-500 opacity-60 cursor-not-allowed\"><span>No workflow"
+    },
+    {
+      "route": "/dashboard/mcp/search",
+      "kind": "disabled_no_reason",
+      "html": "<button disabled=\"\" class=\"bg-cyan-600 hover:bg-cyan-500 text-white font-semibold text-xs px-3.5 py-1 rounded transition-colors disabled:opacity-50\">Run Active Workflow</button>"
+    },
+    {
+      "route": "/dashboard/mcp/search",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:n"
+    },
+    {
+      "route": "/dashboard/mcp/search",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/mcp/search",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/mcp/settings",
+      "kind": "stub_noop",
+      "tag": "BUTTON",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/mcp/settings",
+      "kind": "unlabelled_icon",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/mcp/settings",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/mcp/settings",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/mcp/settings",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/mcp/settings",
+      "kind": "disabled_no_reason",
+      "html": "<button disabled=\"\" class=\"rounded bg-cyan-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-cyan-500 transition disabled:opacity-50\">Save configuration</button>"
+    },
+    {
+      "route": "/dashboard/mcp/settings",
+      "kind": "disabled_no_reason",
+      "html": "<button disabled=\"\" class=\"w-full text-left p-2.5 rounded text-xs transition-colors flex items-center justify-between border border-slate-800 bg-zinc-950/60 text-slate-500 opacity-60 cursor-not-allowed\"><span>No workflow"
+    },
+    {
+      "route": "/dashboard/mcp/settings",
+      "kind": "disabled_no_reason",
+      "html": "<button disabled=\"\" class=\"bg-cyan-600 hover:bg-cyan-500 text-white font-semibold text-xs px-3.5 py-1 rounded transition-colors disabled:opacity-50\">Run Active Workflow</button>"
+    },
+    {
+      "route": "/dashboard/mcp/settings",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:n"
+    },
+    {
+      "route": "/dashboard/mcp/settings",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/mcp/settings",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/mcp/system",
+      "kind": "stub_noop",
+      "tag": "BUTTON",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/mcp/system",
+      "kind": "unlabelled_icon",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/mcp/system",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/mcp/system",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/mcp/system",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/mcp/system",
+      "kind": "disabled_no_reason",
+      "html": "<button disabled=\"\" class=\"rounded bg-cyan-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-cyan-500 transition disabled:opacity-50\">Save configuration</button>"
+    },
+    {
+      "route": "/dashboard/mcp/system",
+      "kind": "disabled_no_reason",
+      "html": "<button disabled=\"\" class=\"w-full text-left p-2.5 rounded text-xs transition-colors flex items-center justify-between border border-slate-800 bg-zinc-950/60 text-slate-500 opacity-60 cursor-not-allowed\"><span>No workflow"
+    },
+    {
+      "route": "/dashboard/mcp/system",
+      "kind": "disabled_no_reason",
+      "html": "<button disabled=\"\" class=\"bg-cyan-600 hover:bg-cyan-500 text-white font-semibold text-xs px-3.5 py-1 rounded transition-colors disabled:opacity-50\">Run Active Workflow</button>"
+    },
+    {
+      "route": "/dashboard/mcp/system",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:n"
+    },
+    {
+      "route": "/dashboard/mcp/system",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/mcp/system",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/mcp/tool-sets",
+      "kind": "stub_noop",
+      "tag": "BUTTON",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/mcp/tool-sets",
+      "kind": "unlabelled_icon",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/mcp/tool-sets",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/mcp/tool-sets",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/mcp/tool-sets",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/mcp/tool-sets",
+      "kind": "disabled_no_reason",
+      "html": "<button disabled=\"\" class=\"rounded bg-cyan-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-cyan-500 transition disabled:opacity-50\">Save configuration</button>"
+    },
+    {
+      "route": "/dashboard/mcp/tool-sets",
+      "kind": "disabled_no_reason",
+      "html": "<button disabled=\"\" class=\"w-full text-left p-2.5 rounded text-xs transition-colors flex items-center justify-between border border-slate-800 bg-zinc-950/60 text-slate-500 opacity-60 cursor-not-allowed\"><span>No workflow"
+    },
+    {
+      "route": "/dashboard/mcp/tool-sets",
+      "kind": "disabled_no_reason",
+      "html": "<button disabled=\"\" class=\"bg-cyan-600 hover:bg-cyan-500 text-white font-semibold text-xs px-3.5 py-1 rounded transition-colors disabled:opacity-50\">Run Active Workflow</button>"
+    },
+    {
+      "route": "/dashboard/mcp/tool-sets",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:n"
+    },
+    {
+      "route": "/dashboard/mcp/tool-sets",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/mcp/tool-sets",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/mcp/tools",
+      "kind": "stub_noop",
+      "tag": "BUTTON",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/mcp/tools",
+      "kind": "unlabelled_icon",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/mcp/tools",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/mcp/tools",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/mcp/tools",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/mcp/tools",
+      "kind": "disabled_no_reason",
+      "html": "<button disabled=\"\" class=\"rounded bg-cyan-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-cyan-500 transition disabled:opacity-50\">Save configuration</button>"
+    },
+    {
+      "route": "/dashboard/mcp/tools",
+      "kind": "disabled_no_reason",
+      "html": "<button disabled=\"\" class=\"w-full text-left p-2.5 rounded text-xs transition-colors flex items-center justify-between border border-slate-800 bg-zinc-950/60 text-slate-500 opacity-60 cursor-not-allowed\"><span>No workflow"
+    },
+    {
+      "route": "/dashboard/mcp/tools",
+      "kind": "disabled_no_reason",
+      "html": "<button disabled=\"\" class=\"bg-cyan-600 hover:bg-cyan-500 text-white font-semibold text-xs px-3.5 py-1 rounded transition-colors disabled:opacity-50\">Run Active Workflow</button>"
+    },
+    {
+      "route": "/dashboard/mcp/tools",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:n"
+    },
+    {
+      "route": "/dashboard/mcp/tools",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/mcp/tools",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/memory",
+      "kind": "stub_noop",
+      "tag": "BUTTON",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/memory",
+      "kind": "unlabelled_icon",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/memory",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/memory",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/memory",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/memory",
+      "kind": "disabled_no_reason",
+      "html": "<button disabled=\"\" class=\"rounded bg-cyan-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-cyan-500 transition disabled:opacity-50\">Save configuration</button>"
+    },
+    {
+      "route": "/dashboard/memory",
+      "kind": "disabled_no_reason",
+      "html": "<button disabled=\"\" class=\"w-full text-left p-2.5 rounded text-xs transition-colors flex items-center justify-between border border-slate-800 bg-zinc-950/60 text-slate-500 opacity-60 cursor-not-allowed\"><span>No workflow"
+    },
+    {
+      "route": "/dashboard/memory",
+      "kind": "disabled_no_reason",
+      "html": "<button disabled=\"\" class=\"bg-cyan-600 hover:bg-cyan-500 text-white font-semibold text-xs px-3.5 py-1 rounded transition-colors disabled:opacity-50\">Run Active Workflow</button>"
+    },
+    {
+      "route": "/dashboard/memory",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/memory",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/memory",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/memory",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/memory",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/memory",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/memory",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/memory",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/memory",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/memory",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/memory",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/memory",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/memory",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/memory",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/memory",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/memory",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/memory",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/memory",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/memory",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/memory",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/memory",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/memory",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/memory",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:n"
+    },
+    {
+      "route": "/dashboard/memory",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/memory",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/memory-analytics",
+      "kind": "stub_noop",
+      "tag": "BUTTON",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/memory-analytics",
+      "kind": "unlabelled_icon",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/memory-analytics",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/memory-analytics",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/memory-analytics",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/memory-analytics",
+      "kind": "disabled_no_reason",
+      "html": "<button disabled=\"\" class=\"rounded bg-cyan-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-cyan-500 transition disabled:opacity-50\">Save configuration</button>"
+    },
+    {
+      "route": "/dashboard/memory-analytics",
+      "kind": "disabled_no_reason",
+      "html": "<button disabled=\"\" class=\"w-full text-left p-2.5 rounded text-xs transition-colors flex items-center justify-between border border-slate-800 bg-zinc-950/60 text-slate-500 opacity-60 cursor-not-allowed\"><span>No workflow"
+    },
+    {
+      "route": "/dashboard/memory-analytics",
+      "kind": "disabled_no_reason",
+      "html": "<button disabled=\"\" class=\"bg-cyan-600 hover:bg-cyan-500 text-white font-semibold text-xs px-3.5 py-1 rounded transition-colors disabled:opacity-50\">Run Active Workflow</button>"
+    },
+    {
+      "route": "/dashboard/memory-analytics",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:n"
+    },
+    {
+      "route": "/dashboard/memory-analytics",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/memory-analytics",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/memory-search",
+      "kind": "stub_noop",
+      "tag": "BUTTON",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/memory-search",
+      "kind": "unlabelled_icon",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/memory-search",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/memory-search",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/memory-search",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/memory-search",
+      "kind": "disabled_no_reason",
+      "html": "<button disabled=\"\" class=\"rounded bg-cyan-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-cyan-500 transition disabled:opacity-50\">Save configuration</button>"
+    },
+    {
+      "route": "/dashboard/memory-search",
+      "kind": "disabled_no_reason",
+      "html": "<button disabled=\"\" class=\"w-full text-left p-2.5 rounded text-xs transition-colors flex items-center justify-between border border-slate-800 bg-zinc-950/60 text-slate-500 opacity-60 cursor-not-allowed\"><span>No workflow"
+    },
+    {
+      "route": "/dashboard/memory-search",
+      "kind": "disabled_no_reason",
+      "html": "<button disabled=\"\" class=\"bg-cyan-600 hover:bg-cyan-500 text-white font-semibold text-xs px-3.5 py-1 rounded transition-colors disabled:opacity-50\">Run Active Workflow</button>"
+    },
+    {
+      "route": "/dashboard/memory-search",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:n"
+    },
+    {
+      "route": "/dashboard/memory-search",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/memory-search",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/memory/hydration",
+      "kind": "stub_noop",
+      "tag": "BUTTON",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/memory/hydration",
+      "kind": "unlabelled_icon",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/memory/hydration",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/memory/hydration",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/memory/hydration",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/memory/hydration",
+      "kind": "disabled_no_reason",
+      "html": "<button disabled=\"\" class=\"rounded bg-cyan-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-cyan-500 transition disabled:opacity-50\">Save configuration</button>"
+    },
+    {
+      "route": "/dashboard/memory/hydration",
+      "kind": "disabled_no_reason",
+      "html": "<button disabled=\"\" class=\"w-full text-left p-2.5 rounded text-xs transition-colors flex items-center justify-between border border-slate-800 bg-zinc-950/60 text-slate-500 opacity-60 cursor-not-allowed\"><span>No workflow"
+    },
+    {
+      "route": "/dashboard/memory/hydration",
+      "kind": "disabled_no_reason",
+      "html": "<button disabled=\"\" class=\"bg-cyan-600 hover:bg-cyan-500 text-white font-semibold text-xs px-3.5 py-1 rounded transition-colors disabled:opacity-50\">Run Active Workflow</button>"
+    },
+    {
+      "route": "/dashboard/memory/hydration",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:n"
+    },
+    {
+      "route": "/dashboard/memory/hydration",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/memory/hydration",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/mesh",
+      "kind": "stub_noop",
+      "tag": "BUTTON",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/mesh",
+      "kind": "unlabelled_icon",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/mesh",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/mesh",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/mesh",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/mesh",
+      "kind": "disabled_no_reason",
+      "html": "<button disabled=\"\" class=\"rounded bg-cyan-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-cyan-500 transition disabled:opacity-50\">Save configuration</button>"
+    },
+    {
+      "route": "/dashboard/mesh",
+      "kind": "disabled_no_reason",
+      "html": "<button disabled=\"\" class=\"w-full text-left p-2.5 rounded text-xs transition-colors flex items-center justify-between border border-slate-800 bg-zinc-950/60 text-slate-500 opacity-60 cursor-not-allowed\"><span>No workflow"
+    },
+    {
+      "route": "/dashboard/mesh",
+      "kind": "disabled_no_reason",
+      "html": "<button disabled=\"\" class=\"bg-cyan-600 hover:bg-cyan-500 text-white font-semibold text-xs px-3.5 py-1 rounded transition-colors disabled:opacity-50\">Run Active Workflow</button>"
+    },
+    {
+      "route": "/dashboard/mesh",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:n"
+    },
+    {
+      "route": "/dashboard/mesh",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/mesh",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/metrics",
+      "kind": "stub_noop",
+      "tag": "BUTTON",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/metrics",
+      "kind": "unlabelled_icon",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/metrics",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/metrics",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/metrics",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/metrics",
+      "kind": "disabled_no_reason",
+      "html": "<button disabled=\"\" class=\"rounded bg-cyan-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-cyan-500 transition disabled:opacity-50\">Save configuration</button>"
+    },
+    {
+      "route": "/dashboard/metrics",
+      "kind": "disabled_no_reason",
+      "html": "<button disabled=\"\" class=\"w-full text-left p-2.5 rounded text-xs transition-colors flex items-center justify-between border border-slate-800 bg-zinc-950/60 text-slate-500 opacity-60 cursor-not-allowed\"><span>No workflow"
+    },
+    {
+      "route": "/dashboard/metrics",
+      "kind": "disabled_no_reason",
+      "html": "<button disabled=\"\" class=\"bg-cyan-600 hover:bg-cyan-500 text-white font-semibold text-xs px-3.5 py-1 rounded transition-colors disabled:opacity-50\">Run Active Workflow</button>"
+    },
+    {
+      "route": "/dashboard/metrics",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:n"
+    },
+    {
+      "route": "/dashboard/metrics",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/metrics",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/observability",
+      "kind": "stub_noop",
+      "tag": "BUTTON",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/observability",
+      "kind": "unlabelled_icon",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/observability",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/observability",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/observability",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/observability",
+      "kind": "disabled_no_reason",
+      "html": "<button disabled=\"\" class=\"rounded bg-cyan-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-cyan-500 transition disabled:opacity-50\">Save configuration</button>"
+    },
+    {
+      "route": "/dashboard/observability",
+      "kind": "disabled_no_reason",
+      "html": "<button disabled=\"\" class=\"w-full text-left p-2.5 rounded text-xs transition-colors flex items-center justify-between border border-slate-800 bg-zinc-950/60 text-slate-500 opacity-60 cursor-not-allowed\"><span>No workflow"
+    },
+    {
+      "route": "/dashboard/observability",
+      "kind": "disabled_no_reason",
+      "html": "<button disabled=\"\" class=\"bg-cyan-600 hover:bg-cyan-500 text-white font-semibold text-xs px-3.5 py-1 rounded transition-colors disabled:opacity-50\">Run Active Workflow</button>"
+    },
+    {
+      "route": "/dashboard/observability",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:n"
+    },
+    {
+      "route": "/dashboard/observability",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/observability",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/plans",
+      "kind": "stub_noop",
+      "tag": "BUTTON",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/plans",
+      "kind": "unlabelled_icon",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/plans",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/plans",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/plans",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/plans",
+      "kind": "disabled_no_reason",
+      "html": "<button disabled=\"\" class=\"rounded bg-cyan-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-cyan-500 transition disabled:opacity-50\">Save configuration</button>"
+    },
+    {
+      "route": "/dashboard/plans",
+      "kind": "disabled_no_reason",
+      "html": "<button disabled=\"\" class=\"w-full text-left p-2.5 rounded text-xs transition-colors flex items-center justify-between border border-slate-800 bg-zinc-950/60 text-slate-500 opacity-60 cursor-not-allowed\"><span>No workflow"
+    },
+    {
+      "route": "/dashboard/plans",
+      "kind": "disabled_no_reason",
+      "html": "<button disabled=\"\" class=\"bg-cyan-600 hover:bg-cyan-500 text-white font-semibold text-xs px-3.5 py-1 rounded transition-colors disabled:opacity-50\">Run Active Workflow</button>"
+    },
+    {
+      "route": "/dashboard/plans",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:n"
+    },
+    {
+      "route": "/dashboard/plans",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/plans",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/prompts",
+      "kind": "stub_noop",
+      "tag": "BUTTON",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/prompts",
+      "kind": "unlabelled_icon",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/prompts",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/prompts",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/prompts",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/prompts",
+      "kind": "disabled_no_reason",
+      "html": "<button disabled=\"\" class=\"rounded bg-cyan-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-cyan-500 transition disabled:opacity-50\">Save configuration</button>"
+    },
+    {
+      "route": "/dashboard/prompts",
+      "kind": "disabled_no_reason",
+      "html": "<button disabled=\"\" class=\"w-full text-left p-2.5 rounded text-xs transition-colors flex items-center justify-between border border-slate-800 bg-zinc-950/60 text-slate-500 opacity-60 cursor-not-allowed\"><span>No workflow"
+    },
+    {
+      "route": "/dashboard/prompts",
+      "kind": "disabled_no_reason",
+      "html": "<button disabled=\"\" class=\"bg-cyan-600 hover:bg-cyan-500 text-white font-semibold text-xs px-3.5 py-1 rounded transition-colors disabled:opacity-50\">Run Active Workflow</button>"
+    },
+    {
+      "route": "/dashboard/prompts",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:n"
+    },
+    {
+      "route": "/dashboard/prompts",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/prompts",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/pulse",
+      "kind": "stub_noop",
+      "tag": "BUTTON",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/pulse",
+      "kind": "unlabelled_icon",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/pulse",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/pulse",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/pulse",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/pulse",
+      "kind": "disabled_no_reason",
+      "html": "<button disabled=\"\" class=\"rounded bg-cyan-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-cyan-500 transition disabled:opacity-50\">Save configuration</button>"
+    },
+    {
+      "route": "/dashboard/pulse",
+      "kind": "disabled_no_reason",
+      "html": "<button disabled=\"\" class=\"w-full text-left p-2.5 rounded text-xs transition-colors flex items-center justify-between border border-slate-800 bg-zinc-950/60 text-slate-500 opacity-60 cursor-not-allowed\"><span>No workflow"
+    },
+    {
+      "route": "/dashboard/pulse",
+      "kind": "disabled_no_reason",
+      "html": "<button disabled=\"\" class=\"bg-cyan-600 hover:bg-cyan-500 text-white font-semibold text-xs px-3.5 py-1 rounded transition-colors disabled:opacity-50\">Run Active Workflow</button>"
+    },
+    {
+      "route": "/dashboard/pulse",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:n"
+    },
+    {
+      "route": "/dashboard/pulse",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/pulse",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/reader",
+      "kind": "stub_noop",
+      "tag": "BUTTON",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/reader",
+      "kind": "unlabelled_icon",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/reader",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/reader",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/reader",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/reader",
+      "kind": "disabled_no_reason",
+      "html": "<button disabled=\"\" class=\"rounded bg-cyan-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-cyan-500 transition disabled:opacity-50\">Save configuration</button>"
+    },
+    {
+      "route": "/dashboard/reader",
+      "kind": "disabled_no_reason",
+      "html": "<button disabled=\"\" class=\"w-full text-left p-2.5 rounded text-xs transition-colors flex items-center justify-between border border-slate-800 bg-zinc-950/60 text-slate-500 opacity-60 cursor-not-allowed\"><span>No workflow"
+    },
+    {
+      "route": "/dashboard/reader",
+      "kind": "disabled_no_reason",
+      "html": "<button disabled=\"\" class=\"bg-cyan-600 hover:bg-cyan-500 text-white font-semibold text-xs px-3.5 py-1 rounded transition-colors disabled:opacity-50\">Run Active Workflow</button>"
+    },
+    {
+      "route": "/dashboard/reader",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:n"
+    },
+    {
+      "route": "/dashboard/reader",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/reader",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/research",
+      "kind": "stub_noop",
+      "tag": "BUTTON",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/research",
+      "kind": "unlabelled_icon",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/research",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/research",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/research",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/research",
+      "kind": "disabled_no_reason",
+      "html": "<button disabled=\"\" class=\"rounded bg-cyan-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-cyan-500 transition disabled:opacity-50\">Save configuration</button>"
+    },
+    {
+      "route": "/dashboard/research",
+      "kind": "disabled_no_reason",
+      "html": "<button disabled=\"\" class=\"w-full text-left p-2.5 rounded text-xs transition-colors flex items-center justify-between border border-slate-800 bg-zinc-950/60 text-slate-500 opacity-60 cursor-not-allowed\"><span>No workflow"
+    },
+    {
+      "route": "/dashboard/research",
+      "kind": "disabled_no_reason",
+      "html": "<button disabled=\"\" class=\"bg-cyan-600 hover:bg-cyan-500 text-white font-semibold text-xs px-3.5 py-1 rounded transition-colors disabled:opacity-50\">Run Active Workflow</button>"
+    },
+    {
+      "route": "/dashboard/research",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:n"
+    },
+    {
+      "route": "/dashboard/research",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/research",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/runtime",
+      "kind": "stub_noop",
+      "tag": "BUTTON",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/runtime",
+      "kind": "unlabelled_icon",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/runtime",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/runtime",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/runtime",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/runtime",
+      "kind": "disabled_no_reason",
+      "html": "<button disabled=\"\" class=\"rounded bg-cyan-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-cyan-500 transition disabled:opacity-50\">Save configuration</button>"
+    },
+    {
+      "route": "/dashboard/runtime",
+      "kind": "disabled_no_reason",
+      "html": "<button disabled=\"\" class=\"w-full text-left p-2.5 rounded text-xs transition-colors flex items-center justify-between border border-slate-800 bg-zinc-950/60 text-slate-500 opacity-60 cursor-not-allowed\"><span>No workflow"
+    },
+    {
+      "route": "/dashboard/runtime",
+      "kind": "disabled_no_reason",
+      "html": "<button disabled=\"\" class=\"bg-cyan-600 hover:bg-cyan-500 text-white font-semibold text-xs px-3.5 py-1 rounded transition-colors disabled:opacity-50\">Run Active Workflow</button>"
+    },
+    {
+      "route": "/dashboard/runtime",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:n"
+    },
+    {
+      "route": "/dashboard/runtime",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/runtime",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/security",
+      "kind": "stub_noop",
+      "tag": "BUTTON",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/security",
+      "kind": "unlabelled_icon",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/security",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/security",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/security",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/security",
+      "kind": "disabled_no_reason",
+      "html": "<button disabled=\"\" class=\"rounded bg-cyan-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-cyan-500 transition disabled:opacity-50\">Save configuration</button>"
+    },
+    {
+      "route": "/dashboard/security",
+      "kind": "disabled_no_reason",
+      "html": "<button disabled=\"\" class=\"w-full text-left p-2.5 rounded text-xs transition-colors flex items-center justify-between border border-slate-800 bg-zinc-950/60 text-slate-500 opacity-60 cursor-not-allowed\"><span>No workflow"
+    },
+    {
+      "route": "/dashboard/security",
+      "kind": "disabled_no_reason",
+      "html": "<button disabled=\"\" class=\"bg-cyan-600 hover:bg-cyan-500 text-white font-semibold text-xs px-3.5 py-1 rounded transition-colors disabled:opacity-50\">Run Active Workflow</button>"
+    },
+    {
+      "route": "/dashboard/security",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:n"
+    },
+    {
+      "route": "/dashboard/security",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/security",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/session",
+      "kind": "stub_noop",
+      "tag": "BUTTON",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/session",
+      "kind": "unlabelled_icon",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/session",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/session",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/session",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/session",
+      "kind": "disabled_no_reason",
+      "html": "<button disabled=\"\" class=\"rounded bg-cyan-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-cyan-500 transition disabled:opacity-50\">Save configuration</button>"
+    },
+    {
+      "route": "/dashboard/session",
+      "kind": "disabled_no_reason",
+      "html": "<button disabled=\"\" class=\"w-full text-left p-2.5 rounded text-xs transition-colors flex items-center justify-between border border-slate-800 bg-zinc-950/60 text-slate-500 opacity-60 cursor-not-allowed\"><span>No workflow"
+    },
+    {
+      "route": "/dashboard/session",
+      "kind": "disabled_no_reason",
+      "html": "<button disabled=\"\" class=\"bg-cyan-600 hover:bg-cyan-500 text-white font-semibold text-xs px-3.5 py-1 rounded transition-colors disabled:opacity-50\">Run Active Workflow</button>"
+    },
+    {
+      "route": "/dashboard/session",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:n"
+    },
+    {
+      "route": "/dashboard/session",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/session",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/sessions/import",
+      "kind": "stub_noop",
+      "tag": "BUTTON",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/sessions/import",
+      "kind": "unlabelled_icon",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/sessions/import",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/sessions/import",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/sessions/import",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/sessions/import",
+      "kind": "disabled_no_reason",
+      "html": "<button disabled=\"\" class=\"rounded bg-cyan-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-cyan-500 transition disabled:opacity-50\">Save configuration</button>"
+    },
+    {
+      "route": "/dashboard/sessions/import",
+      "kind": "disabled_no_reason",
+      "html": "<button disabled=\"\" class=\"w-full text-left p-2.5 rounded text-xs transition-colors flex items-center justify-between border border-slate-800 bg-zinc-950/60 text-slate-500 opacity-60 cursor-not-allowed\"><span>No workflow"
+    },
+    {
+      "route": "/dashboard/sessions/import",
+      "kind": "disabled_no_reason",
+      "html": "<button disabled=\"\" class=\"bg-cyan-600 hover:bg-cyan-500 text-white font-semibold text-xs px-3.5 py-1 rounded transition-colors disabled:opacity-50\">Run Active Workflow</button>"
+    },
+    {
+      "route": "/dashboard/sessions/import",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:n"
+    },
+    {
+      "route": "/dashboard/sessions/import",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/sessions/import",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/settings",
+      "kind": "stub_noop",
+      "tag": "BUTTON",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/settings",
+      "kind": "unlabelled_icon",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/settings",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/settings",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/settings",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/settings",
+      "kind": "disabled_no_reason",
+      "html": "<button disabled=\"\" class=\"rounded bg-cyan-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-cyan-500 transition disabled:opacity-50\">Save configuration</button>"
+    },
+    {
+      "route": "/dashboard/settings",
+      "kind": "disabled_no_reason",
+      "html": "<button disabled=\"\" class=\"w-full text-left p-2.5 rounded text-xs transition-colors flex items-center justify-between border border-slate-800 bg-zinc-950/60 text-slate-500 opacity-60 cursor-not-allowed\"><span>No workflow"
+    },
+    {
+      "route": "/dashboard/settings",
+      "kind": "disabled_no_reason",
+      "html": "<button disabled=\"\" class=\"bg-cyan-600 hover:bg-cyan-500 text-white font-semibold text-xs px-3.5 py-1 rounded transition-colors disabled:opacity-50\">Run Active Workflow</button>"
+    },
+    {
+      "route": "/dashboard/settings",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:n"
+    },
+    {
+      "route": "/dashboard/settings",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/settings",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/skills",
+      "kind": "stub_noop",
+      "tag": "BUTTON",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/skills",
+      "kind": "unlabelled_icon",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/skills",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/skills",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/skills",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/skills",
+      "kind": "disabled_no_reason",
+      "html": "<button disabled=\"\" class=\"rounded bg-cyan-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-cyan-500 transition disabled:opacity-50\">Save configuration</button>"
+    },
+    {
+      "route": "/dashboard/skills",
+      "kind": "disabled_no_reason",
+      "html": "<button disabled=\"\" class=\"w-full text-left p-2.5 rounded text-xs transition-colors flex items-center justify-between border border-slate-800 bg-zinc-950/60 text-slate-500 opacity-60 cursor-not-allowed\"><span>No workflow"
+    },
+    {
+      "route": "/dashboard/skills",
+      "kind": "disabled_no_reason",
+      "html": "<button disabled=\"\" class=\"bg-cyan-600 hover:bg-cyan-500 text-white font-semibold text-xs px-3.5 py-1 rounded transition-colors disabled:opacity-50\">Run Active Workflow</button>"
+    },
+    {
+      "route": "/dashboard/skills",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:n"
+    },
+    {
+      "route": "/dashboard/skills",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/skills",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/squads",
+      "kind": "stub_noop",
+      "tag": "BUTTON",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/squads",
+      "kind": "unlabelled_icon",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/squads",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/squads",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/squads",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/squads",
+      "kind": "disabled_no_reason",
+      "html": "<button disabled=\"\" class=\"rounded bg-cyan-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-cyan-500 transition disabled:opacity-50\">Save configuration</button>"
+    },
+    {
+      "route": "/dashboard/squads",
+      "kind": "disabled_no_reason",
+      "html": "<button disabled=\"\" class=\"w-full text-left p-2.5 rounded text-xs transition-colors flex items-center justify-between border border-slate-800 bg-zinc-950/60 text-slate-500 opacity-60 cursor-not-allowed\"><span>No workflow"
+    },
+    {
+      "route": "/dashboard/squads",
+      "kind": "disabled_no_reason",
+      "html": "<button disabled=\"\" class=\"bg-cyan-600 hover:bg-cyan-500 text-white font-semibold text-xs px-3.5 py-1 rounded transition-colors disabled:opacity-50\">Run Active Workflow</button>"
+    },
+    {
+      "route": "/dashboard/squads",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/squads",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/squads",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/squads",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/squads",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/squads",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/squads",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/squads",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/squads",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/squads",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/squads",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/squads",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/squads",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/squads",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/squads",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/squads",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/squads",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/squads",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/squads",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/squads",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/squads",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/squads",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/squads",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:n"
+    },
+    {
+      "route": "/dashboard/squads",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/squads",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/submodules",
+      "kind": "stub_noop",
+      "tag": "BUTTON",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/submodules",
+      "kind": "unlabelled_icon",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/submodules",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/submodules",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/submodules",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/submodules",
+      "kind": "disabled_no_reason",
+      "html": "<button disabled=\"\" class=\"rounded bg-cyan-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-cyan-500 transition disabled:opacity-50\">Save configuration</button>"
+    },
+    {
+      "route": "/dashboard/submodules",
+      "kind": "disabled_no_reason",
+      "html": "<button disabled=\"\" class=\"w-full text-left p-2.5 rounded text-xs transition-colors flex items-center justify-between border border-slate-800 bg-zinc-950/60 text-slate-500 opacity-60 cursor-not-allowed\"><span>No workflow"
+    },
+    {
+      "route": "/dashboard/submodules",
+      "kind": "disabled_no_reason",
+      "html": "<button disabled=\"\" class=\"bg-cyan-600 hover:bg-cyan-500 text-white font-semibold text-xs px-3.5 py-1 rounded transition-colors disabled:opacity-50\">Run Active Workflow</button>"
+    },
+    {
+      "route": "/dashboard/submodules",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:n"
+    },
+    {
+      "route": "/dashboard/submodules",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/submodules",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/swarm",
+      "kind": "stub_noop",
+      "tag": "BUTTON",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/swarm",
+      "kind": "unlabelled_icon",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/swarm",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/swarm",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/swarm",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/swarm",
+      "kind": "disabled_no_reason",
+      "html": "<button disabled=\"\" class=\"rounded bg-cyan-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-cyan-500 transition disabled:opacity-50\">Save configuration</button>"
+    },
+    {
+      "route": "/dashboard/swarm",
+      "kind": "disabled_no_reason",
+      "html": "<button disabled=\"\" class=\"w-full text-left p-2.5 rounded text-xs transition-colors flex items-center justify-between border border-slate-800 bg-zinc-950/60 text-slate-500 opacity-60 cursor-not-allowed\"><span>No workflow"
+    },
+    {
+      "route": "/dashboard/swarm",
+      "kind": "disabled_no_reason",
+      "html": "<button disabled=\"\" class=\"bg-cyan-600 hover:bg-cyan-500 text-white font-semibold text-xs px-3.5 py-1 rounded transition-colors disabled:opacity-50\">Run Active Workflow</button>"
+    },
+    {
+      "route": "/dashboard/swarm",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:n"
+    },
+    {
+      "route": "/dashboard/swarm",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/swarm",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/tests",
+      "kind": "stub_noop",
+      "tag": "BUTTON",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/tests",
+      "kind": "unlabelled_icon",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/tests",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/tests",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/tests",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/tests",
+      "kind": "disabled_no_reason",
+      "html": "<button disabled=\"\" class=\"rounded bg-cyan-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-cyan-500 transition disabled:opacity-50\">Save configuration</button>"
+    },
+    {
+      "route": "/dashboard/tests",
+      "kind": "disabled_no_reason",
+      "html": "<button disabled=\"\" class=\"w-full text-left p-2.5 rounded text-xs transition-colors flex items-center justify-between border border-slate-800 bg-zinc-950/60 text-slate-500 opacity-60 cursor-not-allowed\"><span>No workflow"
+    },
+    {
+      "route": "/dashboard/tests",
+      "kind": "disabled_no_reason",
+      "html": "<button disabled=\"\" class=\"bg-cyan-600 hover:bg-cyan-500 text-white font-semibold text-xs px-3.5 py-1 rounded transition-colors disabled:opacity-50\">Run Active Workflow</button>"
+    },
+    {
+      "route": "/dashboard/tests",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/tests",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/tests",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/tests",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/tests",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/tests",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/tests",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/tests",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/tests",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/tests",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/tests",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/tests",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/tests",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/tests",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/tests",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/tests",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/tests",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/tests",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/tests",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/tests",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/tests",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/tests",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/tests",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:n"
+    },
+    {
+      "route": "/dashboard/tests",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/tests",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/tool-console",
+      "kind": "stub_noop",
+      "tag": "BUTTON",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/tool-console",
+      "kind": "unlabelled_icon",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/tool-console",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/tool-console",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/tool-console",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/tool-console",
+      "kind": "disabled_no_reason",
+      "html": "<button disabled=\"\" class=\"rounded bg-cyan-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-cyan-500 transition disabled:opacity-50\">Save configuration</button>"
+    },
+    {
+      "route": "/dashboard/tool-console",
+      "kind": "disabled_no_reason",
+      "html": "<button disabled=\"\" class=\"w-full text-left p-2.5 rounded text-xs transition-colors flex items-center justify-between border border-slate-800 bg-zinc-950/60 text-slate-500 opacity-60 cursor-not-allowed\"><span>No workflow"
+    },
+    {
+      "route": "/dashboard/tool-console",
+      "kind": "disabled_no_reason",
+      "html": "<button disabled=\"\" class=\"bg-cyan-600 hover:bg-cyan-500 text-white font-semibold text-xs px-3.5 py-1 rounded transition-colors disabled:opacity-50\">Run Active Workflow</button>"
+    },
+    {
+      "route": "/dashboard/tool-console",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:n"
+    },
+    {
+      "route": "/dashboard/tool-console",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/tool-console",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/tool-karma",
+      "kind": "stub_noop",
+      "tag": "BUTTON",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/tool-karma",
+      "kind": "unlabelled_icon",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/tool-karma",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/tool-karma",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/tool-karma",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/tool-karma",
+      "kind": "disabled_no_reason",
+      "html": "<button disabled=\"\" class=\"rounded bg-cyan-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-cyan-500 transition disabled:opacity-50\">Save configuration</button>"
+    },
+    {
+      "route": "/dashboard/tool-karma",
+      "kind": "disabled_no_reason",
+      "html": "<button disabled=\"\" class=\"w-full text-left p-2.5 rounded text-xs transition-colors flex items-center justify-between border border-slate-800 bg-zinc-950/60 text-slate-500 opacity-60 cursor-not-allowed\"><span>No workflow"
+    },
+    {
+      "route": "/dashboard/tool-karma",
+      "kind": "disabled_no_reason",
+      "html": "<button disabled=\"\" class=\"bg-cyan-600 hover:bg-cyan-500 text-white font-semibold text-xs px-3.5 py-1 rounded transition-colors disabled:opacity-50\">Run Active Workflow</button>"
+    },
+    {
+      "route": "/dashboard/tool-karma",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/tool-karma",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/tool-karma",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/tool-karma",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/tool-karma",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/tool-karma",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/tool-karma",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/tool-karma",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/tool-karma",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/tool-karma",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/tool-karma",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/tool-karma",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/tool-karma",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/tool-karma",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/tool-karma",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/tool-karma",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/tool-karma",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/tool-karma",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/tool-karma",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/tool-karma",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/tool-karma",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/tool-karma",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/tool-karma",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:n"
+    },
+    {
+      "route": "/dashboard/tool-karma",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/tool-karma",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/workflows",
+      "kind": "stub_noop",
+      "tag": "BUTTON",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/workflows",
+      "kind": "unlabelled_icon",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/workflows",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/workflows",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/workflows",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/workflows",
+      "kind": "disabled_no_reason",
+      "html": "<button disabled=\"\" class=\"rounded bg-cyan-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-cyan-500 transition disabled:opacity-50\">Save configuration</button>"
+    },
+    {
+      "route": "/dashboard/workflows",
+      "kind": "disabled_no_reason",
+      "html": "<button disabled=\"\" class=\"w-full text-left p-2.5 rounded text-xs transition-colors flex items-center justify-between border border-slate-800 bg-zinc-950/60 text-slate-500 opacity-60 cursor-not-allowed\"><span>No workflow"
+    },
+    {
+      "route": "/dashboard/workflows",
+      "kind": "disabled_no_reason",
+      "html": "<button disabled=\"\" class=\"bg-cyan-600 hover:bg-cyan-500 text-white font-semibold text-xs px-3.5 py-1 rounded transition-colors disabled:opacity-50\">Run Active Workflow</button>"
+    },
+    {
+      "route": "/dashboard/workflows",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:n"
+    },
+    {
+      "route": "/dashboard/workflows",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/workflows",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/workshop",
+      "kind": "stub_noop",
+      "tag": "BUTTON",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/workshop",
+      "kind": "unlabelled_icon",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/workshop",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/workshop",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/workshop",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    },
+    {
+      "route": "/dashboard/workshop",
+      "kind": "disabled_no_reason",
+      "html": "<button disabled=\"\" class=\"rounded bg-cyan-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-cyan-500 transition disabled:opacity-50\">Save configuration</button>"
+    },
+    {
+      "route": "/dashboard/workshop",
+      "kind": "disabled_no_reason",
+      "html": "<button disabled=\"\" class=\"w-full text-left p-2.5 rounded text-xs transition-colors flex items-center justify-between border border-slate-800 bg-zinc-950/60 text-slate-500 opacity-60 cursor-not-allowed\"><span>No workflow"
+    },
+    {
+      "route": "/dashboard/workshop",
+      "kind": "disabled_no_reason",
+      "html": "<button disabled=\"\" class=\"bg-cyan-600 hover:bg-cyan-500 text-white font-semibold text-xs px-3.5 py-1 rounded transition-colors disabled:opacity-50\">Run Active Workflow</button>"
+    },
+    {
+      "route": "/dashboard/workshop",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:n"
+    },
+    {
+      "route": "/dashboard/workshop",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-"
+    },
+    {
+      "route": "/dashboard/workshop",
+      "kind": "disabled_no_reason",
+      "html": "<button data-slot=\"button\" class=\"inline-flex items-center justify-center whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([clas"
+    }
+  ]
+}
