@@ -1,0 +1,528 @@
+{
+  "base": "http://127.0.0.1:7779",
+  "routes_crawled": 103,
+  "pass": 103,
+  "fail": 0,
+  "matrix": [
+    {
+      "route": "/",
+      "status": "PASS",
+      "defects": 0
+    },
+    {
+      "route": "/account",
+      "status": "PASS",
+      "defects": 0
+    },
+    {
+      "route": "/auth/callback",
+      "status": "PASS",
+      "defects": 0
+    },
+    {
+      "route": "/cloud",
+      "status": "PASS",
+      "defects": 0
+    },
+    {
+      "route": "/cloud/landing",
+      "status": "PASS",
+      "defects": 0
+    },
+    {
+      "route": "/cloud/login",
+      "status": "PASS",
+      "defects": 0
+    },
+    {
+      "route": "/dashboard",
+      "status": "PASS",
+      "defects": 0
+    },
+    {
+      "route": "/dashboard/account",
+      "status": "PASS",
+      "defects": 0
+    },
+    {
+      "route": "/dashboard/api-keys",
+      "status": "PASS",
+      "defects": 0
+    },
+    {
+      "route": "/dashboard/architecture",
+      "status": "PASS",
+      "defects": 0
+    },
+    {
+      "route": "/dashboard/audit",
+      "status": "PASS",
+      "defects": 0
+    },
+    {
+      "route": "/dashboard/billing",
+      "status": "PASS",
+      "defects": 0
+    },
+    {
+      "route": "/dashboard/brain",
+      "status": "PASS",
+      "defects": 0
+    },
+    {
+      "route": "/dashboard/browser",
+      "status": "PASS",
+      "defects": 0
+    },
+    {
+      "route": "/dashboard/browser-extension",
+      "status": "PASS",
+      "defects": 0
+    },
+    {
+      "route": "/dashboard/chronicle",
+      "status": "PASS",
+      "defects": 0
+    },
+    {
+      "route": "/dashboard/claude-chrome",
+      "status": "PASS",
+      "defects": 0
+    },
+    {
+      "route": "/dashboard/cli-harnesses",
+      "status": "PASS",
+      "defects": 0
+    },
+    {
+      "route": "/dashboard/cloud-dev",
+      "status": "PASS",
+      "defects": 0
+    },
+    {
+      "route": "/dashboard/cloud-orchestrator",
+      "status": "PASS",
+      "defects": 0
+    },
+    {
+      "route": "/dashboard/code",
+      "status": "PASS",
+      "defects": 0
+    },
+    {
+      "route": "/dashboard/code/sandbox",
+      "status": "PASS",
+      "defects": 0
+    },
+    {
+      "route": "/dashboard/cold-archive",
+      "status": "PASS",
+      "defects": 0
+    },
+    {
+      "route": "/dashboard/command",
+      "status": "PASS",
+      "defects": 0
+    },
+    {
+      "route": "/dashboard/commercial",
+      "status": "PASS",
+      "defects": 0
+    },
+    {
+      "route": "/dashboard/context",
+      "status": "PASS",
+      "defects": 0
+    },
+    {
+      "route": "/dashboard/council",
+      "status": "PASS",
+      "defects": 0
+    },
+    {
+      "route": "/dashboard/deerflow",
+      "status": "PASS",
+      "defects": 0
+    },
+    {
+      "route": "/dashboard/director",
+      "status": "PASS",
+      "defects": 0
+    },
+    {
+      "route": "/dashboard/events",
+      "status": "PASS",
+      "defects": 0
+    },
+    {
+      "route": "/dashboard/evolution",
+      "status": "PASS",
+      "defects": 0
+    },
+    {
+      "route": "/dashboard/healer",
+      "status": "PASS",
+      "defects": 0
+    },
+    {
+      "route": "/dashboard/health",
+      "status": "PASS",
+      "defects": 0
+    },
+    {
+      "route": "/dashboard/health/connectivity",
+      "status": "PASS",
+      "defects": 0
+    },
+    {
+      "route": "/dashboard/imports",
+      "status": "PASS",
+      "defects": 0
+    },
+    {
+      "route": "/dashboard/inspector",
+      "status": "PASS",
+      "defects": 0
+    },
+    {
+      "route": "/dashboard/integrations",
+      "status": "PASS",
+      "defects": 0
+    },
+    {
+      "route": "/dashboard/knowledge",
+      "status": "PASS",
+      "defects": 0
+    },
+    {
+      "route": "/dashboard/library",
+      "status": "PASS",
+      "defects": 0
+    },
+    {
+      "route": "/dashboard/logs-metrics",
+      "status": "PASS",
+      "defects": 0
+    },
+    {
+      "route": "/dashboard/manual",
+      "status": "PASS",
+      "defects": 0
+    },
+    {
+      "route": "/dashboard/marketplace",
+      "status": "PASS",
+      "defects": 0
+    },
+    {
+      "route": "/dashboard/mcp",
+      "status": "PASS",
+      "defects": 0
+    },
+    {
+      "route": "/dashboard/mcp/agent",
+      "status": "PASS",
+      "defects": 0
+    },
+    {
+      "route": "/dashboard/mcp/ai-tools",
+      "status": "PASS",
+      "defects": 0
+    },
+    {
+      "route": "/dashboard/mcp/always-on",
+      "status": "PASS",
+      "defects": 0
+    },
+    {
+      "route": "/dashboard/mcp/api-keys",
+      "status": "PASS",
+      "defects": 0
+    },
+    {
+      "route": "/dashboard/mcp/audit",
+      "status": "PASS",
+      "defects": 0
+    },
+    {
+      "route": "/dashboard/mcp/catalog",
+      "status": "PASS",
+      "defects": 0
+    },
+    {
+      "route": "/dashboard/mcp/docs",
+      "status": "PASS",
+      "defects": 0
+    },
+    {
+      "route": "/dashboard/mcp/endpoints",
+      "status": "PASS",
+      "defects": 0
+    },
+    {
+      "route": "/dashboard/mcp/inspector",
+      "status": "PASS",
+      "defects": 0
+    },
+    {
+      "route": "/dashboard/mcp/namespaces",
+      "status": "PASS",
+      "defects": 0
+    },
+    {
+      "route": "/dashboard/mcp/nexus",
+      "status": "PASS",
+      "defects": 0
+    },
+    {
+      "route": "/dashboard/mcp/observability",
+      "status": "PASS",
+      "defects": 0
+    },
+    {
+      "route": "/dashboard/mcp/policies",
+      "status": "PASS",
+      "defects": 0
+    },
+    {
+      "route": "/dashboard/mcp/registry",
+      "status": "PASS",
+      "defects": 0
+    },
+    {
+      "route": "/dashboard/mcp/scripts",
+      "status": "PASS",
+      "defects": 0
+    },
+    {
+      "route": "/dashboard/mcp/search",
+      "status": "PASS",
+      "defects": 0
+    },
+    {
+      "route": "/dashboard/mcp/settings",
+      "status": "PASS",
+      "defects": 0
+    },
+    {
+      "route": "/dashboard/mcp/system",
+      "status": "PASS",
+      "defects": 0
+    },
+    {
+      "route": "/dashboard/mcp/tool-sets",
+      "status": "PASS",
+      "defects": 0
+    },
+    {
+      "route": "/dashboard/mcp/tools",
+      "status": "PASS",
+      "defects": 0
+    },
+    {
+      "route": "/dashboard/memory",
+      "status": "PASS",
+      "defects": 0
+    },
+    {
+      "route": "/dashboard/memory-analytics",
+      "status": "PASS",
+      "defects": 0
+    },
+    {
+      "route": "/dashboard/memory-search",
+      "status": "PASS",
+      "defects": 0
+    },
+    {
+      "route": "/dashboard/memory/hydration",
+      "status": "PASS",
+      "defects": 0
+    },
+    {
+      "route": "/dashboard/mesh",
+      "status": "PASS",
+      "defects": 0
+    },
+    {
+      "route": "/dashboard/metrics",
+      "status": "PASS",
+      "defects": 0
+    },
+    {
+      "route": "/dashboard/observability",
+      "status": "PASS",
+      "defects": 0
+    },
+    {
+      "route": "/dashboard/operator-apis",
+      "status": "PASS",
+      "defects": 0
+    },
+    {
+      "route": "/dashboard/outreach",
+      "status": "PASS",
+      "defects": 0
+    },
+    {
+      "route": "/dashboard/plans",
+      "status": "PASS",
+      "defects": 0
+    },
+    {
+      "route": "/dashboard/prompts",
+      "status": "PASS",
+      "defects": 0
+    },
+    {
+      "route": "/dashboard/pulse",
+      "status": "PASS",
+      "defects": 0
+    },
+    {
+      "route": "/dashboard/reader",
+      "status": "PASS",
+      "defects": 0
+    },
+    {
+      "route": "/dashboard/research",
+      "status": "PASS",
+      "defects": 0
+    },
+    {
+      "route": "/dashboard/runtime",
+      "status": "PASS",
+      "defects": 0
+    },
+    {
+      "route": "/dashboard/security",
+      "status": "PASS",
+      "defects": 0
+    },
+    {
+      "route": "/dashboard/session",
+      "status": "PASS",
+      "defects": 0
+    },
+    {
+      "route": "/dashboard/session-observatory",
+      "status": "PASS",
+      "defects": 0
+    },
+    {
+      "route": "/dashboard/session-replay",
+      "status": "PASS",
+      "defects": 0
+    },
+    {
+      "route": "/dashboard/sessions/import",
+      "status": "PASS",
+      "defects": 0
+    },
+    {
+      "route": "/dashboard/settings",
+      "status": "PASS",
+      "defects": 0
+    },
+    {
+      "route": "/dashboard/skills",
+      "status": "PASS",
+      "defects": 0
+    },
+    {
+      "route": "/dashboard/squads",
+      "status": "PASS",
+      "defects": 0
+    },
+    {
+      "route": "/dashboard/submodules",
+      "status": "PASS",
+      "defects": 0
+    },
+    {
+      "route": "/dashboard/swarm",
+      "status": "PASS",
+      "defects": 0
+    },
+    {
+      "route": "/dashboard/tests",
+      "status": "PASS",
+      "defects": 0
+    },
+    {
+      "route": "/dashboard/tool-console",
+      "status": "PASS",
+      "defects": 0
+    },
+    {
+      "route": "/dashboard/tool-karma",
+      "status": "PASS",
+      "defects": 0
+    },
+    {
+      "route": "/dashboard/workflows",
+      "status": "PASS",
+      "defects": 0
+    },
+    {
+      "route": "/dashboard/workshop",
+      "status": "PASS",
+      "defects": 0
+    },
+    {
+      "route": "/docs",
+      "status": "PASS",
+      "defects": 0
+    },
+    {
+      "route": "/docs/api",
+      "status": "PASS",
+      "defects": 0
+    },
+    {
+      "route": "/docs/architecture",
+      "status": "PASS",
+      "defects": 0
+    },
+    {
+      "route": "/docs/tools",
+      "status": "PASS",
+      "defects": 0
+    },
+    {
+      "route": "/forgot-password",
+      "status": "PASS",
+      "defects": 0
+    },
+    {
+      "route": "/guide",
+      "status": "PASS",
+      "defects": 0
+    },
+    {
+      "route": "/login",
+      "status": "PASS",
+      "defects": 0
+    },
+    {
+      "route": "/pricing",
+      "status": "PASS",
+      "defects": 0
+    },
+    {
+      "route": "/reset-password",
+      "status": "PASS",
+      "defects": 0
+    },
+    {
+      "route": "/signup",
+      "status": "PASS",
+      "defects": 0
+    }
+  ],
+  "triage": {
+    "P0": [],
+    "P1": [],
+    "P2": []
+  }
+}
