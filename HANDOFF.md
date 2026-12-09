@@ -1,5 +1,51 @@
 # HANDOFF — Protocol #384: Repository Sync & Intelligent Merge
 
+## Session 2026-12-08 — Protocol #395: reverse-merge rescue + a lost git object (v5.404.0)
+
+### Headline
+`HyperNexus/fix/test-local-embed` is **fully caught up** (was 144 commits behind main) and its work is **safe on GitHub** as `fix/test-local-embed-recovered` @ `03257ccb32`. Along the way I found a permanently lost git object, and I made a mistake I had to unwind.
+
+### ⚠️ My mistake, and the lesson
+I ran `git checkout` to a worktree branch; it **aborted** because of uncommitted changes, but my next two commands (`git rm --cached` + `git commit --amend`) ran anyway — against `main`. I rewrote the concurrent session's commit.
+
+Caught it by checking `git rev-parse --abbrev-ref HEAD` and the reflog before going further. Undone with `git reset origin/main` (mixed, so the live session's 41 dirty files were untouched).
+
+**Lesson: an `&&`-less sequence after a `checkout` runs regardless of whether the checkout succeeded.** Always assert the branch name before mutating. I now do this explicitly — the second attempt had `if [ "$(git rev-parse --abbrev-ref HEAD)" != "<expected>" ]; then exit 1; fi`.
+
+Also worth knowing: `git reset origin/main` reset to a **stale fetch ref** first (`1e86f5ee99` instead of `58d67677d8`). `git fetch origin main` before trusting `origin/main`; `ls-remote` was right, the local ref was not.
+
+### Reverse-merge: main into fix/test-local-embed
+Branch had drifted 144 commits. 26 conflicts. **Resolved all to main** — main is the mature version in every case (CHANGELOG 3555 vs 2158 lines, TODO 448 vs 115, `addons/pi/hypernexus.ts` 4940 vs 4889). The branch's value is its UNIQUE files, which were never in conflict:
+- `go/internal/httpapi/**` — schema hardening (`NOT NULL`, proper column types), +221/−118
+- `go/internal/memorystore/vector_sqlite.go` + delete test
+- `addons/freebuff/**` (20 files)
+- `.agents/skills` + `.agents/hooks` (20 files)
+
+Verified all four categories present AFTER resolution, and zero conflict markers remained.
+
+### A permanently lost git object
+The push failed:
+```
+fatal: missing blob object '02e0053a41bd236ff19da9e2d194c7b39ff5fae5'
+```
+It belongs to `.hypernexus/edge-cdp-profile/Snapshot*` — browser-profile cache, the runtime-state class deliberately untracked to fix the 15 GB LFS blowout. The branch still tracked **16,440 `.hypernexus/` files**, and the merge pulled them back in.
+
+Stripping them from the tree was not enough: the blob is referenced by **8+ historical commits**, so `git push` still walks it. Recovery attempts — `git fetch` from gitlab, fetch from origin, and both other local clones (`AngelAgent/HyperNexus`, `HyperNexus2old`) — **all failed**. The object is gone from every remote and every clone.
+
+History rewriting is off the table (it caused the two-root disaster). So I preserved the work as a **single-commit orphan branch** `fix/test-local-embed-recovered`, containing the full tree minus `.hypernexus/`. Full history stays local on `fix/test-local-embed` / `reverse/fix-test-local-embed-catchup`.
+
+**`reverse/fix-test-local-embed-catchup` can never be pushed** — it carries the lost blob in its lineage. Keep it local.
+
+### Also retained this pass
+- `parity-layer/` (756 lines) — competitor shortlist + architecture/plan/requirements from another lane. Correctly gated on owner sign-off. Note its framing: parity is about *user expectation*, not rivalry.
+- `RESET_WORKSPACE.ps1` + `.bat` rewrite — the old `.bat` blanket-taskkilled node/git/bash and had been killing the agent runtime, both QA scheduled tasks, in-flight pushes, and the HyperNexus kernel.
+- `SUBMODULES.md` regenerated (1178 paths, was 1145) — the background generator finished.
+
+### Still open
+- **Rotate the leaked GitLab PAT** in `/opt/tormentnexus`'s remote URL on Hetzner. Still not done.
+- Hetzner disk reclaim plan (~4–5 G) ready and waiting for approval.
+- Muse.ai coordination blocked on a login (Meta's Muse product, sitting on its landing page).
+
 ## Session 2026-12-08 — Hetzner disk curation (interrupted: user powered off)
 
 ### ⚠️ SECURITY — DO FIRST WHEN YOU RETURN

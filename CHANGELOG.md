@@ -1,3 +1,39 @@
+## [v5.404.0] - 2026-12-08 - Protocol #395: reverse-merge rescue + lost git object
+
+### HyperNexus `fix/test-local-embed` — caught up and rescued
+Branch was **144 commits behind main** and drifting. Reverse-merged main into it
+(26 conflicts, all resolved to main — main is the mature version in every case).
+Result: **0 behind, 17 ahead**, unique work intact.
+
+Then discovered its history references a **permanently lost blob**
+(`02e0053a41bd236ff19da9e2d194c7b39ff5fae5`, a `.hypernexus/edge-cdp-profile/Snapshot*`
+cache file), missing from every remote and every local clone. Since history
+rewrites are banned here, the content was preserved as the single-commit orphan
+branch **`fix/test-local-embed-recovered` @ `03257ccb32`**.
+
+Contents rescued: `go/internal/httpapi/**` schema hardening (+221/−118),
+`go/internal/memorystore/vector_sqlite.go` + delete test, `addons/freebuff/**`
+(20 files), `.agents/skills` + `.agents/hooks` (20 files), CI + docs.
+
+Also stripped **16,440 tracked `.hypernexus/` runtime files** from the branch —
+the same class deliberately untracked repo-wide to fix the 15 GB LFS blowout.
+
+### Operator error, caught and unwound
+`git checkout` to a worktree aborted on uncommitted changes, but the following
+`git rm --cached` + `git commit --amend` ran anyway and amended `main`. Caught via
+reflog, restored with `git reset origin/main`. The concurrent session's working
+tree (41 dirty files) was never touched. Lesson recorded in HANDOFF: assert the
+branch name before mutating after any `checkout`.
+
+### Retained from other lanes
+- `parity-layer/` (756 lines) — competitor shortlist + parity architecture/plan/
+  requirements. Framed correctly: parity is about *user expectation*, not rivalry.
+  Gated on owner sign-off; carries trade-dress/legal cautions.
+- `RESET_WORKSPACE.ps1` — surgical rewrite. The old `.bat` blanket-taskkilled
+  node/git/bash and had been killing the agent runtime, QA scheduled tasks,
+  in-flight pushes, and the HyperNexus kernel.
+- `SUBMODULES.md` regenerated — now 1178 submodule paths (was 1145).
+
 ## [v5.403.0] - 2026-12-08 - Protocol #394: quiet delta pass + retention rescue
 
 The protocol text arrived four times in one turn; ran a **single** delta pass
