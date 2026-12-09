@@ -175,10 +175,13 @@ process_repo() {
     # Step 5: Push
     if [ "$is_robertpelloni" = true ]; then
         log "  Pushing $repo_name"
-        git push origin HEAD 2>/dev/null || {
-            log "  Push failed, trying with --force-with-lease"
-            git push --force-with-lease origin HEAD 2>/dev/null || true
-        }
+        # Fixed 2026-12-08 (script-validation sweep): the old version
+        # suppressed stderr, auto-fell-back to a force-push variant, then
+        # swallowed failure with `|| true` - exactly the error-masking family
+        # that hid GitLab quota rejections fleet-wide. Pushes now fail LOUDLY.
+        if ! git push origin HEAD; then
+            log "  PUSH FAILED for $repo_name - NOT force-pushing (zero-loss discipline). Investigate before retry."
+        fi
         # Push all branches
         git push --all origin 2>/dev/null || true
     fi
@@ -266,7 +269,10 @@ fi
 
 # Push
 log "Pushing workspace"
-git push origin main 2>/dev/null || git push --force-with-lease origin main 2>/dev/null || true
+# Fixed 2026-12-08: no force fallback, no swallowed failure (see Step 5 note).
+if ! git push origin main; then
+    echo "PUSH FAILED for $PWD - NOT force-pushing (zero-loss discipline)." >&2
+fi
 
 log "=== FULL WORKSPACE SYNC COMPLETE ==="
 echo ""

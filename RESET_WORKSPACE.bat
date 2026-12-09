@@ -1,32 +1,17 @@
 @echo off
-:: RESET_WORKSPACE.bat
-:: Forcefully terminates development-related processes to reset the environment.
-
-echo [!] Resetting Workspace Processes...
-
-:: Kill common dev runtimes and tools
-taskkill /F /IM node.exe /T 2>nul
-taskkill /F /IM pnpm.exe /T 2>nul
-taskkill /F /IM bun.exe /T 2>nul
-taskkill /F /IM uv.exe /T 2>nul
-taskkill /F /IM python.exe /T 2>nul
-
-taskkill /F /IM bash.exe /T 2>nul
-taskkill /F /IM nohup.exe /T 2>nul
-:: Kill shell hosts and terminals
-taskkill /F /IM conhost.exe /T 2>nul
-taskkill /F /IM cmdhost.exe /T 2>nul
-taskkill /F /IM OpenConsole.exe /T 2>nul
-taskkill /F /IM WindowsTerminal.exe /T 2>nul
-taskkill /F /IM pwsh.exe /T 2>nul
-taskkill /F /IM Tabby.exe /T 2>nul
-taskkill /F /IM go.exe /T 2>nul
-taskkill /F /IM git.exe /T 2>nul
-
-:: Note: Killing cmd.exe will close this window if it matches.
-:: We do this last to allow other commands to complete.
-taskkill /F /IM cmd.exe /T 2>nul
-
-
-echo [OK] Workspace reset attempted.
-pause
+:: RESET_WORKSPACE.bat - thin launcher for the CANONICAL script at
+:: unitedcore/tools/reset/RESET_WORKSPACE.ps1 (tracked there so it is versioned;
+:: this .bat is the double-click entry point). See that file
+:: for WHY: the old blanket-taskkill version was rewritten 2026-12-08 after it
+:: proved to be a machine-scale landmine - it killed the agent runtime, the QA
+:: scheduled tasks mid-flight, and any in-flight git push).
+::
+::   RESET_WORKSPACE.bat          -> dry-run (list matching dev processes)
+::   RESET_WORKSPACE.bat RESET    -> kill them (infrastructure never touched)
+setlocal
+if /I "%~1"=="RESET" (
+    powershell -NoProfile -ExecutionPolicy Bypass -File "C:\Users\hyper\workspace\unitedcore\tools\reset\RESET_WORKSPACE.ps1" -Reset
+) else (
+    powershell -NoProfile -ExecutionPolicy Bypass -File "C:\Users\hyper\workspace\unitedcore\tools\reset\RESET_WORKSPACE.ps1"
+)
+endlocal
