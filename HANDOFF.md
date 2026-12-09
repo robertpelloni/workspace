@@ -1,5 +1,23 @@
 # HANDOFF — Protocol #384: Repository Sync & Intelligent Merge
 
+## Session 2026-12-09 — Protocol #400 addendum (v5.409.0)
+
+### Unblocked the shared build
+`HyperNexus` `npm run build` was red for everyone, broken by concurrent lane's
+`713486ef2e` (MCP tool-surface composition): `setTools(toArray(...))` where
+`toArray` returns `unknown[]` by design. Fixed with a local `isToolInfo()` type
+guard in `dashboard/mcp/always-on/view.tsx` (`7b9e9b2309`) rather than the bare
+`as ToolInfo[]` cast the codebase uses elsewhere — a cast compiles but lets
+malformed rows crash on `tool.name` at render. Confined to the one file so the
+shared `shape-safe` helper is untouched while another lane works in it.
+
+Full build green again: **10 OK, 0 failed**.
+
+**Note for future passes:** a `FAIL dashboard build` in `build.bat` is not always
+the transient lock flake — check whether `npm run build` in `HyperNexus` reports a
+type error. The flake retries internally and logs two sequences; a real type error
+logs one sequence and fails deterministically.
+
 ## Session 2026-12-09 — Protocol #400 (v5.409.0)
 
 Zero new branch work. Retention sweep rescued `bobble`'s Ed25519 identity work
