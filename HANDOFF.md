@@ -1,5 +1,32 @@
 # HANDOFF — Protocol #384: Repository Sync & Intelligent Merge
 
+## Session 2026-12-09 — Protocol #396: quiet pass, 5-repo retention rescue (v5.405.0)
+
+**Branch reconciliation: nothing to do.** All 130 submodules scanned; zero new
+branch work. The 8 unmerged branches are the known set (4 HyperNexus, bobfilez_fix,
+superdawmcp) plus my own `fix/test-local-embed-recovered` and
+`reverse/fix-test-local-embed-catchup` from #395.
+
+**Retention sweep was where the work was.** 17 repos had uncommitted source; five
+were real and are now pushed: `fwber` (29 files, +2,652 — full Cypress e2e suite),
+`AngelAgent` (pgvector backend + test, +172), `newz` (`ParitySidebar.tsx` — parity
+program work!), `hyperharness` (`claude_code_parity.go`), `superdawmcp` (`ui.go`).
+
+### Tooling gotcha worth remembering
+A single-process sweep over all 130 submodules **silently returns nothing** — it
+runs past the wall and the harness reports an empty result, not a timeout. I
+initially read "No result provided" as "no work found", which would have been wrong
+and would have skipped the entire rescue above. Chunks of ~45 modules with
+`timeout 20` per git call are reliable.
+
+**An empty result from a big sweep is not evidence that there is nothing there.**
+
+### Still open
+1. **Rotate the leaked GitLab PAT** in `/opt/tormentnexus`'s git remote URL on Hetzner. Third pass flagged.
+2. Hetzner disk reclaim (~4–5 G) planned, awaiting approval.
+3. Muse.ai coordination — blocked on a login.
+4. Parity program — `parity-layer/` docs await owner sign-off on the competitor pairings.
+
 ## Session 2026-12-08 — Protocol #395: reverse-merge rescue + a lost git object (v5.404.0)
 
 ### Headline

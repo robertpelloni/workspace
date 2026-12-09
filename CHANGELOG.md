@@ -1,3 +1,34 @@
+## [v5.405.0] - 2026-12-09 - Protocol #396: quiet branch pass + 5-repo retention rescue
+
+Zero new branch work across all 130 submodules — the 8 unmerged branches are the
+known adjudicated set plus two of my own from #395.
+
+The value this pass was the **retention sweep**: 17 repos held uncommitted source,
+and five were real work worth saving (all on `main`, all `unpushed: 0`, all pushed):
+
+| Repo | Commit | What it was |
+|---|---|---|
+| `fwber` | `186a5e017` | **29 files, +2,652** — complete Cypress e2e screen suite (admin, commerce, community, core, feature, settings) |
+| `AngelAgent` | `2b8d5f7` | 8 files, +172 — pgvector composition backend **with test**, qa-audit crud-probe hardening |
+| `newz` | `3359123` | 3 files, +46 — `ParitySidebar.tsx` + page wiring (parity program) |
+| `hyperharness` | `7bc3e5d2` | 3 files — `claude_code_parity.go` |
+| `superdawmcp` | `626f6d6` | `pkg/ux/dashboard/ui.go`, +48 |
+
+The rest was noise: vendored `glew.h`/Qt locale headers, generated map JSON,
+`.pi/tasks` tool state, `archive/` trees.
+
+### Tooling note
+The whole-repo branch scan silently returns nothing when run over all 130
+submodules in one process — it hits the wall and the tool reports an empty result
+rather than a timeout. Splitting it into three ~45-module chunks with `timeout 20`
+per git call works reliably. Same for the retention sweep. Worth remembering:
+**an empty result from a big sweep is not evidence of nothing being there.**
+
+### Still open
+- **Rotate the leaked GitLab PAT** in `/opt/tormentnexus`'s remote URL on Hetzner (third pass it's been flagged).
+- Hetzner disk reclaim plan (~4–5 G) ready, awaiting approval.
+- Muse.ai coordination blocked on a login.
+
 ## [v5.404.0] - 2026-12-08 - Protocol #395: reverse-merge rescue + lost git object
 
 ### HyperNexus `fix/test-local-embed` — caught up and rescued
