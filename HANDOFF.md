@@ -1,5 +1,29 @@
 # HANDOFF — Protocol #384: Repository Sync & Intelligent Merge
 
+## Session 2026-12-09 — Protocol #397: quiet pass (v5.406.0)
+
+Nothing to merge: 130 submodules scanned, zero new branch work. Retained `aicrm`
+CDP audit results and `openclaw-config` docs.
+
+**Useful discovery:** `aicrm/scripts/muse-cdp.js` is the Muse (Bobbi) + browser-tab
+coordinator over Edge CDP `:9222` — `--list`, `--read`, `--inspect`, `--nav <url>`,
+and a message-send mode. Consolidated from `muse-cdp-nav/read/read2/read3/resume/
+send2/send3/wide` (archived in `scripts/archive/muse-cdp-variants/`). Env:
+`MUSE_CDP_HOST`, `MUSE_CDP_PORT`. This is the right entry point for the
+"coordinate with muse.ai over CDP" work — far better than hand-rolling websocket
+calls like I did earlier in this session.
+
+**Bug worth fixing:** `cdp-interact-audit.mjs` mangles routes to
+`C:/Program Files/Git/dashboard` — `repoRoot` is resolving to the MSYS root, not
+the repo. It is silently auditing the wrong path. Same mangling is visible in the
+live CDP tab list.
+
+### Standing queue for the owner
+1. **Rotate the leaked GitLab PAT** in `/opt/tormentnexus`'s remote URL on Hetzner. Fourth pass flagged.
+2. Hetzner disk reclaim (~4–5 G) planned, awaiting approval.
+3. Muse.ai — needs a login before coordination is possible.
+4. Parity program — `parity-layer/` competitor pairings await sign-off.
+
 ## Session 2026-12-09 — Protocol #396: quiet pass, 5-repo retention rescue (v5.405.0)
 
 **Branch reconciliation: nothing to do.** All 130 submodules scanned; zero new

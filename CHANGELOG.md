@@ -1,3 +1,27 @@
+## [v5.406.0] - 2026-12-09 - Protocol #397: quiet pass, CDP audit tooling verified
+
+Zero new branch work across all 130 submodules (8 unmerged, all known and
+adjudicated). Retention sweep: 13 repos with uncommitted files, almost all
+noise (vendored glew/Qt headers, generated map JSON, `.pi/tasks`, `archive/`).
+
+Retained: `aicrm` CDP audit results + `openclaw-config` agent docs.
+
+### Found: the parity-program CDP toolkit
+`aicrm/scripts/` holds a complete browser-audit suite, all already tracked:
+`cdp-click-tabs.mjs`, `cdp-console-audit.mjs`, `cdp-dom-inspect.mjs`,
+`cdp-edge-state.mjs`, `cdp-interact-audit.mjs`, `cdp-probe-tab.mjs`,
+`cdp-shots.mjs`, and **`muse-cdp.js`** — the Muse/Bobbi + browser-tab coordinator
+over Edge CDP `:9222` (`--list`, `--read`, `--inspect`, `--nav`, send message).
+That is the tooling the parity interface-testing task needs.
+
+### Bug found in it (recorded, not fixed)
+`cdp-interact-audit.mjs` reports routes as `C:/Program Files/Git/dashboard`
+because `repoRoot` resolves to the MSYS root rather than the repo
+(`routesUnder(path.join(repoRoot, 'src/app'), '')`). The same mangling shows up
+live in the CDP tab list as
+`excellegacyrealtygroup.sitec/Program%20Files/Git/dashboard/settings`. Needs a
+realpath / absolute-root fix — it is silently auditing the wrong path.
+
 ## [v5.405.0] - 2026-12-09 - Protocol #396: quiet branch pass + 5-repo retention rescue
 
 Zero new branch work across all 130 submodules — the 8 unmerged branches are the
