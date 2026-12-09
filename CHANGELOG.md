@@ -1,3 +1,19 @@
+## [v5.407.0] - 2026-12-09 - Protocol #398: parity catalog lands, deal board rescued
+
+Zero new branch work across 130 submodules. Two real rescues:
+
+- **`hyperharness` `ab07e19d`** — `internal/uiparity/` package: the competitor UI
+  element catalog as **auditable data**, so "we can do the same" is a *measured
+  number, not a claim*. `DefaultCatalog()` is the parity floor per surface;
+  `SeedStandardSurface()` registers implemented capabilities against the competitor
+  element each mirrors; `Required:true` marks parity-critical elements.
+  `go test ./internal/uiparity/...` passes. Plus `cmd/serve.go` wiring.
+- **`aicrm` `3bf3e13`** — deal board drag-and-drop (`DealBoardDnd.tsx`,
+  `deal-drag.ts`) + `SidebarNav` wiring. 4 files, +171.
+
+`hyperharness.exe` and `llamafile` are modified on disk but were **deliberately not
+committed** — binaries in git is the 15 GB LFS blowout.
+
 ## [v5.406.0] - 2026-12-09 - Protocol #397: quiet pass, CDP audit tooling verified
 
 Zero new branch work across all 130 submodules (8 unmerged, all known and

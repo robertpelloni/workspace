@@ -1,5 +1,34 @@
 # HANDOFF — Protocol #384: Repository Sync & Intelligent Merge
 
+## Session 2026-12-09 — Protocol #398 (v5.407.0)
+
+Zero new branch work. Two real rescues: `hyperharness/internal/uiparity/` and
+`aicrm`'s deal board drag-and-drop.
+
+### The parity program now has its measurement layer
+`hyperharness/internal/uiparity` transcribes the competitor element catalog into
+auditable data. `DefaultCatalog()` = the parity floor per surface;
+`SeedStandardSurface()` = what we've implemented, each entry naming the competitor
+element it mirrors. This is the right shape for the "parity by default, flip a
+switch for better" ask: coverage becomes a number you can watch climb rather than
+a claim. Test passes.
+
+**Next for that thread:** populate `SeedStandardSurface` from the surfaces we
+already have, then wire `AuditParity`/`Coverage` into the CDP audit run so parity
+regressions show up in the same pass as console errors.
+
+### Repeated pattern worth naming
+Three passes running, the real work has been in the **retention sweep**, not the
+branch reconciliation. Branch work is fully reconciled; the leak risk is
+uncommitted working state from concurrent lanes. Keep running the sweep even when
+the branch scan comes back empty.
+
+### Owner queue
+1. **Rotate the leaked GitLab PAT** in `/opt/tormentnexus`'s remote URL on Hetzner. Fifth pass.
+2. Hetzner disk reclaim (~4–5 G) — planned, awaiting approval.
+3. Muse.ai — login needed before coordination.
+4. Parity competitor pairings — await sign-off.
+
 ## Session 2026-12-09 — Protocol #397: quiet pass (v5.406.0)
 
 Nothing to merge: 130 submodules scanned, zero new branch work. Retained `aicrm`
