@@ -1,3 +1,60 @@
+## [v5.403.0] - 2026-12-08 - Protocol #394: quiet delta pass + retention rescue
+
+The protocol text arrived four times in one turn; ran a **single** delta pass
+rather than four identical ones.
+
+### STEP 1 - Fetch
+
+121/130 submodules fetched. Nine failed: `bgtk`, `bqt`, `bcs`, `tabby`,
+`bobfilez_fix`, `bobsaver_fix`, `HyperNexus2old`, `basilisk-iii`,
+`HyperNexus2old-rewritten`. All but the last four are **new** failures and are
+almost certainly lock contention — 11 git processes were live during the sweep
+and several repos hit the 90s timeout. `bobfilez_fix` fetched cleanly in #393.
+
+Root `upstream` remote remains a self-copy of `origin`, so upstream sync is a
+no-op for this repo.
+
+### STEP 2 - Branch reconciliation
+
+Six branches not merged into trunk — **identical to the #393 set, zero new
+branch work**. All six are now adjudicated:
+
+| Branch | Verdict |
+|---|---|
+| `superdawmcp/dynamic-schemas-submodules-18067879313263238256` | **Empty delta.** Ahead 2 / behind 2, and both "unique" commits are themselves merges. Zero files differ from `main`. Retain, no merge. |
+| `HyperNexus/clean-main` | 0 unique source (#393). Retain. |
+| `HyperNexus/feat/mimo-plugin-max-surface` | Identical tree to the next; 1-file delta is a rebrand regression (#393). Retain. |
+| `HyperNexus/fix/functionality-hardening` | Same (#393). Retain. |
+| `HyperNexus/fix/test-local-embed` | 74 files of real work. **Still deferred** — see below. |
+| `bobfilez_fix/recovery/detached-work` | Adjudicated #391 (retain, no merge). |
+
+### Retention sweep - rescued work
+
+Scanned 130 submodules for uncommitted source. 16 repos had hits; most were
+`.pi-lens` tool-state churn, vendored Qt/glew headers, or generated audit JSON.
+Two were real:
+
+- **`coreconsole`** - rescued and pushed (`d38edc4`, 333 insertions):
+  `src/lib/llm/local-bridge.ts` (258 lines, **untracked**, i.e. at risk of loss)
+  plus `src/app/api/router/route.ts` (+75). This is the local-provider adapter:
+  the dashboard let users pick "Hermes Agent" / "OpenClaw" as a provider and the
+  router listed them in `LOCAL_MODELS`, but nothing ever talked to them - picking
+  either returned 400 "must be called directly, not via the router". The bridge
+  speaks their OpenAI-compatible `POST /v1/chat/completions` and returns the same
+  shape as the cloud path, with honest placeholders for price/key fields. It is
+  invoked explicitly only; auto-routing deliberately never picks a local model.
+- **`superdawmcp`** - integration test updates were already captured by a
+  concurrent session before the commit landed ("nothing to commit"). No action.
+
+### HyperNexus still busy - deferred merge unchanged
+
+11 git processes were live at survey time and the repo had 7 dirty entries.
+Per standing discipline (merges only in isolated worktrees, never against a live
+session) `fix/test-local-embed` remains unmerged. Its payload is documented in
+the #393 handoff: take the 17 Go files (+221/-118 schema hardening), `addons/freebuff`,
+`.agents/skills` + `.agents/hooks`, CI + docs; exclude `bin/hypernexus` (54.9 MB)
+and `data/provider_metrics.db.local-backup` (26.9 MB) should they resurface.
+
 ## [v5.402.0] - 2026-12-08 - Protocol #393: build repair + branch adjudication
 
 ### HyperNexus nexus-extension build: 8/10 -> 10/12 tasks

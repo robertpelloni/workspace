@@ -1,5 +1,29 @@
 # HANDOFF — Protocol #384: Repository Sync & Intelligent Merge
 
+## Session 2026-12-08 — Protocol #394: quiet delta pass (v5.403.0)
+
+Protocol text arrived **four times in one turn**; ran a single delta pass instead of four identical ones.
+
+### Result: almost nothing changed since v5.402.0 — and that is the finding
+
+- **Fetch** 121/130. Nine failures, five of them new (`bgtk`, `bqt`, `bcs`, `tabby`, `bobfilez_fix`) — almost certainly lock contention, since 11 git processes were live and several repos hit the 90s timeout. `bobfilez_fix` fetched fine in #393. Retry these next pass before treating them as persistent.
+- **Branches**: the same six as #393. **Zero new branch work.** All six now adjudicated. `superdawmcp/dynamic-schemas-submodules-*` turned out to be an **empty delta** — ahead 2/behind 2 where both "unique" commits are themselves merges, zero files differ from main. Retain, no merge.
+- **Retention sweep rescued real work**: `coreconsole/src/lib/llm/local-bridge.ts` was **untracked** (258 lines) and would have been lost. Committed with its `route.ts` wiring as `d38edc4` (333 insertions).
+
+### The coreconsole rescue is worth understanding
+
+The dashboard lets a user pick "Hermes Agent" or "OpenClaw" as an LLM provider, and the router lists them in `LOCAL_MODELS` — but nothing ever talked to them. Picking either returned **400 "must be called directly, not via the router"**. The feature was UI-only: it looked configured and did nothing.
+
+`local-bridge.ts` fixes that. Both orchestrators speak an OpenAI-compatible `POST /v1/chat/completions`, so the bridge targets that and returns the same response shape as the cloud path (honest placeholders for price/key fields, no invented numbers). Deliberate boundary kept: it is **invoked explicitly only** — auto-routing never picks a local model, because these are agents carrying their own tools and session state, not interchangeable completion endpoints.
+
+### HyperNexus: still busy, deferred merge unchanged
+
+11 git processes live, 7 dirty entries. `fix/test-local-embed` remains unmerged per the discipline (isolated worktrees only, never against a live session). Payload and exclusions are in the #393 handoff.
+
+### Note for the next agent
+
+When the same protocol arrives N times in one turn, it means one pass. Running N passes produces N identical version bumps and N identical commits — noise, not fidelity.
+
 ## Session 2026-12-08 — Protocol #393: build repair + branch adjudication (v5.402.0)
 
 ### What was done
