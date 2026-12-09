@@ -1,5 +1,30 @@
 # HANDOFF — Protocol #384: Repository Sync & Intelligent Merge
 
+## Session 2026-12-09 — Protocol #399 (v5.408.0)
+
+Quiet pass: 130 submodules, zero new branch work, retention sweep clean. Spent the
+budget on the bug I recorded in the previous pass rather than shipping an empty
+version bump.
+
+### Fixed
+`aicrm/scripts/cdp-interact-audit.mjs` — `repoRoot = process.cwd()` →
+`fileURLToPath(new URL('..', import.meta.url))`. The old form resolved to the MSYS
+root under Git Bash, so the route manifest was `C:/Program Files/Git/dashboard` and
+the audit walked a nonexistent tree. Now finds 63 real routes, 0 mangled.
+`cdp-console-audit.mjs` was already correct; the two are now consistent.
+
+**Rule worth keeping: scripts that walk the repo must anchor to
+`import.meta.url`, never `process.cwd()`.** The failure is silent — you get a
+results file that looks clean.
+
+### Still open
+1. **Rotate the leaked GitLab PAT** in `/opt/tormentnexus`'s remote URL on Hetzner. Sixth pass.
+2. Hetzner disk reclaim (~4–5 G) — planned, awaiting approval.
+3. Muse.ai — login needed before coordination.
+4. Parity competitor pairings — await sign-off.
+5. CDP tab list itself shows mangled URLs
+   (`excellegacyrealtygroup.sitec/Program%20Files/Git/dashboard/settings`) — site-router bug, unrelated to the script fix.
+
 ## Session 2026-12-09 — Protocol #398 (v5.407.0)
 
 Zero new branch work. Two real rescues: `hyperharness/internal/uiparity/` and

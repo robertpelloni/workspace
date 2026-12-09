@@ -1,3 +1,22 @@
+## [v5.408.0] - 2026-12-09 - Protocol #399: quiet pass + CDP route-audit bug fixed
+
+Zero new branch work across 130 submodules; the retention sweep found only noise.
+
+Used the quiet pass to fix a real bug found two passes ago:
+
+### `aicrm` — CDP interact-audit was auditing the wrong path
+`cdp-interact-audit.mjs` set `repoRoot = process.cwd()`. From a Git Bash prompt
+that resolves to the MSYS root, so the route walker produced
+`C:/Program Files/Git/dashboard` and quietly built its manifest against a
+nonexistent `src/app`. `cdp-console-audit.mjs` already did this correctly with
+`fileURLToPath(new URL('..', import.meta.url))`; the two now match.
+
+**Verified:** 63 real routes discovered, 0 mangled.
+
+Still open (separate issue): the live CDP tab list itself shows
+`excellegacyrealtygroup.sitec/Program%20Files/Git/dashboard/settings` — that is a
+site-router problem, not this script.
+
 ## [v5.407.0] - 2026-12-09 - Protocol #398: parity catalog lands, deal board rescued
 
 Zero new branch work across 130 submodules. Two real rescues:
