@@ -1,3 +1,23 @@
+## [v5.413.0] - 2026-12-09 - Protocol #404: aicrm v0.67.165 merged + 4 rescues
+
+**Branch merged:** `aicrm/deploy-v0.67.165` -> `main` (`98dead3`, now v0.67.165).
+Release branch, 1 commit of version metadata; its feature — task snooze
+(later-today / tomorrow / next-week), a **P2 parity gap** — was already on main.
+Branch kept per retention priority.
+
+Four rescues:
+
+| Repo | Commit | What |
+|---|---|---|
+| `fwber` | `645bd5885` | CDP audit report, **+2,919 lines** of parity testing output |
+| `newz` | `221a7fe` | read-state + display mode refinements (+109) |
+| `AngelAgent` | `c3559bf` | `TODO.md` (protocol requires it tracked) |
+| `aicrm` | `4ce51a4` | deal stage model refinements |
+
+Also noted in `aicrm` history: `6402cfd docs: ROADMAP — retained FOOM WIP
+(background-check, foreclosure, optical) + cherry-pick plan` — there is retained
+FOOM work with a cherry-pick plan attached. Worth reviewing for merge next pass.
+
 ## [v5.412.0] - 2026-12-09 - Protocol #403: 3 rescues + verified the lane's delegate work
 
 Zero new branch work. Three rescues:

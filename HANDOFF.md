@@ -1,5 +1,24 @@
 # HANDOFF — Protocol #384: Repository Sync & Intelligent Merge
 
+## Session 2026-12-09 — Protocol #404 (v5.413.0)
+
+Merged `aicrm/deploy-v0.67.165` (v0.67.165, task snooze = P2 parity gap already on
+main). Four rescues; the standout is `fwber`'s CDP audit report at +2,919 lines of
+parity testing output.
+
+### Next pass: the FOOM WIP
+`aicrm` `6402cfd docs: ROADMAP — retained FOOM WIP (background-check, foreclosure,
+optical) + cherry-pick plan` — there is retained FOOM work with an explicit
+cherry-pick plan. **That is exactly the "feature branches not being merged in" case
+this protocol is written for.** Review and execute that plan next pass.
+
+### Still open (owner)
+1. **Rotate the leaked GitLab PAT** in `/opt/tormentnexus`'s remote URL on Hetzner. Eleventh pass.
+2. Hetzner disk reclaim (~4–5 G) — planned, awaiting approval.
+3. Muse.ai — login needed before coordination.
+4. Parity competitor pairings — await sign-off.
+5. CDP tab list mangled URLs — site-router bug.
+
 ## Session 2026-12-09 — Protocol #403 (v5.412.0)
 
 Three rescues (newz sidebar, aicrm deal stages, fwber middleware). The `dao`
