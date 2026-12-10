@@ -4,7 +4,7 @@ url = https://github.com/robertpelloni/auto_dj_script
 
 [submodule "fwber"]
 path = fwber
-url = https://github.com/robertpelloni/fwber.git
+	url = https://github.com/FWBerLLC/fwber.git
 
 [submodule "jules-autopilot"]
 path = jules-autopilot
@@ -398,7 +398,7 @@ branch = master
 	url = https://github.com/robertpelloni/gods-eye-view
 [submodule "ww3_game"]
 	path = ww3_game
-	url = https://github.com/robertpelloni/ww3_game.git
+	url = https://github.com/UnitedBeatsLLC/ww3_game.git
 	branch = main
 [submodule "succubus.red"]
 	path = succubus.red
@@ -495,3 +495,57 @@ branch = master
 [submodule "bifrost"]
 	path = bifrost
 	url = https://github.com/maximhq/bifrost
+[submodule "ddc"]
+	path = ddc
+	url = https://github.com/robertpelloni/ddc.git
+[submodule "ddc_onset"]
+	path = ddc_onset
+	url = https://github.com/robertpelloni/ddc_onset.git
+[submodule "ffr-difficulty-model"]
+	path = ffr-difficulty-model
+	url = https://github.com/robertpelloni/ffr-difficulty-model.git
+[submodule "leraine-studio"]
+	path = leraine-studio
+	url = https://github.com/robertpelloni/leraine-studio.git
+[submodule "makehuman2"]
+	path = makehuman2
+	url = https://github.com/robertpelloni/makehuman2.git
+[submodule "mcp-image-editor-plugins"]
+	path = mcp-image-editor-plugins
+	url = https://github.com/robertpelloni/mcp-image-editor-plugins.git
+[submodule "robertpelloni"]
+	path = robertpelloni
+	url = https://github.com/robertpelloni/robertpelloni.git
+[submodule "simply-love-sm5"]
+	path = simply-love-sm5
+	url = https://github.com/robertpelloni/simply-love-sm5.git
+[submodule "bobs-game-2.0"]
+	path = bobs-game-2.0
+	url = https://github.com/UnitedBeatsLLC/bobs-game-2.0.git
+[submodule "rust-electron-replacement"]
+	path = rust-electron-replacement
+	url = https://github.com/robertpelloni/rust-electron-replacement.git
+[submodule "qt-rust-successor"]
+	path = qt-rust-successor
+	url = https://github.com/robertpelloni/qt-rust-successor.git
+[submodule "christocentric-wisdom-framework"]
+	path = christocentric-wisdom-framework
+	url = https://github.com/robertpelloni/christocentric-wisdom-framework.git
+[submodule "litellm-control-panel"]
+	path = litellm-control-panel
+	url = https://github.com/robertpelloni/litellm-control-panel.git
+[submodule "oakley"]
+	path = oakley
+	url = https://github.com/robertpelloni/oakley.git
+[submodule "chamberlaw"]
+	path = chamberlaw
+	url = https://github.com/robertpelloni/chamberlaw.git
+[submodule "voice-stream-player"]
+	path = voice-stream-player
+	url = https://github.com/robertpelloni/voice-stream-player.git
+[submodule "gaussian-splat-sports-broadcast"]
+	path = gaussian-splat-sports-broadcast
+	url = https://github.com/robertpelloni/gaussian-splat-sports-broadcast.git
+[submodule "anon-store-platform"]
+	path = anon-store-platform
+	url = https://github.com/robertpelloni/anon-store-platform.git
