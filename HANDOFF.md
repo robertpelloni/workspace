@@ -1,5 +1,24 @@
 # HANDOFF — Protocol #384: Repository Sync & Intelligent Merge
 
+## Session 2026-12-09 — Protocol #403 (v5.412.0)
+
+Three rescues (newz sidebar, aicrm deal stages, fwber middleware). The `dao`
+delegate-comparison feature (Tally "Compare" parity) was already landed by a
+concurrent lane as `bed8b3a` while I was inspecting it — I verified their work
+(5/5 tests) instead of committing a duplicate.
+
+### Gotcha: `dao` is jest, not vitest
+`npx vitest run` on `dao` tests reports `describe is not defined` — jest supplies
+globals and none of the test files import vitest. `"test": "jest
+--testPathIgnorePatterns=frontend"`. Don't diagnose that as a broken test.
+
+### Still open (owner)
+1. **Rotate the leaked GitLab PAT** in `/opt/tormentnexus`'s remote URL on Hetzner. Tenth pass.
+2. Hetzner disk reclaim (~4–5 G) — planned, awaiting approval.
+3. Muse.ai — login needed before coordination.
+4. Parity competitor pairings — await sign-off.
+5. CDP tab list mangled URLs — site-router bug.
+
 ## Session 2026-12-09 — Protocol #402 (v5.411.0)
 
 **First new branch in many passes:** `aicrm/deploy-v0.67.163` — release branch,

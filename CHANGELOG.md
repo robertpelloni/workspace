@@ -1,3 +1,24 @@
+## [v5.412.0] - 2026-12-09 - Protocol #403: 3 rescues + verified the lane's delegate work
+
+Zero new branch work. Three rescues:
+
+| Repo | Commit | What |
+|---|---|---|
+| `newz` | `3f831e4` | parity sidebar + backend wiring (+155) |
+| `aicrm` | `e88caf5` | deal stage model + actions (+119) |
+| `fwber` | `4e358494d` | middleware + app header (+86) |
+
+**`dao` delegate comparison** (PARITY.md — Tally's "Compare") was found uncommitted
+and already landed as `bed8b3a` by a concurrent lane before I staged it. Verified
+rather than duplicated: `npx jest tests/delegateCompare.test.ts` -> **5 passed**
+(subject-scoped power, `personal=0` when a delegate delegated the subject away,
+honest `missing` ids, `MAX_COMPARE_DELEGATES` cap). Lane reports suite 269/269.
+
+### Tooling correction
+`dao` runs **jest**, not vitest. Running its tests with vitest reports
+`describe is not defined` because jest supplies globals and no test file imports
+them. Easy to mistake for a broken test.
+
 ## [v5.411.0] - 2026-12-09 - Protocol #402: first new branch in many passes + 4 rescues
 
 **New branch found:** `aicrm/deploy-v0.67.163` — a release branch, 1 commit ahead of
