@@ -1,3 +1,36 @@
+## [v5.414.0] - 2026-12-10 - Protocol #405: FOOM WIP cherry-pick plan executed (aicrm v0.67.168)
+
+**Next-pass work from Protocol #404 completed.** `aicrm`'s retained FOOM WIP
+(`6402cfd` plan) fully integrated — all three targeted cherry-picks landed,
+FOOM branch NOT merged wholesale.
+
+| Feature | Commit | Notes |
+|---|---|---|
+| Optical theme | `95412d2` | (previous pass) additive `components/optical/*`; wiring decision still open |
+| CyberBackgroundChecks | `48cb81d` | NEW this pass. Settings + lead-detail tab. Deep links + paste-back; no public API exists so nothing is fabricated |
+| Foreclosure importer | `4a6f955` | (this pass, earlier today) `CRM_ROOT`/`DATABASE_PATH` env overrides only |
+
+**Adjudications kept (recorded so they don't get re-litigated):**
+- `now_ms()` timestamps stay integer ms. FOOM's ISO-datetime change was
+  REFUSED — mixing formats breaks `ORDER BY createdAt` and every date query
+  in the lead pipeline.
+- Agent contact emails stay `.local` placeholders. FOOM carried real personal
+  Gmail addresses; those were REFUSED as imports.
+
+**Adaptations to current aicrm structure:** `requireWorkspaceAccess` on every
+action (FOOM trusted client-supplied `workspaceId`), `fmtDateTime()` to satisfy
+the hydration-determinism ratchet, Prisma model `CyberBackgroundChecksIntegration`
+applied as targeted DDL after a timestamped `dev.db` backup (per DEPLOY.md's
+migrations-vs-live-DB landmine — `prisma migrate deploy` never runs against live).
+
+**Verification:** `tsc --noEmit` 0 errors; eslint clean on touched files;
+`npm test` 332 pass / 0 fail / 2 skipped. aicrm pushed `93e534b..8d59809`.
+
+**Sibling-lane awareness:** a concurrent lane committed `93e534b`
+(v0.67.167 dual-agent consensus docs) mid-pass and has uncommitted media-pipeline
+work in aicrm — left untouched. Root working tree also carries other lanes'
+ComfyUI / lora / sd-scripts work — untouched.
+
 ## [v5.413.0] - 2026-12-09 - Protocol #404: aicrm v0.67.165 merged + 4 rescues
 
 **Branch merged:** `aicrm/deploy-v0.67.165` -> `main` (`98dead3`, now v0.67.165).

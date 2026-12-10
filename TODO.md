@@ -1,3 +1,9 @@
+### Protocol #405 Outcomes (2026-12-10)
+
+- [x] v5.414.0 - Protocol #405: FOOM WIP cherry-pick plan EXECUTED on `aicrm` (v0.67.168, pushed). All three features landed by targeted cherry-pick — optical `95412d2`, CyberBackgroundChecks `48cb81d`, foreclosure env-overrides `4a6f955`. FOOM branch NOT merged wholesale. Two adjudicated refusals kept and documented in-file: ISO datetime change (breaks `ORDER BY createdAt`) and real Gmail imports. Adapted to current structure: `requireWorkspaceAccess`, `fmtDateTime()` (hydration ratchet), Prisma model via targeted DDL (DEPLOY.md landmine). Wired into Settings → Integrations + lead-detail "Background Check" tab. Verified: tsc 0 errors, eslint clean, 332/332 tests (2 live-server skipped). aicrm `93e534b..8d59809`.
+- [ ] Robert: decide where the optical theme is exposed (components landed, not wired to any route).
+- [ ] Robert: rotate leaked GitLab PAT (12th pass), Hetzner disk reclaim, Muse.ai login, parity pairings sign-off — all still owner-gated.
+
 ### Protocol #342 Outcomes (2026-12-04)
 
 - [x] v5.391.0 - Protocol #342: Session-loss root cause fixed (.gitignore dropped `.pi-lens/sessions/*.json` against its own policy; restored 4 deleted sessions; verified new sessions now trackable). Preserved bobfilez_fix `recovery/detached-work` (605 unique reflog-salvaged commits, diverged 730/309 vs remote) to backup ref `recovery/detached-work-preserved-20261204`, NOT blanket-merged (the 730-commit trap). Fetched 135/140. Branch triage: 121 unique-patch branches but ~90% are third-party upstream-fork noise (CodeWhale-Extensions 95 `codex/0868-#39xx` PRs, mk64 6 decomp PRs, hyper = Hyper-terminal fork) that must not merge to main. v5.390.0 -> v5.391.0 (synced stale v5.346.0 in build.bat/start.bat). SUBMODULES.md regen 141 rows (19 unreachable pins, 54 ahead). No `-X theirs` / force-push / force-clean of dirty submodules.

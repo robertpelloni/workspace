@@ -1,5 +1,62 @@
 # HANDOFF — Protocol #384: Repository Sync & Intelligent Merge
 
+## Session 2026-12-10 — Protocol #405 (v5.414.0) — FOOM WIP plan EXECUTED
+
+The "next pass" item from #404 is done. `aicrm`'s retained FOOM WIP is now
+fully integrated via targeted cherry-picks; the FOOM branch was **not** merged
+wholesale (base divergence would have regressed aicrm).
+
+### What landed (aicrm, pushed `93e534b..8d59809`, now v0.67.168)
+- **Optical theme** — `95412d2` (previous pass). Additive `components/optical/*`.
+  Wiring decision (where the theme is exposed) still open.
+- **CyberBackgroundChecks enrichment** — `48cb81d`. Deep links + paste-back
+  findings + batch cron. Wired into Settings → Integrations ("People & Background
+  Checks") and a new "Background Check" lead-detail tab. The site has no public
+  API (Cloudflare managed challenge) so the client reports `blocked`/`unavailable`
+  instead of fabricating records. `CYBERBG_API_KEY`/`_ENDPOINT` reserved.
+- **Foreclosure importer** — `4a6f955`. `CRM_ROOT`/`DATABASE_PATH` env overrides.
+
+### Adjudications (do NOT re-litigate)
+- **REFUSED** FOOM's `now_ms()` → ISO datetime change. Current rows are integer
+  ms; mixing formats breaks `ORDER BY createdAt` and every date query in the
+  lead pipeline. No evidence the change is wanted.
+- **REFUSED** importing FOOM's real agent Gmail addresses. The `.local`
+  placeholders are deliberate.
+
+### Adaptations (the "cherry-pick, don't merge" cost)
+- `requireWorkspaceAccess(session)` on every new action — FOOM trusted the
+  client-supplied `workspaceId`; this repo resolves membership server-side.
+- `fmtDateTime()` instead of bare `toLocaleString()` — the hydration-determinism
+  ratchet (`tests/hydration-determinism.test.mts`) rejects new bare calls.
+- Prisma model `CyberBackgroundChecksIntegration` shipped as targeted DDL after
+  a timestamped `dev.db` backup (DEPLOY.md migrations-vs-live-DB landmine —
+  never `prisma migrate deploy` against live).
+
+### Verification
+`tsc --noEmit` 0 errors; eslint clean on touched files; `npm test` 332 pass /
+0 fail / 2 skipped (live-server suites). Version gate: aicrm `VERSION.md` ==
+`package.json` = 0.67.168.
+
+### Still open (owner) — unchanged from #404
+1. **Rotate the leaked GitLab PAT** in `/opt/tormentnexus`'s remote URL on Hetzner. Twelfth pass.
+2. Hetzner disk reclaim (~4–5 G) — planned, awaiting approval.
+3. Muse.ai — login needed before coordination.
+4. Parity competitor pairings — await sign-off.
+5. CDP tab list mangled URLs — site-router bug.
+
+### Carried-forward warnings
+- **Sibling lanes live.** A concurrent lane committed aicrm `93e534b`
+  (v0.67.167 consensus docs) mid-pass and has uncommitted `media-pipeline`
+  work in that tree; root also carries other lanes' ComfyUI/lora/sd-scripts
+  work. Check `git status` before touching either tree.
+- **CHANGELOG mojibake is pre-existing.** Older aicrm CHANGELOG entries contain
+  double-encoded UTF-8 (`Ã¢â‚¬â€`) from an earlier PowerShell rewrite. New entries
+  are clean. Do not "fix" the old ones without a dedicated pass — it produces a
+  1400-line encoding diff.
+- **Optical theme is landed but not wired.** Someone still has to decide where
+  the theme is exposed before it reaches users.
+
+
 ## Session 2026-12-09 — Protocol #404 (v5.413.0)
 
 Merged `aicrm/deploy-v0.67.165` (v0.67.165, task snooze = P2 parity gap already on
