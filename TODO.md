@@ -1,3 +1,11 @@
+### Protocol #406 Outcomes (2026-12-10)
+
+- [x] v5.415.0 - Protocol #406: Executive repo-sync + intelligent-merge run. 143/148 submodules fetched. Root upstream==origin (no parent). **Branch triage clean: zero unique unmerged feature work in own projects.** fwber/dao/maestro/etc feature branches 0-ahead; multimousergy `282a7be` and HyperNexus pi-addon FTS fix both superseded by more-mature main (kept, not merged); litellm upstream-fork branch flood ignored per protocol; `litellm_internal_staging` 39061 behind retained as fossil. Build 9/9 binaries OK. See CHANGELOG v5.415.0 table.
+- [x] Protocol #342 item RESOLVED: multimousergy `jules-implement-x11-frame-capture` is a superseded intermediate (main already has streaming SHA-256 + batch transfer + hash verify). No action needed; branch retained.
+- [ ] Robert: decide where the optical theme is exposed (still open from #405).
+- [ ] Robert: rotate leaked GitLab PAT (12th pass), Hetzner disk reclaim, Muse.ai login, parity pairings sign-off — all still owner-gated.
+- [ ] Robert: disposition `litellm_internal_staging` fossil (39061 behind, audit-squash spam) — keep or archive?
+
 ### Protocol #405 Outcomes (2026-12-10)
 
 - [x] v5.414.0 - Protocol #405: FOOM WIP cherry-pick plan EXECUTED on `aicrm` (v0.67.168, pushed). All three features landed by targeted cherry-pick — optical `95412d2`, CyberBackgroundChecks `48cb81d`, foreclosure env-overrides `4a6f955`. FOOM branch NOT merged wholesale. Two adjudicated refusals kept and documented in-file: ISO datetime change (breaks `ORDER BY createdAt`) and real Gmail imports. Adapted to current structure: `requireWorkspaceAccess`, `fmtDateTime()` (hydration ratchet), Prisma model via targeted DDL (DEPLOY.md landmine). Wired into Settings → Integrations + lead-detail "Background Check" tab. Verified: tsc 0 errors, eslint clean, 332/332 tests (2 live-server skipped). aicrm `93e534b..8d59809`.

@@ -1,3 +1,31 @@
+## [v5.415.0] - 2026-12-10 - Protocol #406: Repo sync + intelligent merge (branch triage clean)
+
+**Executive Protocol (Repository Synchronization & Intelligent Merge) run.**
+Fetch, upstream check, dual-direction branch reconciliation, docs, build.
+
+### STEP 1 — Fetch & sanitization
+- Root fetch clean. `upstream` == `origin` (`robertpelloni/workspace`) — not a fork, parent-sync is a no-op.
+- **143/148 submodules fetched OK.** 5 failures (dead/corrupt, left alone): `tabby`, `bg_fix` (nested Pixelorama/okgame), `bobsaver_fix` (pack 166 unresolved deltas), `HyperNexus2old` (remote 404), `HyperNexus2old-rewritten`.
+
+### STEP 2 — Dual-direction merge engine
+**No unique unmerged feature work remains in own projects.** Every candidate was either already merged, 0-ahead stale, or superseded by a more mature `main`.
+
+| Candidate | Verdict |
+|---|---|
+| `fwber` feat-* (6 branches) | 0 ahead, all same stale tip `3b2b85b14` (v2.3.96, 305 behind) — already merged |
+| `dao` fix-exec-protocol / jules-voluntary-tax / phase7-treasury | 0 ahead — already merged |
+| `multimousergy` `jules-implement-x11-frame-capture` `282a7be` | **Superseded.** 5-month-old intermediate. Main already has streaming SHA-256 (`ComputeFileSHA256`), hash-mismatch verify, batch transfer, peerId, destDir, +100-line test file. Branch is strictly behind. **Retained, not merged, not deleted.** |
+| `HyperNexus` `fix/test-local-embed` family | Recovered content (`03257ccb32` freebuff, httpapi schema) **already in main**. `0e194b4e11` pi-addon FTS fix **superseded** — main has `/api/memory/fts-search` routing, `X-HyperNexus-Session` attribution, `TN_MEM_TIMEOUT_MS=8000`. |
+| `superdawmcp` `dynamic-schemas-submodules` | 2 ahead are catch-up merge commits, zero unique file content. |
+| `litellm` (fork) | Hundreds of `cursor/`/`claude/`/`auto/` branches are **upstream fork noise — ignored per protocol**. Local `litellm_internal_staging` is **39061 behind** main (fossil scratch track). **Retained as-is.** |
+
+Reverse-merge: no active own-project feature branches need catch-up (all already absorbed or fossil).
+
+### STEP 3 — Scripts, version, docs
+- `build.bat` / `start.bat` paths validated (build verified green earlier this session).
+- v5.414.0 -> **v5.415.0** (VERSION + package.json).
+- Build: **9/9 binaries OK** (HyperNexus Go x5 + dashboard compiled, hyperharness, pi-mono, tabby-backend, tabby-native). No binaries purged.
+
 ## [v5.414.0] - 2026-12-10 - Protocol #405: FOOM WIP cherry-pick plan executed (aicrm v0.67.168)
 
 **Next-pass work from Protocol #404 completed.** `aicrm`'s retained FOOM WIP

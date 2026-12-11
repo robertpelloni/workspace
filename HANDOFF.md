@@ -1,5 +1,25 @@
 # HANDOFF — Protocol #384: Repository Sync & Intelligent Merge
 
+## Session 2026-12-10 — Protocol #406 (v5.415.0) — Repo sync + intelligent merge
+
+Executive Protocol run complete. Short version for the next model:
+
+### What happened
+- **Fetch:** 143/148 submodules. 5 dead/corrupt (tabby, bg_fix, bobsaver_fix, HyperNexus2old, HyperNexus2old-rewritten) — do not retry blindly.
+- **Upstream:** root `upstream` == `origin`, not a fork. Nothing to pull from a parent.
+- **Branch reconciliation: NOTHING TO MERGE.** This is the important finding. Every feature branch that looked unique was either already in main, 0-ahead stale, or an older intermediate that main has since surpassed. Details in CHANGELOG v5.415.0 table.
+- **Retention honored:** `multimousergy` jules branch, `litellm_internal_staging`, and all stale fwber/dao branches **kept on disk** — not deleted, not force-merged.
+- **Upstream fork noise ignored:** litellm's hundreds of `cursor/*`, `claude/*`, `auto/*` branches are the parent project's, per protocol rule "Upstream Feature Branches: ignore entirely".
+
+### Build
+9/9 binaries present and green. Dashboard compiled 125/125 pages (locked-dir merge-back was in flight at timeout earlier this session — known flake, not a type error).
+
+### Watch out for
+- Sibling lanes are live and racing (`aicrm` advanced to `8ad6442` mid-run). Always `git status` before touching a subproject.
+- PowerShell `Get-Content`/`Set-Content` mangles UTF-8 em-dashes. **Use Python `read_text`/`write_text(encoding="utf-8")` for all doc edits.**
+- Live DB has no `_prisma_migrations`. Never `prisma migrate deploy`.
+
+
 ## Session 2026-12-10 — Protocol #405 (v5.414.0) — FOOM WIP plan EXECUTED
 
 The "next pass" item from #404 is done. `aicrm`'s retained FOOM WIP is now
