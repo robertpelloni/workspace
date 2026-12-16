@@ -552,3 +552,6 @@ branch = master
 [submodule "bobmarks"]
 	path = bobmarks
 	url = https://github.com/robertpelloni/bobmarks.git
+[submodule "atlas-engine"]
+	path = atlas-engine
+	url = https://github.com/robertpelloni/atlas-engine.git
