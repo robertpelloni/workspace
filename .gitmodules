@@ -555,3 +555,15 @@ branch = master
 [submodule "atlas-engine"]
 	path = atlas-engine
 	url = https://github.com/robertpelloni/atlas-engine.git
+[submodule "omniaudio"]
+	path = omniaudio
+	url = https://github.com/robertpelloni/omniaudio.git
+[submodule "omnimesh"]
+	path = omnimesh
+	url = https://github.com/robertpelloni/omnimesh.git
+[submodule "bobsgame-native-bridge"]
+	path = bobsgame-native-bridge
+	url = https://github.com/robertpelloni/bobsgame-native-bridge.git
+[submodule "omniinput"]
+	path = omniinput
+	url = https://github.com/robertpelloni/omniinput.git
