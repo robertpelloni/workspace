@@ -567,3 +567,6 @@ branch = master
 [submodule "omniinput"]
 	path = omniinput
 	url = https://github.com/robertpelloni/omniinput.git
+[submodule "bible2"]
+	path = bible2
+	url = https://github.com/robertpelloni/bible2.git
