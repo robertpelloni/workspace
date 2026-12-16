@@ -549,3 +549,6 @@ branch = master
 [submodule "anon-store-platform"]
 	path = anon-store-platform
 	url = https://github.com/robertpelloni/anon-store-platform.git
+[submodule "bobmarks"]
+	path = bobmarks
+	url = https://github.com/robertpelloni/bobmarks.git
