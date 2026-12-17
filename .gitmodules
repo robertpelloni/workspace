@@ -570,3 +570,7 @@ branch = master
 [submodule "bible2"]
 	path = bible2
 	url = https://github.com/robertpelloni/bible2.git
+
+[submodule "liveset-pipeline"]
+	path = liveset-pipeline
+	url = https://github.com/robertpelloni/liveset-pipeline.git
